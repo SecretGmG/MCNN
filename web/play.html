@@ -137,6 +137,30 @@
       background: var(--danger);
       z-index: 2;
     }
+    .hex-board {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      grid-template-rows: repeat(16, 1fr);
+      gap: 2px;
+      width: min(100%, 650px);
+      aspect-ratio: 1;
+      padding: 7px;
+      background: #cbd2ce;
+      border: 1px solid #a8b1ac;
+      border-radius: 4px;
+      box-shadow: 0 12px 30px #1e352e20;
+      touch-action: none;
+      user-select: none;
+    }
+    .hex-pixel {
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 1px;
+      background: #f7f8f5;
+    }
+    .hex-pixel.on { background: #18201d; }
+    .hex-pixel:hover { outline: 2px solid #16745288; outline-offset: -2px; }
     aside { border-left: 1px solid var(--line); padding-left: 24px; min-width: 0; }
     .status { margin: 0 0 4px; font-size: 24px; line-height: 1.2; font-weight: 740; }
     .turn { color: var(--muted); font-size: 13px; min-height: 20px; }
@@ -156,6 +180,15 @@
     .command:hover { border-color: #9fa9a3; }
     .command.primary:hover { background: var(--accent-dark); }
     .command:disabled { opacity: .45; cursor: default; }
+    .preset-row { display: flex; gap: 8px; }
+    .preset-row select {
+      min-width: 68px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 7px 9px;
+      background: var(--surface);
+      color: var(--ink);
+    }
     .metrics { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; }
     .metrics dt { color: var(--muted); }
     .metrics dd { margin: 0; font-variant-numeric: tabular-nums; }
@@ -186,6 +219,7 @@
       <div class="tabs" role="tablist" aria-label="Game">
         <button id="tab-connect4" role="tab" aria-selected="true">Connect Four</button>
         <button id="tab-go" role="tab" aria-selected="false">7×7 Go</button>
+        <button id="tab-hex" role="tab" aria-selected="false">Hex 0–F</button>
       </div>
     </header>
     <main id="app">
@@ -193,21 +227,38 @@
         <div class="board-wrap">
           <div id="connect-board" class="connect-board" aria-label="Connect Four board"></div>
           <div id="go-board" class="go-board" aria-label="7 by 7 Go board" hidden><div class="go-grid"></div></div>
+          <div id="hex-board" class="hex-board" aria-label="16 by 16 hexadecimal drawing grid" hidden></div>
         </div>
       </section>
       <aside>
         <h2 class="status" id="status">Loading</h2>
         <div class="turn" id="turn"></div>
-        <div class="control-group">
+        <div class="control-group" id="side-controls">
           <span class="label">Your side</span>
           <div class="side-choice">
             <button id="side-first" aria-pressed="true">First</button>
             <button id="side-second" aria-pressed="false">Second</button>
           </div>
         </div>
-        <div class="command-row">
+        <div class="control-group" id="hex-controls" hidden>
+          <span class="label">Preset</span>
+          <div class="preset-row">
+            <select id="hex-preset" aria-label="Hexadecimal preset"></select>
+            <button class="command" id="load-preset">Load</button>
+          </div>
+          <span class="label" style="margin-top:14px">Drawing tool</span>
+          <div class="side-choice">
+            <button id="tool-draw" aria-pressed="true">Draw</button>
+            <button id="tool-erase" aria-pressed="false">Erase</button>
+          </div>
+        </div>
+        <div class="command-row" id="game-commands">
           <button class="command primary" id="new-game">New game</button>
           <button class="command" id="pass" hidden>Pass</button>
+        </div>
+        <div class="command-row" id="hex-commands" hidden>
+          <button class="command primary" id="classify">Classify</button>
+          <button class="command" id="clear-hex">Clear</button>
         </div>
         <dl class="metrics" id="metrics"></dl>
         <div class="scores" id="scores" hidden><span class="label">Last model output</span><div id="score-list"></div></div>
@@ -219,6 +270,7 @@
     const app = document.querySelector('#app');
     const connectBoard = document.querySelector('#connect-board');
     const goBoard = document.querySelector('#go-board');
+    const hexBoard = document.querySelector('#hex-board');
     const statusNode = document.querySelector('#status');
     const turnNode = document.querySelector('#turn');
     const metricsNode = document.querySelector('#metrics');
@@ -226,9 +278,32 @@
     const scoreList = document.querySelector('#score-list');
     const errorNode = document.querySelector('#error');
     const passButton = document.querySelector('#pass');
+    const hexLabels = '0123456789ABCDEF';
+    const hexGlyphs = [
+      ['01110','10001','10011','10101','11001','10001','01110'],
+      ['00100','01100','00100','00100','00100','00100','01110'],
+      ['01110','10001','00001','00010','00100','01000','11111'],
+      ['11110','00001','00001','01110','00001','00001','11110'],
+      ['00010','00110','01010','10010','11111','00010','00010'],
+      ['11111','10000','10000','11110','00001','00001','11110'],
+      ['01110','10000','10000','11110','10001','10001','01110'],
+      ['11111','00001','00010','00100','01000','01000','01000'],
+      ['01110','10001','10001','01110','10001','10001','01110'],
+      ['01110','10001','10001','01111','00001','00001','01110'],
+      ['01110','10001','10001','11111','10001','10001','10001'],
+      ['11110','10001','10001','11110','10001','10001','11110'],
+      ['01111','10000','10000','10000','10000','10000','01111'],
+      ['11110','10001','10001','10001','10001','10001','11110'],
+      ['11111','10000','10000','11110','10000','10000','11111'],
+      ['11111','10000','10000','11110','10000','10000','10000'],
+    ];
     let game = 'connect4';
     let humanPlayer = 1;
     let state = null;
+    let hexPixels = Array(256).fill(0);
+    let hexResult = null;
+    let drawingValue = 1;
+    let drawing = false;
 
     async function request(endpoint, payload) {
       app.classList.add('busy'); errorNode.textContent = '';
@@ -249,6 +324,73 @@
       if (!state || state.finished) return;
       try { state = await request('/api/play', {game, humanPlayer, moves: state.moves, move}); render(); }
       catch (error) { errorNode.textContent = error.message; }
+    }
+
+    function buildHexBoard() {
+      for (let index = 0; index < 256; index++) {
+        const pixel = document.createElement('button');
+        pixel.className = 'hex-pixel';
+        pixel.dataset.index = index;
+        pixel.setAttribute('aria-label', `Pixel ${index % 16 + 1}, ${Math.floor(index / 16) + 1}`);
+        pixel.onpointerdown = event => {
+          event.preventDefault(); drawing = true; paintPixel(index);
+        };
+        pixel.onpointerenter = () => { if (drawing) paintPixel(index); };
+        hexBoard.append(pixel);
+      }
+      hexBoard.oncontextmenu = event => event.preventDefault();
+      document.addEventListener('pointerup', () => { drawing = false; });
+    }
+
+    function paintPixel(index) {
+      if (hexPixels[index] === drawingValue) return;
+      hexPixels[index] = drawingValue;
+      hexBoard.children[index].classList.toggle('on', drawingValue === 1);
+      hexResult = null;
+      renderHexPanel();
+    }
+
+    function renderHexBoard() {
+      for (let index = 0; index < 256; index++) {
+        hexBoard.children[index].classList.toggle('on', hexPixels[index] === 1);
+      }
+    }
+
+    function loadHexPreset() {
+      const label = Number(document.querySelector('#hex-preset').value);
+      hexPixels.fill(0);
+      for (let row = 0; row < 7; row++) for (let column = 0; column < 5; column++) {
+        if (hexGlyphs[label][row][column] !== '1') continue;
+        for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
+          hexPixels[(1 + row * 2 + dy) * 16 + 3 + column * 2 + dx] = 1;
+        }
+      }
+      hexResult = null;
+      renderHexBoard();
+      renderHexPanel();
+    }
+
+    async function classifyHex() {
+      try {
+        hexResult = await request('/api/classify', {pixels: hexPixels});
+        renderHexPanel();
+      } catch (error) { errorNode.textContent = error.message; }
+    }
+
+    function renderHexPanel() {
+      const active = hexPixels.reduce((sum, value) => sum + value, 0);
+      if (hexResult) {
+        statusNode.textContent = hexResult.winners.map(value => hexLabels[value]).join(' / ');
+        turnNode.textContent = hexResult.winners.length > 1 ? 'Exact output tie' : 'Model prediction';
+      } else {
+        statusNode.textContent = active ? 'Ready to classify' : 'Draw a glyph';
+        turnNode.textContent = '16×16 binary input';
+      }
+      metricsNode.replaceChildren();
+      for (const [label, value] of [['Pixels', active], ['Range', '0–7'], ['Hardware', '82.4 s']]) {
+        metricsNode.insertAdjacentHTML('beforeend', `<dt>${label}</dt><dd>${value}</dd>`);
+      }
+      renderScores();
     }
 
     function renderConnect4() {
@@ -288,20 +430,41 @@
 
     function renderScores() {
       scoreList.replaceChildren();
-      if (!state.modelScores) { scoresNode.hidden = true; return; }
+      const scores = game === 'hex' ? hexResult?.scores : state?.modelScores;
+      if (!scores) { scoresNode.hidden = true; return; }
       scoresNode.hidden = false;
-      const entries = state.modelScores.map((score, move) => ({score, move}));
-      const visible = game === 'connect4' ? entries : entries.sort((a,b) => b.score-a.score).slice(0, 6);
+      const entries = scores.map((score, move) => ({score, move}));
+      const visible = game === 'go' ? entries.sort((a,b) => b.score-a.score).slice(0, 6) : entries;
       for (const item of visible) {
         const row = document.createElement('div'); row.className = 'score-row';
-        const name = game === 'connect4' ? String(item.move + 1) : item.move === 49 ? 'Pass' : `${String.fromCharCode(65 + item.move % 7)}${7 - Math.floor(item.move / 7)}`;
-        row.innerHTML = `<span>${name}</span><span class="bar"><i style="width:${100 * item.score / 15}%"></i></span><b>${item.score}</b>`;
+        const name = game === 'connect4'
+          ? String(item.move + 1)
+          : game === 'hex'
+            ? hexLabels[item.move]
+            : item.move === 49
+              ? 'Pass'
+              : `${String.fromCharCode(65 + item.move % 7)}${7 - Math.floor(item.move / 7)}`;
+        const maximum = game === 'hex' ? 7 : 15;
+        row.innerHTML = `<span>${name}</span><span class="bar"><i style="width:${100 * item.score / maximum}%"></i></span><b>${item.score}</b>`;
         scoreList.append(row);
       }
     }
 
     function render() {
-      connectBoard.hidden = game !== 'connect4'; goBoard.hidden = game !== 'go'; passButton.hidden = game !== 'go';
+      const hexMode = game === 'hex';
+      connectBoard.hidden = game !== 'connect4';
+      goBoard.hidden = game !== 'go';
+      hexBoard.hidden = !hexMode;
+      document.querySelector('#side-controls').hidden = hexMode;
+      document.querySelector('#hex-controls').hidden = !hexMode;
+      document.querySelector('#game-commands').hidden = hexMode;
+      document.querySelector('#hex-commands').hidden = !hexMode;
+      passButton.hidden = game !== 'go';
+      if (hexMode) {
+        renderHexBoard();
+        renderHexPanel();
+        return;
+      }
       statusNode.textContent = state.status;
       turnNode.textContent = state.finished ? `${state.moves.length} moves` : `${state.toPlay === 1 ? (game === 'go' ? 'Black' : 'Red') : (game === 'go' ? 'White' : 'Yellow')} to move`;
       metricsNode.replaceChildren();
@@ -324,15 +487,40 @@
       game = next;
       document.querySelector('#tab-connect4').setAttribute('aria-selected', game === 'connect4');
       document.querySelector('#tab-go').setAttribute('aria-selected', game === 'go');
-      newGame();
+      document.querySelector('#tab-hex').setAttribute('aria-selected', game === 'hex');
+      if (game === 'hex') render(); else newGame();
     }
     document.querySelector('#tab-connect4').onclick = () => switchGame('connect4');
     document.querySelector('#tab-go').onclick = () => switchGame('go');
+    document.querySelector('#tab-hex').onclick = () => switchGame('hex');
     document.querySelector('#new-game').onclick = newGame;
     passButton.onclick = () => play(49);
+    document.querySelector('#classify').onclick = classifyHex;
+    document.querySelector('#clear-hex').onclick = () => {
+      hexPixels.fill(0); hexResult = null; renderHexBoard(); renderHexPanel();
+    };
+    document.querySelector('#load-preset').onclick = loadHexPreset;
+    document.querySelector('#tool-draw').onclick = () => {
+      drawingValue = 1;
+      document.querySelector('#tool-draw').setAttribute('aria-pressed', 'true');
+      document.querySelector('#tool-erase').setAttribute('aria-pressed', 'false');
+    };
+    document.querySelector('#tool-erase').onclick = () => {
+      drawingValue = 0;
+      document.querySelector('#tool-draw').setAttribute('aria-pressed', 'false');
+      document.querySelector('#tool-erase').setAttribute('aria-pressed', 'true');
+    };
     document.querySelector('#side-first').onclick = () => { humanPlayer = 1; document.querySelector('#side-first').setAttribute('aria-pressed', 'true'); document.querySelector('#side-second').setAttribute('aria-pressed', 'false'); newGame(); };
     document.querySelector('#side-second').onclick = () => { humanPlayer = -1; document.querySelector('#side-first').setAttribute('aria-pressed', 'false'); document.querySelector('#side-second').setAttribute('aria-pressed', 'true'); newGame(); };
-    fetch('/api/models').then(r => r.json()).then(models => { document.querySelector('#hardware').textContent = `${models.connect4.layers.join('→')} / ${models.go.layers.join('→')}`; });
+    const preset = document.querySelector('#hex-preset');
+    for (let value = 0; value < 16; value++) {
+      const option = document.createElement('option');
+      option.value = value; option.textContent = hexLabels[value]; preset.append(option);
+    }
+    buildHexBoard();
+    fetch('/api/models').then(r => r.json()).then(models => {
+      document.querySelector('#hardware').textContent = `${models.connect4.layers.join('→')} · ${models.go.layers.join('→')} · ${models.hex.layers.join('→')}`;
+    });
     newGame();
   </script>
 </body>

@@ -1,0 +1,128 @@
+[
+  {
+    "epoch": 16,
+    "temperature": 1.9379723191555371,
+    "quantization": 0.0,
+    "accuracy": 0.6349999904632568
+  },
+  {
+    "epoch": 18,
+    "temperature": 1.8349568621263825,
+    "quantization": 0.006155829702431115,
+    "accuracy": 0.6575000286102295
+  },
+  {
+    "epoch": 20,
+    "temperature": 1.7374173266478254,
+    "quantization": 0.024471741852423234,
+    "accuracy": 0.64041668176651
+  },
+  {
+    "epoch": 22,
+    "temperature": 1.6450626329373454,
+    "quantization": 0.05449673790581605,
+    "accuracy": 0.6612499952316284
+  },
+  {
+    "epoch": 24,
+    "temperature": 1.557617173939526,
+    "quantization": 0.09549150281252627,
+    "accuracy": 0.721666693687439
+  },
+  {
+    "epoch": 26,
+    "temperature": 1.4748199928529764,
+    "quantization": 0.1464466094067262,
+    "accuracy": 0.6858333349227905
+  },
+  {
+    "epoch": 28,
+    "temperature": 1.396424004376894,
+    "quantization": 0.20610737385376343,
+    "accuracy": 0.7325000166893005
+  },
+  {
+    "epoch": 30,
+    "temperature": 1.3221952573532774,
+    "quantization": 0.2730047501302266,
+    "accuracy": 0.7695833444595337
+  },
+  {
+    "epoch": 32,
+    "temperature": 1.251912236604364,
+    "quantization": 0.3454915028125263,
+    "accuracy": 0.8008333444595337
+  },
+  {
+    "epoch": 34,
+    "temperature": 1.185365201881811,
+    "quantization": 0.4217827674798845,
+    "accuracy": 0.8060416579246521
+  },
+  {
+    "epoch": 36,
+    "temperature": 1.1223555619549,
+    "quantization": 0.49999999999999994,
+    "accuracy": 0.8239583373069763
+  },
+  {
+    "epoch": 38,
+    "temperature": 1.0626952819699005,
+    "quantization": 0.5782172325201155,
+    "accuracy": 0.8043749928474426
+  },
+  {
+    "epoch": 40,
+    "temperature": 1.0062063223120254,
+    "quantization": 0.6545084971874737,
+    "accuracy": 0.8272916674613953
+  },
+  {
+    "epoch": 42,
+    "temperature": 0.952720107295412,
+    "quantization": 0.7269952498697734,
+    "accuracy": 0.8395833373069763
+  },
+  {
+    "epoch": 44,
+    "temperature": 0.9020770220955838,
+    "quantization": 0.7938926261462365,
+    "accuracy": 0.8381249904632568
+  },
+  {
+    "epoch": 46,
+    "temperature": 0.854125936423128,
+    "quantization": 0.8535533905932737,
+    "accuracy": 0.8514583110809326
+  },
+  {
+    "epoch": 48,
+    "temperature": 0.8087237535171183,
+    "quantization": 0.9045084971874737,
+    "accuracy": 0.8162500262260437
+  },
+  {
+    "epoch": 50,
+    "temperature": 0.7657349831123882,
+    "quantization": 0.9455032620941839,
+    "accuracy": 0.8577083349227905
+  },
+  {
+    "epoch": 52,
+    "temperature": 0.7250313371062845,
+    "quantization": 0.9755282581475768,
+    "accuracy": 0.8118749856948853
+  },
+  {
+    "epoch": 54,
+    "temperature": 0.6864913467182853,
+    "quantization": 0.9938441702975689,
+    "accuracy": 0.856249988079071
+  },
+  {
+    "epoch": 56,
+    "temperature": 0.65,
+    "quantization": 1.0,
+    "accuracy": 0.8206250071525574
+  }
+]

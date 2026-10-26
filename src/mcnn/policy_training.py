@@ -2,15 +2,21 @@
 
 from __future__ import annotations
 
+from typing import Protocol
+
 import numpy as np
 import torch
 from torch import Tensor
 
-from .policy_model import MinecraftPolicyModel
+from .minecraft_network import MinecraftNetwork
+
+
+class NetworkBackedModel(Protocol):
+    network: MinecraftNetwork
 
 
 def configure_annealing(
-    model: MinecraftPolicyModel,
+    model: NetworkBackedModel,
     epoch: int,
     relaxed_epochs: int,
     exact_epochs: int,
@@ -29,7 +35,7 @@ def configure_annealing(
     return temperature, quantization
 
 
-def quantization_loss(model: MinecraftPolicyModel) -> Tensor:
+def quantization_loss(model: NetworkBackedModel) -> Tensor:
     terms = []
     for layer in model.network.layers:
         weight = layer.weight.clamp(-1, 1)
@@ -52,7 +58,7 @@ def policy_loss(
     return -(target * log_probabilities).sum(dim=1).mean()
 
 
-def clamp_physical_parameters(model: MinecraftPolicyModel) -> None:
+def clamp_physical_parameters(model: NetworkBackedModel) -> None:
     with torch.no_grad():
         for layer in model.network.layers:
             layer.weight.clamp_(-1.25, 1.25)

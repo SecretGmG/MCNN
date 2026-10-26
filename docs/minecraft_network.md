@@ -38,21 +38,23 @@ s_j = sum_i w[j, i] * x_i,    w[j, i] in {-1, 0, +1}.
 The physical loop stores this value using an offset, high-range comparator
 signal, but software can treat it as a signed integer.
 
-Activation always takes 15 cycles. On cycle `r`, a programmed value `d[r]` is
+The hardware supports up to 15 activation cycles. A layer may stop after any
+configured number `q` in `[1, 15]`. On cycle `r`, a programmed value `d[r]` is
 subtracted from the residual. The second loop records how many resulting
 residuals remain positive:
 
 ```text
 residual[0] = s_j
 residual[r] = residual[r - 1] - d[r]
-y_j = count(residual[r] > 0 for r = 1..15)
+y_j = count(residual[r] > 0 for r = 1..q)
 ```
 
-Consequently, every output activation is an integer in `[0, 15]`. The 15
+Consequently, a layer's output activation is an integer in `[0, q]`. Its
 subtraction values define a programmable monotone, quantized activation
 function and are stored in ROM alongside the weights. The Python model stores
 the equivalent cumulative thresholds `t[r] = sum(d[1:r])`, so its exact
-activation is simply `count(s_j > t[r])`.
+activation is simply `count(s_j > t[r])`. Stopping early both reduces latency
+and lowers the maximum magnitude presented to the next layer.
 
 ## Layers and connectivity
 
@@ -153,6 +155,7 @@ n[l] = padded input width
 m[l] = padded output width
 k[l] = configured shift depth
 w[l] = 8 * (k[l] + 1) = retained physical diagonals
+q[l] = configured activation cycles in [1, 15]
 ```
 
 The tower contains `m[l] / 8` parallel eight-neuron modules, so output width
@@ -162,8 +165,8 @@ one diagonal consumes four words. At two RT per word:
 
 ```text
 accumulation[l] = 4 * w[l] words * 2 RT = 8 * w[l] RT
-activation[l]   = 8 neurons * 15 steps / 2 values-per-word * 2 RT
-                = 120 RT
+activation[l]   = 8 neurons * q[l] steps / 2 values-per-word * 2 RT
+                = 8 * q[l] RT
 handoff         = 8 RT between consecutive layers
 ```
 
@@ -171,7 +174,7 @@ For a `D`-layer network whose inputs are already loaded and whose final outputs
 are read in place, first-result latency is:
 
 ```text
-L_first = 8 * sum(w[l]) + 120 * D + 8 * (D - 1) RT
+L_first = 8 * sum(w[l] + q[l]) + 8 * (D - 1) RT
 T_first = 0.1 * L_first seconds
 ```
 

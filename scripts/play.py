@@ -12,6 +12,7 @@ import torch
 
 from mcnn.connect4_rules import ConnectFourPosition
 from mcnn.go_rules import BLACK, KOMI, WHITE, GoPosition
+from mcnn.hex_model import HexClassifier
 from mcnn.policy_model import MinecraftPolicyModel, select_legal_move
 from scripts.common.server import JSONAppHandler, serve_app
 
@@ -20,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB_ROOT = ROOT / "web"
 DEFAULT_CONNECT4_MODEL = ROOT / "artifacts/connect4/policy/model.pt"
 DEFAULT_GO_MODEL = ROOT / "artifacts/go7x7/policy/model.pt"
+DEFAULT_HEX_MODEL = ROOT / "artifacts/hex16/model.pt"
 
 
 def _connect4_position(moves: list[int]) -> ConnectFourPosition:
@@ -133,6 +135,7 @@ class GameHandler(JSONAppHandler):
     index_file = "play.html"
     connect4_model: MinecraftPolicyModel
     go_model: MinecraftPolicyModel
+    hex_model: HexClassifier
 
     def do_GET(self) -> None:  # noqa: N802
         if urlparse(self.path).path == "/api/models":
@@ -141,6 +144,17 @@ class GameHandler(JSONAppHandler):
                 {
                     "connect4": self._model_info(self.connect4_model),
                     "go": self._model_info(self.go_model),
+                    "hex": {
+                        "task": "hex16",
+                        "classes": 16,
+                        "layers": [256, 128, 32, 16],
+                        "diagonalWidths": [32, 24, 32],
+                        "activationCaps": [3, 3, 7],
+                        "latencySeconds": self.hex_model.timing()[
+                            "first_result_seconds"
+                        ],
+                        "singlePass": True,
+                    },
                 },
             )
             return
@@ -160,6 +174,9 @@ class GameHandler(JSONAppHandler):
     def do_POST(self) -> None:  # noqa: N802
         try:
             endpoint = urlparse(self.path).path
+            if endpoint == "/api/classify":
+                self._json(HTTPStatus.OK, self._classify(self._request_json()))
+                return
             if endpoint not in ("/api/new", "/api/play"):
                 self._json(HTTPStatus.NOT_FOUND, {"error": "unknown endpoint"})
                 return
@@ -182,6 +199,29 @@ class GameHandler(JSONAppHandler):
             self._json(HTTPStatus.BAD_REQUEST, {"error": str(error)})
         except Exception as error:
             self._json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": str(error)})
+
+    def _classify(self, payload: dict[str, Any]) -> dict[str, Any]:
+        pixels = payload.get("pixels")
+        if not isinstance(pixels, list) or len(pixels) != 256:
+            raise ValueError("pixels must contain exactly 256 binary values")
+        if any(
+            isinstance(value, bool)
+            or not isinstance(value, int)
+            or value not in (0, 1)
+            for value in pixels
+        ):
+            raise ValueError("pixels must contain only integer zeros and ones")
+        image = torch.tensor(pixels, dtype=torch.float32).reshape(1, 16, 16)
+        with self.model_lock, torch.no_grad():
+            scores = self.hex_model(image, mode="exact")[0]
+        maximum = int(scores.max())
+        winners = torch.nonzero(scores == maximum, as_tuple=False).flatten().tolist()
+        return {
+            "prediction": winners[0],
+            "winners": winners,
+            "scores": [int(value) for value in scores],
+            "activePixels": int(image.sum()),
+        }
 
     def _connect4(
         self, endpoint: str, moves: list[int], human_player: int, payload: dict[str, Any]
@@ -239,14 +279,16 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--connect4-model", type=Path, default=DEFAULT_CONNECT4_MODEL)
     parser.add_argument("--go-model", type=Path, default=DEFAULT_GO_MODEL)
+    parser.add_argument("--hex-model", type=Path, default=DEFAULT_HEX_MODEL)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
-    for path in (args.connect4_model, args.go_model):
+    for path in (args.connect4_model, args.go_model, args.hex_model):
         if not path.is_file():
             raise FileNotFoundError(f"model artifact not found: {path}")
     GameHandler.connect4_model = MinecraftPolicyModel.load(args.connect4_model).eval()
     GameHandler.go_model = MinecraftPolicyModel.load(args.go_model).eval()
+    GameHandler.hex_model = HexClassifier.load(args.hex_model).eval()
     serve_app(GameHandler, args.host, args.port, "MCNN games")
 
 

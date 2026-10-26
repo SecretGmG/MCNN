@@ -25,12 +25,17 @@ class MinecraftLayerConfig:
 
     output_size: int
     shift_depth: int
+    activation_steps: int = ACTIVATION_STEPS
 
     def __post_init__(self) -> None:
         if self.output_size <= 0 or self.output_size % CELL_SIZE:
             raise ValueError("output_size must be a positive multiple of eight")
         if self.shift_depth < 0:
             raise ValueError("shift_depth must be nonnegative")
+        if not 1 <= self.activation_steps <= ACTIVATION_STEPS:
+            raise ValueError(
+                f"activation_steps must be in [1, {ACTIVATION_STEPS}]"
+            )
 
 
 @dataclass(frozen=True)
@@ -140,12 +145,15 @@ class MinecraftLayer(nn.Module):
         self.output_size = config.output_size
         self.shift_depth = config.shift_depth
         self.diagonal_width = CELL_SIZE * (config.shift_depth + 1)
+        self.activation_steps = config.activation_steps
         self.surrogate_temperature = float(surrogate_temperature)
         self.quantization_progress = 1.0
         self.weight = nn.Parameter(
             torch.empty(config.output_size, input_size).normal_(std=initial_weight_std)
         )
-        self.threshold = nn.Parameter(torch.empty(config.output_size, ACTIVATION_STEPS))
+        self.threshold = nn.Parameter(
+            torch.empty(config.output_size, config.activation_steps)
+        )
         self.register_buffer(
             "connection_mask",
             cyclic_cell_mask(input_size, config.output_size, config.shift_depth),
@@ -156,7 +164,7 @@ class MinecraftLayer(nn.Module):
     def reset_thresholds(self, input_max: int) -> None:
         fan_in = CELL_SIZE * (self.shift_depth + 1)
         spread = max(4.0, fan_in**0.5 * input_max * 0.6)
-        initial = torch.linspace(-spread, spread, ACTIVATION_STEPS)
+        initial = torch.linspace(-spread, spread, self.activation_steps)
         with torch.no_grad():
             self.threshold.copy_(initial.expand(self.output_size, -1))
 
@@ -210,6 +218,7 @@ class MinecraftLayer(nn.Module):
             "output_size": self.output_size,
             "shift_depth": self.shift_depth,
             "diagonal_width": self.diagonal_width,
+            "activation_steps": self.activation_steps,
             "connection_slots": int(self.connection_mask.sum().item()),
             "active_connections": int(active.sum().item()),
             "active_fraction": float(active.sum().item() / self.connection_mask.sum().item()),
@@ -240,7 +249,7 @@ class MinecraftNetwork(nn.Module):
                 )
             )
             input_size = layer_config.output_size
-            input_max = ACTIVATION_STEPS
+            input_max = layer_config.activation_steps
         self.layers = nn.ModuleList(layers)
 
     def forward(self, inputs: Tensor, mode: ForwardMode = "ste") -> Tensor:
@@ -263,7 +272,7 @@ class MinecraftNetwork(nn.Module):
         input_max = 1
         for layer in self.layers:
             rows.append(layer.physicality(input_max))
-            input_max = ACTIVATION_STEPS
+            input_max = layer.activation_steps
         return {
             "cell_size": CELL_SIZE,
             "activation_steps": ACTIVATION_STEPS,
@@ -300,7 +309,7 @@ class MinecraftNetwork(nn.Module):
             diagonal_width = layer.diagonal_width
             weight_words = 4 * diagonal_width
             accumulation = STREAM_INTERVAL_REDSTONE_TICKS * weight_words
-            activation_words = 4 * ACTIVATION_STEPS
+            activation_words = 4 * layer.activation_steps
             activation = STREAM_INTERVAL_REDSTONE_TICKS * activation_words
             handoff = (
                 SHIFTER_CELL_REDSTONE_TICKS

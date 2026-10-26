@@ -3,6 +3,7 @@
 from .export import MAX_SIGNAL_STRENGTH, build_schematic, compute_signal_strengths, save_schematic
 from .model import DiscreteLayerState, MCNNModel, model_from_artifact_state
 from .go_model import MinecraftGoConfig, MinecraftGoModel
+from .hex_model import HexClassifier, HexClassifierConfig, encode_display
 from .minecraft_network import (
     ACTIVATION_STEPS,
     CELL_SIZE,
@@ -45,6 +46,8 @@ __all__ = [
     "MCNNModel",
     "MinecraftGoConfig",
     "MinecraftGoModel",
+    "HexClassifier",
+    "HexClassifierConfig",
     "MinecraftLayerConfig",
     "MinecraftNetwork",
     "MinecraftNetworkConfig",
@@ -66,6 +69,7 @@ __all__ = [
     "cyclic_diagonal_mask",
     "cyclic_diagonal_order",
     "evaluate_model",
+    "encode_display",
     "evolutionary_refine",
     "loss_value",
     "load_successor_model",
