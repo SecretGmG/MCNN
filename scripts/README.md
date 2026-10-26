@@ -11,9 +11,19 @@ Run commands as modules from the repository root:
 
 ```bash
 uv run python -m scripts.mnist.train --help
-uv run python -m scripts.go.play --help
-uv run python -m scripts.connect4.play --help
+uv run python -m scripts.go.train_policy --help
+uv run python -m scripts.connect4.train_policy --help
 ```
+
+The unified local game app uses both retained one-pass policies:
+
+```bash
+uv run python -m scripts.play
+```
+
+`mcnn.policy_training` contains the shared relaxed-to-exact optimization
+helpers. `mcnn.policy_model.MinecraftPolicyModel` is the shared physical policy
+definition used by both games.
 
 The general dense-model schematic exporter is independent of any dataset:
 

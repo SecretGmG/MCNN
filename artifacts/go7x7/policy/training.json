@@ -1,0 +1,138 @@
+{
+  "training": {
+    "hidden_sizes": [
+      64,
+      64
+    ],
+    "shift_depths": [
+      12,
+      7,
+      7
+    ],
+    "relaxed_epochs": 16,
+    "exact_epochs": 40,
+    "batch_size": 128,
+    "learning_rate": 0.002,
+    "final_learning_rate": 0.00015,
+    "target_temperature": 3.0,
+    "quantization_weight": 0.02,
+    "split_seed": 48001,
+    "seed": 48002
+  },
+  "source": "artifacts/go7x7/data.npz",
+  "positions": 1241,
+  "selected_epoch": 46,
+  "train": {
+    "positions": 1051.0,
+    "mean_regret_points": 9.928847312927246,
+    "p90_regret_points": 31.262182235717773,
+    "over_10_points": 0.28734537959098816,
+    "within_3_points": 0.4795432984828949,
+    "pass_rate": 0.010466222651302814
+  },
+  "validation": {
+    "positions": 190.0,
+    "mean_regret_points": 9.719493865966797,
+    "p90_regret_points": 32.330318450927734,
+    "over_10_points": 0.28421053290367126,
+    "within_3_points": 0.5105262994766235,
+    "pass_rate": 0.015789473429322243
+  },
+  "physicality": {
+    "cell_size": 8,
+    "activation_steps": 15,
+    "accumulator_limit": 693,
+    "layers": [
+      {
+        "input_size": 104,
+        "output_size": 64,
+        "shift_depth": 12,
+        "diagonal_width": 104,
+        "connection_slots": 6656,
+        "active_connections": 3499,
+        "active_fraction": 0.5256911057692307,
+        "max_active_fan_in": 68,
+        "maximum_signal": 48,
+        "threshold_min": -6,
+        "threshold_max": 6
+      },
+      {
+        "input_size": 64,
+        "output_size": 64,
+        "shift_depth": 7,
+        "diagonal_width": 64,
+        "connection_slots": 4096,
+        "active_connections": 2160,
+        "active_fraction": 0.52734375,
+        "max_active_fan_in": 43,
+        "maximum_signal": 390,
+        "threshold_min": -72,
+        "threshold_max": 72
+      },
+      {
+        "input_size": 64,
+        "output_size": 56,
+        "shift_depth": 7,
+        "diagonal_width": 64,
+        "connection_slots": 3584,
+        "active_connections": 1848,
+        "active_fraction": 0.515625,
+        "max_active_fan_in": 40,
+        "maximum_signal": 360,
+        "threshold_min": -72,
+        "threshold_max": 72
+      }
+    ],
+    "active_connections": 7507,
+    "connection_slots": 14336,
+    "maximum_signal": 390,
+    "within_accumulator_limit": true,
+    "game": "go7x7",
+    "logical_outputs": 50,
+    "physical_outputs": 56,
+    "single_pass": true
+  },
+  "timing": {
+    "redstone_tick_seconds": 0.1,
+    "stream_interval_redstone_ticks": 2,
+    "steady_state_evaluations_per_second": 5.0,
+    "batch_size": 1,
+    "layers": [
+      {
+        "connected_cells": 13,
+        "diagonal_width": 104,
+        "weight_words": 416,
+        "accumulation_redstone_ticks": 832,
+        "activation_words": 60,
+        "activation_redstone_ticks": 120,
+        "handoff_redstone_ticks": 8,
+        "total_redstone_ticks": 960
+      },
+      {
+        "connected_cells": 8,
+        "diagonal_width": 64,
+        "weight_words": 256,
+        "accumulation_redstone_ticks": 512,
+        "activation_words": 60,
+        "activation_redstone_ticks": 120,
+        "handoff_redstone_ticks": 8,
+        "total_redstone_ticks": 640
+      },
+      {
+        "connected_cells": 8,
+        "diagonal_width": 64,
+        "weight_words": 256,
+        "accumulation_redstone_ticks": 512,
+        "activation_words": 60,
+        "activation_redstone_ticks": 120,
+        "handoff_redstone_ticks": 0,
+        "total_redstone_ticks": 632
+      }
+    ],
+    "first_result_redstone_ticks": 2232,
+    "first_result_seconds": 223.20000000000002,
+    "batch_tail_redstone_ticks": 0,
+    "last_result_redstone_ticks": 2232,
+    "last_result_seconds": 223.20000000000002
+  }
+}

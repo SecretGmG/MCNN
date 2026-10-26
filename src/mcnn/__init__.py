@@ -17,6 +17,11 @@ from .minecraft_network import (
     cyclic_diagonal_mask,
     cyclic_diagonal_order,
 )
+from .policy_model import (
+    MinecraftPolicyConfig,
+    MinecraftPolicyModel,
+    select_legal_move,
+)
 from .go_inference import load_successor_model, select_successor_move
 from .go_rules import GoPosition
 from .pipeline import (
@@ -43,6 +48,8 @@ __all__ = [
     "MinecraftLayerConfig",
     "MinecraftNetwork",
     "MinecraftNetworkConfig",
+    "MinecraftPolicyConfig",
+    "MinecraftPolicyModel",
     "PipelineConfig",
     "MAX_SIGNAL_STRENGTH",
     "ACTIVATION_STEPS",
@@ -68,6 +75,7 @@ __all__ = [
     "remove_hidden_unit",
     "selection_score",
     "select_successor_move",
+    "select_legal_move",
     "save_schematic",
     "train_classic",
     "validate_export_signals",

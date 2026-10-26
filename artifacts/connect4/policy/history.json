@@ -1,0 +1,92 @@
+[
+  {
+    "epoch": 8,
+    "temperature": 1.8018499499145664,
+    "quantization": 0.0,
+    "positions": 10000.0,
+    "optimal_move_rate": 0.38830000162124634,
+    "outcome_preservation_rate": 0.6830000281333923,
+    "mean_solver_regret": 5.356500148773193,
+    "p95_solver_regret": 21.0
+  },
+  {
+    "epoch": 10,
+    "temperature": 1.586236590911332,
+    "quantization": 0.03806023374435663,
+    "positions": 10000.0,
+    "optimal_move_rate": 0.3513000011444092,
+    "outcome_preservation_rate": 0.6535999774932861,
+    "mean_solver_regret": 5.890699863433838,
+    "p95_solver_regret": 22.0
+  },
+  {
+    "epoch": 12,
+    "temperature": 1.396424004376894,
+    "quantization": 0.1464466094067262,
+    "positions": 10000.0,
+    "optimal_move_rate": 0.3391000032424927,
+    "outcome_preservation_rate": 0.6410999894142151,
+    "mean_solver_regret": 6.17519998550415,
+    "p95_solver_regret": 22.0
+  },
+  {
+    "epoch": 14,
+    "temperature": 1.229324812687417,
+    "quantization": 0.3086582838174551,
+    "positions": 10000.0,
+    "optimal_move_rate": 0.42750000953674316,
+    "outcome_preservation_rate": 0.7131999731063843,
+    "mean_solver_regret": 4.844399929046631,
+    "p95_solver_regret": 20.0
+  },
+  {
+    "epoch": 16,
+    "temperature": 1.0822210806690415,
+    "quantization": 0.49999999999999994,
+    "positions": 10000.0,
+    "optimal_move_rate": 0.37610000371932983,
+    "outcome_preservation_rate": 0.6657999753952026,
+    "mean_solver_regret": 5.56689977645874,
+    "p95_solver_regret": 21.0
+  },
+  {
+    "epoch": 18,
+    "temperature": 0.952720107295412,
+    "quantization": 0.6913417161825448,
+    "positions": 10000.0,
+    "optimal_move_rate": 0.534500002861023,
+    "outcome_preservation_rate": 0.7878999710083008,
+    "mean_solver_regret": 3.671299934387207,
+    "p95_solver_regret": 18.0
+  },
+  {
+    "epoch": 20,
+    "temperature": 0.8387155074486681,
+    "quantization": 0.8535533905932737,
+    "positions": 10000.0,
+    "optimal_move_rate": 0.503600001335144,
+    "outcome_preservation_rate": 0.7741000056266785,
+    "mean_solver_regret": 3.878499984741211,
+    "p95_solver_regret": 19.0
+  },
+  {
+    "epoch": 22,
+    "temperature": 0.7383529507231852,
+    "quantization": 0.9619397662556434,
+    "positions": 10000.0,
+    "optimal_move_rate": 0.49959999322891235,
+    "outcome_preservation_rate": 0.76910001039505,
+    "mean_solver_regret": 3.9563000202178955,
+    "p95_solver_regret": 19.0
+  },
+  {
+    "epoch": 24,
+    "temperature": 0.65,
+    "quantization": 1.0,
+    "positions": 10000.0,
+    "optimal_move_rate": 0.4487000107765198,
+    "outcome_preservation_rate": 0.7276999950408936,
+    "mean_solver_regret": 4.4328999519348145,
+    "p95_solver_regret": 19.0
+  }
+]

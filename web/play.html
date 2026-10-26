@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCNN Games</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f5f2;
+      --surface: #ffffff;
+      --ink: #18201d;
+      --muted: #66706b;
+      --line: #d8ddd9;
+      --accent: #167452;
+      --accent-dark: #0c533a;
+      --danger: #b53d33;
+      --yellow: #f3c847;
+      --red: #d64f45;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    .shell { max-width: 1120px; margin: 0 auto; padding: 18px 22px 28px; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+    h1 { margin: 0; font-size: 20px; font-weight: 760; }
+    .hardware { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .tabs, .side-choice {
+      display: inline-grid;
+      grid-auto-flow: column;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      background: #e9ece9;
+      border-radius: 6px;
+    }
+    .tabs button, .side-choice button {
+      border: 0;
+      border-radius: 4px;
+      color: var(--muted);
+      background: transparent;
+      padding: 7px 12px;
+      font-weight: 650;
+    }
+    .tabs button[aria-selected="true"], .side-choice button[aria-pressed="true"] {
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 1px 2px #00000012;
+    }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 28px; padding-top: 24px; }
+    .play-area { min-width: 0; display: grid; place-items: start center; }
+    .board-wrap { width: min(100%, 660px, calc(100vh - 145px)); }
+    .connect-board {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      gap: clamp(5px, 1vw, 10px);
+      aspect-ratio: 7 / 6;
+      padding: clamp(8px, 1.6vw, 15px);
+      background: #17647a;
+      border: 1px solid #0d4c60;
+      border-radius: 7px;
+      box-shadow: 0 12px 30px #1e352e20;
+    }
+    .connect-cell {
+      position: relative;
+      border: 0;
+      border-radius: 50%;
+      background: #f7f8f5;
+      box-shadow: inset 0 2px 5px #092f3a45;
+      min-width: 0;
+    }
+    .connect-cell::after {
+      content: "";
+      position: absolute;
+      inset: 7%;
+      border-radius: 50%;
+      opacity: 0;
+      transform: translateY(-8%);
+      transition: opacity 120ms ease, transform 150ms ease;
+    }
+    .connect-cell.red::after { background: var(--red); opacity: 1; transform: none; box-shadow: inset 0 -4px 0 #9d302a55; }
+    .connect-cell.yellow::after { background: var(--yellow); opacity: 1; transform: none; box-shadow: inset 0 -4px 0 #b58d1e55; }
+    .connect-cell.legal:hover { background: #dce8e5; }
+    .go-board {
+      position: relative;
+      width: min(100%, 650px);
+      aspect-ratio: 1;
+      background: #d9a85d;
+      border: 1px solid #9a7138;
+      border-radius: 4px;
+      box-shadow: 0 12px 30px #35251324;
+    }
+    .go-grid {
+      position: absolute;
+      inset: 7%;
+      border: 1px solid #47361f;
+      background-image:
+        linear-gradient(to right, #47361f 1px, transparent 1px),
+        linear-gradient(to bottom, #47361f 1px, transparent 1px);
+      background-size: calc(100% / 6) calc(100% / 6);
+    }
+    .go-point {
+      position: absolute;
+      width: 12%;
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      transform: translate(-50%, -50%);
+    }
+    .go-point.legal:hover { background: #ffffff42; }
+    .go-point.black { background: #171918; box-shadow: inset -5px -7px 10px #0008, inset 4px 4px 7px #ffffff22, 0 2px 4px #0005; }
+    .go-point.white { background: #f6f5ef; box-shadow: inset -4px -5px 8px #a7a7a766, inset 4px 4px 7px #fff, 0 2px 4px #0005; }
+    .go-point.last::after, .connect-cell.last::before {
+      content: "";
+      position: absolute;
+      inset: 38%;
+      border-radius: 50%;
+      background: var(--danger);
+      z-index: 2;
+    }
+    aside { border-left: 1px solid var(--line); padding-left: 24px; min-width: 0; }
+    .status { margin: 0 0 4px; font-size: 24px; line-height: 1.2; font-weight: 740; }
+    .turn { color: var(--muted); font-size: 13px; min-height: 20px; }
+    .control-group { margin-top: 22px; }
+    .label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .command-row { display: flex; gap: 8px; margin-top: 22px; }
+    .command {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 680;
+    }
+    .command.primary { border-color: var(--accent); background: var(--accent); color: white; }
+    .command:hover { border-color: #9fa9a3; }
+    .command.primary:hover { background: var(--accent-dark); }
+    .command:disabled { opacity: .45; cursor: default; }
+    .metrics { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; }
+    .metrics dt { color: var(--muted); }
+    .metrics dd { margin: 0; font-variant-numeric: tabular-nums; }
+    .scores { margin-top: 21px; }
+    .score-row { display: grid; grid-template-columns: 28px 1fr 22px; align-items: center; gap: 7px; margin: 5px 0; font-size: 12px; }
+    .bar { height: 5px; background: #dfe4e0; overflow: hidden; }
+    .bar > i { display: block; height: 100%; background: var(--accent); }
+    .busy { pointer-events: none; opacity: .72; }
+    .error { color: var(--danger); min-height: 20px; margin-top: 12px; font-size: 13px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 780px) {
+      .shell { padding: 12px 14px 22px; }
+      header { align-items: flex-start; flex-direction: column; }
+      .hardware { display: none; }
+      main { grid-template-columns: 1fr; gap: 18px; padding-top: 16px; }
+      .board-wrap { width: min(100%, 650px); }
+      aside { border-left: 0; border-top: 1px solid var(--line); padding: 17px 0 0; }
+      .status { font-size: 21px; }
+      .control-group, .command-row, .scores { margin-top: 15px; }
+      .metrics { grid-template-columns: repeat(4, auto); justify-content: start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><h1>MCNN Games</h1><span class="hardware" id="hardware">Single-pass physical policies</span></div>
+      <div class="tabs" role="tablist" aria-label="Game">
+        <button id="tab-connect4" role="tab" aria-selected="true">Connect Four</button>
+        <button id="tab-go" role="tab" aria-selected="false">7×7 Go</button>
+      </div>
+    </header>
+    <main id="app">
+      <section class="play-area">
+        <div class="board-wrap">
+          <div id="connect-board" class="connect-board" aria-label="Connect Four board"></div>
+          <div id="go-board" class="go-board" aria-label="7 by 7 Go board" hidden><div class="go-grid"></div></div>
+        </div>
+      </section>
+      <aside>
+        <h2 class="status" id="status">Loading</h2>
+        <div class="turn" id="turn"></div>
+        <div class="control-group">
+          <span class="label">Your side</span>
+          <div class="side-choice">
+            <button id="side-first" aria-pressed="true">First</button>
+            <button id="side-second" aria-pressed="false">Second</button>
+          </div>
+        </div>
+        <div class="command-row">
+          <button class="command primary" id="new-game">New game</button>
+          <button class="command" id="pass" hidden>Pass</button>
+        </div>
+        <dl class="metrics" id="metrics"></dl>
+        <div class="scores" id="scores" hidden><span class="label">Last model output</span><div id="score-list"></div></div>
+        <div class="error" id="error" role="alert"></div>
+      </aside>
+    </main>
+  </div>
+  <script>
+    const app = document.querySelector('#app');
+    const connectBoard = document.querySelector('#connect-board');
+    const goBoard = document.querySelector('#go-board');
+    const statusNode = document.querySelector('#status');
+    const turnNode = document.querySelector('#turn');
+    const metricsNode = document.querySelector('#metrics');
+    const scoresNode = document.querySelector('#scores');
+    const scoreList = document.querySelector('#score-list');
+    const errorNode = document.querySelector('#error');
+    const passButton = document.querySelector('#pass');
+    let game = 'connect4';
+    let humanPlayer = 1;
+    let state = null;
+
+    async function request(endpoint, payload) {
+      app.classList.add('busy'); errorNode.textContent = '';
+      try {
+        const response = await fetch(endpoint, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.error || 'Request failed');
+        return body;
+      } finally { app.classList.remove('busy'); }
+    }
+
+    async function newGame() {
+      try { state = await request('/api/new', {game, humanPlayer}); render(); }
+      catch (error) { errorNode.textContent = error.message; }
+    }
+
+    async function play(move) {
+      if (!state || state.finished) return;
+      try { state = await request('/api/play', {game, humanPlayer, moves: state.moves, move}); render(); }
+      catch (error) { errorNode.textContent = error.message; }
+    }
+
+    function renderConnect4() {
+      connectBoard.replaceChildren();
+      for (let row = 0; row < 6; row++) for (let column = 0; column < 7; column++) {
+        const cell = document.createElement('button');
+        cell.className = 'connect-cell';
+        const value = state.board[row][column];
+        if (value === 1) cell.classList.add('red');
+        if (value === -1) cell.classList.add('yellow');
+        if (!state.finished && state.legal[column]) { cell.classList.add('legal'); cell.onclick = () => play(column); }
+        else cell.disabled = true;
+        if (state.lastMove === column && value && row === state.board.findIndex(r => r[column] !== 0)) cell.classList.add('last');
+        cell.setAttribute('aria-label', `Column ${column + 1}, row ${row + 1}`);
+        connectBoard.append(cell);
+      }
+    }
+
+    function renderGo() {
+      goBoard.querySelectorAll('.go-point').forEach(node => node.remove());
+      for (let index = 0; index < 49; index++) {
+        const row = Math.floor(index / 7), column = index % 7;
+        const point = document.createElement('button');
+        point.className = 'go-point';
+        point.style.left = `${7 + column * 86 / 6}%`;
+        point.style.top = `${7 + row * 86 / 6}%`;
+        const value = state.board[row][column];
+        if (value === 1) point.classList.add('black');
+        if (value === -1) point.classList.add('white');
+        if (state.lastMove === index && value) point.classList.add('last');
+        if (!state.finished && state.legal[index] && value === 0) { point.classList.add('legal'); point.onclick = () => play(index); }
+        else point.disabled = true;
+        point.setAttribute('aria-label', `Go point ${column + 1}, ${row + 1}`);
+        goBoard.append(point);
+      }
+    }
+
+    function renderScores() {
+      scoreList.replaceChildren();
+      if (!state.modelScores) { scoresNode.hidden = true; return; }
+      scoresNode.hidden = false;
+      const entries = state.modelScores.map((score, move) => ({score, move}));
+      const visible = game === 'connect4' ? entries : entries.sort((a,b) => b.score-a.score).slice(0, 6);
+      for (const item of visible) {
+        const row = document.createElement('div'); row.className = 'score-row';
+        const name = game === 'connect4' ? String(item.move + 1) : item.move === 49 ? 'Pass' : `${String.fromCharCode(65 + item.move % 7)}${7 - Math.floor(item.move / 7)}`;
+        row.innerHTML = `<span>${name}</span><span class="bar"><i style="width:${100 * item.score / 15}%"></i></span><b>${item.score}</b>`;
+        scoreList.append(row);
+      }
+    }
+
+    function render() {
+      connectBoard.hidden = game !== 'connect4'; goBoard.hidden = game !== 'go'; passButton.hidden = game !== 'go';
+      statusNode.textContent = state.status;
+      turnNode.textContent = state.finished ? `${state.moves.length} moves` : `${state.toPlay === 1 ? (game === 'go' ? 'Black' : 'Red') : (game === 'go' ? 'White' : 'Yellow')} to move`;
+      metricsNode.replaceChildren();
+      const pairs = game === 'go'
+        ? state.finished
+          ? [['Black', state.score.black], ['White', state.score.white]]
+          : [
+              ['Stones', `${state.stones.black}:${state.stones.white}`],
+              ['Prisoners', `${state.prisoners.black}:${state.prisoners.white}`],
+              ['Moves', state.moves.length],
+            ]
+        : [['Moves', state.moves.length], ['Open', state.legal.filter(Boolean).length]];
+      for (const [label, value] of pairs) metricsNode.insertAdjacentHTML('beforeend', `<dt>${label}</dt><dd>${value}</dd>`);
+      passButton.disabled = state.finished || !state.legal[49];
+      if (game === 'connect4') renderConnect4(); else renderGo();
+      renderScores();
+    }
+
+    function switchGame(next) {
+      game = next;
+      document.querySelector('#tab-connect4').setAttribute('aria-selected', game === 'connect4');
+      document.querySelector('#tab-go').setAttribute('aria-selected', game === 'go');
+      newGame();
+    }
+    document.querySelector('#tab-connect4').onclick = () => switchGame('connect4');
+    document.querySelector('#tab-go').onclick = () => switchGame('go');
+    document.querySelector('#new-game').onclick = newGame;
+    passButton.onclick = () => play(49);
+    document.querySelector('#side-first').onclick = () => { humanPlayer = 1; document.querySelector('#side-first').setAttribute('aria-pressed', 'true'); document.querySelector('#side-second').setAttribute('aria-pressed', 'false'); newGame(); };
+    document.querySelector('#side-second').onclick = () => { humanPlayer = -1; document.querySelector('#side-first').setAttribute('aria-pressed', 'false'); document.querySelector('#side-second').setAttribute('aria-pressed', 'true'); newGame(); };
+    fetch('/api/models').then(r => r.json()).then(models => { document.querySelector('#hardware').textContent = `${models.connect4.layers.join('→')} / ${models.go.layers.join('→')}`; });
+    newGame();
+  </script>
+</body>
+</html>

@@ -1,73 +1,48 @@
 # 7x7 Go
 
-The Go pipeline deliberately has one model and one representation. It evaluates
-legal successor boards using 98 binary inputs: one `7x7` plane for the player
-considering the move and one for the opponent. The controller adds captures,
-filters illegal moves, and treats pass as an ordinary candidate that wins exact
-ties.
+The retained Go model is a direct policy. One exact Minecraft-network pass
+maps the current board to all 49 placements plus pass:
 
 ```text
-98 board bits, padded to 104
-  -> 128 -> 128 -> 128 -> 128 -> 8
-  -> sum(outputs 0:4) - sum(outputs 4:8)
+2 x 7 x 7 board bits, padded from 98 to 104
+  -> 64 -> 64 -> 56 physical outputs
+  -> first 50 outputs are 49 points plus pass
 ```
 
-Every layer is the physical streamed Minecraft layer described in
-[`minecraft_network.md`](minecraft_network.md): eight-neuron cells, cyclic
-one-directional diagonal strips, ternary weights, and exactly 15 threshold-count
-steps. The retained model uses shift depths `12, 4, 4, 4, 4`; its first layer
-uses all 104 input diagonals and later layers use the first 40 diagonals in the
-physical shifter traversal. The unshifted diagonal is last in that traversal.
+Plane zero contains stones belonging to the player to move and plane one
+contains opponent stones. The network does not evaluate candidate successor
+boards. Its output is computed once per turn, after which the game controller
+mechanically masks occupied points, suicide, superko, and other illegal moves.
+This is equivalent to the legality circuitry expected outside the network.
 
-The dataset target excludes accumulated prisoner totals. Immediate captures are
-added mechanically at inference, so the network learns positional value rather
-than reconstructing game history. Training splits complete source games, applies
-random D4 augmentation, and anneals from continuous weights and activations to
-the exact ternary and integer-threshold circuit.
+Every layer uses the streamed circuit in
+[`minecraft_network.md`](minecraft_network.md): ternary weights, integer
+activations in `[0, 15]`, eight-neuron cells, and wrapping one-directional
+barrel shifting. Shift depths `12, 7, 7` connect the full 104, 64, and 64 input
+widths. The projected model has 7,507 active ternary connections and a maximum
+signal of 390, below the physical accumulator limit of 693.
 
-The complete retained run is under `artifacts/go7x7/`:
+Training reconstructs 1,241 parent positions from the existing grouped KataGo
+successor corpus and converts each group into one masked 50-way soft policy
+target. Complete games are held out for validation, and D4 transforms augment
+the training split. Optimization anneals from relaxed weights and activations
+to the exact circuit.
 
-- `data.npz`: normalized training data
-- `model.pt`: exact projected model
-- `config.json`: physical architecture
-- `training.json` and `history.json`: metrics and training history
-- `training.png`: concise optimization plot
+The retained checkpoint is `artifacts/go7x7/policy/model.pt`. On 190 held-out
+positions it has 9.72 points mean move regret; 51.1% of selected moves are
+within three points of the best labeled move. This is a compact playable
+baseline, not a strong Go engine.
 
-The short cleanup run used 28,087 examples and selected epoch 18. On its
-game-disjoint validation split it reached 6.97 points mean move regret, 6.21
-points centered RMSE, and 79.2% ordering accuracy for move pairs separated by
-at least three points. Train and validation mean regret were 6.84 and 6.97
-points respectively, providing no sign of conventional train-set overfitting
-in this run. This is a validated physical baseline, not yet a strong Go player.
-
-For the retained shift depths `12, 4, 4, 4, 4`, the diagonal widths are
-`104, 40, 40, 40, 40`. The timing formula in `minecraft_network.md` gives a
-first-result latency of 2,744 RT (`274.4 s`) with preloaded inputs and direct
-final-output reads. Evaluating all 49 placements plus pass as one 50-position
-stream adds only 98 RT (`9.8 s`), so the final result arrives after `284.2 s`.
-The corresponding steady-state scoring throughput is five positions per
-second; running 50 independent end-to-end passes would be much slower.
+The hardware timing estimate is 2,232 redstone ticks, or 223.2 seconds, from a
+preloaded board to all 50 outputs. There is no 50-candidate multiplier because
+all moves are emitted by the same pass.
 
 ## Commands
 
 ```bash
-# Generate more KataGo data.
-uv run python -m scripts.go.generate_data \
-  --output artifacts/go7x7/data.npz --games 192 --workers 6
-
-# Train the physical model.
-uv run python -m scripts.go.train \
-  --dataset artifacts/go7x7/data.npz --output-dir artifacts/go7x7
-
-# Play in the browser at http://127.0.0.1:8765/.
-uv run python -m scripts.go.play
-
-# Evaluate against a retained noisy-KataGo match suite.
-uv run python -m scripts.go.evaluate \
-  --model artifacts/go7x7/model.pt \
-  --suite artifacts/go7x7/match_suite.json \
-  --output artifacts/go7x7/match.json
+uv run python -m scripts.go.train_policy
+uv run python -m scripts.play
 ```
 
-KataGo defaults to the executable, configuration, and network under `tools/`;
-all paths can be overridden through command-line flags.
+The training summary and history are retained beside the checkpoint as
+`training.json` and `history.json`.
