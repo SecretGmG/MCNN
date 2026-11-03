@@ -12,6 +12,7 @@ from mcnn.hardware_debug import (
     PRIMARY_TARGETS,
     THREE_SLICE_DEBUG_ASSIGNMENTS,
     THREE_SLICE_SECOND_LAYER_ASSIGNMENTS,
+    build_single_slice_binary_activation_debug,
     build_three_slice_single_layer_debug,
     build_three_slice_four_layer_debug,
     build_three_slice_final_handoff_debug,
@@ -19,6 +20,8 @@ from mcnn.hardware_debug import (
     build_three_slice_sparse_debug,
     build_three_slice_two_layer_debug,
     build_validation_network,
+    single_slice_binary_activation_manifest,
+    single_slice_binary_activation_program,
     three_slice_single_layer_manifest,
     three_slice_four_layer_manifest,
     three_slice_four_layer_program,
@@ -42,6 +45,7 @@ from mcnn.high_signal import (
 from scripts.build_debug_roms import (
     build_barrel_library,
     build_paste_ready_schematic,
+    save_single_slice_binary_activation_debug,
     save_three_slice_single_layer_debug,
     save_three_slice_four_layer_debug,
     save_three_slice_final_handoff_debug,
@@ -334,6 +338,34 @@ def test_padded_handoff_changes_only_layer_three_activation_duration() -> None:
     )[0].tolist() == [1, 512]
 
 
+def test_single_slice_binary_debug_intentionally_uses_unsafe_duration() -> None:
+    manifest = single_slice_binary_activation_manifest()
+    assert manifest["lane_weight_bytes_hex"] == [
+        "0x00",
+        "0x00",
+        "0x00",
+        "0x00",
+        "0x0F",
+    ]
+    assert manifest["activation"] == {
+        "logical_output_range": [0, 1],
+        "decision_boundaries": [[0], [0], [0], [0]],
+        "start_to_end_rt": 8,
+        "diagnosed_safe_minimum_rt": 24,
+        "intentionally_unpadded": True,
+    }
+    vectors = {vector["name"]: vector for vector in manifest["test_vectors"]}
+    assert vectors["alternating_low"]["expected_outputs"] == [0, 1, 0, 1]
+    assert vectors["alternating_high"]["expected_outputs"] == [1, 0, 1, 0]
+    assert vectors["all_zero"]["expected_outputs"] == [0, 0, 0, 0]
+    assert vectors["all_max"]["expected_outputs"] == [1, 1, 1, 1]
+    assert single_slice_binary_activation_program().duration_rt == 56
+    assert [
+        layer.activation_steps
+        for layer in build_single_slice_binary_activation_debug().layers
+    ] == [1]
+
+
 def test_paste_ready_rom_anchors_on_the_upper_comparator() -> None:
     schematic = build_paste_ready_schematic(validation_program())
     for y in (0, -2, -4):
@@ -382,3 +414,8 @@ def test_validation_artifacts_are_valid_schematics(tmp_path) -> None:
     )
     assert int(load(padded_path)["Width"]) > 0
     assert padded_manifest.read_text(encoding="ascii").endswith("\n")
+    binary_path, binary_manifest = save_single_slice_binary_activation_debug(
+        tmp_path
+    )
+    assert int(load(binary_path)["Width"]) > 0
+    assert binary_manifest.read_text(encoding="ascii").endswith("\n")

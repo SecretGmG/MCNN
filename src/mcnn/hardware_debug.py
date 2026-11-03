@@ -424,6 +424,35 @@ def three_slice_padded_handoff_program() -> StackedRamProgram:
     return compile_network_stacked_ram(build_three_slice_padded_handoff_debug())
 
 
+@torch.no_grad()
+def build_single_slice_binary_activation_debug() -> MinecraftNetwork:
+    """Build an intentionally unpadded binary 4-to-4 identity layer."""
+    network = MinecraftNetwork(
+        MinecraftNetworkConfig(
+            input_size=4,
+            layers=(MinecraftLayerConfig(4, 5, activation_steps=1),),
+        )
+    )
+    layer = network.layers[0]
+    schedule = barrel_shifter_schedule(
+        4, 4, 5, phase_cycles=layer.shifter_phase_cycles
+    )
+    layer.weight.zero_()
+    for output in range(4):
+        cycle = next(
+            cycle
+            for cycle in range(layer.weight_cycles)
+            if int(schedule[output, cycle]) == output
+        )
+        layer.weight[output, output] = 1
+    layer.bias.zero_()
+    return network.project_().eval()
+
+
+def single_slice_binary_activation_program() -> StackedRamProgram:
+    return compile_network_stacked_ram(build_single_slice_binary_activation_debug())
+
+
 def _trace(network: MinecraftNetwork, inputs: list[int]) -> dict[str, Any]:
     values = torch.tensor([inputs], dtype=torch.float32)
     stages = []
@@ -985,3 +1014,56 @@ def three_slice_padded_handoff_manifest() -> dict[str, Any]:
         "added_duration_rt": 8,
     }
     return manifest
+
+
+def single_slice_binary_activation_manifest() -> dict[str, Any]:
+    network = build_single_slice_binary_activation_debug()
+    layer = network.layers[0]
+    weight = layer.discrete_weight().to(torch.int16)
+    stream, schedule = physical_weight_stream(
+        weight,
+        layer.weight_cycles,
+        phase_cycles=layer.shifter_phase_cycles,
+    )
+    lane_bytes = [
+        pack_weight_byte(stream[:, cycle].tolist())
+        for cycle in range(stream.shape[1])
+    ]
+    vectors = {
+        "all_zero": [0, 0, 0, 0],
+        "alternating_low": [0, 15, 0, 15],
+        "alternating_high": [15, 0, 15, 0],
+        "all_max": [15, 15, 15, 15],
+    }
+    traces = []
+    for name, inputs in vectors.items():
+        trace = _trace(network, inputs)
+        trace["name"] = name
+        traces.append(trace)
+
+    program = compile_network_stacked_ram(network)
+    timing = network.timing(include_output_handoff=True)
+    return {
+        "name": "single_slice_binary_activation_race",
+        "description": (
+            "An intentionally unpadded binary 4-to-4 identity layer. It "
+            "places ACTIVATION_END only 8 RT after ACTIVATION_START to expose "
+            "the diagnosed minimum-duration control race."
+        ),
+        "config": network.config.to_dict(),
+        "weights": weight.tolist(),
+        "logical_biases": [0, 0, 0, 0],
+        "source_schedule": schedule.tolist(),
+        "lane_weight_bytes_hex": [f"0x{value:02X}" for value in lane_bytes],
+        "activation": {
+            "logical_output_range": [0, 1],
+            "decision_boundaries": [[0]] * 4,
+            "start_to_end_rt": 8,
+            "diagnosed_safe_minimum_rt": 24,
+            "intentionally_unpadded": True,
+        },
+        "test_vectors": traces,
+        "timing": timing,
+        "physicality": network.physicality(),
+        "program": program.to_dict(),
+    }

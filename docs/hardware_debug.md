@@ -23,6 +23,8 @@ The command writes:
   test for the final handoff
 - `three_slice_padded_handoff_debug.schem` and `.json`: the same handoff test
   with an additional unreachable layer-three threshold
+- `single_slice_binary_activation_debug.schem` and `.json`: intentionally
+  unpadded binary activation for testing the control-path fix
 
 Stand on the uppermost output comparator and paste `validation_rom.schem` with
 air. The schematic includes one top air layer and one trailing air column so a
@@ -211,3 +213,31 @@ exactly one 8-RT threshold event, extending layer-3 activation from `16 RT` to
 If this ROM works while the unpadded probe returns zero, the hardware control
 path requires a minimum activation duration before `ACTIVATION_END`. The ROM
 takes `256 RT` including the final handoff.
+
+## Binary Activation Race Probe
+
+This intentionally unsafe single-slice network is a dense binary identity:
+
+```text
+4 -> 4
+weight bytes  00 00 00 00 0F
+biases        0  0  0  0
+output range  0..1
+```
+
+It has only threshold 0, the four biases. Consequently `ACTIVATION_END` starts
+just `8 RT` after `ACTIVATION_START`, rather than the diagnosed safe minimum of
+`24 RT`. This compact ROM is intended for implementing and testing a hardware
+fix; it must remain unpadded in software.
+
+Useful physical input/output pairs are:
+
+```text
+input  [0,F,0,F]  -> expected [0,1,0,1]
+input  [F,0,F,0]  -> expected [1,0,1,0]
+input  [0,0,0,0]  -> expected [0,0,0,0]
+input  [F,F,F,F]  -> expected [1,1,1,1]
+```
+
+The complete ROM takes `56 RT`: `40 RT` of dense accumulation, `8 RT` of
+binary activation, and the `8 RT` activation-end handoff.
