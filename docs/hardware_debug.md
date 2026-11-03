@@ -19,6 +19,8 @@ The command writes:
   activation ranges
 - `three_slice_four_layer_debug.schem` and `.json`: four sparse layers ending
   in the lowest physical output slice
+- `three_slice_final_handoff_debug.schem` and `.json`: walking-one isolation
+  test for the final handoff
 
 Stand on the uppermost output comparator and paste `validation_rom.schem` with
 air. The schematic includes one top air layer and one trailing air column so a
@@ -154,3 +156,34 @@ layer 4  [0,0,0,0] [0,0,0,0] [1,2,3,4]
 
 The JSON manifest includes signed sums and post-bias buffer values for every
 stage. The complete ROM takes `264 RT` including the final handoff.
+
+## Final-Handoff Walking-One Probe
+
+This ROM keeps the first three layers and their expected values identical to
+the four-layer compression probe. Its final physical `12 -> 12` layer uses
+four positive-only markers in the lowest slice:
+
+```text
+cycle    0    1    2    3
+byte    08   04   02   01
+P bits 1000 0100 0010 0001
+```
+
+The lowest-slice accumulator should progress as follows:
+
+```text
+cycle 0  [1,0,0,0]
+cycle 1  [1,1,0,0]
+cycle 2  [1,1,2,0]
+cycle 3  [1,1,2,2]
+```
+
+Biases are zero, there are no negative weights, and the activation range is
+`0..2`. The expected final physical output is therefore:
+
+```text
+[0,0,0,0] [0,0,0,0] [1,1,2,2]
+```
+
+The ROM takes `248 RT`. Its JSON manifest contains the exact encoded buffer
+value expected after every final-layer cycle.

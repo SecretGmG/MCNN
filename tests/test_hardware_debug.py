@@ -8,17 +8,21 @@ from mcnn.hardware_debug import (
     FOUR_LAYER_ACTIVATION_STEPS,
     FOUR_LAYER_PHYSICAL_TARGETS,
     FOUR_LAYER_WEIGHT_CYCLES,
+    FINAL_HANDOFF_ASSIGNMENTS,
     PRIMARY_TARGETS,
     THREE_SLICE_DEBUG_ASSIGNMENTS,
     THREE_SLICE_SECOND_LAYER_ASSIGNMENTS,
     build_three_slice_single_layer_debug,
     build_three_slice_four_layer_debug,
+    build_three_slice_final_handoff_debug,
     build_three_slice_sparse_debug,
     build_three_slice_two_layer_debug,
     build_validation_network,
     three_slice_single_layer_manifest,
     three_slice_four_layer_manifest,
     three_slice_four_layer_program,
+    three_slice_final_handoff_manifest,
+    three_slice_final_handoff_program,
     three_slice_single_layer_program,
     three_slice_sparse_manifest,
     three_slice_sparse_program,
@@ -37,6 +41,7 @@ from scripts.build_debug_roms import (
     build_paste_ready_schematic,
     save_three_slice_single_layer_debug,
     save_three_slice_four_layer_debug,
+    save_three_slice_final_handoff_debug,
     save_three_slice_sparse_debug,
     save_three_slice_two_layer_debug,
     save_validation_rom,
@@ -252,6 +257,52 @@ def test_three_slice_four_layer_debug_compresses_to_lowest_slice() -> None:
     ]
 
 
+def test_final_handoff_debug_marks_each_cycle_in_one_physical_neuron() -> None:
+    manifest = three_slice_final_handoff_manifest()
+    final = manifest["final_layer"]
+    assert final["assignments"] == [
+        {"output": output, "cycle": cycle, "source": source}
+        for output, cycle, source in FINAL_HANDOFF_ASSIGNMENTS
+    ]
+    assert final["lane_weight_bytes_hex"] == [
+        ["0x00", "0x00", "0x00", "0x00"],
+        ["0x00", "0x00", "0x00", "0x00"],
+        ["0x08", "0x04", "0x02", "0x01"],
+    ]
+    expected_progression = (
+        [1, 0, 0, 0],
+        [1, 1, 0, 0],
+        [1, 1, 2, 0],
+        [1, 1, 2, 2],
+    )
+    assert [
+        item["signed_values"][-4:]
+        for item in final["accumulator_progression"]
+    ] == [list(values) for values in expected_progression]
+    stages = manifest["physical_test"]["stages"]
+    assert [stage["outputs"] for stage in stages[:3]] == [
+        list(values) for values in FOUR_LAYER_PHYSICAL_TARGETS[:3]
+    ]
+    assert manifest["physical_test"]["expected_outputs"] == [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+    ]
+    assert three_slice_final_handoff_program().duration_rt == 248
+    assert build_three_slice_final_handoff_debug().physicality()[
+        "within_accumulator_limit"
+    ]
+
+
 def test_paste_ready_rom_anchors_on_the_upper_comparator() -> None:
     schematic = build_paste_ready_schematic(validation_program())
     for y in (0, -2, -4):
@@ -288,3 +339,9 @@ def test_validation_artifacts_are_valid_schematics(tmp_path) -> None:
     )
     assert int(load(four_layer_path)["Width"]) > 0
     assert four_layer_manifest.read_text(encoding="ascii").endswith("\n")
+
+    handoff_path, handoff_manifest = save_three_slice_final_handoff_debug(
+        tmp_path
+    )
+    assert int(load(handoff_path)["Width"]) > 0
+    assert handoff_manifest.read_text(encoding="ascii").endswith("\n")

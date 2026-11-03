@@ -280,6 +280,12 @@ FOUR_LAYER_PHYSICAL_TARGETS = (
 )
 FOUR_LAYER_WEIGHT_CYCLES = (4, 5, 3, 4)
 FOUR_LAYER_ACTIVATION_STEPS = (3, 4, 2, 4)
+FINAL_HANDOFF_ASSIGNMENTS = (
+    (2, 0, 1),
+    (5, 1, 3),
+    (8, 2, 5),
+    (11, 3, 7),
+)
 
 
 @torch.no_grad()
@@ -340,6 +346,63 @@ def build_three_slice_four_layer_debug() -> MinecraftNetwork:
 
 def three_slice_four_layer_program() -> StackedRamProgram:
     return compile_network_stacked_ram(build_three_slice_four_layer_debug())
+
+
+@torch.no_grad()
+def build_three_slice_final_handoff_debug() -> MinecraftNetwork:
+    """Isolate the final handoff with one positive marker per weight cycle."""
+    network = MinecraftNetwork(
+        MinecraftNetworkConfig(
+            input_size=12,
+            layers=(
+                MinecraftLayerConfig(12, 4, activation_steps=3),
+                MinecraftLayerConfig(12, 5, activation_steps=4),
+                MinecraftLayerConfig(12, 3, activation_steps=2),
+                MinecraftLayerConfig(12, 4, activation_steps=2),
+            ),
+        )
+    )
+    thresholds_by_layer = (
+        ((1, 2),) * 3,
+        ((1, 2, 3),) * 3,
+        ((1,),) * 3,
+    )
+    logical_values = tuple(_logical_values(list(FOUR_LAYER_PHYSICAL_INPUT)))
+    for layer_index, (layer, physical_targets, thresholds) in enumerate(
+        zip(
+            network.layers[:3],
+            FOUR_LAYER_PHYSICAL_TARGETS[:3],
+            thresholds_by_layer,
+            strict=True,
+        )
+    ):
+        logical_targets = tuple(_logical_values(list(physical_targets)))
+        _configure_layer(
+            layer,
+            logical_values,
+            logical_targets,
+            thresholds,
+            layer_index=layer_index,
+        )
+        logical_values = logical_targets
+
+    final_layer = network.layers[-1]
+    schedule = barrel_shifter_schedule(
+        12, 12, 4, phase_cycles=final_layer.shifter_phase_cycles
+    )
+    final_layer.weight.zero_()
+    final_layer.bias.fill_(MAX_ENCODED_VALUE)
+    final_layer.threshold.fill_(1)
+    for output, cycle, source in FINAL_HANDOFF_ASSIGNMENTS:
+        if int(schedule[output, cycle]) != source:
+            raise RuntimeError("final handoff assignment does not match schedule")
+        final_layer.weight[output, source] = 1
+        final_layer.bias[output] = 0
+    return network.project_().eval()
+
+
+def three_slice_final_handoff_program() -> StackedRamProgram:
+    return compile_network_stacked_ram(build_three_slice_final_handoff_debug())
 
 
 def _trace(network: MinecraftNetwork, inputs: list[int]) -> dict[str, Any]:
@@ -770,6 +833,99 @@ def three_slice_four_layer_manifest() -> dict[str, Any]:
         "lowest_output_slice": {
             "physical_indices": [8, 9, 10, 11],
             "logical_indices": physical_order[-4:].tolist(),
+        },
+        "physical_test": {
+            "inputs": list(FOUR_LAYER_PHYSICAL_INPUT),
+            "logical_inputs": logical_input,
+            "stages": physical_stages,
+            "expected_outputs": physical_stages[-1]["outputs"],
+        },
+        "timing": timing,
+        "physicality": network.physicality(),
+        "program": program.to_dict(),
+    }
+
+
+def three_slice_final_handoff_manifest() -> dict[str, Any]:
+    network = build_three_slice_final_handoff_debug()
+    final_layer = network.layers[-1]
+    weight = final_layer.discrete_weight().to(torch.int16)
+    stream, schedule = physical_weight_stream(
+        weight,
+        final_layer.weight_cycles,
+        phase_cycles=final_layer.shifter_phase_cycles,
+    )
+    physical_order = physical_order_logical_indices(12)
+    lane_bytes = [
+        [
+            pack_weight_byte(
+                stream[physical_order[start : start + 4], cycle].tolist()
+            )
+            for cycle in range(stream.shape[1])
+        ]
+        for start in range(0, 12, 4)
+    ]
+
+    logical_input = _logical_values(list(FOUR_LAYER_PHYSICAL_INPUT))
+    trace = _trace(network, logical_input)
+    physical_stages = [
+        {
+            "layer": stage["layer"],
+            "signed_sums": _physical_values(stage["signed_sums"]),
+            "buffers_after_bias": _physical_values(stage["buffers_after_bias"]),
+            "outputs": _physical_values(stage["outputs"]),
+        }
+        for stage in trace["stages"]
+    ]
+
+    values = torch.tensor(
+        _logical_values(list(FOUR_LAYER_PHYSICAL_TARGETS[2])), dtype=torch.int16
+    )
+    cumulative = torch.zeros(12, dtype=torch.int16)
+    accumulator_progression = []
+    for cycle in range(final_layer.weight_cycles):
+        sources = schedule[:, cycle]
+        valid = sources >= 0
+        contribution = torch.zeros(12, dtype=torch.int16)
+        contribution[valid] = (
+            stream[valid, cycle] * values[sources[valid]]
+        )
+        cumulative += contribution
+        signed = _physical_values(cumulative.tolist())
+        accumulator_progression.append(
+            {
+                "cycle": cycle,
+                "signed_values": signed,
+                "encoded_buffers": [512 + value for value in signed],
+            }
+        )
+
+    program = compile_network_stacked_ram(network)
+    timing = network.timing(include_output_handoff=True)
+    return {
+        "name": "three_slice_final_handoff_walking_one",
+        "description": (
+            "Layers one through three match the four-layer fixture. The final "
+            "full-width layer places one positive weight in each successive "
+            "cycle and emits only in the lowest physical slice."
+        ),
+        "config": network.config.to_dict(),
+        "final_layer": {
+            "input_phase_cycles": final_layer.shifter_phase_cycles,
+            "weight_cycles": final_layer.weight_cycles,
+            "output_range": [0, final_layer.activation_steps],
+            "assignments": [
+                {"output": output, "cycle": cycle, "source": source}
+                for output, cycle, source in FINAL_HANDOFF_ASSIGNMENTS
+            ],
+            "source_schedule": schedule.tolist(),
+            "lane_weight_bytes_hex": [
+                [f"0x{value:02X}" for value in lane] for lane in lane_bytes
+            ],
+            "physical_biases": _physical_values(
+                final_layer.encoded_bias(rounded=True).to(torch.int16).tolist()
+            ),
+            "accumulator_progression": accumulator_progression,
         },
         "physical_test": {
             "inputs": list(FOUR_LAYER_PHYSICAL_INPUT),
