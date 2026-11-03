@@ -1,0 +1,616 @@
+"""Canonical sparse hardware-validation network and expected traces."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import torch
+
+from .minecraft_network import (
+    MinecraftLayer,
+    MinecraftLayerConfig,
+    MinecraftNetwork,
+    MinecraftNetworkConfig,
+    barrel_shifter_schedule,
+    physical_order_logical_indices,
+)
+from .ram import (
+    StackedRamProgram,
+    compile_network_stacked_ram,
+    pack_weight_byte,
+    physical_weight_stream,
+)
+
+
+WEIGHT_CYCLES = (8, 6, 7)
+THRESHOLDS_BY_LAYER = (
+    ((1,), (2,), (3,)),
+    ((2,), (3,), (4,)),
+    ((1, 3), (2, 5), (3, 7)),
+)
+PRIMARY_INPUT = tuple(range(1, 13))
+PRIMARY_TARGETS = (
+    (0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2),
+    (2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1),
+    (0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3),
+)
+THREE_SLICE_DEBUG_ASSIGNMENTS = (
+    (0, 12, 11),
+    (1, 1, 10),
+    (2, 3, 9),
+    (3, 5, 8),
+    (4, 7, 7),
+    (5, 9, 6),
+    (6, 11, 5),
+    (7, 0, 4),
+    (8, 2, 3),
+    (9, 4, 2),
+    (10, 6, 1),
+    (11, 8, 0),
+)
+THREE_SLICE_SECOND_LAYER_ASSIGNMENTS = (
+    (0, 2, 10),
+    (1, 5, 8),
+    (2, 8, 6),
+    (3, 11, 4),
+    (4, 1, 2),
+    (5, 4, 0),
+    (6, 7, 11),
+    (7, 10, 9),
+    (8, 0, 7),
+    (9, 3, 5),
+    (10, 6, 3),
+    (11, 9, 1),
+)
+
+
+def _target_residual(target: int, thresholds: tuple[int, ...]) -> int:
+    if target == 0:
+        return 0
+    if target == 1:
+        return 1
+    return thresholds[target - 2] + 1
+
+
+@torch.no_grad()
+def _configure_layer(
+    layer: MinecraftLayer,
+    inputs: tuple[int, ...],
+    targets: tuple[int, ...],
+    thresholds_by_slice: tuple[tuple[int, ...], ...],
+    *,
+    layer_index: int,
+) -> None:
+    schedule = barrel_shifter_schedule(
+        layer.input_size,
+        layer.output_size,
+        layer.weight_cycles,
+        phase_cycles=layer.shifter_phase_cycles,
+    )
+    weights = torch.zeros_like(layer.weight)
+    biases = torch.zeros_like(layer.bias)
+    for output_index, target in enumerate(targets):
+        start = (2 * output_index + layer_index) % layer.weight_cycles
+        cycles = []
+        for offset in range(layer.weight_cycles):
+            cycle = (start + offset) % layer.weight_cycles
+            if int(schedule[output_index, cycle]) >= 0:
+                cycles.append(cycle)
+        if len(cycles) < 2:
+            raise RuntimeError("fixture requires two reachable inputs per neuron")
+
+        sources = [int(schedule[output_index, cycle]) for cycle in cycles[:2]]
+        first_sign = 1 if (output_index + layer_index) % 2 == 0 else -1
+        weights[output_index, sources[0]] = first_sign
+        weights[output_index, sources[1]] = -first_sign
+        signed_sum = sum(
+            int(weights[output_index, source]) * inputs[source]
+            for source in sources
+        )
+        thresholds = thresholds_by_slice[output_index % (layer.output_size // 4)]
+        biases[output_index] = signed_sum - _target_residual(target, thresholds)
+
+    layer.weight.copy_(weights)
+    layer.bias.copy_(biases)
+    slice_count = layer.output_size // 4
+    layer.threshold.copy_(
+        torch.tensor(
+            [
+                thresholds_by_slice[output % slice_count]
+                for output in range(layer.output_size)
+            ],
+            dtype=torch.float32,
+        )
+    )
+
+
+def build_validation_network() -> MinecraftNetwork:
+    """Build the sparse 12x12x12x12 hardware integration fixture."""
+    network = MinecraftNetwork(
+        MinecraftNetworkConfig(
+            input_size=12,
+            layers=tuple(
+                MinecraftLayerConfig(
+                    output_size=12,
+                    weight_cycles=cycles,
+                    activation_steps=(2 if index < 2 else 3),
+                )
+                for index, cycles in enumerate(WEIGHT_CYCLES)
+            ),
+        )
+    )
+    inputs = PRIMARY_INPUT
+    for index, layer in enumerate(network.layers):
+        _configure_layer(
+            layer,
+            inputs,
+            PRIMARY_TARGETS[index],
+            THRESHOLDS_BY_LAYER[index],
+            layer_index=index,
+        )
+        inputs = PRIMARY_TARGETS[index]
+    return network.project_().eval()
+
+
+def validation_program() -> StackedRamProgram:
+    return compile_network_stacked_ram(build_validation_network())
+
+
+@torch.no_grad()
+def build_three_slice_single_layer_debug() -> MinecraftNetwork:
+    """Build a dense 12-to-12 permutation probe over the circulating bubble."""
+    network = MinecraftNetwork(
+        MinecraftNetworkConfig(
+            input_size=12,
+            layers=(
+                MinecraftLayerConfig(
+                    output_size=12,
+                    weight_cycles=13,
+                    activation_steps=15,
+                ),
+            ),
+        )
+    )
+    layer = network.layers[0]
+    schedule = barrel_shifter_schedule(
+        12, 12, 13, phase_cycles=layer.shifter_phase_cycles
+    )
+    layer.weight.zero_()
+    for output, cycle, source in THREE_SLICE_DEBUG_ASSIGNMENTS:
+        if int(schedule[output, cycle]) != source:
+            raise RuntimeError("three-slice debug assignment does not match schedule")
+        layer.weight[output, source] = 1
+    layer.bias.zero_()
+    layer.threshold.copy_(torch.arange(1, 15).expand(12, -1))
+    return network.project_().eval()
+
+
+def three_slice_single_layer_program() -> StackedRamProgram:
+    return compile_network_stacked_ram(build_three_slice_single_layer_debug())
+
+
+@torch.no_grad()
+def build_three_slice_two_layer_debug() -> MinecraftNetwork:
+    """Build a 12-to-12-to-12 permutation test for the layer handoff."""
+    network = MinecraftNetwork(
+        MinecraftNetworkConfig(
+            input_size=12,
+            layers=(
+                MinecraftLayerConfig(12, 13, activation_steps=15),
+                MinecraftLayerConfig(12, 13, activation_steps=15),
+            ),
+        )
+    )
+    assignments_by_layer = (
+        THREE_SLICE_DEBUG_ASSIGNMENTS,
+        THREE_SLICE_SECOND_LAYER_ASSIGNMENTS,
+    )
+    for layer, assignments in zip(network.layers, assignments_by_layer, strict=True):
+        schedule = barrel_shifter_schedule(
+            12, 12, 13, phase_cycles=layer.shifter_phase_cycles
+        )
+        layer.weight.zero_()
+        for output, cycle, source in assignments:
+            if int(schedule[output, cycle]) != source:
+                raise RuntimeError("two-layer debug assignment does not match schedule")
+            layer.weight[output, source] = 1
+        layer.bias.zero_()
+        layer.threshold.copy_(torch.arange(1, 15).expand(12, -1))
+    return network.project_().eval()
+
+
+def three_slice_two_layer_program() -> StackedRamProgram:
+    return compile_network_stacked_ram(build_three_slice_two_layer_debug())
+
+
+@torch.no_grad()
+def build_three_slice_sparse_debug() -> MinecraftNetwork:
+    """Build a sparse two-layer test with different activation ranges."""
+    network = MinecraftNetwork(
+        MinecraftNetworkConfig(
+            input_size=12,
+            layers=(
+                MinecraftLayerConfig(12, 4, activation_steps=3),
+                MinecraftLayerConfig(12, 5, activation_steps=5),
+            ),
+        )
+    )
+    first, second = network.layers
+    first_schedule = barrel_shifter_schedule(
+        12, 12, 4, phase_cycles=first.shifter_phase_cycles
+    )
+    first.weight.zero_()
+    for output in range(12):
+        cycle = output % 4
+        source = int(first_schedule[output, cycle])
+        if source < 0:
+            raise RuntimeError("first sparse assignment selected the bubble")
+        first.weight[output, source] = 1
+    first.bias.zero_()
+    first.threshold.copy_(torch.tensor([1, 2]).expand(12, -1))
+
+    second_schedule = barrel_shifter_schedule(
+        12, 12, 5, phase_cycles=second.shifter_phase_cycles
+    )
+    second.weight.zero_()
+    for output in range(12):
+        valid_cycles = []
+        for offset in range(5):
+            cycle = (output + offset) % 5
+            if int(second_schedule[output, cycle]) >= 0:
+                valid_cycles.append(cycle)
+        for cycle in valid_cycles[:2]:
+            second.weight[output, int(second_schedule[output, cycle])] = 1
+    second.bias.zero_()
+    second.threshold.copy_(torch.tensor([1, 2, 3, 4]).expand(12, -1))
+    return network.project_().eval()
+
+
+def three_slice_sparse_program() -> StackedRamProgram:
+    return compile_network_stacked_ram(build_three_slice_sparse_debug())
+
+
+def _trace(network: MinecraftNetwork, inputs: list[int]) -> dict[str, Any]:
+    values = torch.tensor([inputs], dtype=torch.float32)
+    stages = []
+    for index, layer in enumerate(network.layers):
+        weight = layer.discrete_weight()
+        signed_sums = values @ weight.T
+        bias = layer.encoded_bias(rounded=True)
+        buffers = (signed_sums - bias).clamp_min(0)
+        values = layer(values, mode="exact")
+        stages.append(
+            {
+                "layer": index,
+                "signed_sums": signed_sums[0].to(torch.int16).tolist(),
+                "buffers_after_bias": buffers[0].to(torch.int16).tolist(),
+                "outputs": values[0].to(torch.int16).tolist(),
+            }
+        )
+    return {
+        "inputs": inputs,
+        "stages": stages,
+        "expected_outputs": values[0].to(torch.int16).tolist(),
+    }
+
+
+def validation_manifest() -> dict[str, Any]:
+    network = build_validation_network()
+    program = compile_network_stacked_ram(network)
+    layers = []
+    for index, layer in enumerate(network.layers):
+        weight = layer.discrete_weight().to(torch.int16)
+        stream, schedule = physical_weight_stream(
+            weight,
+            layer.weight_cycles,
+            phase_cycles=layer.shifter_phase_cycles,
+        )
+        physical_order = physical_order_logical_indices(layer.output_size)
+        lane_bytes = [
+            [
+                pack_weight_byte(
+                    stream[physical_order[start : start + 4], cycle].tolist()
+                )
+                for cycle in range(stream.shape[1])
+            ]
+            for start in range(0, layer.output_size, 4)
+        ]
+        layers.append(
+            {
+                "index": index,
+                "input_phase_cycles": layer.shifter_phase_cycles,
+                "weight_cycles": layer.weight_cycles,
+                "dense_weight_cycles": layer.input_size + 1,
+                "output_range": [0, layer.activation_steps],
+                "decision_boundaries_by_logical_neuron": [
+                    [0, *row]
+                    for row in layer.ordered_post_bias_thresholds(
+                        rounded=True
+                    ).to(torch.int16).tolist()
+                ],
+                "weights": weight.tolist(),
+                "logical_biases": layer.encoded_bias(rounded=True)
+                .to(torch.int16)
+                .tolist(),
+                "source_schedule": schedule.tolist(),
+                "lane_weight_bytes_hex": [
+                    [f"0x{value:02X}" for value in lane]
+                    for lane in lane_bytes
+                ],
+            }
+        )
+
+    vectors = {
+        "all_zero": [0] * 12,
+        "ascending": list(PRIMARY_INPUT),
+        "descending": list(reversed(PRIMARY_INPUT)),
+        "all_max": [15] * 12,
+    }
+    traces = []
+    for name, inputs in vectors.items():
+        trace = _trace(network, inputs)
+        trace["name"] = name
+        traces.append(trace)
+
+    timing = network.timing(include_output_handoff=True)
+    if program.duration_rt != timing["first_result_redstone_ticks"]:
+        raise RuntimeError("fixture ROM and network timing disagree")
+    return {
+        "name": "sparse_three_slice_12x12x12x12",
+        "description": (
+            "Three sparse weight layers over three four-neuron slices, with "
+            "slice-specific activation thresholds."
+        ),
+        "config": network.config.to_dict(),
+        "layers": layers,
+        "primary_targets": [list(values) for values in PRIMARY_TARGETS],
+        "test_vectors": traces,
+        "physicality": network.physicality(),
+        "timing": timing,
+        "program": program.to_dict(),
+    }
+
+
+def three_slice_single_layer_manifest() -> dict[str, Any]:
+    network = build_three_slice_single_layer_debug()
+    layer = network.layers[0]
+    weight = layer.discrete_weight().to(torch.int16)
+    stream, schedule = physical_weight_stream(
+        weight,
+        layer.weight_cycles,
+        phase_cycles=layer.shifter_phase_cycles,
+    )
+    physical_order = physical_order_logical_indices(layer.output_size)
+    lane_bytes = [
+        [
+            pack_weight_byte(
+                stream[physical_order[start : start + 4], cycle].tolist()
+            )
+            for cycle in range(stream.shape[1])
+        ]
+        for start in range(0, layer.output_size, 4)
+    ]
+    vectors = {
+        "all_zero": [0] * 12,
+        "ascending": list(range(1, 13)),
+        "descending": list(range(12, 0, -1)),
+        "one_hot_upper": [15] + [0] * 11,
+        "one_hot_middle": [0] * 4 + [15] + [0] * 7,
+        "one_hot_lower": [0] * 8 + [15] + [0] * 3,
+        "all_max": [15] * 12,
+    }
+    traces = []
+    for name, inputs in vectors.items():
+        trace = _trace(network, inputs)
+        trace["name"] = name
+        traces.append(trace)
+    program = compile_network_stacked_ram(network)
+    timing = network.timing(include_output_handoff=True)
+    return {
+        "name": "three_slice_single_layer_12x12",
+        "description": (
+            "A dense one-layer permutation probe. Cycles 1 through 12 each "
+            "contain one positive connection, all inputs are used exactly "
+            "once, and no connection is placed on the circulating bubble."
+        ),
+        "config": network.config.to_dict(),
+        "assignments": [
+            {
+                "output": output,
+                "cycle": cycle,
+                "source": source,
+            }
+            for output, cycle, source in THREE_SLICE_DEBUG_ASSIGNMENTS
+        ],
+        "source_schedule": schedule.tolist(),
+        "weights": weight.tolist(),
+        "logical_biases": [0] * 12,
+        "decision_boundaries_by_logical_neuron": [list(range(15))] * 12,
+        "lane_weight_bytes_hex": [
+            [f"0x{value:02X}" for value in lane] for lane in lane_bytes
+        ],
+        "test_vectors": traces,
+        "timing": timing,
+        "program": program.to_dict(),
+    }
+
+
+def _physical_values(logical_values: list[int]) -> list[int]:
+    order = physical_order_logical_indices(len(logical_values)).tolist()
+    return [logical_values[index] for index in order]
+
+
+def _logical_values(physical_values: list[int]) -> list[int]:
+    order = physical_order_logical_indices(len(physical_values)).tolist()
+    logical = [0] * len(physical_values)
+    for physical_index, logical_index in enumerate(order):
+        logical[logical_index] = physical_values[physical_index]
+    return logical
+
+
+def three_slice_two_layer_manifest() -> dict[str, Any]:
+    network = build_three_slice_two_layer_debug()
+    assignments_by_layer = (
+        THREE_SLICE_DEBUG_ASSIGNMENTS,
+        THREE_SLICE_SECOND_LAYER_ASSIGNMENTS,
+    )
+    layers = []
+    physical_order = physical_order_logical_indices(12)
+    for index, (layer, assignments) in enumerate(
+        zip(network.layers, assignments_by_layer, strict=True)
+    ):
+        weight = layer.discrete_weight().to(torch.int16)
+        stream, schedule = physical_weight_stream(
+            weight,
+            layer.weight_cycles,
+            phase_cycles=layer.shifter_phase_cycles,
+        )
+        lane_bytes = [
+            [
+                pack_weight_byte(
+                    stream[physical_order[start : start + 4], cycle].tolist()
+                )
+                for cycle in range(stream.shape[1])
+            ]
+            for start in range(0, 12, 4)
+        ]
+        layers.append(
+            {
+                "index": index,
+                "input_phase_cycles": layer.shifter_phase_cycles,
+                "assignments": [
+                    {"output": output, "cycle": cycle, "source": source}
+                    for output, cycle, source in assignments
+                ],
+                "source_schedule": schedule.tolist(),
+                "lane_weight_bytes_hex": [
+                    [f"0x{value:02X}" for value in lane] for lane in lane_bytes
+                ],
+            }
+        )
+
+    physical_input = list(range(1, 13))
+    logical_input = _logical_values(physical_input)
+    physical_trace = _trace(network, logical_input)
+    physical_stages = [
+        {
+            "layer": stage["layer"],
+            "buffers_after_bias": _physical_values(stage["buffers_after_bias"]),
+            "outputs": _physical_values(stage["outputs"]),
+        }
+        for stage in physical_trace["stages"]
+    ]
+    traces = []
+    for name, inputs in {
+        "all_zero": [0] * 12,
+        "logical_ascending": list(range(1, 13)),
+        "all_max": [15] * 12,
+    }.items():
+        trace = _trace(network, inputs)
+        trace["name"] = name
+        traces.append(trace)
+
+    program = compile_network_stacked_ram(network)
+    timing = network.timing(include_output_handoff=True)
+    return {
+        "name": "three_slice_two_layer_12x12x12",
+        "description": (
+            "Two distinct dense permutation layers validating the three-slice "
+            "activation handoff and phase-one second-layer input schedule."
+        ),
+        "config": network.config.to_dict(),
+        "layers": layers,
+        "logical_test_vectors": traces,
+        "physical_ascending_test": {
+            "inputs": physical_input,
+            "logical_inputs": logical_input,
+            "stages": physical_stages,
+            "expected_outputs": physical_stages[-1]["outputs"],
+        },
+        "timing": timing,
+        "program": program.to_dict(),
+    }
+
+
+def three_slice_sparse_manifest() -> dict[str, Any]:
+    network = build_three_slice_sparse_debug()
+    physical_order = physical_order_logical_indices(12)
+    layers = []
+    for index, layer in enumerate(network.layers):
+        weight = layer.discrete_weight().to(torch.int16)
+        stream, schedule = physical_weight_stream(
+            weight,
+            layer.weight_cycles,
+            phase_cycles=layer.shifter_phase_cycles,
+        )
+        lane_bytes = [
+            [
+                pack_weight_byte(
+                    stream[physical_order[start : start + 4], cycle].tolist()
+                )
+                for cycle in range(stream.shape[1])
+            ]
+            for start in range(0, 12, 4)
+        ]
+        assignments = []
+        for output in range(12):
+            for cycle in range(layer.weight_cycles):
+                if int(stream[output, cycle]) != 0:
+                    assignments.append(
+                        {
+                            "output": output,
+                            "cycle": cycle,
+                            "source": int(schedule[output, cycle]),
+                            "weight": int(stream[output, cycle]),
+                        }
+                    )
+        layers.append(
+            {
+                "index": index,
+                "input_phase_cycles": layer.shifter_phase_cycles,
+                "weight_cycles": layer.weight_cycles,
+                "output_range": [0, layer.activation_steps],
+                "assignments": assignments,
+                "source_schedule": schedule.tolist(),
+                "lane_weight_bytes_hex": [
+                    [f"0x{value:02X}" for value in lane] for lane in lane_bytes
+                ],
+                "thresholds_by_logical_neuron": [
+                    [0, *row]
+                    for row in layer.ordered_post_bias_thresholds(
+                        rounded=True
+                    ).to(torch.int16).tolist()
+                ],
+            }
+        )
+
+    physical_input = [0, 1, 2, 3, 3, 2, 1, 0, 1, 3, 0, 2]
+    logical_input = _logical_values(physical_input)
+    trace = _trace(network, logical_input)
+    physical_stages = [
+        {
+            "layer": stage["layer"],
+            "buffers_after_bias": _physical_values(stage["buffers_after_bias"]),
+            "outputs": _physical_values(stage["outputs"]),
+        }
+        for stage in trace["stages"]
+    ]
+    program = compile_network_stacked_ram(network)
+    timing = network.timing(include_output_handoff=True)
+    return {
+        "name": "three_slice_sparse_12x12x12",
+        "description": (
+            "A four-cycle 0..3 layer followed by a five-cycle 0..5 layer, "
+            "with two sparse positive connections per second-layer neuron."
+        ),
+        "config": network.config.to_dict(),
+        "layers": layers,
+        "physical_test": {
+            "inputs": physical_input,
+            "logical_inputs": logical_input,
+            "stages": physical_stages,
+            "expected_outputs": physical_stages[-1]["outputs"],
+        },
+        "timing": timing,
+        "program": program.to_dict(),
+    }

@@ -1,0 +1,126 @@
+# Hardware Validation ROM
+
+Generate the retained hardware artifacts with:
+
+```bash
+uv run python -m scripts.build_debug_roms
+```
+
+The command writes:
+
+- `high_signal_barrels.schem`: every signal strength `0..1387`
+- `validation_rom.schem`: the canonical sparse integration test
+- `validation_rom.json`: exact weights, event stream, timing, and traces
+- `three_slice_single_layer_debug.schem` and `.json`: dense one-layer shifter
+  probe
+- `three_slice_two_layer_debug.schem` and `.json`: dense three-slice handoff
+  probe
+- `three_slice_sparse_debug.schem` and `.json`: sparse layers with different
+  activation ranges
+
+Stand on the uppermost output comparator and paste `validation_rom.schem` with
+air. The schematic includes one top air layer and one trailing air column so a
+previous ROM of a different size is cleared.
+
+## Network
+
+The fixture uses three four-neuron slices and three sparse weight layers:
+
+```text
+12 -> 12 -> 12 -> 12
+```
+
+| Layer | Input phase | Weight cycles | Dense cycles | Output range |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 3 | 8 | 13 | `0..2` |
+| 2 | 1 | 6 | 13 | `0..2` |
+| 3 | 1 | 7 | 13 | `0..3` |
+
+Layer 1 receives externally loaded values at phase three. Later layers receive
+values from the activation handoff and start at phase one.
+
+Each physical slice has a different activation curve:
+
+```text
+layer 1  [0,1]   [0,2]   [0,3]
+layer 2  [0,2]   [0,3]   [0,4]
+layer 3  [0,1,3] [0,2,5] [0,3,7]
+```
+
+The complete ROM takes `248 RT`.
+
+## Primary Test
+
+```text
+input    1,2,3,4,5,6,7,8,9,10,11,12
+layer 1  0,1,2,0,1,2,0,1,2,0,1,2
+layer 2  2,0,1,2,0,1,2,0,1,2,0,1
+layer 3  0,1,2,3,0,1,2,3,0,1,2,3
+```
+
+The JSON manifest also contains traces for all-zero, descending, and all-15
+inputs. Every stage records its signed sums, buffers after bias, and outputs.
+
+## Three-Slice Single-Layer Probe
+
+This dense `12 -> 12` ROM uses all 13 shifter cycles and the complete output
+range `0..15`. It implements the permutation:
+
+```text
+logical output source: 11,10,9,8 | 7,6,5,4 | 3,2,1,0
+```
+
+Twelve cycles each contain exactly one positive weight; cycle 10 is unused.
+The first-layer phase is three cycles. Every input is used once, and each
+weight avoids the bubble position for its output neuron. Biases are zero and
+all slices use boundaries `0..14`, so the selected input is copied exactly.
+Useful tests include:
+
+```text
+input   1,2,3,4 | 5,6,7,8 | 9,10,11,12
+output 12,11,10,9 | 8,7,6,5 | 4,3,2,1
+
+input   F,F,F,F | F,F,F,F | F,F,F,F
+output  F,F,F,F | F,F,F,F | F,F,F,F
+```
+
+The JSON manifest additionally contains upper-, middle-, and lower-slice
+one-hot tests, the complete source schedule, packed lane bytes, and expected
+buffer values. The ROM takes `232 RT`.
+
+## Three-Slice Two-Layer Probe
+
+This `12 -> 12 -> 12` ROM uses two distinct dense permutations. Layer one uses
+the externally loaded phase three; layer two specifically tests the phase-one
+activation handoff. Threshold zero is zero and the fourteen later thresholds
+are `1..14`, so both layers copy their selected input exactly.
+
+Enter and read values in physical top-to-bottom slice order:
+
+```text
+input         [1,2,3,4]    [5,6,7,8]   [9,10,11,12]
+after layer 1 [12,11,10,9] [8,7,6,5]   [4,3,2,1]
+final output  [5,7,1,3]    [2,4,9,11]  [10,12,6,8]
+```
+
+The final result distinguishes all twelve sources, while the intermediate
+result checks the first-layer phase independently. The complete ROM takes
+`464 RT`.
+
+## Sparse Two-Layer Probe
+
+This `12 -> 12 -> 12` network uses only four weight cycles in layer one and
+five in layer two. Layer one has output range `0..3` and copies one reachable
+source per neuron. Layer two has output range `0..5` and adds two reachable
+sources per neuron. Threshold zero is zero in both layers; later thresholds
+are `1,2` and `1,2,3,4`, respectively.
+
+Enter and read values in physical order:
+
+```text
+input         [0,1,2,3] [3,2,1,0] [1,3,0,2]
+after layer 1 [0,0,3,3] [0,3,3,3] [0,3,3,3]
+final output  [5,3,3,5] [5,0,3,5] [5,3,3,5]
+```
+
+The ROM takes `152 RT`, compared with `464 RT` for the dense two-layer probe.

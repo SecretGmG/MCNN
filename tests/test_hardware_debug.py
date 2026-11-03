@@ -1,0 +1,236 @@
+from __future__ import annotations
+
+import math
+
+from nbtlib import load
+
+from mcnn.hardware_debug import (
+    PRIMARY_TARGETS,
+    THREE_SLICE_DEBUG_ASSIGNMENTS,
+    THREE_SLICE_SECOND_LAYER_ASSIGNMENTS,
+    build_three_slice_single_layer_debug,
+    build_three_slice_sparse_debug,
+    build_three_slice_two_layer_debug,
+    build_validation_network,
+    three_slice_single_layer_manifest,
+    three_slice_single_layer_program,
+    three_slice_sparse_manifest,
+    three_slice_sparse_program,
+    three_slice_two_layer_manifest,
+    three_slice_two_layer_program,
+    validation_manifest,
+    validation_program,
+)
+from mcnn.high_signal import (
+    MAX_SIGNAL_STRENGTH,
+    glitched_item_stacks,
+    item_count_for_signal,
+)
+from scripts.build_debug_roms import (
+    build_barrel_library,
+    build_paste_ready_schematic,
+    save_three_slice_single_layer_debug,
+    save_three_slice_sparse_debug,
+    save_three_slice_two_layer_debug,
+    save_validation_rom,
+)
+
+
+def test_every_high_signal_strength_is_exactly_representable() -> None:
+    for signal in range(MAX_SIGNAL_STRENGTH + 1):
+        count = item_count_for_signal(signal)
+        actual = 0 if count == 0 else math.floor(1 + 14 * count / 27)
+        assert actual == signal
+        stacks = glitched_item_stacks(signal)
+        assert sum(stack for _, stack in stacks) == count
+        assert all(1 <= stack <= 99 for _, stack in stacks)
+
+
+def test_barrel_library_contains_the_complete_range() -> None:
+    schematic = build_barrel_library()
+    minimum, maximum = schematic.getStructure().getBounds()
+    assert minimum == (0, 0, -1)
+    assert maximum[0] == 1
+    assert "minecraft:chest" in schematic.getBlockStateAt((0, 0, 0))
+    assert "minecraft:chest" in schematic.getBlockStateAt((1, maximum[1], 0))
+
+
+def test_validation_network_matches_the_primary_trace() -> None:
+    manifest = validation_manifest()
+    ascending = next(
+        vector
+        for vector in manifest["test_vectors"]
+        if vector["name"] == "ascending"
+    )
+    assert [stage["outputs"] for stage in ascending["stages"]] == [
+        list(values) for values in PRIMARY_TARGETS
+    ]
+    assert [layer["weight_cycles"] for layer in manifest["layers"]] == [8, 6, 7]
+    assert [layer["input_phase_cycles"] for layer in manifest["layers"]] == [
+        3,
+        1,
+        1,
+    ]
+    assert [layer["output_range"] for layer in manifest["layers"]] == [
+        [0, 2],
+        [0, 2],
+        [0, 3],
+    ]
+    assert manifest["layers"][0]["decision_boundaries_by_logical_neuron"] == 4 * [
+        [0, 1],
+        [0, 2],
+        [0, 3],
+    ]
+    assert manifest["layers"][2]["decision_boundaries_by_logical_neuron"] == 4 * [
+        [0, 1, 3],
+        [0, 2, 5],
+        [0, 3, 7],
+    ]
+
+
+def test_validation_program_matches_network_timing() -> None:
+    network = build_validation_network()
+    program = validation_program()
+    assert program.lane_count == 3
+    assert program.duration_rt == 248
+    assert program.duration_rt == network.timing(
+        include_output_handoff=True
+    )["first_result_redstone_ticks"]
+
+
+def test_three_slice_single_layer_debug_covers_the_circulating_stream() -> None:
+    manifest = three_slice_single_layer_manifest()
+    assert manifest["assignments"] == [
+        {"output": output, "cycle": cycle, "source": source}
+        for output, cycle, source in THREE_SLICE_DEBUG_ASSIGNMENTS
+    ]
+    assert sorted(item["source"] for item in manifest["assignments"]) == list(
+        range(12)
+    )
+    assert [
+        [(cycle, byte) for cycle, byte in enumerate(lane) if byte != "0x00"]
+        for lane in manifest["lane_weight_bytes_hex"]
+    ] == [
+        [(4, "0x01"), (5, "0x04"), (11, "0x02"), (12, "0x08")],
+        [(0, "0x02"), (1, "0x08"), (6, "0x01"), (7, "0x04")],
+        [(2, "0x02"), (3, "0x08"), (8, "0x01"), (9, "0x04")],
+    ]
+    vectors = {vector["name"]: vector for vector in manifest["test_vectors"]}
+    ascending = list(range(1, 13))
+    expected = [ascending[source] for _, _, source in THREE_SLICE_DEBUG_ASSIGNMENTS]
+    assert vectors["ascending"]["expected_outputs"] == expected
+    assert vectors["all_max"]["expected_outputs"] == [15] * 12
+    assert three_slice_single_layer_program().duration_rt == 232
+    assert build_three_slice_single_layer_debug().layers[0].shifter_phase_cycles == 3
+
+
+def test_three_slice_two_layer_debug_validates_the_phase_one_handoff() -> None:
+    manifest = three_slice_two_layer_manifest()
+    assert [layer["input_phase_cycles"] for layer in manifest["layers"]] == [3, 1]
+    assert manifest["layers"][1]["assignments"] == [
+        {"output": output, "cycle": cycle, "source": source}
+        for output, cycle, source in THREE_SLICE_SECOND_LAYER_ASSIGNMENTS
+    ]
+    physical = manifest["physical_ascending_test"]
+    assert physical["stages"][0]["outputs"] == [
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+    ]
+    assert physical["expected_outputs"] == [
+        5,
+        7,
+        1,
+        3,
+        2,
+        4,
+        9,
+        11,
+        10,
+        12,
+        6,
+        8,
+    ]
+    assert three_slice_two_layer_program().duration_rt == 464
+    assert build_three_slice_two_layer_debug().layers[1].shifter_phase_cycles == 1
+
+
+def test_three_slice_sparse_debug_uses_short_layers_and_distinct_activations() -> None:
+    manifest = three_slice_sparse_manifest()
+    assert [layer["weight_cycles"] for layer in manifest["layers"]] == [4, 5]
+    assert [layer["output_range"] for layer in manifest["layers"]] == [
+        [0, 3],
+        [0, 5],
+    ]
+    assert [len(layer["assignments"]) for layer in manifest["layers"]] == [12, 24]
+    assert manifest["physical_test"]["stages"][0]["outputs"] == [
+        0,
+        0,
+        3,
+        3,
+        0,
+        3,
+        3,
+        3,
+        0,
+        3,
+        3,
+        3,
+    ]
+    assert manifest["physical_test"]["expected_outputs"] == [
+        5,
+        3,
+        3,
+        5,
+        5,
+        0,
+        3,
+        5,
+        5,
+        3,
+        3,
+        5,
+    ]
+    assert three_slice_sparse_program().duration_rt == 152
+    assert [layer.activation_steps for layer in build_three_slice_sparse_debug().layers] == [3, 5]
+
+
+def test_paste_ready_rom_anchors_on_the_upper_comparator() -> None:
+    schematic = build_paste_ready_schematic(validation_program())
+    for y in (0, -2, -4):
+        assert schematic.getBlockStateAt((0, y, 0)) == (
+            "minecraft:comparator[facing=east,mode=compare,powered=false]"
+        )
+    minimum, maximum = schematic.getStructure().getBounds()
+    assert maximum[1] == 1
+    assert minimum[1] < -4
+
+
+def test_validation_artifacts_are_valid_schematics(tmp_path) -> None:
+    schematic_path, manifest_path = save_validation_rom(tmp_path)
+    schematic = load(schematic_path)
+    assert int(schematic["Width"]) > 0
+    assert int(schematic["Height"]) > 0
+    assert int(schematic["Length"]) > 0
+    assert manifest_path.read_text(encoding="ascii").endswith("\n")
+
+    probe_path, probe_manifest = save_three_slice_single_layer_debug(tmp_path)
+    assert int(load(probe_path)["Width"]) > 0
+    assert probe_manifest.read_text(encoding="ascii").endswith("\n")
+
+    two_layer_path, two_layer_manifest = save_three_slice_two_layer_debug(tmp_path)
+    assert int(load(two_layer_path)["Width"]) > 0
+    assert two_layer_manifest.read_text(encoding="ascii").endswith("\n")
+
+    sparse_path, sparse_manifest = save_three_slice_sparse_debug(tmp_path)
+    assert int(load(sparse_path)["Width"]) > 0
+    assert sparse_manifest.read_text(encoding="ascii").endswith("\n")

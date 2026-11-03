@@ -1,196 +1,198 @@
 # Minecraft Neural Network
 
-The Minecraft neural network is a streamed, time-multiplexed network with
-ternary weights and integer activations. Layer input and output sizes are
-padded to multiples of eight.
+The physical network is a streamed multilayer perceptron with ternary weights
+and integer activations. Input and output widths are padded to complete
+four-neuron slices. The event RAM stacks one independent value lane per slice
+around a shared controller.
 
-## Compute cell
+## Model Summary
 
-One cell evaluates eight neurons. Two neurons are multiplexed spatially in the
-upper and lower circuits, and four neuron states are multiplexed in time around
-an eight-comparator loop. A new weight word enters every two redstone ticks, so
-the loop carries four independent time slots.
+For `k` physical slices, the logical width is `n=4k` and the shifter carries
+the `n` values plus one permanent bubble. Training uses temporal-major logical
+order:
 
-Each hexadecimal weight word is decoded to four bits. The two most significant
-bits control the upper circuit and the two least significant bits control the
-lower circuit. Each bit pair encodes one ternary weight:
+```text
+logical neuron = temporal_slot*k + slice
+physical neuron = 4*slice + temporal_slot
+```
 
-| Bits | Weight |
+The ROM compiler alone applies this permutation. With input phase `p`, cycle
+`c` presents source `(output-c-p) mod (4k+1)`; the final position is the bubble
+and always receives weight zero. External input uses phase `k`, while a layer
+handoff uses phase one. Weights are ternary and activations are integer counts
+in `0..15`.
+
+Each neuron has threshold zero, conventionally called its bias, followed by up
+to 14 cumulative subtraction thresholds. All thresholds may be independent.
+Making the later thresholds equal across a physical four-neuron slice merely
+improves ROM compression. At activation end, outputs enter the same shifter,
+the accumulators reset, and the next layer starts with phase one.
+
+## Arithmetic
+
+For output neuron `j`, accumulation computes
+
+```text
+s[j] = sum_i w[j,i] * x[i],    w[j,i] in {-1, 0, +1}.
+```
+
+The accumulator resets to `512`, which represents signed zero. Buffer values
+`0..1024` represent all 1025 signed values `-512..512` inclusively. During
+activation, subtraction saturates at buffer value `0`; software projects
+weights and biases so normal computation remains in this signed range.
+
+Each logical neuron has an independent sequence of up to 15 thresholds.
+Threshold zero is the bias: the hardware first subtracts `512 + bias[j]` and
+samples the residual. It then subtracts and samples after each later threshold:
+
+```text
+r = s[j] - bias[j]
+y[j] = (r > 0)
+for d in threshold_subtractions:
+    r -= d
+    y[j] += (r > 0)
+```
+
+Thus output range `0..q` uses threshold zero plus `q-1` later threshold
+samples. The Python model stores the bias and those `q-1` cumulative
+subtraction locations. Using the same later thresholds for all four neurons in
+a physical slice is a ROM-compression convention, not a hardware or model
+restriction.
+
+## Weight Encoding
+
+One RAM byte applies four ternary weights in parallel. Its layout is
+`NNNNPPPP`: the upper nibble enables subtraction paths and the lower nibble
+enables addition paths for the same four neurons.
+
+| Pair | Weight |
 | --- | ---: |
 | `00` | 0 |
 | `10` | +1 |
 | `01` | -1 |
-| `11` | forbidden |
+| `11` | forbidden in trained models |
 
-Delay lines make both bits of a weight arrive together and offset the upper
-circuit by two redstone ticks relative to the lower circuit.
+The byte `B` is stored in a barrel at signal strength `B + 30`. The value cell
+subtracts 15, so the decoder receives `B + 15`.
 
-## Neuron operation
+## Connectivity
 
-During accumulation, integer input activations are streamed through the
-activation input while the weight ROM supplies the corresponding ternary
-weights. The first loop therefore represents the signed preactivation
+The downward barrel shifter contains four temporal neurons per vertical
+slice, numbered from top to bottom. Absolute transport down one slice takes
+`6 RT`, while adjacent slices are activated with a bottom-to-top `2 RT`
+offset. In each slice's local frame, a downward move is therefore exactly one
+`8 RT` weight cycle.
 
-```text
-s_j = sum_i w[j, i] * x_i,    w[j, i] in {-1, 0, +1}.
-```
-
-The physical loop stores this value using an offset, high-range comparator
-signal, but software can treat it as a signed integer.
-
-The hardware supports up to 15 activation cycles. A layer may stop after any
-configured number `q` in `[1, 15]`. On cycle `r`, a programmed value `d[r]` is
-subtracted from the residual. The second loop records how many resulting
-residuals remain positive:
+The absolute bottom-to-top path takes `2 RT` per slice plus another `2 RT`.
+The per-slice part is cancelled by the same activation offsets, leaving a
+single `2 RT` temporal-slot delay at the wrap. If `carry` is the delayed value,
+one cycle advances the state as follows:
 
 ```text
-residual[0] = s_j
-residual[r] = residual[r - 1] - d[r]
-y_j = count(residual[r] > 0 for r = 1..q)
+new top       = [carry, bottom[0], bottom[1], bottom[2]]
+new slice s   = old slice s-1, for every lower slice
+new carry     = bottom[3]
 ```
 
-Consequently, a layer's output activation is an integer in `[0, q]`. Its
-subtraction values define a programmable monotone, quantized activation
-function and are stored in ROM alongside the weights. The Python model stores
-the equivalent cumulative thresholds `t[r] = sum(d[1:r])`, so its exact
-activation is simply `count(s_j > t[r])`. Stopping early both reduces latency
-and lowers the maximum magnitude presented to the next layer.
+The initial carry is empty. This empty slot is a permanent circulating bubble,
+not startup latency. The update is a permutation of all inputs and the bubble;
+over `n+1` cycles every temporal neuron sees every input exactly once and the
+bubble once. A bubble position disables only its corresponding ternary pair,
+not the complete packed byte or ROM event.
 
-## Layers and connectivity
-
-Outputs are stored in barrels. A downward barrel shifter, with wraparound,
-streams them back as inputs to the next layer. Number the logical values from
-top to bottom and then by their four temporal slots. Moving down one two-block
-slice changes the logical destination by four. For an input width `n`, the
-shifter visits matrix diagonals in this exact order:
+Training and inference use temporal-major logical neuron order. For `k`
+physical slices, physical location `(slice=s, temporal_slot=t)` has logical
+index
 
 ```text
-4, 8, 12, ..., n - 4,
-1, 5,  9, ..., n - 3,
-2, 6, 10, ..., n - 2,
-3, 7, 11, ..., n - 1,
-0
+logical = t*k + s
 ```
 
-For diagonal `d`, input value `i` is connected to output neuron
-`(i + d) mod n`. The first reachable weight is therefore four rows below the
-matrix diagonal, in the next two-block slice. The unshifted diagonal `d = 0` is
-the final destination, not the first.
+An input therefore visits logical neurons `r, r+1, ...` consecutively as it
+circulates. Position `4k` is the bubble. With input phase `p`, physical cycle
+`c` presents logical input `(q-c-p) mod (4k+1)` to logical output `q`, unless
+that position is the bubble. A sparse `c`-cycle layer is consequently a cyclic
+diagonal strip of width `c`; this regular logical structure is what training
+sees.
 
-The corrected wrap route reinserts the value one two-block neuron pair higher
-than the original prototype did. Consequently, the lowest pair feeds the
-topmost pair instead of skipping it. Three relay comparators lie between the
-source loop's output and the receiving loop's input. The first comparator in
-the receiving loop is part of that loop, not a fourth transport stage.
-
-The colored concrete in the prototype is assembly notation, not a timing
-element. In particular, the endpoint-only orange supports are retained in the
-lowest and highest four-block modules and removed from interior copies. The
-corrected endpoint route has the same three-RT transport delay as the ordinary
-route. At the wrap it advances the temporal phase, producing the
-`... n - 4, 1 ...`, `... n - 3, 2 ...` transitions above without a bubble in
-the two-RT stream.
-
-Stopping the shifter early retains a prefix of this cyclic-diagonal order. The
-current Python configuration is aligned to eight-neuron modules: a
-`shift_depth` of `k` retains
+Physical slice-major order is used only while exporting the ROM:
 
 ```text
-w = 8 * (k + 1)
+physical = 4*(logical mod k) + floor(logical/k)
 ```
 
-diagonals. A full dense layer is obtained when `w = n`. The wrap means there
-are no exceptional boundary neurons, but a truncated layer must use the
-physical order above rather than an ordinary centered or block-contiguous band.
+The exporter applies this permutation to packed weight lanes and independent
+biases. Shared threshold curves remain indexed by physical slice. The input
+phase is global across all neurons; there is no per-neuron ROM-cycle offset.
 
-A fixed tower of compute cells can execute networks of arbitrary depth by
-repeating accumulation, 15-cycle activation, output storage, and barrel
-shifting for each layer. The network architecture is therefore specified by
-the padded layer sizes, the shift count of each layer, the ternary weight ROM,
-and the activation-subtraction ROM.
+Software instead builds a source schedule
+`source[output_neuron, weight_cycle]`. Each entry is a logical input index or
+`-1` for the propagating bubble. The matching two-bit weight is forced to
+`00` for `-1`. `MinecraftLayerConfig.weight_cycles` sets the streamed prefix
+directly. A dense width-`n` layer uses `n+1` cycles, during which
+every neuron sees every input exactly once and one bubble. Sparse layers use a
+prefix of this physical schedule, so bubble positions can differ by slice.
+An externally loaded first layer has phase `k`, one cycle per physical slice.
+This phase was confirmed directly from unique-valued hardware output: observed
+source distance equals ROM cycle plus `k`, modulo `4k+1`. Later layers receive
+their values through the activation handoff and use the separately verified
+one-cycle phase advance.
 
-## Exact timing
-
-One redstone tick (RT) is two game ticks, or `0.1 s`. The timing below was
-audited against the corrected `nn(3).schem` (SHA-256
-`db9f188df32ea8790df19b2c92224323b92e7c26f70eb7129a7af7e91a4b5f26`).
-It assumes the Java redstone delays represented by the schematic block states.
-
-The barrel shifter has a three-RT longest data path. This includes the three
-relay comparator stages on the corrected endpoint route. Its four temporal
-slots remain two RT apart, so the slots of one cell reach the destination at:
+For a single four-neuron slice, the complete schedule is:
 
 ```text
-slot 0    slot 1    slot 2    slot 3
-  3 RT      5 RT      7 RT      9 RT
+[0,1,2,3]
+[-,0,1,2]
+[3,-,0,1]
+[2,3,-,0]
+[1,2,3,-]
 ```
 
-The fourth slot is visible at absolute time `t = 9 RT` because the whole stream
-has a fixed three-RT pipeline latency. The handoff itself nevertheless occupies
-exactly eight RT (`0.8 s`), measured from the start of one four-slot cell to the
-start of the next. The two height lanes run in parallel. The shifter's slot
-initiation interval remains two RT (`0.2 s`).
+Every layer uses the same physical width. A logically narrower layer keeps the
+unused neurons physically present with zero weights and bias `512`, forcing
+their output to zero without changing the shifter wrap point.
 
-## Controller state
+## Event Schedule
 
-The prototype has one button for initialization. Its immediate branch and a
-branch delayed by two four-RT repeaters drive a subtract comparator, producing
-an eight-RT-wide reset window. That window resets both the signed weight-sum
-buffer and the activation-count buffer. The copper-bulb/observer section turns
-the relevant transition into a short event used to initiate insertion into the
-barrel shifter. The extra two-RT repeater belongs to this event/latch control;
-it does not add to every streamed value's shifter latency.
-
-The data controller is not complete in `nn(3).schem`. It still needs scheduled
-sources for input activations, hexadecimal weight words, and activation
-thresholds. The control that starts evaluation of the populated activation
-buffer is also absent. The latency equations below describe the compute and
-shifter schedule once those streams are supplied; they are not yet a measured
-button-to-result latency for a complete controller.
-
-For layer `l`, define:
+All four-neuron slices run in parallel from one shared control lane. For a
+layer with `c` weight cycles and `q` activation cycles:
 
 ```text
-n[l] = padded input width
-m[l] = padded output width
-k[l] = configured shift depth
-w[l] = 8 * (k[l] + 1) = retained physical diagonals
-q[l] = configured activation cycles in [1, 15]
+c packed weight bytes       8 RT each
+4 independent bias values   2 RT each
+q-1 shared subtractions     8 RT each
+activation end / clear      8 RT when a handoff is required
 ```
 
-The tower contains `m[l] / 8` parallel eight-neuron modules, so output width
-changes area and ROM width, not layer latency. Each retained diagonal contributes
-eight ternary weights to one output module. A hex word carries two weights, so
-one diagonal consumes four words. At two RT per word:
+The accumulation and activation costs are therefore
 
 ```text
-accumulation[l] = 4 * w[l] words * 2 RT = 8 * w[l] RT
-activation[l]   = 8 neurons * q[l] steps / 2 values-per-word * 2 RT
-                = 8 * q[l] RT
-handoff         = 8 RT between consecutive layers
+accumulation = 8*c RT
+activation   = 8*q RT
+handoff      = 8 RT between layers
 ```
 
-For a `D`-layer network whose inputs are already loaded and whose final outputs
-are read in place, first-result latency is:
+For `D` layers whose inputs are already loaded and whose final outputs are read
+in place:
 
 ```text
-L_first = 8 * sum(w[l] + q[l]) + 8 * (D - 1) RT
-T_first = 0.1 * L_first seconds
+L = sum_l 8*(c[l] + q[l]) + 8*(D-1) RT
 ```
 
-Add eight RT if inputs must first pass through the shifter, and another eight RT
-if final outputs must be handed off instead of read in place. For a dense
-layer, `w[l] = n[l]`. For a truncated layer, latency depends only on the number
-of retained physical diagonals.
+Add 8 RT for an input handoff or a final output handoff. One redstone tick is
+`0.1 s`.
 
-The long first-result latency must not be confused with stream throughput.
-After the pipeline is filled, independent examples are separated by two RT.
-For a batch of `P` boards evaluated with the same ROM schedule:
+Latency and arithmetic throughput are different. Every 2 RT, each vertical
+four-neuron slice applies one ternary weight to its active temporal slot. For
+physical width `m`, the tower sustains
 
 ```text
-L_last(P) = L_first + 2 * (P - 1) RT
-throughput = 1 / 0.2 s = 5 evaluations per second
+5 * (m/4) streamed multiply-accumulates per second.
 ```
 
-The Python model exposes the same calculation as
-`MinecraftNetwork.timing(batch_size=...)`.
+The four temporal slots belong to one inference, so a single tower evaluates
+complete examples sequentially. `MinecraftNetwork.timing()` reports both
+first-result latency and streamed arithmetic rate.
+
+See [ram.md](ram.md) for the event encoding and [hardware_debug.md](hardware_debug.md)
+for the retained controller test ROMs.

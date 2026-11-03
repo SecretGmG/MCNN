@@ -1,13 +1,21 @@
 [project]
 name = "mcnn"
 version = "0.1.0"
-description = "Minecraft-constrained neural networks trained with PyTorch."
+description = "Minecraft neural-network model and event-ROM compiler."
 requires-python = ">=3.11"
 dependencies = [
   "torch",
-  "scikit-learn",
   "mcschematic",
 ]
+
+[dependency-groups]
+dev = [
+  "pytest",
+  "nbtlib",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
 
 [tool.setuptools.packages.find]
 where = ["src"]
