@@ -349,15 +349,20 @@ def three_slice_four_layer_program() -> StackedRamProgram:
 
 
 @torch.no_grad()
-def build_three_slice_final_handoff_debug() -> MinecraftNetwork:
-    """Isolate the final handoff with one positive marker per weight cycle."""
+def _build_three_slice_final_handoff_debug(
+    *, pad_third_activation: bool
+) -> MinecraftNetwork:
     network = MinecraftNetwork(
         MinecraftNetworkConfig(
             input_size=12,
             layers=(
                 MinecraftLayerConfig(12, 4, activation_steps=3),
                 MinecraftLayerConfig(12, 5, activation_steps=4),
-                MinecraftLayerConfig(12, 3, activation_steps=2),
+                MinecraftLayerConfig(
+                    12,
+                    3,
+                    activation_steps=3 if pad_third_activation else 2,
+                ),
                 MinecraftLayerConfig(12, 4, activation_steps=2),
             ),
         )
@@ -365,7 +370,7 @@ def build_three_slice_final_handoff_debug() -> MinecraftNetwork:
     thresholds_by_layer = (
         ((1, 2),) * 3,
         ((1, 2, 3),) * 3,
-        ((1,),) * 3,
+        ((1, 512) if pad_third_activation else (1,),) * 3,
     )
     logical_values = tuple(_logical_values(list(FOUR_LAYER_PHYSICAL_INPUT)))
     for layer_index, (layer, physical_targets, thresholds) in enumerate(
@@ -401,8 +406,22 @@ def build_three_slice_final_handoff_debug() -> MinecraftNetwork:
     return network.project_().eval()
 
 
+def build_three_slice_final_handoff_debug() -> MinecraftNetwork:
+    """Isolate the final handoff with one positive marker per weight cycle."""
+    return _build_three_slice_final_handoff_debug(pad_third_activation=False)
+
+
+def build_three_slice_padded_handoff_debug() -> MinecraftNetwork:
+    """Repeat the handoff probe after padding layer-three activation by 8 RT."""
+    return _build_three_slice_final_handoff_debug(pad_third_activation=True)
+
+
 def three_slice_final_handoff_program() -> StackedRamProgram:
     return compile_network_stacked_ram(build_three_slice_final_handoff_debug())
+
+
+def three_slice_padded_handoff_program() -> StackedRamProgram:
+    return compile_network_stacked_ram(build_three_slice_padded_handoff_debug())
 
 
 def _trace(network: MinecraftNetwork, inputs: list[int]) -> dict[str, Any]:
@@ -846,8 +865,9 @@ def three_slice_four_layer_manifest() -> dict[str, Any]:
     }
 
 
-def three_slice_final_handoff_manifest() -> dict[str, Any]:
-    network = build_three_slice_final_handoff_debug()
+def _three_slice_handoff_manifest(
+    network: MinecraftNetwork, *, name: str, description: str
+) -> dict[str, Any]:
     final_layer = network.layers[-1]
     weight = final_layer.discrete_weight().to(torch.int16)
     stream, schedule = physical_weight_stream(
@@ -903,12 +923,8 @@ def three_slice_final_handoff_manifest() -> dict[str, Any]:
     program = compile_network_stacked_ram(network)
     timing = network.timing(include_output_handoff=True)
     return {
-        "name": "three_slice_final_handoff_walking_one",
-        "description": (
-            "Layers one through three match the four-layer fixture. The final "
-            "full-width layer places one positive weight in each successive "
-            "cycle and emits only in the lowest physical slice."
-        ),
+        "name": name,
+        "description": description,
         "config": network.config.to_dict(),
         "final_layer": {
             "input_phase_cycles": final_layer.shifter_phase_cycles,
@@ -937,3 +953,35 @@ def three_slice_final_handoff_manifest() -> dict[str, Any]:
         "physicality": network.physicality(),
         "program": program.to_dict(),
     }
+
+
+def three_slice_final_handoff_manifest() -> dict[str, Any]:
+    return _three_slice_handoff_manifest(
+        build_three_slice_final_handoff_debug(),
+        name="three_slice_final_handoff_walking_one",
+        description=(
+            "Layers one through three match the four-layer fixture. The final "
+            "full-width layer places one positive weight in each successive "
+            "cycle and emits only in the lowest physical slice."
+        ),
+    )
+
+
+def three_slice_padded_handoff_manifest() -> dict[str, Any]:
+    manifest = _three_slice_handoff_manifest(
+        build_three_slice_padded_handoff_debug(),
+        name="three_slice_padded_handoff_walking_one",
+        description=(
+            "The final-handoff walking-one probe with one unreachable layer-"
+            "three threshold that extends activation by exactly 8 RT without "
+            "changing its outputs."
+        ),
+    )
+    manifest["controlled_change"] = {
+        "layer": 2,
+        "activation_steps": 3,
+        "decision_boundaries": [0, 1, 512],
+        "extra_subtraction": 511,
+        "added_duration_rt": 8,
+    }
+    return manifest

@@ -21,6 +21,8 @@ The command writes:
   in the lowest physical output slice
 - `three_slice_final_handoff_debug.schem` and `.json`: walking-one isolation
   test for the final handoff
+- `three_slice_padded_handoff_debug.schem` and `.json`: the same handoff test
+  with an additional unreachable layer-three threshold
 
 Stand on the uppermost output comparator and paste `validation_rom.schem` with
 air. The schematic includes one top air layer and one trailing air column so a
@@ -187,3 +189,25 @@ Biases are zero, there are no negative weights, and the activation range is
 
 The ROM takes `248 RT`. Its JSON manifest contains the exact encoded buffer
 value expected after every final-layer cycle.
+
+## Padded-Handoff Control
+
+This control ROM is identical to the final-handoff walking-one probe except
+for layer 3. Its activation boundaries change from:
+
+```text
+[0,1] -> [0,1,512]
+```
+
+The added subtraction is `511`. Layer-3 residuals are at most two, so the new
+boundary is unreachable and every numerical output remains unchanged. It adds
+exactly one 8-RT threshold event, extending layer-3 activation from `16 RT` to
+`24 RT`. The final expected output remains:
+
+```text
+[0,0,0,0] [0,0,0,0] [1,1,2,2]
+```
+
+If this ROM works while the unpadded probe returns zero, the hardware control
+path requires a minimum activation duration before `ACTIVATION_END`. The ROM
+takes `256 RT` including the final handoff.

@@ -13,6 +13,8 @@ from mcnn.hardware_debug import (
     three_slice_final_handoff_program,
     three_slice_four_layer_manifest,
     three_slice_four_layer_program,
+    three_slice_padded_handoff_manifest,
+    three_slice_padded_handoff_program,
     three_slice_single_layer_manifest,
     three_slice_single_layer_program,
     three_slice_sparse_manifest,
@@ -219,6 +221,15 @@ def save_three_slice_final_handoff_debug(output_dir: Path) -> tuple[Path, Path]:
     )
 
 
+def save_three_slice_padded_handoff_debug(output_dir: Path) -> tuple[Path, Path]:
+    return _save_rom(
+        output_dir,
+        "three_slice_padded_handoff_debug",
+        three_slice_padded_handoff_program(),
+        three_slice_padded_handoff_manifest(),
+    )
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -252,6 +263,9 @@ def main() -> None:
     handoff_schematic, handoff_manifest = save_three_slice_final_handoff_debug(
         args.output_dir
     )
+    padded_schematic, padded_manifest = save_three_slice_padded_handoff_debug(
+        args.output_dir
+    )
     print(args.output_dir / "high_signal_barrels.schem")
     print(schematic)
     print(manifest)
@@ -265,6 +279,8 @@ def main() -> None:
     print(four_layer_manifest)
     print(handoff_schematic)
     print(handoff_manifest)
+    print(padded_schematic)
+    print(padded_manifest)
 
 
 if __name__ == "__main__":

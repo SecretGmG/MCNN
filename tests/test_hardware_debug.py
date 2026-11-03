@@ -15,6 +15,7 @@ from mcnn.hardware_debug import (
     build_three_slice_single_layer_debug,
     build_three_slice_four_layer_debug,
     build_three_slice_final_handoff_debug,
+    build_three_slice_padded_handoff_debug,
     build_three_slice_sparse_debug,
     build_three_slice_two_layer_debug,
     build_validation_network,
@@ -23,6 +24,8 @@ from mcnn.hardware_debug import (
     three_slice_four_layer_program,
     three_slice_final_handoff_manifest,
     three_slice_final_handoff_program,
+    three_slice_padded_handoff_manifest,
+    three_slice_padded_handoff_program,
     three_slice_single_layer_program,
     three_slice_sparse_manifest,
     three_slice_sparse_program,
@@ -42,6 +45,7 @@ from scripts.build_debug_roms import (
     save_three_slice_single_layer_debug,
     save_three_slice_four_layer_debug,
     save_three_slice_final_handoff_debug,
+    save_three_slice_padded_handoff_debug,
     save_three_slice_sparse_debug,
     save_three_slice_two_layer_debug,
     save_validation_rom,
@@ -303,6 +307,33 @@ def test_final_handoff_debug_marks_each_cycle_in_one_physical_neuron() -> None:
     ]
 
 
+def test_padded_handoff_changes_only_layer_three_activation_duration() -> None:
+    baseline = three_slice_final_handoff_manifest()
+    padded = three_slice_padded_handoff_manifest()
+    assert padded["controlled_change"] == {
+        "layer": 2,
+        "activation_steps": 3,
+        "decision_boundaries": [0, 1, 512],
+        "extra_subtraction": 511,
+        "added_duration_rt": 8,
+    }
+    assert padded["final_layer"] == baseline["final_layer"]
+    assert padded["physical_test"]["stages"] == baseline["physical_test"][
+        "stages"
+    ]
+    assert three_slice_padded_handoff_program().duration_rt == 256
+    assert (
+        three_slice_padded_handoff_program().duration_rt
+        - three_slice_final_handoff_program().duration_rt
+        == 8
+    )
+    network = build_three_slice_padded_handoff_debug()
+    assert [layer.activation_steps for layer in network.layers] == [3, 4, 3, 2]
+    assert network.layers[2].ordered_post_bias_thresholds(
+        rounded=True
+    )[0].tolist() == [1, 512]
+
+
 def test_paste_ready_rom_anchors_on_the_upper_comparator() -> None:
     schematic = build_paste_ready_schematic(validation_program())
     for y in (0, -2, -4):
@@ -345,3 +376,9 @@ def test_validation_artifacts_are_valid_schematics(tmp_path) -> None:
     )
     assert int(load(handoff_path)["Width"]) > 0
     assert handoff_manifest.read_text(encoding="ascii").endswith("\n")
+
+    padded_path, padded_manifest = save_three_slice_padded_handoff_debug(
+        tmp_path
+    )
+    assert int(load(padded_path)["Width"]) > 0
+    assert padded_manifest.read_text(encoding="ascii").endswith("\n")
