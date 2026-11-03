@@ -7,6 +7,7 @@ from typing import Any
 import torch
 
 from .minecraft_network import (
+    MAX_ENCODED_VALUE,
     MinecraftLayer,
     MinecraftLayerConfig,
     MinecraftNetwork,
@@ -268,6 +269,77 @@ def build_three_slice_sparse_debug() -> MinecraftNetwork:
 
 def three_slice_sparse_program() -> StackedRamProgram:
     return compile_network_stacked_ram(build_three_slice_sparse_debug())
+
+
+FOUR_LAYER_PHYSICAL_INPUT = (0, 1, 2, 3, 3, 2, 1, 0, 1, 3, 0, 2)
+FOUR_LAYER_PHYSICAL_TARGETS = (
+    (0, 1, 2, 3, 3, 2, 1, 0, 1, 2, 3, 0),
+    (4, 3, 2, 1, 0, 1, 2, 3, 4, 0, 2, 1),
+    (2, 1, 0, 2, 1, 0, 2, 1, 0, 2, 1, 2),
+    (0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4),
+)
+FOUR_LAYER_WEIGHT_CYCLES = (4, 5, 3, 4)
+FOUR_LAYER_ACTIVATION_STEPS = (3, 4, 2, 4)
+
+
+@torch.no_grad()
+def build_three_slice_four_layer_debug() -> MinecraftNetwork:
+    """Build a sparse four-layer test ending in the lowest physical slice."""
+    network = MinecraftNetwork(
+        MinecraftNetworkConfig(
+            input_size=12,
+            layers=tuple(
+                MinecraftLayerConfig(
+                    output_size=12,
+                    weight_cycles=weight_cycles,
+                    activation_steps=activation_steps,
+                )
+                for weight_cycles, activation_steps in zip(
+                    FOUR_LAYER_WEIGHT_CYCLES,
+                    FOUR_LAYER_ACTIVATION_STEPS,
+                    strict=True,
+                )
+            ),
+        )
+    )
+    thresholds_by_layer = (
+        ((1, 2),) * 3,
+        ((1, 2, 3),) * 3,
+        ((1,),) * 3,
+        ((1, 2, 3),) * 3,
+    )
+    logical_values = tuple(_logical_values(list(FOUR_LAYER_PHYSICAL_INPUT)))
+    for layer_index, (layer, physical_targets, thresholds) in enumerate(
+        zip(
+            network.layers,
+            FOUR_LAYER_PHYSICAL_TARGETS,
+            thresholds_by_layer,
+            strict=True,
+        )
+    ):
+        logical_targets = tuple(_logical_values(list(physical_targets)))
+        _configure_layer(
+            layer,
+            logical_values,
+            logical_targets,
+            thresholds,
+            layer_index=layer_index,
+        )
+        logical_values = logical_targets
+
+    # Physical slice three contains logical neurons 2, 5, 8, and 11. The two
+    # upper slices remain present in hardware but are forced permanently off.
+    final_layer = network.layers[-1]
+    lowest_slice = set(physical_order_logical_indices(12)[-4:].tolist())
+    for output in range(12):
+        if output not in lowest_slice:
+            final_layer.weight[output].zero_()
+            final_layer.bias[output] = MAX_ENCODED_VALUE
+    return network.project_().eval()
+
+
+def three_slice_four_layer_program() -> StackedRamProgram:
+    return compile_network_stacked_ram(build_three_slice_four_layer_debug())
 
 
 def _trace(network: MinecraftNetwork, inputs: list[int]) -> dict[str, Any]:
@@ -612,5 +684,100 @@ def three_slice_sparse_manifest() -> dict[str, Any]:
             "expected_outputs": physical_stages[-1]["outputs"],
         },
         "timing": timing,
+        "program": program.to_dict(),
+    }
+
+
+def three_slice_four_layer_manifest() -> dict[str, Any]:
+    network = build_three_slice_four_layer_debug()
+    physical_order = physical_order_logical_indices(12)
+    layers = []
+    for index, layer in enumerate(network.layers):
+        weight = layer.discrete_weight().to(torch.int16)
+        stream, schedule = physical_weight_stream(
+            weight,
+            layer.weight_cycles,
+            phase_cycles=layer.shifter_phase_cycles,
+        )
+        assignments = []
+        for output in range(12):
+            for cycle in range(layer.weight_cycles):
+                value = int(stream[output, cycle])
+                if value:
+                    assignments.append(
+                        {
+                            "output": output,
+                            "cycle": cycle,
+                            "source": int(schedule[output, cycle]),
+                            "weight": value,
+                        }
+                    )
+        lane_bytes = [
+            [
+                pack_weight_byte(
+                    stream[physical_order[start : start + 4], cycle].tolist()
+                )
+                for cycle in range(stream.shape[1])
+            ]
+            for start in range(0, 12, 4)
+        ]
+        layers.append(
+            {
+                "index": index,
+                "input_phase_cycles": layer.shifter_phase_cycles,
+                "weight_cycles": layer.weight_cycles,
+                "output_range": [0, layer.activation_steps],
+                "assignments": assignments,
+                "weights": weight.tolist(),
+                "logical_biases": layer.encoded_bias(rounded=True)
+                .to(torch.int16)
+                .tolist(),
+                "source_schedule": schedule.tolist(),
+                "lane_weight_bytes_hex": [
+                    [f"0x{value:02X}" for value in lane] for lane in lane_bytes
+                ],
+                "thresholds_by_logical_neuron": [
+                    [0, *row]
+                    for row in layer.ordered_post_bias_thresholds(
+                        rounded=True
+                    ).to(torch.int16).tolist()
+                ],
+            }
+        )
+
+    logical_input = _logical_values(list(FOUR_LAYER_PHYSICAL_INPUT))
+    trace = _trace(network, logical_input)
+    physical_stages = [
+        {
+            "layer": stage["layer"],
+            "signed_sums": _physical_values(stage["signed_sums"]),
+            "buffers_after_bias": _physical_values(stage["buffers_after_bias"]),
+            "outputs": _physical_values(stage["outputs"]),
+        }
+        for stage in trace["stages"]
+    ]
+    program = compile_network_stacked_ram(network)
+    timing = network.timing(include_output_handoff=True)
+    return {
+        "name": "three_slice_four_layer_sparse_compression",
+        "description": (
+            "Four sparse layers over three physical slices. The final layer "
+            "forces the upper two slices off and emits four values only in "
+            "the lowest physical slice."
+        ),
+        "config": network.config.to_dict(),
+        "layers": layers,
+        "lowest_output_slice": {
+            "physical_indices": [8, 9, 10, 11],
+            "logical_indices": physical_order[-4:].tolist(),
+        },
+        "physical_test": {
+            "inputs": list(FOUR_LAYER_PHYSICAL_INPUT),
+            "logical_inputs": logical_input,
+            "stages": physical_stages,
+            "expected_outputs": physical_stages[-1]["outputs"],
+        },
+        "timing": timing,
+        "physicality": network.physicality(),
         "program": program.to_dict(),
     }

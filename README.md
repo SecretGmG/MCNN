@@ -22,8 +22,9 @@ uv run python -m scripts.build_debug_roms
 ```
 
 Generated schematics and exact expected traces are written to
-`artifacts/hardware_debug/`. The largest retained fixture is a sparse
-`12 -> 12 -> 12 -> 12` network over three physical slices.
+`artifacts/hardware_debug/`. The deepest retained fixture is a sparse
+four-layer network over three physical slices that compresses its useful
+outputs into the lowest slice.
 
 ## Define A Network
 

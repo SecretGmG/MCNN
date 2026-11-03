@@ -17,6 +17,8 @@ The command writes:
   probe
 - `three_slice_sparse_debug.schem` and `.json`: sparse layers with different
   activation ranges
+- `three_slice_four_layer_debug.schem` and `.json`: four sparse layers ending
+  in the lowest physical output slice
 
 Stand on the uppermost output comparator and paste `validation_rom.schem` with
 air. The schematic includes one top air layer and one trailing air column so a
@@ -124,3 +126,31 @@ final output  [5,3,3,5] [5,0,3,5] [5,3,3,5]
 ```
 
 The ROM takes `152 RT`, compared with `464 RT` for the dense two-layer probe.
+
+## Four-Layer Compression Probe
+
+This is the next full handoff test:
+
+```text
+12 -> 12 -> 12 -> 12 -> 4 useful outputs
+```
+
+All four layers remain physically twelve neurons wide. They use `4,5,3,4`
+weight cycles and output ranges `0..3`, `0..4`, `0..2`, and `0..4`. The last
+layer forces the upper two physical slices to zero and places its four useful
+outputs in the lowest slice. This validates three consecutive phase-one
+handoffs, different sparse widths, changing activation lengths, and physical
+output compression in one ROM.
+
+Enter and read values in physical top-to-bottom slice order:
+
+```text
+input    [0,1,2,3] [3,2,1,0] [1,3,0,2]
+layer 1  [0,1,2,3] [3,2,1,0] [1,2,3,0]
+layer 2  [4,3,2,1] [0,1,2,3] [4,0,2,1]
+layer 3  [2,1,0,2] [1,0,2,1] [0,2,1,2]
+layer 4  [0,0,0,0] [0,0,0,0] [1,2,3,4]
+```
+
+The JSON manifest includes signed sums and post-bias buffer values for every
+stage. The complete ROM takes `264 RT` including the final handoff.

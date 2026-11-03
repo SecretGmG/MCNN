@@ -5,14 +5,20 @@ import math
 from nbtlib import load
 
 from mcnn.hardware_debug import (
+    FOUR_LAYER_ACTIVATION_STEPS,
+    FOUR_LAYER_PHYSICAL_TARGETS,
+    FOUR_LAYER_WEIGHT_CYCLES,
     PRIMARY_TARGETS,
     THREE_SLICE_DEBUG_ASSIGNMENTS,
     THREE_SLICE_SECOND_LAYER_ASSIGNMENTS,
     build_three_slice_single_layer_debug,
+    build_three_slice_four_layer_debug,
     build_three_slice_sparse_debug,
     build_three_slice_two_layer_debug,
     build_validation_network,
     three_slice_single_layer_manifest,
+    three_slice_four_layer_manifest,
+    three_slice_four_layer_program,
     three_slice_single_layer_program,
     three_slice_sparse_manifest,
     three_slice_sparse_program,
@@ -30,6 +36,7 @@ from scripts.build_debug_roms import (
     build_barrel_library,
     build_paste_ready_schematic,
     save_three_slice_single_layer_debug,
+    save_three_slice_four_layer_debug,
     save_three_slice_sparse_debug,
     save_three_slice_two_layer_debug,
     save_validation_rom,
@@ -204,6 +211,47 @@ def test_three_slice_sparse_debug_uses_short_layers_and_distinct_activations() -
     assert [layer.activation_steps for layer in build_three_slice_sparse_debug().layers] == [3, 5]
 
 
+def test_three_slice_four_layer_debug_compresses_to_lowest_slice() -> None:
+    manifest = three_slice_four_layer_manifest()
+    assert [layer["weight_cycles"] for layer in manifest["layers"]] == list(
+        FOUR_LAYER_WEIGHT_CYCLES
+    )
+    assert [layer["output_range"][1] for layer in manifest["layers"]] == list(
+        FOUR_LAYER_ACTIVATION_STEPS
+    )
+    assert [len(layer["assignments"]) for layer in manifest["layers"]] == [
+        24,
+        24,
+        24,
+        8,
+    ]
+    assert manifest["lowest_output_slice"] == {
+        "physical_indices": [8, 9, 10, 11],
+        "logical_indices": [2, 5, 8, 11],
+    }
+    assert [stage["outputs"] for stage in manifest["physical_test"]["stages"]] == [
+        list(values) for values in FOUR_LAYER_PHYSICAL_TARGETS
+    ]
+    assert manifest["physical_test"]["expected_outputs"] == [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+    ]
+    assert three_slice_four_layer_program().duration_rt == 264
+    assert build_three_slice_four_layer_debug().physicality()[
+        "within_accumulator_limit"
+    ]
+
+
 def test_paste_ready_rom_anchors_on_the_upper_comparator() -> None:
     schematic = build_paste_ready_schematic(validation_program())
     for y in (0, -2, -4):
@@ -234,3 +282,9 @@ def test_validation_artifacts_are_valid_schematics(tmp_path) -> None:
     sparse_path, sparse_manifest = save_three_slice_sparse_debug(tmp_path)
     assert int(load(sparse_path)["Width"]) > 0
     assert sparse_manifest.read_text(encoding="ascii").endswith("\n")
+
+    four_layer_path, four_layer_manifest = save_three_slice_four_layer_debug(
+        tmp_path
+    )
+    assert int(load(four_layer_path)["Width"]) > 0
+    assert four_layer_manifest.read_text(encoding="ascii").endswith("\n")
