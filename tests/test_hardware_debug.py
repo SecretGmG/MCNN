@@ -13,6 +13,7 @@ from mcnn.hardware_debug import (
     THREE_SLICE_DEBUG_ASSIGNMENTS,
     THREE_SLICE_SECOND_LAYER_ASSIGNMENTS,
     build_single_slice_binary_activation_debug,
+    build_single_slice_multilayer_binary_debug,
     build_three_slice_single_layer_debug,
     build_three_slice_four_layer_debug,
     build_three_slice_final_handoff_debug,
@@ -22,6 +23,8 @@ from mcnn.hardware_debug import (
     build_validation_network,
     single_slice_binary_activation_manifest,
     single_slice_binary_activation_program,
+    single_slice_multilayer_binary_manifest,
+    single_slice_multilayer_binary_program,
     three_slice_single_layer_manifest,
     three_slice_four_layer_manifest,
     three_slice_four_layer_program,
@@ -46,6 +49,7 @@ from scripts.build_debug_roms import (
     build_barrel_library,
     build_paste_ready_schematic,
     save_single_slice_binary_activation_debug,
+    save_single_slice_multilayer_binary_debug,
     save_three_slice_single_layer_debug,
     save_three_slice_four_layer_debug,
     save_three_slice_final_handoff_debug,
@@ -366,6 +370,36 @@ def test_single_slice_binary_debug_intentionally_uses_unsafe_duration() -> None:
     ] == [1]
 
 
+def test_single_slice_multilayer_binary_debug_exercises_short_handoffs() -> None:
+    manifest = single_slice_multilayer_binary_manifest()
+    assert [layer["lane_weight_bytes_hex"] for layer in manifest["layers"]] == [
+        ["0x00", "0x00", "0x00", "0x00", "0x0F"],
+        ["0x00", "0x00", "0x10", "0x4A", "0x00"],
+        ["0x00", "0x00", "0x00", "0x2C", "0x2D"],
+    ]
+    assert [layer["logical_biases"] for layer in manifest["layers"]] == [
+        [0, 0, 0, 0],
+        [0, -1, 0, -1],
+        [0, 1, -1, 0],
+    ]
+    vectors = {vector["name"]: vector for vector in manifest["test_vectors"]}
+    assert [stage["outputs"] for stage in vectors["alternating_low"]["stages"]] == [
+        [0, 1, 0, 1],
+        [1, 1, 1, 1],
+        [1, 1, 0, 1],
+    ]
+    assert [stage["outputs"] for stage in vectors["alternating_high"]["stages"]] == [
+        [1, 0, 1, 0],
+        [0, 0, 0, 0],
+        [0, 0, 1, 0],
+    ]
+    assert single_slice_multilayer_binary_program().duration_rt == 168
+    assert [
+        layer.activation_steps
+        for layer in build_single_slice_multilayer_binary_debug().layers
+    ] == [1, 1, 1]
+
+
 def test_paste_ready_rom_anchors_on_the_upper_comparator() -> None:
     schematic = build_paste_ready_schematic(validation_program())
     for y in (0, -2, -4):
@@ -419,3 +453,9 @@ def test_validation_artifacts_are_valid_schematics(tmp_path) -> None:
     )
     assert int(load(binary_path)["Width"]) > 0
     assert binary_manifest.read_text(encoding="ascii").endswith("\n")
+
+    multilayer_path, multilayer_manifest = (
+        save_single_slice_multilayer_binary_debug(tmp_path)
+    )
+    assert int(load(multilayer_path)["Width"]) > 0
+    assert multilayer_manifest.read_text(encoding="ascii").endswith("\n")

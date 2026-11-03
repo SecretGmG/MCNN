@@ -1,0 +1,1299 @@
+{
+  "name": "single_slice_multilayer_binary_logic",
+  "description": "A three-layer binary network over one physical four-neuron slice. Every layer uses the intentionally short 8-RT activation window to validate the hardware control-path fix.",
+  "config": {
+    "input_size": 4,
+    "layers": [
+      {
+        "output_size": 4,
+        "weight_cycles": 5,
+        "activation_steps": 1,
+        "active_output_size": null
+      },
+      {
+        "output_size": 4,
+        "weight_cycles": 5,
+        "activation_steps": 1,
+        "active_output_size": null
+      },
+      {
+        "output_size": 4,
+        "weight_cycles": 5,
+        "activation_steps": 1,
+        "active_output_size": null
+      }
+    ],
+    "input_max": 15,
+    "accumulator_limit": 512,
+    "initial_weight_std": 0.8,
+    "surrogate_temperature": 2.0
+  },
+  "layers": [
+    {
+      "index": 0,
+      "input_phase_cycles": 1,
+      "weight_cycles": 5,
+      "weights": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "logical_biases": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_schedule": [
+        [
+          -1,
+          3,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          -1,
+          3,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          -1,
+          3,
+          2
+        ],
+        [
+          2,
+          1,
+          0,
+          -1,
+          3
+        ]
+      ],
+      "lane_weight_bytes_hex": [
+        "0x00",
+        "0x00",
+        "0x00",
+        "0x00",
+        "0x0F"
+      ],
+      "activation_start_to_end_rt": 8
+    },
+    {
+      "index": 1,
+      "input_phase_cycles": 1,
+      "weight_cycles": 5,
+      "weights": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "logical_biases": [
+        0,
+        -1,
+        0,
+        -1
+      ],
+      "source_schedule": [
+        [
+          -1,
+          3,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          -1,
+          3,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          -1,
+          3,
+          2
+        ],
+        [
+          2,
+          1,
+          0,
+          -1,
+          3
+        ]
+      ],
+      "lane_weight_bytes_hex": [
+        "0x00",
+        "0x00",
+        "0x10",
+        "0x4A",
+        "0x00"
+      ],
+      "activation_start_to_end_rt": 8
+    },
+    {
+      "index": 2,
+      "input_phase_cycles": 1,
+      "weight_cycles": 5,
+      "weights": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          -1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "logical_biases": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "source_schedule": [
+        [
+          -1,
+          3,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          -1,
+          3,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          -1,
+          3,
+          2
+        ],
+        [
+          2,
+          1,
+          0,
+          -1,
+          3
+        ]
+      ],
+      "lane_weight_bytes_hex": [
+        "0x00",
+        "0x00",
+        "0x00",
+        "0x2C",
+        "0x2D"
+      ],
+      "activation_start_to_end_rt": 8
+    }
+  ],
+  "test_vectors": [
+    {
+      "inputs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stages": [
+        {
+          "layer": 0,
+          "signed_sums": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "buffers_after_bias": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "outputs": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "layer": 1,
+          "signed_sums": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "buffers_after_bias": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "outputs": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "layer": 2,
+          "signed_sums": [
+            1,
+            1,
+            -1,
+            1
+          ],
+          "buffers_after_bias": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "outputs": [
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "expected_outputs": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "name": "all_zero"
+    },
+    {
+      "inputs": [
+        0,
+        15,
+        0,
+        15
+      ],
+      "stages": [
+        {
+          "layer": 0,
+          "signed_sums": [
+            0,
+            15,
+            0,
+            15
+          ],
+          "buffers_after_bias": [
+            0,
+            15,
+            0,
+            15
+          ],
+          "outputs": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "layer": 1,
+          "signed_sums": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "buffers_after_bias": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "outputs": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "layer": 2,
+          "signed_sums": [
+            2,
+            2,
+            -2,
+            1
+          ],
+          "buffers_after_bias": [
+            2,
+            1,
+            0,
+            1
+          ],
+          "outputs": [
+            1,
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "expected_outputs": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "name": "alternating_low"
+    },
+    {
+      "inputs": [
+        15,
+        0,
+        15,
+        0
+      ],
+      "stages": [
+        {
+          "layer": 0,
+          "signed_sums": [
+            15,
+            0,
+            15,
+            0
+          ],
+          "buffers_after_bias": [
+            15,
+            0,
+            15,
+            0
+          ],
+          "outputs": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "layer": 1,
+          "signed_sums": [
+            0,
+            -1,
+            0,
+            -1
+          ],
+          "buffers_after_bias": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "outputs": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "layer": 2,
+          "signed_sums": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "buffers_after_bias": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "outputs": [
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "expected_outputs": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "name": "alternating_high"
+    },
+    {
+      "inputs": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "stages": [
+        {
+          "layer": 0,
+          "signed_sums": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "buffers_after_bias": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "outputs": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "layer": 1,
+          "signed_sums": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "buffers_after_bias": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "outputs": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "layer": 2,
+          "signed_sums": [
+            1,
+            1,
+            -1,
+            0
+          ],
+          "buffers_after_bias": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "outputs": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "expected_outputs": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "name": "all_max"
+    },
+    {
+      "inputs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stages": [
+        {
+          "layer": 0,
+          "signed_sums": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "buffers_after_bias": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "outputs": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "layer": 1,
+          "signed_sums": [
+            1,
+            -1,
+            1,
+            0
+          ],
+          "buffers_after_bias": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "outputs": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "layer": 2,
+          "signed_sums": [
+            1,
+            1,
+            -2,
+            1
+          ],
+          "buffers_after_bias": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "outputs": [
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "expected_outputs": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "name": "ascending_nonzero"
+    }
+  ],
+  "timing": {
+    "redstone_tick_seconds": 0.1,
+    "stream_interval_redstone_ticks": 2,
+    "physical_width": 4,
+    "parallel_four_neuron_slices": 1,
+    "streamed_multiply_accumulates_per_second": 5.0,
+    "batch_size": 1,
+    "layers": [
+      {
+        "weight_events": 5,
+        "accumulation_redstone_ticks": 40,
+        "bias_events": 4,
+        "threshold_events": 0,
+        "activation_redstone_ticks": 8,
+        "handoff_redstone_ticks": 8,
+        "total_redstone_ticks": 56
+      },
+      {
+        "weight_events": 5,
+        "accumulation_redstone_ticks": 40,
+        "bias_events": 4,
+        "threshold_events": 0,
+        "activation_redstone_ticks": 8,
+        "handoff_redstone_ticks": 8,
+        "total_redstone_ticks": 56
+      },
+      {
+        "weight_events": 5,
+        "accumulation_redstone_ticks": 40,
+        "bias_events": 4,
+        "threshold_events": 0,
+        "activation_redstone_ticks": 8,
+        "handoff_redstone_ticks": 8,
+        "total_redstone_ticks": 56
+      }
+    ],
+    "first_result_redstone_ticks": 168,
+    "first_result_seconds": 16.8,
+    "batch_tail_redstone_ticks": 0,
+    "last_result_redstone_ticks": 168,
+    "last_result_seconds": 16.8
+  },
+  "physicality": {
+    "neurons_per_ram_slice": 4,
+    "activation_steps": 15,
+    "accumulator_limit": 512,
+    "layers": [
+      {
+        "input_size": 4,
+        "output_size": 4,
+        "active_output_size": 4,
+        "shifter_phase_cycles": 1,
+        "weight_cycles": 5,
+        "activation_steps": 1,
+        "connection_slots": 16,
+        "active_output_connection_slots": 16,
+        "active_connections": 4,
+        "active_fraction": 0.25,
+        "max_active_fan_in": 1,
+        "maximum_signal": 15,
+        "maximum_post_bias_signal": 15,
+        "threshold_min": 0,
+        "threshold_max": 0,
+        "bias_min": 0,
+        "bias_max": 0,
+        "subtraction_min": 0,
+        "subtraction_max": 0,
+        "ram_encodable": true
+      },
+      {
+        "input_size": 4,
+        "output_size": 4,
+        "active_output_size": 4,
+        "shifter_phase_cycles": 1,
+        "weight_cycles": 5,
+        "activation_steps": 1,
+        "connection_slots": 16,
+        "active_output_connection_slots": 16,
+        "active_connections": 4,
+        "active_fraction": 0.25,
+        "max_active_fan_in": 1,
+        "maximum_signal": 1,
+        "maximum_post_bias_signal": 1,
+        "threshold_min": -1,
+        "threshold_max": 0,
+        "bias_min": -1,
+        "bias_max": 0,
+        "subtraction_min": 0,
+        "subtraction_max": 0,
+        "ram_encodable": true
+      },
+      {
+        "input_size": 4,
+        "output_size": 4,
+        "active_output_size": 4,
+        "shifter_phase_cycles": 1,
+        "weight_cycles": 5,
+        "activation_steps": 1,
+        "connection_slots": 16,
+        "active_output_connection_slots": 16,
+        "active_connections": 7,
+        "active_fraction": 0.4375,
+        "max_active_fan_in": 2,
+        "maximum_signal": 2,
+        "maximum_post_bias_signal": 2,
+        "threshold_min": -1,
+        "threshold_max": 1,
+        "bias_min": -1,
+        "bias_max": 1,
+        "subtraction_min": 0,
+        "subtraction_max": 0,
+        "ram_encodable": true
+      }
+    ],
+    "active_connections": 15,
+    "connection_slots": 48,
+    "maximum_signal": 15,
+    "maximum_post_bias_signal": 15,
+    "within_accumulator_limit": true
+  },
+  "program": {
+    "duration_rt": 168,
+    "event_count": 27,
+    "lane_count": 1,
+    "barrel_count": 27,
+    "activation_operand_range": [
+      0,
+      1357
+    ],
+    "barrel_encoding": {
+      "weight": "30 + packed byte",
+      "activation": "30 + activation operand",
+      "final_clear": "maximum signal 1387"
+    },
+    "events": [
+      {
+        "start_rt": 0,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          0
+        ],
+        "barrel_signals": [
+          30
+        ],
+        "layer_index": 0,
+        "role": "weight_cycle_0"
+      },
+      {
+        "start_rt": 8,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          0
+        ],
+        "barrel_signals": [
+          30
+        ],
+        "layer_index": 0,
+        "role": "weight_cycle_1"
+      },
+      {
+        "start_rt": 16,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          0
+        ],
+        "barrel_signals": [
+          30
+        ],
+        "layer_index": 0,
+        "role": "weight_cycle_2"
+      },
+      {
+        "start_rt": 24,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          0
+        ],
+        "barrel_signals": [
+          30
+        ],
+        "layer_index": 0,
+        "role": "weight_cycle_3"
+      },
+      {
+        "start_rt": 32,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          15
+        ],
+        "barrel_signals": [
+          45
+        ],
+        "layer_index": 0,
+        "role": "weight_cycle_4"
+      },
+      {
+        "start_rt": 40,
+        "duration_rt": 8,
+        "opcode": "activation_start",
+        "opcode_bits": [
+          1,
+          0
+        ],
+        "values": [
+          512
+        ],
+        "barrel_signals": [
+          542
+        ],
+        "layer_index": 0,
+        "role": "activation_threshold_0_0"
+      },
+      {
+        "start_rt": 48,
+        "duration_rt": 8,
+        "opcode": "activation_end",
+        "opcode_bits": [
+          1,
+          1
+        ],
+        "values": [
+          1372
+        ],
+        "barrel_signals": [
+          1387
+        ],
+        "layer_index": 0,
+        "role": "activation_end_zero_and_handoff"
+      },
+      {
+        "start_rt": 56,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          0
+        ],
+        "barrel_signals": [
+          30
+        ],
+        "layer_index": 1,
+        "role": "weight_cycle_0"
+      },
+      {
+        "start_rt": 64,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          0
+        ],
+        "barrel_signals": [
+          30
+        ],
+        "layer_index": 1,
+        "role": "weight_cycle_1"
+      },
+      {
+        "start_rt": 72,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          16
+        ],
+        "barrel_signals": [
+          46
+        ],
+        "layer_index": 1,
+        "role": "weight_cycle_2"
+      },
+      {
+        "start_rt": 80,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          74
+        ],
+        "barrel_signals": [
+          104
+        ],
+        "layer_index": 1,
+        "role": "weight_cycle_3"
+      },
+      {
+        "start_rt": 88,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          0
+        ],
+        "barrel_signals": [
+          30
+        ],
+        "layer_index": 1,
+        "role": "weight_cycle_4"
+      },
+      {
+        "start_rt": 96,
+        "duration_rt": 2,
+        "opcode": "activation_start",
+        "opcode_bits": [
+          1,
+          0
+        ],
+        "values": [
+          512
+        ],
+        "barrel_signals": [
+          542
+        ],
+        "layer_index": 1,
+        "role": "activation_threshold_0_0"
+      },
+      {
+        "start_rt": 98,
+        "duration_rt": 2,
+        "opcode": "idle",
+        "opcode_bits": [
+          0,
+          0
+        ],
+        "values": [
+          511
+        ],
+        "barrel_signals": [
+          541
+        ],
+        "layer_index": 1,
+        "role": "activation_threshold_0_1"
+      },
+      {
+        "start_rt": 100,
+        "duration_rt": 2,
+        "opcode": "idle",
+        "opcode_bits": [
+          0,
+          0
+        ],
+        "values": [
+          512
+        ],
+        "barrel_signals": [
+          542
+        ],
+        "layer_index": 1,
+        "role": "activation_threshold_0_2"
+      },
+      {
+        "start_rt": 102,
+        "duration_rt": 2,
+        "opcode": "idle",
+        "opcode_bits": [
+          0,
+          0
+        ],
+        "values": [
+          511
+        ],
+        "barrel_signals": [
+          541
+        ],
+        "layer_index": 1,
+        "role": "activation_threshold_0_3"
+      },
+      {
+        "start_rt": 104,
+        "duration_rt": 8,
+        "opcode": "activation_end",
+        "opcode_bits": [
+          1,
+          1
+        ],
+        "values": [
+          1372
+        ],
+        "barrel_signals": [
+          1387
+        ],
+        "layer_index": 1,
+        "role": "activation_end_zero_and_handoff"
+      },
+      {
+        "start_rt": 112,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          0
+        ],
+        "barrel_signals": [
+          30
+        ],
+        "layer_index": 2,
+        "role": "weight_cycle_0"
+      },
+      {
+        "start_rt": 120,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          0
+        ],
+        "barrel_signals": [
+          30
+        ],
+        "layer_index": 2,
+        "role": "weight_cycle_1"
+      },
+      {
+        "start_rt": 128,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          0
+        ],
+        "barrel_signals": [
+          30
+        ],
+        "layer_index": 2,
+        "role": "weight_cycle_2"
+      },
+      {
+        "start_rt": 136,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          44
+        ],
+        "barrel_signals": [
+          74
+        ],
+        "layer_index": 2,
+        "role": "weight_cycle_3"
+      },
+      {
+        "start_rt": 144,
+        "duration_rt": 8,
+        "opcode": "weight",
+        "opcode_bits": [
+          0,
+          1
+        ],
+        "values": [
+          45
+        ],
+        "barrel_signals": [
+          75
+        ],
+        "layer_index": 2,
+        "role": "weight_cycle_4"
+      },
+      {
+        "start_rt": 152,
+        "duration_rt": 2,
+        "opcode": "activation_start",
+        "opcode_bits": [
+          1,
+          0
+        ],
+        "values": [
+          512
+        ],
+        "barrel_signals": [
+          542
+        ],
+        "layer_index": 2,
+        "role": "activation_threshold_0_0"
+      },
+      {
+        "start_rt": 154,
+        "duration_rt": 2,
+        "opcode": "idle",
+        "opcode_bits": [
+          0,
+          0
+        ],
+        "values": [
+          513
+        ],
+        "barrel_signals": [
+          543
+        ],
+        "layer_index": 2,
+        "role": "activation_threshold_0_1"
+      },
+      {
+        "start_rt": 156,
+        "duration_rt": 2,
+        "opcode": "idle",
+        "opcode_bits": [
+          0,
+          0
+        ],
+        "values": [
+          511
+        ],
+        "barrel_signals": [
+          541
+        ],
+        "layer_index": 2,
+        "role": "activation_threshold_0_2"
+      },
+      {
+        "start_rt": 158,
+        "duration_rt": 2,
+        "opcode": "idle",
+        "opcode_bits": [
+          0,
+          0
+        ],
+        "values": [
+          512
+        ],
+        "barrel_signals": [
+          542
+        ],
+        "layer_index": 2,
+        "role": "activation_threshold_0_3"
+      },
+      {
+        "start_rt": 160,
+        "duration_rt": 8,
+        "opcode": "activation_end",
+        "opcode_bits": [
+          1,
+          1
+        ],
+        "values": [
+          1372
+        ],
+        "barrel_signals": [
+          1387
+        ],
+        "layer_index": 2,
+        "role": "activation_end_zero_and_handoff"
+      }
+    ]
+  },
+  "paste_origin": {
+    "description": "stand on the topmost output comparator and //paste with air so the explicit clearance removes a previous ROM",
+    "player_coordinate": [
+      0,
+      0,
+      0
+    ],
+    "terminal_comparator_coordinate": [
+      0,
+      0,
+      0
+    ],
+    "worldedit_offset": [
+      0,
+      -9,
+      -3
+    ],
+    "included_interface": {
+      "output_repeater": [
+        0,
+        -5,
+        -2
+      ],
+      "first_sustain_repeater": [
+        1,
+        -5,
+        -2
+      ],
+      "first_sustain_delay_rt": 3
+    },
+    "required_existing_interface": {
+      "coordinate": [
+        -1,
+        -5,
+        -2
+      ],
+      "block": "minecraft:repeater[delay=3,facing=west,locked=false,powered=false]"
+    },
+    "clearance": {
+      "top_air_layers": 1,
+      "end_air_columns": 1
+    }
+  }
+}

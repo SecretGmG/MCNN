@@ -25,6 +25,8 @@ The command writes:
   with an additional unreachable layer-three threshold
 - `single_slice_binary_activation_debug.schem` and `.json`: intentionally
   unpadded binary activation for testing the control-path fix
+- `single_slice_multilayer_binary_debug.schem` and `.json`: three consecutive
+  unpadded binary layers over one physical slice
 
 Stand on the uppermost output comparator and paste `validation_rom.schem` with
 air. The schematic includes one top air layer and one trailing air column so a
@@ -241,3 +243,33 @@ input  [F,F,F,F]  -> expected [1,1,1,1]
 
 The complete ROM takes `56 RT`: `40 RT` of dense accumulation, `8 RT` of
 binary activation, and the `8 RT` activation-end handoff.
+
+## Multilayer Binary Probe
+
+This one-slice network tests the hardware fix across two consecutive binary
+handoffs:
+
+```text
+4 -> 4 -> 4 -> 4
+```
+
+Every layer uses five dense weight cycles, only threshold 0, and an unpadded
+`8 RT` activation window. Layer 1 binarizes the input. Layer 2 computes
+`[x1, not x2, x3, not x0]`. Layer 3 computes
+`[y0 or y1, y1 and y2, nor(y2,y3), y3]`.
+
+Useful physical traces are:
+
+```text
+input       [0,F,0,F]
+layer 1     [0,1,0,1]
+layer 2     [1,1,1,1]
+layer 3     [1,1,0,1]
+
+input       [F,0,F,0]
+layer 1     [1,0,1,0]
+layer 2     [0,0,0,0]
+layer 3     [0,0,1,0]
+```
+
+The ROM takes `168 RT`, including the final handoff.

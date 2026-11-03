@@ -11,6 +11,8 @@ import mcschematic
 from mcnn.hardware_debug import (
     single_slice_binary_activation_manifest,
     single_slice_binary_activation_program,
+    single_slice_multilayer_binary_manifest,
+    single_slice_multilayer_binary_program,
     three_slice_final_handoff_manifest,
     three_slice_final_handoff_program,
     three_slice_four_layer_manifest,
@@ -243,6 +245,17 @@ def save_single_slice_binary_activation_debug(
     )
 
 
+def save_single_slice_multilayer_binary_debug(
+    output_dir: Path,
+) -> tuple[Path, Path]:
+    return _save_rom(
+        output_dir,
+        "single_slice_multilayer_binary_debug",
+        single_slice_multilayer_binary_program(),
+        single_slice_multilayer_binary_manifest(),
+    )
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -282,6 +295,9 @@ def main() -> None:
     binary_schematic, binary_manifest = save_single_slice_binary_activation_debug(
         args.output_dir
     )
+    multilayer_schematic, multilayer_manifest = (
+        save_single_slice_multilayer_binary_debug(args.output_dir)
+    )
     print(args.output_dir / "high_signal_barrels.schem")
     print(schematic)
     print(manifest)
@@ -299,6 +315,8 @@ def main() -> None:
     print(padded_manifest)
     print(binary_schematic)
     print(binary_manifest)
+    print(multilayer_schematic)
+    print(multilayer_manifest)
 
 
 if __name__ == "__main__":

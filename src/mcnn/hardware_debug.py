@@ -453,6 +453,46 @@ def single_slice_binary_activation_program() -> StackedRamProgram:
     return compile_network_stacked_ram(build_single_slice_binary_activation_debug())
 
 
+@torch.no_grad()
+def build_single_slice_multilayer_binary_debug() -> MinecraftNetwork:
+    """Build a three-layer binary logic test over one physical slice."""
+    network = MinecraftNetwork(
+        MinecraftNetworkConfig(
+            input_size=4,
+            layers=tuple(
+                MinecraftLayerConfig(4, 5, activation_steps=1)
+                for _ in range(3)
+            ),
+        )
+    )
+    first, second, third = network.layers
+
+    first.weight.zero_()
+    first.weight.copy_(torch.eye(4))
+    first.bias.zero_()
+
+    # [x1, not x2, x3, not x0]
+    second.weight.zero_()
+    second.weight[0, 1] = 1
+    second.weight[1, 2] = -1
+    second.weight[2, 3] = 1
+    second.weight[3, 0] = -1
+    second.bias.copy_(torch.tensor([0, -1, 0, -1]))
+
+    # [y0 or y1, y1 and y2, nor(y2, y3), y3]
+    third.weight.zero_()
+    third.weight[0, 0:2] = 1
+    third.weight[1, 1:3] = 1
+    third.weight[2, 2:4] = -1
+    third.weight[3, 3] = 1
+    third.bias.copy_(torch.tensor([0, 1, -1, 0]))
+    return network.project_().eval()
+
+
+def single_slice_multilayer_binary_program() -> StackedRamProgram:
+    return compile_network_stacked_ram(build_single_slice_multilayer_binary_debug())
+
+
 def _trace(network: MinecraftNetwork, inputs: list[int]) -> dict[str, Any]:
     values = torch.tensor([inputs], dtype=torch.float32)
     stages = []
@@ -1062,6 +1102,65 @@ def single_slice_binary_activation_manifest() -> dict[str, Any]:
             "diagnosed_safe_minimum_rt": 24,
             "intentionally_unpadded": True,
         },
+        "test_vectors": traces,
+        "timing": timing,
+        "physicality": network.physicality(),
+        "program": program.to_dict(),
+    }
+
+
+def single_slice_multilayer_binary_manifest() -> dict[str, Any]:
+    network = build_single_slice_multilayer_binary_debug()
+    layers = []
+    for index, layer in enumerate(network.layers):
+        weight = layer.discrete_weight().to(torch.int16)
+        stream, schedule = physical_weight_stream(
+            weight,
+            layer.weight_cycles,
+            phase_cycles=layer.shifter_phase_cycles,
+        )
+        layers.append(
+            {
+                "index": index,
+                "input_phase_cycles": layer.shifter_phase_cycles,
+                "weight_cycles": layer.weight_cycles,
+                "weights": weight.tolist(),
+                "logical_biases": layer.encoded_bias(rounded=True)
+                .to(torch.int16)
+                .tolist(),
+                "source_schedule": schedule.tolist(),
+                "lane_weight_bytes_hex": [
+                    f"0x{pack_weight_byte(stream[:, cycle].tolist()):02X}"
+                    for cycle in range(stream.shape[1])
+                ],
+                "activation_start_to_end_rt": 8,
+            }
+        )
+
+    vectors = {
+        "all_zero": [0, 0, 0, 0],
+        "alternating_low": [0, 15, 0, 15],
+        "alternating_high": [15, 0, 15, 0],
+        "all_max": [15, 15, 15, 15],
+        "ascending_nonzero": [0, 1, 2, 3],
+    }
+    traces = []
+    for name, inputs in vectors.items():
+        trace = _trace(network, inputs)
+        trace["name"] = name
+        traces.append(trace)
+
+    program = compile_network_stacked_ram(network)
+    timing = network.timing(include_output_handoff=True)
+    return {
+        "name": "single_slice_multilayer_binary_logic",
+        "description": (
+            "A three-layer binary network over one physical four-neuron "
+            "slice. Every layer uses the intentionally short 8-RT activation "
+            "window to validate the hardware control-path fix."
+        ),
+        "config": network.config.to_dict(),
+        "layers": layers,
         "test_vectors": traces,
         "timing": timing,
         "physicality": network.physicality(),
