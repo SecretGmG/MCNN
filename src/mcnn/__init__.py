@@ -29,6 +29,7 @@ from .ram import (
     save_ram_schematic,
     save_stacked_ram_schematic,
 )
+from .rom_schematic import build_paste_ready_schematic, save_rom
 
 __all__ = [
     "ACCUMULATOR_BUFFER_MAX",
@@ -49,11 +50,13 @@ __all__ = [
     "barrel_shifter_connection_mask",
     "barrel_shifter_schedule",
     "build_ram_schematic",
+    "build_paste_ready_schematic",
     "build_stacked_ram_schematic",
     "compile_network_ram",
     "compile_network_stacked_ram",
     "logical_order_physical_indices",
     "physical_order_logical_indices",
     "save_ram_schematic",
+    "save_rom",
     "save_stacked_ram_schematic",
 ]

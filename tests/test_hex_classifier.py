@@ -21,7 +21,7 @@ from mcnn.hex_classifier import (
     verify_hex_classifier,
 )
 from mcnn.rom_schematic import build_paste_ready_schematic, save_rom
-from scripts.build_hex_classifier import ROM_SIGNS
+from scripts.build_hex_classifier import ROM_SIGN_TEXTS
 
 
 def test_physical_logical_screen_permutation_round_trips() -> None:
@@ -54,12 +54,21 @@ def test_every_binary_screen_matches_the_score_definition() -> None:
 
 def test_classifier_rom_has_expected_physicality_and_duration() -> None:
     network = build_hex_classifier()
+    layer = network.layers[0]
     program = hex_classifier_program()
     timing = network.timing(include_output_handoff=True)
+    assert network.config.input_max == 1
+    assert int(layer.bias.min().item()) == -8
+    assert int(layer.bias.max().item()) == -3
+    assert torch.equal(
+        layer.threshold,
+        torch.arange(1, 15, dtype=torch.float32).expand(DISPLAY_SIZE, -1),
+    )
     assert program.lane_count == 4
     assert program.duration_rt == 264
     assert timing["first_result_redstone_ticks"] == 264
     assert timing["first_result_seconds"] == pytest.approx(26.4)
+    assert network.physicality()["maximum_post_bias_signal"] == 15
     assert network.physicality()["within_accumulator_limit"]
 
 
@@ -67,8 +76,9 @@ def test_classifier_rom_annotations_are_attached_and_saved(tmp_path) -> None:
     network = build_hex_classifier()
     program = hex_classifier_program()
     verification = verify_hex_classifier(network)
-    schematic = build_paste_ready_schematic(program, signs=ROM_SIGNS)
-    for position, _ in ROM_SIGNS:
+    schematic = build_paste_ready_schematic(program, sign_texts=ROM_SIGN_TEXTS)
+    for index, _ in enumerate(ROM_SIGN_TEXTS):
+        position = (1 + 2 * index, 0, 1)
         assert schematic.getBlockStateAt(position).startswith(
             "minecraft:oak_wall_sign[facing=south"
         )
@@ -80,7 +90,7 @@ def test_classifier_rom_annotations_are_attached_and_saved(tmp_path) -> None:
         "hex4_classifier_rom",
         program,
         hex_classifier_manifest(network, program, verification),
-        signs=ROM_SIGNS,
+        sign_texts=ROM_SIGN_TEXTS,
     )
     saved = load(schematic_path)
     manifest = json.loads(manifest_path.read_text(encoding="ascii"))

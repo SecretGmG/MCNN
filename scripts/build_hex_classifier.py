@@ -14,15 +14,9 @@ from mcnn.hex_classifier import (
 from mcnn.rom_schematic import save_rom
 
 
-ROM_SIGNS = (
-    (
-        (1, 0, 1),
-        ("4x4 HEX", "classifier ROM", "outputs 0-F", "Hamming scores"),
-    ),
-    (
-        (3, 0, 1),
-        ("Runtime", "264 RT", "26.4 seconds", "incl. handoff"),
-    ),
+ROM_SIGN_TEXTS = (
+    ("4x4 HEX", "classifier ROM", "0/1 bitmap in", "scores 0-F out"),
+    ("Runtime", "264 RT", "26.4 seconds", "incl. handoff"),
 )
 
 
@@ -57,7 +51,7 @@ def main() -> None:
         "hex4_classifier_rom",
         program,
         manifest,
-        signs=ROM_SIGNS,
+        sign_texts=ROM_SIGN_TEXTS,
     )
     print(model_path)
     print(schematic_path)

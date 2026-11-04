@@ -16,7 +16,7 @@ Inputs and outputs use the physical row-major layout:
 [C, D, E, F]
 ```
 
-Input pixels are signal strength `0` or `15`. Output position `i` is the score
+Input pixels are signal strength `0` or `1`. Output position `i` is the score
 for hexadecimal glyph `i`; the largest output is the prediction. The ROM
 exporter performs the permutation between this layout and the hardware's
 logical circulation order. The model and glyph definitions never expose the
@@ -29,6 +29,10 @@ output
 ```text
 clamp(HammingMatches(input, t) - 1, 0, 15).
 ```
+
+Because inputs are `0/1`, the accumulator is in the same units as this score:
+the logical bias is `1 - dark_pixels` and the cumulative post-bias thresholds
+are the directly inspectable integers `1` through `14`.
 
 The implementation exhaustively checks all `65,536` binary input screens and
 all `1,048,576` resulting class scores before exporting the ROM.

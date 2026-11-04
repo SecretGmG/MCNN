@@ -22,7 +22,7 @@ OMITTED_CONTROL_FIXTURE = {
     (2, 4, 1),
     (2, 5, 1),
 }
-SignAnnotation = tuple[tuple[int, int, int], Sequence[str]]
+SignText = Sequence[str]
 
 
 def _annotation_sign(lines: Sequence[str], *, facing: str = "south") -> str:
@@ -37,6 +37,17 @@ def _annotation_sign(lines: Sequence[str], *, facing: str = "south") -> str:
         f"messages:[{messages}]}}"
         ",back_text:{color:\"black\",has_glowing_text:0b,"
         "messages:['','','','']},is_waxed:0b}"
+    )
+
+
+def _sign_annotations(
+    program: StackedRamProgram, sign_texts: Sequence[SignText]
+) -> tuple[tuple[tuple[int, int, int], SignText], ...]:
+    if len(sign_texts) > len(program.events):
+        raise ValueError("cannot attach more signs than the ROM has event modules")
+    return tuple(
+        ((1 + 2 * index, 0, 1), lines)
+        for index, lines in enumerate(sign_texts)
     )
 
 
@@ -65,9 +76,9 @@ def _add_swap_clearance(schematic: mcschematic.MCSchematic) -> None:
 def build_paste_ready_schematic(
     program: StackedRamProgram,
     *,
-    signs: Sequence[SignAnnotation] = (),
+    sign_texts: Sequence[SignText] = (),
 ) -> mcschematic.MCSchematic:
-    """Remove the debug fixture, anchor the ROM, and add swap clearance."""
+    """Build an anchored ROM with optional signs on its top value lane."""
     complete = build_stacked_ram_schematic(program)
     schematic = mcschematic.MCSchematic()
     omitted = OMITTED_CONTROL_FIXTURE | {
@@ -79,7 +90,7 @@ def build_paste_ready_schematic(
     anchor = _output_comparator(program)
     schematic.getStructure().translate(tuple(-value for value in anchor))
     _add_swap_clearance(schematic)
-    for position, lines in signs:
+    for position, lines in _sign_annotations(program, sign_texts):
         schematic.setBlock(position, _annotation_sign(lines))
     return schematic
 
@@ -115,23 +126,27 @@ def save_rom(
     program: StackedRamProgram,
     manifest: dict[str, object],
     *,
-    signs: Sequence[SignAnnotation] = (),
+    sign_texts: Sequence[SignText] = (),
+    manifest_path: Path | None = None,
 ) -> tuple[Path, Path]:
     """Save one anchored schematic and its complete JSON manifest."""
-    schematic = build_paste_ready_schematic(program, signs=signs)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    annotations = _sign_annotations(program, sign_texts)
+    schematic = build_paste_ready_schematic(program, sign_texts=sign_texts)
     schematic_path = output_dir / f"{stem}.schem"
     schematic.save(
         str(output_dir), schematic_path.stem, mcschematic.Version.JE_1_21_5
     )
     bounds_min, _ = schematic.getStructure().getBounds()
     manifest["paste_origin"] = _paste_manifest(bounds_min, program)
-    if signs:
+    if annotations:
         manifest["signs"] = [
             {"coordinate": list(position), "lines": list(lines)}
-            for position, lines in signs
+            for position, lines in annotations
         ]
-    manifest_path = output_dir / f"{stem}.json"
-    manifest_path.write_text(
+    saved_manifest = manifest_path or output_dir / f"{stem}.json"
+    saved_manifest.parent.mkdir(parents=True, exist_ok=True)
+    saved_manifest.write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="ascii"
     )
-    return schematic_path, manifest_path
+    return schematic_path, saved_manifest

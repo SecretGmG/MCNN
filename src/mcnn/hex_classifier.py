@@ -20,7 +20,7 @@ HEX_LABELS = "0123456789ABCDEF"
 DISPLAY_SIDE = 4
 DISPLAY_SIZE = DISPLAY_SIDE**2
 PIXEL_OFF = 0
-PIXEL_ON = 15
+PIXEL_ON = 1
 
 # Glyphs are authored exactly as they appear on the physical 4x4 screen.
 HEX_GLYPHS: tuple[tuple[str, ...], ...] = (
@@ -77,7 +77,7 @@ def build_hex_classifier() -> MinecraftNetwork:
     """Build the exact nearest-template classifier.
 
     Each output is ``clamp(HammingMatches(input, glyph) - 1, 0, 15)``.
-    Pixels use redstone levels 0 and 15. The class with the largest output is
+    Pixels use redstone levels 0 and 1. The class with the largest output is
     therefore the glyph with the smallest Hamming distance.
     """
     network = MinecraftNetwork(
@@ -105,22 +105,20 @@ def build_hex_classifier() -> MinecraftNetwork:
             physical_weights[physical_output]
         )
         zero_pixels = int((templates[physical_output] == 0).sum().item())
-        layer.bias[logical_output] = PIXEL_ON * (1 - zero_pixels)
+        layer.bias[logical_output] = 1 - zero_pixels
     layer.threshold.copy_(
-        (PIXEL_ON * torch.arange(1, 15, dtype=torch.float32)).expand(
-            DISPLAY_SIZE, -1
-        )
+        torch.arange(1, 15, dtype=torch.float32).expand(DISPLAY_SIZE, -1)
     )
     return network.project_().eval()
 
 
 def expected_physical_scores(physical_inputs: Tensor) -> Tensor:
-    """Return exact Hamming scores for physical 0/15 input vectors."""
+    """Return exact Hamming scores for physical 0/1 input vectors."""
     if physical_inputs.ndim != 2 or physical_inputs.shape[1] != DISPLAY_SIZE:
         raise ValueError(f"expected [batch, {DISPLAY_SIZE}] inputs")
     if bool(((physical_inputs != PIXEL_OFF) & (physical_inputs != PIXEL_ON)).any()):
-        raise ValueError("classifier inputs must contain only 0 or 15")
-    bits = physical_inputs / PIXEL_ON
+        raise ValueError("classifier inputs must contain only 0 or 1")
+    bits = physical_inputs
     templates = glyph_bits().to(physical_inputs.device)
     matches = (bits[:, None, :] == templates[None, :, :]).sum(-1)
     return (matches - 1).clamp(0, 15).to(physical_inputs.dtype)

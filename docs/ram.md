@@ -88,3 +88,30 @@ uv run python -m scripts.export_ram path/to/network.pt
 
 The command writes a stacked `.schem` and a JSON manifest with event times,
 opcodes, operands, encoded signals, timing, and physicality checks.
+Optional signs can be attached without writing a task-specific exporter:
+
+```bash
+uv run python -m scripts.export_ram path/to/network.pt \
+  --sign 'Network ROM|16 inputs|16 outputs|dense layer' \
+  --sign 'Runtime|264 RT|26.4 seconds|incl. handoff'
+```
+
+For an anchored, paste-ready ROM, use the consolidated exporter. Sign text is
+optional; each supplied four-line tuple is placed automatically on the next
+available module of the top value lane and recorded in the manifest:
+
+```python
+from mcnn import compile_network_stacked_ram, save_rom
+
+program = compile_network_stacked_ram(network)
+save_rom(
+    output_dir,
+    "network_rom",
+    program,
+    manifest,
+    sign_texts=(
+        ("Network ROM", "16 inputs", "16 outputs", "dense layer"),
+        ("Runtime", "264 RT", "26.4 seconds", "incl. handoff"),
+    ),
+)
+```
