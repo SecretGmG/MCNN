@@ -67,6 +67,8 @@ uv run python -m scripts.export_ram artifacts/network.pt
 
 ## Documentation
 
+- [`hardware/streamed_neuron_reference.schem`](hardware/streamed_neuron_reference.schem):
+  canonical hand-authored neuron hardware
 - [`docs/minecraft_network.md`](docs/minecraft_network.md): arithmetic,
   connectivity, phase, and timing
 - [`docs/ram.md`](docs/ram.md): event protocol and value encoding
