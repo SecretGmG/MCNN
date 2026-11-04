@@ -63,5 +63,7 @@ Outputs are written to `artifacts/hex4_classifier/`:
 
 - `model.pt`: exact network artifact
 - `hex4_classifier_rom.schem`: paste-ready four-lane ROM with signs
+- `canonical_glyphs.schem`: all 16 exact 4x4 inputs as black concrete on a
+  white background with one-block separators
 - `hex4_classifier_rom.json`: glyphs, mapping, timing, physicality, event
   stream, and canonical test vectors

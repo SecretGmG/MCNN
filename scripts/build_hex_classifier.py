@@ -5,7 +5,11 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+import mcschematic
+
 from mcnn.hex_classifier import (
+    DISPLAY_SIDE,
+    HEX_GLYPHS,
     build_hex_classifier,
     hex_classifier_manifest,
     hex_classifier_program,
@@ -18,6 +22,28 @@ ROM_SIGN_TEXTS = (
     ("4x4 HEX", "classifier ROM", "0/1 bitmap in", "scores 0-F out"),
     ("Runtime", "264 RT", "26.4 seconds", "incl. handoff"),
 )
+
+
+def build_glyph_reference_schematic() -> mcschematic.MCSchematic:
+    """Arrange the 16 canonical 4x4 glyphs in a white-separated grid."""
+    schematic = mcschematic.MCSchematic()
+    grid_size = DISPLAY_SIDE * DISPLAY_SIDE + DISPLAY_SIDE - 1
+    for x in range(grid_size):
+        for z in range(grid_size):
+            schematic.setBlock((x, 0, z), "minecraft:white_concrete")
+
+    stride = DISPLAY_SIDE + 1
+    for glyph_index, glyph in enumerate(HEX_GLYPHS):
+        origin_x = (glyph_index % DISPLAY_SIDE) * stride
+        origin_z = (glyph_index // DISPLAY_SIDE) * stride
+        for row, pixels in enumerate(glyph):
+            for column, pixel in enumerate(pixels):
+                if pixel == "1":
+                    schematic.setBlock(
+                        (origin_x + column, 0, origin_z + row),
+                        "minecraft:black_concrete",
+                    )
+    return schematic
 
 
 def parse_args() -> argparse.Namespace:
@@ -53,9 +79,14 @@ def main() -> None:
         manifest,
         sign_texts=ROM_SIGN_TEXTS,
     )
+    glyphs_path = args.output_dir / "canonical_glyphs.schem"
+    build_glyph_reference_schematic().save(
+        str(args.output_dir), glyphs_path.stem, mcschematic.Version.JE_1_21_5
+    )
     print(model_path)
     print(schematic_path)
     print(manifest_path)
+    print(glyphs_path)
 
 
 if __name__ == "__main__":

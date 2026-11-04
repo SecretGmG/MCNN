@@ -21,7 +21,10 @@ from mcnn.hex_classifier import (
     verify_hex_classifier,
 )
 from mcnn.rom_schematic import build_paste_ready_schematic, save_rom
-from scripts.build_hex_classifier import ROM_SIGN_TEXTS
+from scripts.build_hex_classifier import (
+    ROM_SIGN_TEXTS,
+    build_glyph_reference_schematic,
+)
 
 
 def test_physical_logical_screen_permutation_round_trips() -> None:
@@ -102,3 +105,12 @@ def test_classifier_rom_annotations_are_attached_and_saved(tmp_path) -> None:
         "26.4 seconds",
         "incl. handoff",
     ]
+
+
+def test_glyph_reference_uses_black_pixels_and_white_separators() -> None:
+    schematic = build_glyph_reference_schematic()
+    assert schematic.getStructure().getBounds() == ((0, 0, 0), (18, 0, 18))
+    assert schematic.getBlockStateAt((0, 0, 0)) == "minecraft:black_concrete"
+    assert schematic.getBlockStateAt((4, 0, 0)) == "minecraft:white_concrete"
+    assert schematic.getBlockStateAt((0, 0, 4)) == "minecraft:white_concrete"
+    assert schematic.getBlockStateAt((18, 0, 18)) == "minecraft:white_concrete"
