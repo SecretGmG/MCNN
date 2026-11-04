@@ -1,0 +1,434 @@
+[
+  {
+    "input": [
+      0,
+      0,
+      0
+    ],
+    "layers": [
+      {
+        "preactivation": [
+          0,
+          0,
+          -1,
+          0
+        ],
+        "output": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "preactivation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "output": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "preactivation": [
+          1,
+          0,
+          17
+        ],
+        "output": [
+          1,
+          0,
+          15
+        ]
+      }
+    ],
+    "output": [
+      1,
+      0,
+      15
+    ]
+  },
+  {
+    "input": [
+      0,
+      0,
+      1
+    ],
+    "layers": [
+      {
+        "preactivation": [
+          0,
+          0,
+          -1,
+          1
+        ],
+        "output": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "preactivation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "output": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "preactivation": [
+          1,
+          0,
+          17
+        ],
+        "output": [
+          1,
+          0,
+          15
+        ]
+      }
+    ],
+    "output": [
+      1,
+      0,
+      15
+    ]
+  },
+  {
+    "input": [
+      0,
+      1,
+      0
+    ],
+    "layers": [
+      {
+        "preactivation": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "output": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "preactivation": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "output": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "preactivation": [
+          10,
+          30,
+          -13
+        ],
+        "output": [
+          10,
+          15,
+          0
+        ]
+      }
+    ],
+    "output": [
+      10,
+      15,
+      0
+    ]
+  },
+  {
+    "input": [
+      0,
+      1,
+      1
+    ],
+    "layers": [
+      {
+        "preactivation": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "output": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "preactivation": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "output": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "preactivation": [
+          10,
+          30,
+          -13
+        ],
+        "output": [
+          10,
+          15,
+          0
+        ]
+      }
+    ],
+    "output": [
+      10,
+      15,
+      0
+    ]
+  },
+  {
+    "input": [
+      1,
+      0,
+      0
+    ],
+    "layers": [
+      {
+        "preactivation": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "output": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "preactivation": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "output": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "preactivation": [
+          10,
+          30,
+          -13
+        ],
+        "output": [
+          10,
+          15,
+          0
+        ]
+      }
+    ],
+    "output": [
+      10,
+      15,
+      0
+    ]
+  },
+  {
+    "input": [
+      1,
+      0,
+      1
+    ],
+    "layers": [
+      {
+        "preactivation": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "output": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "preactivation": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "output": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "preactivation": [
+          10,
+          30,
+          -13
+        ],
+        "output": [
+          10,
+          15,
+          0
+        ]
+      }
+    ],
+    "output": [
+      10,
+      15,
+      0
+    ]
+  },
+  {
+    "input": [
+      1,
+      1,
+      0
+    ],
+    "layers": [
+      {
+        "preactivation": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "output": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "preactivation": [
+          0,
+          1,
+          2,
+          -1
+        ],
+        "output": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "preactivation": [
+          6,
+          30,
+          2
+        ],
+        "output": [
+          6,
+          15,
+          2
+        ]
+      }
+    ],
+    "output": [
+      6,
+      15,
+      2
+    ]
+  },
+  {
+    "input": [
+      1,
+      1,
+      1
+    ],
+    "layers": [
+      {
+        "preactivation": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "output": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "preactivation": [
+          0,
+          1,
+          2,
+          -1
+        ],
+        "output": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "preactivation": [
+          6,
+          30,
+          2
+        ],
+        "output": [
+          6,
+          15,
+          2
+        ]
+      }
+    ],
+    "output": [
+      6,
+      15,
+      2
+    ]
+  }
+]
