@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCNN Playground</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <strong>MCNN</strong>
+      <span>Exact Minecraft inference</span>
+    </div>
+    <nav aria-label="Model">
+      <button class="tab active" data-view="digits">Digits</button>
+      <button class="tab" data-view="go">7x7 Go</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="digits" class="view active">
+      <div class="workspace digits-layout">
+        <div>
+          <h1>12x12 digit classifier</h1>
+          <p class="status" id="digit-status">Loading model...</p>
+          <div id="digit-grid" aria-label="12 by 12 drawing grid"></div>
+          <div class="actions">
+            <button id="digit-clear">Clear</button>
+            <button class="primary" id="digit-classify">Classify</button>
+          </div>
+        </div>
+        <aside class="results">
+          <div class="prediction" id="digit-prediction">-</div>
+          <div id="digit-bars"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="go" class="view">
+      <div class="workspace go-layout">
+        <div>
+          <h1>7x7 Go</h1>
+          <p class="status" id="go-status">Loading model...</p>
+          <canvas id="go-board" width="560" height="560"></canvas>
+        </div>
+        <aside class="game-panel">
+          <div class="turn-row"><span>Turn</span><strong id="go-turn">Black</strong></div>
+          <div class="turn-row"><span>Prisoners</span><strong id="go-prisoners">0 / 0</strong></div>
+          <div class="turn-row"><span>Score estimate</span><strong id="go-score">-7.5</strong></div>
+          <div class="actions vertical">
+            <button class="primary" id="go-pass">Pass</button>
+            <button id="go-undo">Undo</button>
+            <button id="go-new">New game</button>
+          </div>
+          <p class="note">You play Black. Illegal moves are filtered mechanically. Two passes end the game.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

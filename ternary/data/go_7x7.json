@@ -1,0 +1,9 @@
+{
+  "format": "mcnn.go_7x7.v1",
+  "positions": 14000,
+  "games": 291,
+  "rules": "Japanese territory, no suicide, positional superko",
+  "komi": 7.5,
+  "teacher_visits": 16,
+  "seed": 20261104
+}

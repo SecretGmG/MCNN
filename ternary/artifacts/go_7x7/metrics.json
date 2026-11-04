@@ -1,0 +1,603 @@
+{
+  "task": "single-pass 7x7 Go policy",
+  "rules": "Japanese territory, no suicide, positional superko",
+  "komi": 7.5,
+  "score_encoding": "high_nibble * 16 + low_nibble",
+  "seed": 43,
+  "epochs": 50,
+  "samples": {
+    "train": 11219,
+    "validation": 1322,
+    "test": 1459
+  },
+  "train": {
+    "cross_entropy": 2.720170021057129,
+    "top1_agreement": 0.2494874745607376,
+    "teacher_probability_retained": 0.37526676058769226,
+    "illegal_rate_before_filter": 0.7310811877250671
+  },
+  "validation": {
+    "cross_entropy": 2.779691457748413,
+    "top1_agreement": 0.23751890659332275,
+    "teacher_probability_retained": 0.3603080213069916,
+    "illegal_rate_before_filter": 0.7481089234352112
+  },
+  "test": {
+    "cross_entropy": 2.691753625869751,
+    "top1_agreement": 0.24331733584403992,
+    "teacher_probability_retained": 0.36803993582725525,
+    "illegal_rate_before_filter": 0.732693612575531
+  },
+  "timing": {
+    "redstone_tick_seconds": 0.1,
+    "stream_interval_redstone_ticks": 2,
+    "physical_width": 104,
+    "parallel_four_neuron_slices": 26,
+    "streamed_multiply_accumulates_per_second": 130.0,
+    "batch_size": 1,
+    "layers": [
+      {
+        "weight_events": 105,
+        "accumulation_redstone_ticks": 840,
+        "bias_events": 4,
+        "threshold_events": 6,
+        "activation_redstone_ticks": 56,
+        "handoff_redstone_ticks": 8,
+        "total_redstone_ticks": 904
+      },
+      {
+        "weight_events": 105,
+        "accumulation_redstone_ticks": 840,
+        "bias_events": 4,
+        "threshold_events": 6,
+        "activation_redstone_ticks": 56,
+        "handoff_redstone_ticks": 8,
+        "total_redstone_ticks": 904
+      },
+      {
+        "weight_events": 105,
+        "accumulation_redstone_ticks": 840,
+        "bias_events": 4,
+        "threshold_events": 14,
+        "activation_redstone_ticks": 120,
+        "handoff_redstone_ticks": 8,
+        "total_redstone_ticks": 968
+      }
+    ],
+    "first_result_redstone_ticks": 2776,
+    "first_result_seconds": 277.6,
+    "batch_tail_redstone_ticks": 0,
+    "last_result_redstone_ticks": 2776,
+    "last_result_seconds": 277.6
+  },
+  "physicality": {
+    "neurons_per_ram_slice": 4,
+    "activation_steps": 15,
+    "accumulator_limit": 512,
+    "layers": [
+      {
+        "input_size": 104,
+        "output_size": 104,
+        "active_output_size": 104,
+        "shifter_phase_cycles": 26,
+        "weight_cycles": 105,
+        "activation_steps": 7,
+        "connection_slots": 10816,
+        "active_output_connection_slots": 10816,
+        "active_connections": 5828,
+        "active_fraction": 0.5388313609467456,
+        "max_active_fan_in": 68,
+        "maximum_signal": 52,
+        "maximum_post_bias_signal": 52,
+        "threshold_min": -1,
+        "threshold_max": 11,
+        "bias_min": -1,
+        "bias_max": 0,
+        "subtraction_min": 1,
+        "subtraction_max": 2,
+        "ram_encodable": true
+      },
+      {
+        "input_size": 104,
+        "output_size": 104,
+        "active_output_size": 104,
+        "shifter_phase_cycles": 1,
+        "weight_cycles": 105,
+        "activation_steps": 7,
+        "connection_slots": 10816,
+        "active_output_connection_slots": 10816,
+        "active_connections": 5882,
+        "active_fraction": 0.5438239644970414,
+        "max_active_fan_in": 69,
+        "maximum_signal": 322,
+        "maximum_post_bias_signal": 322,
+        "threshold_min": 0,
+        "threshold_max": 74,
+        "bias_min": 0,
+        "bias_max": 0,
+        "subtraction_min": 11,
+        "subtraction_max": 13,
+        "ram_encodable": true
+      },
+      {
+        "input_size": 104,
+        "output_size": 104,
+        "active_output_size": 100,
+        "shifter_phase_cycles": 1,
+        "weight_cycles": 105,
+        "activation_steps": 15,
+        "connection_slots": 10400,
+        "active_output_connection_slots": 10400,
+        "active_connections": 5771,
+        "active_fraction": 0.5549038461538461,
+        "max_active_fan_in": 71,
+        "maximum_signal": 343,
+        "maximum_post_bias_signal": 512,
+        "threshold_min": 0,
+        "threshold_max": 592,
+        "bias_min": 0,
+        "bias_max": 512,
+        "subtraction_min": 5,
+        "subtraction_max": 7,
+        "ram_encodable": true
+      }
+    ],
+    "active_connections": 17481,
+    "connection_slots": 32032,
+    "maximum_signal": 343,
+    "maximum_post_bias_signal": 512,
+    "within_accumulator_limit": true
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 3.3525815168180633,
+      "quantization": 0.0,
+      "cross_entropy": 3.498861312866211,
+      "top1_agreement": 0.07791225612163544,
+      "teacher_probability_retained": 0.1682398021221161,
+      "illegal_rate_before_filter": 0.6800302863121033
+    },
+    {
+      "epoch": 2,
+      "loss": 3.0447440099584426,
+      "quantization": 0.0,
+      "cross_entropy": 3.3623335361480713,
+      "top1_agreement": 0.08396369218826294,
+      "teacher_probability_retained": 0.18171478807926178,
+      "illegal_rate_before_filter": 0.7829046845436096
+    },
+    {
+      "epoch": 3,
+      "loss": 2.9541387088329185,
+      "quantization": 0.0,
+      "cross_entropy": 3.3195619583129883,
+      "top1_agreement": 0.12405446171760559,
+      "teacher_probability_retained": 0.22727710008621216,
+      "illegal_rate_before_filter": 0.770801842212677
+    },
+    {
+      "epoch": 4,
+      "loss": 2.9063565688120914,
+      "quantization": 0.0,
+      "cross_entropy": 3.2893030643463135,
+      "top1_agreement": 0.08472011983394623,
+      "teacher_probability_retained": 0.1983301192522049,
+      "illegal_rate_before_filter": 0.7995461225509644
+    },
+    {
+      "epoch": 5,
+      "loss": 2.867474824160919,
+      "quantization": 0.0,
+      "cross_entropy": 3.241199493408203,
+      "top1_agreement": 0.12481088936328888,
+      "teacher_probability_retained": 0.24833203852176666,
+      "illegal_rate_before_filter": 0.7927382588386536
+    },
+    {
+      "epoch": 6,
+      "loss": 2.833143371578971,
+      "quantization": 0.0,
+      "cross_entropy": 3.242521047592163,
+      "top1_agreement": 0.1414523422718048,
+      "teacher_probability_retained": 0.2614123225212097,
+      "illegal_rate_before_filter": 0.7798789739608765
+    },
+    {
+      "epoch": 7,
+      "loss": 2.802800412717398,
+      "quantization": 0.0022197055489144167,
+      "cross_entropy": 3.213134288787842,
+      "top1_agreement": 0.14069591462612152,
+      "teacher_probability_retained": 0.246307834982872,
+      "illegal_rate_before_filter": 0.6921331286430359
+    },
+    {
+      "epoch": 8,
+      "loss": 2.7795458377624263,
+      "quantization": 0.009072937158727645,
+      "cross_entropy": 3.2072627544403076,
+      "top1_agreement": 0.14977307617664337,
+      "teacher_probability_retained": 0.2607190012931824,
+      "illegal_rate_before_filter": 0.6354008913040161
+    },
+    {
+      "epoch": 9,
+      "loss": 2.7626388661841657,
+      "quantization": 0.020282975234201576,
+      "cross_entropy": 3.1843650341033936,
+      "top1_agreement": 0.1414523422718048,
+      "teacher_probability_retained": 0.26202183961868286,
+      "illegal_rate_before_filter": 0.6270802021026611
+    },
+    {
+      "epoch": 10,
+      "loss": 2.7446260566390106,
+      "quantization": 0.03556917168514051,
+      "cross_entropy": 3.159665107727051,
+      "top1_agreement": 0.1482602059841156,
+      "teacher_probability_retained": 0.26726531982421875,
+      "illegal_rate_before_filter": 0.6127080321311951
+    },
+    {
+      "epoch": 11,
+      "loss": 2.735722865360456,
+      "quantization": 0.05465087842134875,
+      "cross_entropy": 3.144702196121216,
+      "top1_agreement": 0.14069591462612152,
+      "teacher_probability_retained": 0.2488044649362564,
+      "illegal_rate_before_filter": 0.6354008913040161
+    },
+    {
+      "epoch": 12,
+      "loss": 2.7257199690764637,
+      "quantization": 0.0772474473526306,
+      "cross_entropy": 3.1447901725769043,
+      "top1_agreement": 0.14372164011001587,
+      "teacher_probability_retained": 0.2610643208026886,
+      "illegal_rate_before_filter": 0.5885022878646851
+    },
+    {
+      "epoch": 13,
+      "loss": 2.7185055784537773,
+      "quantization": 0.10307823038879038,
+      "cross_entropy": 3.0948688983917236,
+      "top1_agreement": 0.16792738437652588,
+      "teacher_probability_retained": 0.2813172936439514,
+      "illegal_rate_before_filter": 0.6157337427139282
+    },
+    {
+      "epoch": 14,
+      "loss": 2.7109229404644295,
+      "quantization": 0.1318625794396324,
+      "cross_entropy": 3.103783369064331,
+      "top1_agreement": 0.14901664853096008,
+      "teacher_probability_retained": 0.26640474796295166,
+      "illegal_rate_before_filter": 0.6278365850448608
+    },
+    {
+      "epoch": 15,
+      "loss": 2.7071825939232532,
+      "quantization": 0.16331984641496095,
+      "cross_entropy": 3.0769917964935303,
+      "top1_agreement": 0.1664145290851593,
+      "teacher_probability_retained": 0.2800719141960144,
+      "illegal_rate_before_filter": 0.6164901852607727
+    },
+    {
+      "epoch": 16,
+      "loss": 2.6988377630609657,
+      "quantization": 0.1971693832245803,
+      "cross_entropy": 3.0306270122528076,
+      "top1_agreement": 0.1913767009973526,
+      "teacher_probability_retained": 0.3059826195240021,
+      "illegal_rate_before_filter": 0.6338880658149719
+    },
+    {
+      "epoch": 17,
+      "loss": 2.692025228154055,
+      "quantization": 0.23313054177829487,
+      "cross_entropy": 3.0223586559295654,
+      "top1_agreement": 0.18003025650978088,
+      "teacher_probability_retained": 0.2927989363670349,
+      "illegal_rate_before_filter": 0.6361573338508606
+    },
+    {
+      "epoch": 18,
+      "loss": 2.685462358514514,
+      "quantization": 0.2709226739859088,
+      "cross_entropy": 2.9980170726776123,
+      "top1_agreement": 0.16263237595558167,
+      "teacher_probability_retained": 0.2948109209537506,
+      "illegal_rate_before_filter": 0.6671709418296814
+    },
+    {
+      "epoch": 19,
+      "loss": 2.686727350052904,
+      "quantization": 0.3102651317572266,
+      "cross_entropy": 2.9772136211395264,
+      "top1_agreement": 0.19288955628871918,
+      "teacher_probability_retained": 0.3136887848377228,
+      "illegal_rate_before_filter": 0.6822995543479919
+    },
+    {
+      "epoch": 20,
+      "loss": 2.681658023329637,
+      "quantization": 0.35087726700205246,
+      "cross_entropy": 2.943390369415283,
+      "top1_agreement": 0.18078668415546417,
+      "teacher_probability_retained": 0.29822733998298645,
+      "illegal_rate_before_filter": 0.7284417748451233
+    },
+    {
+      "epoch": 21,
+      "loss": 2.6763173443651187,
+      "quantization": 0.3924784316301905,
+      "cross_entropy": 2.9391255378723145,
+      "top1_agreement": 0.1921331286430359,
+      "teacher_probability_retained": 0.3111611306667328,
+      "illegal_rate_before_filter": 0.6944023966789246
+    },
+    {
+      "epoch": 22,
+      "loss": 2.6800941117403396,
+      "quantization": 0.4347879775514455,
+      "cross_entropy": 2.9030585289001465,
+      "top1_agreement": 0.20121029019355774,
+      "teacher_probability_retained": 0.3212127387523651,
+      "illegal_rate_before_filter": 0.7186081409454346
+    },
+    {
+      "epoch": 23,
+      "loss": 2.6741832014774616,
+      "quantization": 0.47752525667562135,
+      "cross_entropy": 2.8942196369171143,
+      "top1_agreement": 0.18835099041461945,
+      "teacher_probability_retained": 0.3096500635147095,
+      "illegal_rate_before_filter": 0.7246596217155457
+    },
+    {
+      "epoch": 24,
+      "loss": 2.6741341839011783,
+      "quantization": 0.5204096209125224,
+      "cross_entropy": 2.8716585636138916,
+      "top1_agreement": 0.21709531545639038,
+      "teacher_probability_retained": 0.3369026482105255,
+      "illegal_rate_before_filter": 0.7329803109169006
+    },
+    {
+      "epoch": 25,
+      "loss": 2.6751161277883884,
+      "quantization": 0.5631604221719532,
+      "cross_entropy": 2.8716256618499756,
+      "top1_agreement": 0.17776097357273102,
+      "teacher_probability_retained": 0.31341519951820374,
+      "illegal_rate_before_filter": 0.7118002772331238
+    },
+    {
+      "epoch": 26,
+      "loss": 2.6794795836768204,
+      "quantization": 0.6054970123637178,
+      "cross_entropy": 2.8714587688446045,
+      "top1_agreement": 0.1792738288640976,
+      "teacher_probability_retained": 0.31746557354927063,
+      "illegal_rate_before_filter": 0.7360060811042786
+    },
+    {
+      "epoch": 27,
+      "loss": 2.678445981694092,
+      "quantization": 0.6471387433976206,
+      "cross_entropy": 2.8499176502227783,
+      "top1_agreement": 0.18154311180114746,
+      "teacher_probability_retained": 0.3257608413696289,
+      "illegal_rate_before_filter": 0.7685325145721436
+    },
+    {
+      "epoch": 28,
+      "loss": 2.677820852663717,
+      "quantization": 0.6878049671834658,
+      "cross_entropy": 2.844590187072754,
+      "top1_agreement": 0.17549167573451996,
+      "teacher_probability_retained": 0.3111208975315094,
+      "illegal_rate_before_filter": 0.7314674854278564
+    },
+    {
+      "epoch": 29,
+      "loss": 2.6804734790311353,
+      "quantization": 0.7272150356310579,
+      "cross_entropy": 2.8427047729492188,
+      "top1_agreement": 0.1724659651517868,
+      "teacher_probability_retained": 0.3057457208633423,
+      "illegal_rate_before_filter": 0.7534039616584778
+    },
+    {
+      "epoch": 30,
+      "loss": 2.6831015070573416,
+      "quantization": 0.7650883006502014,
+      "cross_entropy": 2.837982654571533,
+      "top1_agreement": 0.18305598199367523,
+      "teacher_probability_retained": 0.31625980138778687,
+      "illegal_rate_before_filter": 0.7284417748451233
+    },
+    {
+      "epoch": 31,
+      "loss": 2.6880050697092046,
+      "quantization": 0.8011441141507001,
+      "cross_entropy": 2.804088592529297,
+      "top1_agreement": 0.18835099041461945,
+      "teacher_probability_retained": 0.3178553581237793,
+      "illegal_rate_before_filter": 0.8086233139038086
+    },
+    {
+      "epoch": 32,
+      "loss": 2.6864756963843597,
+      "quantization": 0.8351018280423586,
+      "cross_entropy": 2.80068039894104,
+      "top1_agreement": 0.2042360007762909,
+      "teacher_probability_retained": 0.3262815475463867,
+      "illegal_rate_before_filter": 0.8358547687530518
+    },
+    {
+      "epoch": 33,
+      "loss": 2.6875496343958982,
+      "quantization": 0.866680794234981,
+      "cross_entropy": 2.799489736557007,
+      "top1_agreement": 0.21255673468112946,
+      "teacher_probability_retained": 0.3440154790878296,
+      "illegal_rate_before_filter": 0.7496218085289001
+    },
+    {
+      "epoch": 34,
+      "loss": 2.687323059497197,
+      "quantization": 0.8956003646383719,
+      "cross_entropy": 2.800036668777466,
+      "top1_agreement": 0.18305598199367523,
+      "teacher_probability_retained": 0.3205888867378235,
+      "illegal_rate_before_filter": 0.7980332970619202
+    },
+    {
+      "epoch": 35,
+      "loss": 2.694611231351411,
+      "quantization": 0.9215798911623354,
+      "cross_entropy": 2.7964069843292236,
+      "top1_agreement": 0.18683812022209167,
+      "teacher_probability_retained": 0.32090821862220764,
+      "illegal_rate_before_filter": 0.7798789739608765
+    },
+    {
+      "epoch": 36,
+      "loss": 2.6917060876404797,
+      "quantization": 0.9443387257166758,
+      "cross_entropy": 2.793726682662964,
+      "top1_agreement": 0.2042360007762909,
+      "teacher_probability_retained": 0.3357715308666229,
+      "illegal_rate_before_filter": 0.7496218085289001
+    },
+    {
+      "epoch": 37,
+      "loss": 2.697343339553671,
+      "quantization": 0.9635962202111975,
+      "cross_entropy": 2.804567575454712,
+      "top1_agreement": 0.17397882044315338,
+      "teacher_probability_retained": 0.3178269863128662,
+      "illegal_rate_before_filter": 0.7397881746292114
+    },
+    {
+      "epoch": 38,
+      "loss": 2.692119305842976,
+      "quantization": 0.9790717265557047,
+      "cross_entropy": 2.7984459400177,
+      "top1_agreement": 0.19667170941829681,
+      "teacher_probability_retained": 0.33953040838241577,
+      "illegal_rate_before_filter": 0.7465960383415222
+    },
+    {
+      "epoch": 39,
+      "loss": 2.695372571748828,
+      "quantization": 0.990484596660002,
+      "cross_entropy": 2.7906253337860107,
+      "top1_agreement": 0.20045386254787445,
+      "teacher_probability_retained": 0.33871138095855713,
+      "illegal_rate_before_filter": 0.7647503614425659
+    },
+    {
+      "epoch": 40,
+      "loss": 2.691472748148536,
+      "quantization": 0.9975541824338933,
+      "cross_entropy": 2.808006763458252,
+      "top1_agreement": 0.2102874368429184,
+      "teacher_probability_retained": 0.350904643535614,
+      "illegal_rate_before_filter": 0.7299546003341675
+    },
+    {
+      "epoch": 41,
+      "loss": 2.6991178704855203,
+      "quantization": 0.9999998357871832,
+      "cross_entropy": 2.80057430267334,
+      "top1_agreement": 0.21180030703544617,
+      "teacher_probability_retained": 0.35925057530403137,
+      "illegal_rate_before_filter": 0.7314674854278564
+    },
+    {
+      "epoch": 42,
+      "loss": 2.72562071511809,
+      "quantization": 1.0,
+      "cross_entropy": 2.8000729084014893,
+      "top1_agreement": 0.18305598199367523,
+      "teacher_probability_retained": 0.3297119736671448,
+      "illegal_rate_before_filter": 0.8335855007171631
+    },
+    {
+      "epoch": 43,
+      "loss": 2.734099962227017,
+      "quantization": 1.0,
+      "cross_entropy": 2.806398630142212,
+      "top1_agreement": 0.18154311180114746,
+      "teacher_probability_retained": 0.30916598439216614,
+      "illegal_rate_before_filter": 0.8260211944580078
+    },
+    {
+      "epoch": 44,
+      "loss": 2.7397127803692323,
+      "quantization": 1.0,
+      "cross_entropy": 2.8089170455932617,
+      "top1_agreement": 0.1724659651517868,
+      "teacher_probability_retained": 0.30959320068359375,
+      "illegal_rate_before_filter": 0.8396369218826294
+    },
+    {
+      "epoch": 45,
+      "loss": 2.747597146197876,
+      "quantization": 1.0,
+      "cross_entropy": 2.824948787689209,
+      "top1_agreement": 0.19969743490219116,
+      "teacher_probability_retained": 0.3301595449447632,
+      "illegal_rate_before_filter": 0.8169440031051636
+    },
+    {
+      "epoch": 46,
+      "loss": 2.754510798230296,
+      "quantization": 1.0,
+      "cross_entropy": 2.8281450271606445,
+      "top1_agreement": 0.1853252649307251,
+      "teacher_probability_retained": 0.3138972818851471,
+      "illegal_rate_before_filter": 0.8419061899185181
+    },
+    {
+      "epoch": 47,
+      "loss": 2.767329737829624,
+      "quantization": 1.0,
+      "cross_entropy": 2.827770471572876,
+      "top1_agreement": 0.18835099041461945,
+      "teacher_probability_retained": 0.3164312243461609,
+      "illegal_rate_before_filter": 0.8691376447677612
+    },
+    {
+      "epoch": 48,
+      "loss": 2.779063173683052,
+      "quantization": 1.0,
+      "cross_entropy": 2.8456077575683594,
+      "top1_agreement": 0.1860816925764084,
+      "teacher_probability_retained": 0.3213702142238617,
+      "illegal_rate_before_filter": 0.875945508480072
+    },
+    {
+      "epoch": 49,
+      "loss": 2.77901204143024,
+      "quantization": 1.0,
+      "cross_entropy": 2.833686351776123,
+      "top1_agreement": 0.1981845647096634,
+      "teacher_probability_retained": 0.33839336037635803,
+      "illegal_rate_before_filter": 0.853252649307251
+    },
+    {
+      "epoch": 50,
+      "loss": 2.7864770268956143,
+      "quantization": 1.0,
+      "cross_entropy": 2.8368566036224365,
+      "top1_agreement": 0.18154311180114746,
+      "teacher_probability_retained": 0.3281709551811218,
+      "illegal_rate_before_filter": 0.8570348024368286
+    }
+  ]
+}

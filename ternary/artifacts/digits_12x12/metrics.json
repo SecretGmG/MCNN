@@ -1,0 +1,378 @@
+{
+  "task": "12x12 binary MNIST",
+  "seed": 29,
+  "epochs": 45,
+  "train": {
+    "accuracy": 0.899472713470459,
+    "cross_entropy": 0.3241617977619171
+  },
+  "validation": {
+    "accuracy": 0.9101999998092651,
+    "cross_entropy": 0.29129427671432495
+  },
+  "test": {
+    "accuracy": 0.8974000215530396,
+    "cross_entropy": 0.3331080675125122
+  },
+  "timing": {
+    "redstone_tick_seconds": 0.1,
+    "stream_interval_redstone_ticks": 2,
+    "physical_width": 144,
+    "parallel_four_neuron_slices": 36,
+    "streamed_multiply_accumulates_per_second": 180.0,
+    "batch_size": 1,
+    "layers": [
+      {
+        "weight_events": 145,
+        "accumulation_redstone_ticks": 1160,
+        "bias_events": 4,
+        "threshold_events": 2,
+        "activation_redstone_ticks": 24,
+        "handoff_redstone_ticks": 8,
+        "total_redstone_ticks": 1192
+      },
+      {
+        "weight_events": 145,
+        "accumulation_redstone_ticks": 1160,
+        "bias_events": 4,
+        "threshold_events": 14,
+        "activation_redstone_ticks": 120,
+        "handoff_redstone_ticks": 8,
+        "total_redstone_ticks": 1288
+      }
+    ],
+    "first_result_redstone_ticks": 2480,
+    "first_result_seconds": 248.0,
+    "batch_tail_redstone_ticks": 0,
+    "last_result_redstone_ticks": 2480,
+    "last_result_seconds": 248.0
+  },
+  "physicality": {
+    "neurons_per_ram_slice": 4,
+    "activation_steps": 15,
+    "accumulator_limit": 512,
+    "layers": [
+      {
+        "input_size": 144,
+        "output_size": 144,
+        "active_output_size": 144,
+        "shifter_phase_cycles": 36,
+        "weight_cycles": 145,
+        "activation_steps": 3,
+        "connection_slots": 20736,
+        "active_output_connection_slots": 20736,
+        "active_connections": 14055,
+        "active_fraction": 0.6778067129629629,
+        "max_active_fan_in": 117,
+        "maximum_signal": 77,
+        "maximum_post_bias_signal": 77,
+        "threshold_min": -1,
+        "threshold_max": 10,
+        "bias_min": -1,
+        "bias_max": 1,
+        "subtraction_min": 2,
+        "subtraction_max": 6,
+        "ram_encodable": true
+      },
+      {
+        "input_size": 144,
+        "output_size": 144,
+        "active_output_size": 10,
+        "shifter_phase_cycles": 1,
+        "weight_cycles": 145,
+        "activation_steps": 15,
+        "connection_slots": 1440,
+        "active_output_connection_slots": 1440,
+        "active_connections": 974,
+        "active_fraction": 0.6763888888888889,
+        "max_active_fan_in": 107,
+        "maximum_signal": 180,
+        "maximum_post_bias_signal": 512,
+        "threshold_min": -1,
+        "threshold_max": 552,
+        "bias_min": -1,
+        "bias_max": 512,
+        "subtraction_min": 1,
+        "subtraction_max": 5,
+        "ram_encodable": true
+      }
+    ],
+    "active_connections": 15029,
+    "connection_slots": 22176,
+    "maximum_signal": 180,
+    "maximum_post_bias_signal": 512,
+    "within_accumulator_limit": true
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "quantization": 0.0,
+      "accuracy": 0.5770000219345093,
+      "cross_entropy": 1.3732904195785522
+    },
+    {
+      "epoch": 2,
+      "quantization": 0.0,
+      "accuracy": 0.729200005531311,
+      "cross_entropy": 0.8363342881202698
+    },
+    {
+      "epoch": 3,
+      "quantization": 0.0,
+      "accuracy": 0.7760000228881836,
+      "cross_entropy": 0.6987560391426086
+    },
+    {
+      "epoch": 4,
+      "quantization": 0.0,
+      "accuracy": 0.7694000005722046,
+      "cross_entropy": 0.7278314828872681
+    },
+    {
+      "epoch": 5,
+      "quantization": 0.0,
+      "accuracy": 0.79339998960495,
+      "cross_entropy": 0.660277783870697
+    },
+    {
+      "epoch": 6,
+      "quantization": 0.0,
+      "accuracy": 0.7612000107765198,
+      "cross_entropy": 0.745941698551178
+    },
+    {
+      "epoch": 7,
+      "quantization": 0.0,
+      "accuracy": 0.7523999810218811,
+      "cross_entropy": 0.7735611796379089
+    },
+    {
+      "epoch": 8,
+      "quantization": 0.0,
+      "accuracy": 0.7581999897956848,
+      "cross_entropy": 0.7538469433784485
+    },
+    {
+      "epoch": 9,
+      "quantization": 0.0,
+      "accuracy": 0.7373999953269958,
+      "cross_entropy": 0.8279183506965637
+    },
+    {
+      "epoch": 10,
+      "quantization": 3.107914415348665e-05,
+      "accuracy": 0.7436000108718872,
+      "cross_entropy": 0.7976692318916321
+    },
+    {
+      "epoch": 11,
+      "quantization": 0.0042116207346602225,
+      "accuracy": 0.7712000012397766,
+      "cross_entropy": 0.715455949306488
+    },
+    {
+      "epoch": 12,
+      "quantization": 0.015079643811554454,
+      "accuracy": 0.7706000208854675,
+      "cross_entropy": 0.7139143347740173
+    },
+    {
+      "epoch": 13,
+      "quantization": 0.03213249119144333,
+      "accuracy": 0.769599974155426,
+      "cross_entropy": 0.7011076211929321
+    },
+    {
+      "epoch": 14,
+      "quantization": 0.054867505690934,
+      "accuracy": 0.7815999984741211,
+      "cross_entropy": 0.6544331312179565
+    },
+    {
+      "epoch": 15,
+      "quantization": 0.08278203012663363,
+      "accuracy": 0.7955999970436096,
+      "cross_entropy": 0.614432692527771
+    },
+    {
+      "epoch": 16,
+      "quantization": 0.11537340731514933,
+      "accuracy": 0.8199999928474426,
+      "cross_entropy": 0.5603640675544739
+    },
+    {
+      "epoch": 17,
+      "quantization": 0.1521389800730883,
+      "accuracy": 0.8131999969482422,
+      "cross_entropy": 0.579596757888794
+    },
+    {
+      "epoch": 18,
+      "quantization": 0.19257609121705765,
+      "accuracy": 0.8208000063896179,
+      "cross_entropy": 0.539347767829895
+    },
+    {
+      "epoch": 19,
+      "quantization": 0.23618208356366455,
+      "accuracy": 0.8105999827384949,
+      "cross_entropy": 0.5501146912574768
+    },
+    {
+      "epoch": 20,
+      "quantization": 0.2824542999295162,
+      "accuracy": 0.8564000129699707,
+      "cross_entropy": 0.4419722557067871
+    },
+    {
+      "epoch": 21,
+      "quantization": 0.33089008313121965,
+      "accuracy": 0.8511999845504761,
+      "cross_entropy": 0.4494275450706482
+    },
+    {
+      "epoch": 22,
+      "quantization": 0.38098677598538205,
+      "accuracy": 0.8658000230789185,
+      "cross_entropy": 0.4269653260707855
+    },
+    {
+      "epoch": 23,
+      "quantization": 0.4322417213086108,
+      "accuracy": 0.8641999959945679,
+      "cross_entropy": 0.4074473977088928
+    },
+    {
+      "epoch": 24,
+      "quantization": 0.48415226191751254,
+      "accuracy": 0.8741999864578247,
+      "cross_entropy": 0.3827994465827942
+    },
+    {
+      "epoch": 25,
+      "quantization": 0.5362157406286951,
+      "accuracy": 0.885200023651123,
+      "cross_entropy": 0.35354888439178467
+    },
+    {
+      "epoch": 26,
+      "quantization": 0.5879295002587649,
+      "accuracy": 0.8939999938011169,
+      "cross_entropy": 0.3365773558616638
+    },
+    {
+      "epoch": 27,
+      "quantization": 0.6387908836243298,
+      "accuracy": 0.8949999809265137,
+      "cross_entropy": 0.3299877643585205
+    },
+    {
+      "epoch": 28,
+      "quantization": 0.6882972335419965,
+      "accuracy": 0.8802000284194946,
+      "cross_entropy": 0.3439590036869049
+    },
+    {
+      "epoch": 29,
+      "quantization": 0.7359458928283722,
+      "accuracy": 0.8870000243186951,
+      "cross_entropy": 0.34680652618408203
+    },
+    {
+      "epoch": 30,
+      "quantization": 0.781234204300064,
+      "accuracy": 0.8984000086784363,
+      "cross_entropy": 0.3125762343406677
+    },
+    {
+      "epoch": 31,
+      "quantization": 0.8236595107736794,
+      "accuracy": 0.8938000202178955,
+      "cross_entropy": 0.3308993875980377
+    },
+    {
+      "epoch": 32,
+      "quantization": 0.862719155065825,
+      "accuracy": 0.8985999822616577,
+      "cross_entropy": 0.30307283997535706
+    },
+    {
+      "epoch": 33,
+      "quantization": 0.8979104799931086,
+      "accuracy": 0.9052000045776367,
+      "cross_entropy": 0.30422812700271606
+    },
+    {
+      "epoch": 34,
+      "quantization": 0.9287308283721367,
+      "accuracy": 0.8871999979019165,
+      "cross_entropy": 0.33042094111442566
+    },
+    {
+      "epoch": 35,
+      "quantization": 0.9546775430195171,
+      "accuracy": 0.9031999707221985,
+      "cross_entropy": 0.2966722548007965
+    },
+    {
+      "epoch": 36,
+      "quantization": 0.9752479667518563,
+      "accuracy": 0.9132000207901001,
+      "cross_entropy": 0.2999339997768402
+    },
+    {
+      "epoch": 37,
+      "quantization": 0.9899394423857618,
+      "accuracy": 0.9061999917030334,
+      "cross_entropy": 0.3222410976886749
+    },
+    {
+      "epoch": 38,
+      "quantization": 0.9982493127378409,
+      "accuracy": 0.9034000039100647,
+      "cross_entropy": 0.292011022567749
+    },
+    {
+      "epoch": 39,
+      "quantization": 1.0,
+      "accuracy": 0.894599974155426,
+      "cross_entropy": 0.3087824881076813
+    },
+    {
+      "epoch": 40,
+      "quantization": 1.0,
+      "accuracy": 0.907800018787384,
+      "cross_entropy": 0.2881430685520172
+    },
+    {
+      "epoch": 41,
+      "quantization": 1.0,
+      "accuracy": 0.9160000085830688,
+      "cross_entropy": 0.27177396416664124
+    },
+    {
+      "epoch": 42,
+      "quantization": 1.0,
+      "accuracy": 0.9136000275611877,
+      "cross_entropy": 0.2716980278491974
+    },
+    {
+      "epoch": 43,
+      "quantization": 1.0,
+      "accuracy": 0.897599995136261,
+      "cross_entropy": 0.31768926978111267
+    },
+    {
+      "epoch": 44,
+      "quantization": 1.0,
+      "accuracy": 0.9129999876022339,
+      "cross_entropy": 0.28534621000289917
+    },
+    {
+      "epoch": 45,
+      "quantization": 1.0,
+      "accuracy": 0.9067999720573425,
+      "cross_entropy": 0.29582899808883667
+    }
+  ]
+}

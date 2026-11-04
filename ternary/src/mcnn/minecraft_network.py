@@ -292,6 +292,8 @@ class MinecraftLayer(nn.Module):
         strengths = self.weight.detach().abs()
         for sign, limits in limits_by_sign:
             candidates = discrete == sign
+            if bool((candidates.sum(1) <= limits).all()):
+                continue
             limits = limits.clamp(0, self.input_size)
             maximum_limit = int(limits.max().item())
             if maximum_limit == 0:
