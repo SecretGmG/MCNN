@@ -26,6 +26,17 @@ Generated schematics and exact expected traces are written to
 four-layer network over three physical slices that compresses its useful
 outputs into the lowest slice.
 
+## Generate The 4x4 Hex Classifier
+
+```bash
+uv run python -m scripts.build_hex_classifier
+```
+
+This produces an exact one-layer classifier, an annotated paste-ready ROM, and
+an exhaustive verification manifest in `artifacts/hex4_classifier/`. The
+physical input and output layout is a row-major 4x4 screen; output positions
+are the scores for `0` through `F`.
+
 ## Define A Network
 
 ```python
@@ -73,3 +84,5 @@ uv run python -m scripts.export_ram artifacts/network.pt
   connectivity, phase, and timing
 - [`docs/ram.md`](docs/ram.md): event protocol and value encoding
 - [`docs/hardware_debug.md`](docs/hardware_debug.md): retained validation ROMs
+- [`docs/hex4_classifier.md`](docs/hex4_classifier.md): exact 4x4 hexadecimal
+  classifier, interface, and 264-RT timing
