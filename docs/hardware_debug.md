@@ -27,6 +27,8 @@ The command writes:
   unpadded binary activation for testing the control-path fix
 - `single_slice_multilayer_binary_debug.schem` and `.json`: three consecutive
   unpadded binary layers over one physical slice
+- `two_slice_extremes_debug.schem` and `.json`: dense/full-hex, one-cycle
+  binary, and intermediate-width ternary layers over two slices
 
 Stand on the uppermost output comparator and paste `validation_rom.schem` with
 air. The schematic includes one top air layer and one trailing air column so a
@@ -273,3 +275,34 @@ layer 3     [0,0,1,0]
 ```
 
 The ROM takes `168 RT`, including the final handoff.
+
+## Two-Slice Extremes Probe
+
+This full-width `8 -> 8 -> 8 -> 8` network exercises three distinct layers:
+
+| Layer | Weight cycles | Activation | Additional purpose |
+| ---: | ---: | ---: | --- |
+| 1 | 9, dense | `0..15` | all-positive/all-negative rows and biases `+120..-135` |
+| 2 | 1 | `0..1` | shortest diagonal and binary handoff |
+| 3 | 5 | `0..2` | intermediate diagonal and ternary handoff |
+
+Use an all-`F` physical input. Read each intermediate result in physical
+top-to-bottom slice order:
+
+```text
+input    [F,F,F,F] [F,F,F,F]
+layer 1  [0,2,4,E] [1,3,5,F]
+layer 2  [1,1,1,1] [0,0,0,0]
+layer 3  [0,2,1,1] [1,0,2,2]
+```
+
+Layer 1 uses every dense connection. Its first four logical neurons sum eight
+positive inputs and subtract large positive biases; its final four sum eight
+negative inputs and subtract large negative biases. Layer 2 contains a single
+weight cycle with alternating signs. Layer 3 has nonzero weights in every
+cycle through cycle four, ensuring the exporter cannot trim its intermediate
+five-cycle diagonal.
+
+The JSON manifest includes logical and physical traces, signed sums, buffers
+after bias, source schedules, and packed bytes for every layer. The ROM takes
+`288 RT`, including the final handoff.

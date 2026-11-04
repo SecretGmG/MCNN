@@ -25,6 +25,8 @@ from mcnn.hardware_debug import (
     three_slice_sparse_program,
     three_slice_two_layer_manifest,
     three_slice_two_layer_program,
+    two_slice_extremes_manifest,
+    two_slice_extremes_program,
     validation_manifest,
     validation_program,
 )
@@ -256,6 +258,15 @@ def save_single_slice_multilayer_binary_debug(
     )
 
 
+def save_two_slice_extremes_debug(output_dir: Path) -> tuple[Path, Path]:
+    return _save_rom(
+        output_dir,
+        "two_slice_extremes_debug",
+        two_slice_extremes_program(),
+        two_slice_extremes_manifest(),
+    )
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -298,6 +309,9 @@ def main() -> None:
     multilayer_schematic, multilayer_manifest = (
         save_single_slice_multilayer_binary_debug(args.output_dir)
     )
+    extremes_schematic, extremes_manifest = save_two_slice_extremes_debug(
+        args.output_dir
+    )
     print(args.output_dir / "high_signal_barrels.schem")
     print(schematic)
     print(manifest)
@@ -317,6 +331,8 @@ def main() -> None:
     print(binary_manifest)
     print(multilayer_schematic)
     print(multilayer_manifest)
+    print(extremes_schematic)
+    print(extremes_manifest)
 
 
 if __name__ == "__main__":

@@ -12,6 +12,7 @@ from mcnn.hardware_debug import (
     PRIMARY_TARGETS,
     THREE_SLICE_DEBUG_ASSIGNMENTS,
     THREE_SLICE_SECOND_LAYER_ASSIGNMENTS,
+    TWO_SLICE_EXTREMES_TARGETS,
     build_single_slice_binary_activation_debug,
     build_single_slice_multilayer_binary_debug,
     build_three_slice_single_layer_debug,
@@ -20,6 +21,7 @@ from mcnn.hardware_debug import (
     build_three_slice_padded_handoff_debug,
     build_three_slice_sparse_debug,
     build_three_slice_two_layer_debug,
+    build_two_slice_extremes_debug,
     build_validation_network,
     single_slice_binary_activation_manifest,
     single_slice_binary_activation_program,
@@ -37,6 +39,8 @@ from mcnn.hardware_debug import (
     three_slice_sparse_program,
     three_slice_two_layer_manifest,
     three_slice_two_layer_program,
+    two_slice_extremes_manifest,
+    two_slice_extremes_program,
     validation_manifest,
     validation_program,
 )
@@ -56,6 +60,7 @@ from scripts.build_debug_roms import (
     save_three_slice_padded_handoff_debug,
     save_three_slice_sparse_debug,
     save_three_slice_two_layer_debug,
+    save_two_slice_extremes_debug,
     save_validation_rom,
 )
 
@@ -400,6 +405,48 @@ def test_single_slice_multilayer_binary_debug_exercises_short_handoffs() -> None
     ] == [1, 1, 1]
 
 
+def test_two_slice_extremes_debug_covers_ranges_widths_and_biases() -> None:
+    manifest = two_slice_extremes_manifest()
+    assert [layer["weight_cycles"] for layer in manifest["layers"]] == [9, 1, 5]
+    assert [layer["output_range"] for layer in manifest["layers"]] == [
+        [0, 15],
+        [0, 1],
+        [0, 2],
+    ]
+    assert manifest["layers"][0]["logical_biases"] == [
+        120,
+        119,
+        118,
+        117,
+        -124,
+        -125,
+        -134,
+        -135,
+    ]
+    assert any(
+        assignment["cycle"] == 4
+        for assignment in manifest["layers"][2]["assignments"]
+    )
+    primary = next(
+        vector
+        for vector in manifest["test_vectors"]
+        if vector["name"] == "all_max_primary"
+    )
+    assert [stage["outputs"] for stage in primary["stages"]] == [
+        list(values) for values in TWO_SLICE_EXTREMES_TARGETS
+    ]
+    assert [stage["outputs"] for stage in primary["physical_stages"]] == [
+        [0, 2, 4, 14, 1, 3, 5, 15],
+        [1, 1, 1, 1, 0, 0, 0, 0],
+        [0, 2, 1, 1, 1, 0, 2, 2],
+    ]
+    assert two_slice_extremes_program().duration_rt == 288
+    assert two_slice_extremes_program().lane_count == 2
+    network = build_two_slice_extremes_debug()
+    assert network.physicality()["maximum_post_bias_signal"] == 135
+    assert network.physicality()["within_accumulator_limit"]
+
+
 def test_paste_ready_rom_anchors_on_the_upper_comparator() -> None:
     schematic = build_paste_ready_schematic(validation_program())
     for y in (0, -2, -4):
@@ -459,3 +506,7 @@ def test_validation_artifacts_are_valid_schematics(tmp_path) -> None:
     )
     assert int(load(multilayer_path)["Width"]) > 0
     assert multilayer_manifest.read_text(encoding="ascii").endswith("\n")
+
+    extremes_path, extremes_manifest = save_two_slice_extremes_debug(tmp_path)
+    assert int(load(extremes_path)["Width"]) > 0
+    assert extremes_manifest.read_text(encoding="ascii").endswith("\n")

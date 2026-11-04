@@ -493,6 +493,66 @@ def single_slice_multilayer_binary_program() -> StackedRamProgram:
     return compile_network_stacked_ram(build_single_slice_multilayer_binary_debug())
 
 
+TWO_SLICE_EXTREMES_INPUT = (15,) * 8
+TWO_SLICE_EXTREMES_TARGETS = (
+    (0, 1, 2, 3, 4, 5, 14, 15),
+    (1, 0, 1, 0, 1, 0, 1, 0),
+    (0, 1, 2, 0, 1, 2, 1, 2),
+)
+
+
+@torch.no_grad()
+def build_two_slice_extremes_debug() -> MinecraftNetwork:
+    """Exercise extreme activation ranges, widths, and signed biases."""
+    network = MinecraftNetwork(
+        MinecraftNetworkConfig(
+            input_size=8,
+            layers=(
+                MinecraftLayerConfig(8, 9, activation_steps=15),
+                MinecraftLayerConfig(8, 1, activation_steps=1),
+                MinecraftLayerConfig(8, 5, activation_steps=2),
+            ),
+        )
+    )
+    first, second, third = network.layers
+
+    first.weight.zero_()
+    first.weight[:4].fill_(1)
+    first.weight[4:].fill_(-1)
+    first.bias.copy_(
+        torch.tensor([120, 119, 118, 117, -124, -125, -134, -135])
+    )
+    first.threshold.copy_(torch.arange(1, 15).expand(8, -1))
+
+    second_schedule = barrel_shifter_schedule(
+        8, 8, 1, phase_cycles=second.shifter_phase_cycles
+    )
+    second.weight.zero_()
+    second.bias.zero_()
+    for output, target in enumerate(TWO_SLICE_EXTREMES_TARGETS[1]):
+        source = int(second_schedule[output, 0])
+        if source < 0:
+            second.bias[output] = -1 if target else 0
+            continue
+        sign = 1 if output % 2 == 0 else -1
+        second.weight[output, source] = sign
+        signed_sum = sign * TWO_SLICE_EXTREMES_TARGETS[0][source]
+        second.bias[output] = signed_sum - target
+
+    _configure_layer(
+        third,
+        TWO_SLICE_EXTREMES_TARGETS[1],
+        TWO_SLICE_EXTREMES_TARGETS[2],
+        ((1,), (1,)),
+        layer_index=2,
+    )
+    return network.project_().eval()
+
+
+def two_slice_extremes_program() -> StackedRamProgram:
+    return compile_network_stacked_ram(build_two_slice_extremes_debug())
+
+
 def _trace(network: MinecraftNetwork, inputs: list[int]) -> dict[str, Any]:
     values = torch.tensor([inputs], dtype=torch.float32)
     stages = []
@@ -1161,6 +1221,109 @@ def single_slice_multilayer_binary_manifest() -> dict[str, Any]:
         ),
         "config": network.config.to_dict(),
         "layers": layers,
+        "test_vectors": traces,
+        "timing": timing,
+        "physicality": network.physicality(),
+        "program": program.to_dict(),
+    }
+
+
+def two_slice_extremes_manifest() -> dict[str, Any]:
+    network = build_two_slice_extremes_debug()
+    physical_order = physical_order_logical_indices(8)
+    layers = []
+    for index, layer in enumerate(network.layers):
+        weight = layer.discrete_weight().to(torch.int16)
+        stream, schedule = physical_weight_stream(
+            weight,
+            layer.weight_cycles,
+            phase_cycles=layer.shifter_phase_cycles,
+        )
+        lane_bytes = [
+            [
+                pack_weight_byte(
+                    stream[physical_order[start : start + 4], cycle].tolist()
+                )
+                for cycle in range(stream.shape[1])
+            ]
+            for start in range(0, 8, 4)
+        ]
+        assignments = []
+        for output in range(8):
+            for cycle in range(layer.weight_cycles):
+                value = int(stream[output, cycle])
+                if value:
+                    assignments.append(
+                        {
+                            "output": output,
+                            "cycle": cycle,
+                            "source": int(schedule[output, cycle]),
+                            "weight": value,
+                        }
+                    )
+        layers.append(
+            {
+                "index": index,
+                "input_phase_cycles": layer.shifter_phase_cycles,
+                "weight_cycles": layer.weight_cycles,
+                "dense_weight_cycles": 9,
+                "output_range": [0, layer.activation_steps],
+                "weights": weight.tolist(),
+                "logical_biases": layer.encoded_bias(rounded=True)
+                .to(torch.int16)
+                .tolist(),
+                "decision_boundaries_by_logical_neuron": [
+                    [0, *row]
+                    for row in layer.ordered_post_bias_thresholds(
+                        rounded=True
+                    ).to(torch.int16).tolist()
+                ],
+                "assignments": assignments,
+                "source_schedule": schedule.tolist(),
+                "lane_weight_bytes_hex": [
+                    [f"0x{value:02X}" for value in lane] for lane in lane_bytes
+                ],
+            }
+        )
+
+    vectors = {
+        "all_max_primary": list(TWO_SLICE_EXTREMES_INPUT),
+        "all_zero": [0] * 8,
+        "ascending": list(range(8)),
+        "alternating": [0, 15] * 4,
+    }
+    traces = []
+    for name, inputs in vectors.items():
+        trace = _trace(network, inputs)
+        trace["name"] = name
+        trace["physical_stages"] = [
+            {
+                "layer": stage["layer"],
+                "signed_sums": _physical_values(stage["signed_sums"]),
+                "buffers_after_bias": _physical_values(
+                    stage["buffers_after_bias"]
+                ),
+                "outputs": _physical_values(stage["outputs"]),
+            }
+            for stage in trace["stages"]
+        ]
+        traces.append(trace)
+
+    program = compile_network_stacked_ram(network)
+    timing = network.timing(include_output_handoff=True)
+    return {
+        "name": "two_slice_extreme_ranges_and_diagonals",
+        "description": (
+            "Three full-width layers over two physical slices: dense full-hex "
+            "with large signed biases, one-cycle binary, and five-cycle "
+            "ternary activation. Every stage is independently inspectable."
+        ),
+        "config": network.config.to_dict(),
+        "physical_order_logical_indices": physical_order.tolist(),
+        "layers": layers,
+        "primary_logical_targets": [
+            list(values) for values in TWO_SLICE_EXTREMES_TARGETS
+        ],
         "test_vectors": traces,
         "timing": timing,
         "physicality": network.physicality(),
