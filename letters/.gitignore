@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+/artifacts/hex12-clean/collection/
+/artifacts/hex12-clean/server.json
+/artifacts/hex12-clean/server.log
+/artifacts/hex12-clean/training/
+/models/*/previous/

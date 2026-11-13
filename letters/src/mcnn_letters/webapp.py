@@ -1,0 +1,516 @@
+"""Local, dependency-free HTTP interface for exact integer character models."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+import torch
+
+from .curation import CollectionStore
+from .data import load
+from .hybrid import load_hybrid
+from .input_processing import center_ink, fit_ink, reduce_views, view_scores
+from .packed import load_model
+from .packed.certificate import certificate
+
+LETTERS = Path(__file__).resolve().parents[2]
+
+
+class LetterApp:
+    def __init__(self, registry_path, data_path=None):
+        self.registry_path = Path(registry_path).resolve()
+        self.data_path = Path(data_path or LETTERS / "data/hex12/preview.pt")
+        self._models = {}
+        self._data = None
+        self._collection = None
+        self._collection_job = None
+        self._lock = threading.RLock()
+
+    def collection(self):
+        if self._collection is None:
+            location = self.registry().get(
+                "collection_root", str(LETTERS / "artifacts/hex12-clean/collection")
+            )
+            self._collection = CollectionStore(location)
+        return self._collection
+
+    def collection_job(self, start=False):
+        with self._lock:
+            if self._collection_job is not None and self._collection_job.poll() is None:
+                return {"running": True}
+            if not start:
+                result = {
+                    "running": False,
+                    "exit_code": self._collection_job.returncode
+                    if self._collection_job
+                    else None,
+                }
+                entry = next(
+                    e
+                    for e in self.registry()["models"]
+                    if e["id"] == self.registry()["default"]
+                )
+                report = (
+                    self.registry_path.parent / entry["checkpoint"]
+                ).parent / "metrics.json"
+                if (
+                    self._collection_job
+                    and self._collection_job.returncode == 0
+                    and report.exists()
+                ):
+                    result["personal_check"] = json.loads(report.read_text()).get(
+                        "personal_diagnostic",
+                        json.loads(report.read_text()).get("personal_check"),
+                    )
+                status_file = self.collection().root / "last-retrain.json"
+                if (
+                    self._collection_job
+                    and self._collection_job.returncode == 0
+                    and status_file.exists()
+                ):
+                    result.update(json.loads(status_file.read_text()))
+                return result
+            if not self.collection().export()["answers"]:
+                raise ValueError("Save a drawing or a review first")
+            root = LETTERS / "artifacts/hex12-clean"
+            if self.collection().root.resolve() != (root / "collection").resolve():
+                raise ValueError("Training is disabled for isolated test collections")
+            if not (root / "models.json").exists():
+                raise ValueError("Initial 12px model is still being prepared")
+            env = os.environ.copy()
+            env.update(
+                PYTHONPATH="letters/src:neural/src:binary/src:ternary/src:shared/src",
+                OMP_NUM_THREADS="1",
+                CUDA_VISIBLE_DEVICES="",
+            )
+            selected = next(
+                e
+                for e in self.registry()["models"]
+                if e["id"] == self.registry()["default"]
+            )
+            model_name = Path(selected["checkpoint"]).parent.name
+            with (root / "collection/retrain.log").open("ab") as log:
+                self._collection_job = subprocess.Popen(
+                    [
+                        sys.executable,
+                        "letters/scripts/train_classifier.py",
+                        "--model",
+                        model_name,
+                        "--publish",
+                        "--result-file",
+                        str(root / "collection/last-retrain.json"),
+                    ],
+                    cwd=LETTERS.parent,
+                    env=env,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    start_new_session=True,
+                )
+            return {"running": True}
+
+    def registry(self):
+        return json.loads(self.registry_path.read_text())
+
+    def model(self, model_id):
+        registry = self.registry()
+        entry = next((e for e in registry["models"] if e["id"] == model_id), None)
+        if entry is None:
+            raise ValueError("Unknown model")
+        path = (self.registry_path.parent / entry["checkpoint"]).resolve()
+        key = (str(path), path.stat().st_mtime_ns)
+        with self._lock:
+            if key not in self._models and path.suffix == ".json":
+                model = load_hybrid(path)
+                self._models[key] = model, model.describe()
+            if key not in self._models:
+                model, metadata = load_model(path)
+                proof = certificate(model)
+                if not proof["valid"]:
+                    raise ValueError("Model failed physical integer checks")
+                cfg = model.config
+                stages = []
+                for d, t in zip(cfg.layout(), model.timing()["stages"], strict=True):
+                    if d["kernel"]:
+                        detail = f"{d['kernel'][0]}×{d['kernel'][1]} · stride {d['stride']} · {d['outputs']} channels"
+                        output = f"{d['map'][0]}×{d['map'][1]}×{d['outputs']}"
+                        kind = (
+                            "Convolution"
+                            if d.get("kind") != "pool"
+                            else d["pool"].title() + " pool"
+                        )
+                    else:
+                        detail = f"{d['inputs']} → {d['outputs']}"
+                        output = str(d["outputs"])
+                        kind = (
+                            "Class scores"
+                            if d["final"]
+                            else "Binary dense"
+                            if d["output_bits"] == 1
+                            else "Multilevel dense"
+                        )
+                    stages.append(
+                        {
+                            "kind": kind,
+                            "detail": detail,
+                            "output": output,
+                            "bits": d["output_bits"],
+                            "output_max": d.get(
+                                "output_max", 2 ** d["output_bits"] - 1
+                            ),
+                            "seconds": t["total_rt"] / 10,
+                        }
+                    )
+                weights = sum(
+                    s.weight.numel() for s in model.stages if hasattr(s, "weight")
+                )
+                self._models[key] = (
+                    model,
+                    {
+                        "id": model_id,
+                        "classes": metadata.get(
+                            "classes", [chr(65 + i) for i in range(cfg.classes)]
+                        ),
+                        "image": list(cfg.image),
+                        "architecture": stages,
+                        "logical_weights": weights,
+                        "physical_weight_entries": proof["nonzero_bookshelf_constants"],
+                        "runtime_seconds": model.timing()["cold_seconds"],
+                        "decision_seconds": cfg.decision_rt / 10,
+                        "weight_bits": cfg.weight_bits,
+                        "score_bits": cfg.score_bits,
+                        "score_max": cfg.score_max
+                        if cfg.score_max is not None
+                        else 2**cfg.score_bits - 1,
+                        "hidden_binary": all(
+                            d["output_bits"] == 1
+                            for d in cfg.layout()
+                            if not d["final"]
+                        ),
+                        "activation_bits": [
+                            d["output_bits"] for d in cfg.layout() if not d["final"]
+                        ],
+                        "input_threshold": cfg.input_threshold,
+                    },
+                )
+            model, info = self._models[key]
+        info = {
+            **info,
+            "id": model_id,
+            "name": entry["name"],
+            "validation_accuracy": entry.get("validation_accuracy"),
+            "validation_label": f"{entry['validation_accuracy']:.2%}"
+            if entry.get("validation_accuracy") is not None
+            else "Pending",
+            "recommended": registry.get("recommended") == model_id,
+            "validation_metric_label": entry.get(
+                "validation_metric_label", "Checkpoint validation · single pass"
+            ),
+        }
+        return model, info
+
+    def models(self):
+        registry = self.registry()
+        return {
+            "default": registry.get("default", registry["models"][0]["id"]),
+            "example_source": registry.get("example_source", "validation"),
+            "inference_defaults": registry.get(
+                "inference_defaults", {"fusion": "original", "normalization": "none"}
+            ),
+            "description": registry.get(
+                "description",
+                "One centered letter. Uppercase and lowercase share the same A–Z labels.",
+            ),
+            "models": [self.model(e["id"])[1] for e in registry["models"]],
+            "benchmark": registry.get(
+                "benchmark", "Short-run validation; not final accuracy"
+            ),
+        }
+
+    @staticmethod
+    def pixels(value, shape):
+        if not isinstance(value, list) or len(value) != shape[0]:
+            raise ValueError(f"Expected {shape[0]} rows of binary pixels")
+        if any(not isinstance(row, list) or len(row) != shape[1] for row in value):
+            raise ValueError(f"Expected {shape[1]} columns")
+        if any(
+            type(v) not in (int, float, bool) or v not in (0, 1)
+            for row in value
+            for v in row
+        ):
+            raise ValueError("Pixels must be 0 or 1")
+        return torch.tensor(value, dtype=torch.uint8)[None, None]
+
+    @torch.no_grad()
+    def predict(self, model_id, pixels, fusion="original", normalization="none"):
+        model, info = self.model(model_id)
+        image = self.pixels(pixels, info["image"])
+        if fusion not in ("original", "sum", "max"):
+            raise ValueError("Unknown view reduction")
+        if normalization == "centroid":
+            image = center_ink(image)
+        elif normalization in ("fit10", "fit12"):
+            image = fit_ink(
+                image,
+                shape=tuple(info["image"]),
+                box=min(int(normalization[3:]), min(info["image"])),
+            )
+        elif normalization != "none":
+            raise ValueError("Unknown input normalization")
+        views = 1 if fusion == "original" else 5
+        options = {
+            "fusion": fusion,
+            "normalization": normalization,
+            "view_count": views,
+            "runtime_seconds": info["runtime_seconds"] + (views - 1) * 0.2,
+            "runtime_note": "Conditional pipeline estimate; input normalization and fusion circuit latency are not modeled.",
+            "display_score_divisor": views if fusion == "sum" else 1,
+            "score_max": info["score_max"] * (views if fusion == "sum" else 1),
+            "score_display_scale": model.config.score_step,
+        }
+
+        if not bool(image.any()):
+            return {
+                "model_id": model_id,
+                **options,
+                "blank": True,
+                "prediction": None,
+                "top": [],
+                "scores": [],
+                "inference_ms": 0,
+            }
+        start = time.perf_counter()
+        scores = (
+            model(image)
+            if fusion == "original"
+            else reduce_views(view_scores(model, image, mode="exact"), fusion)
+        )[0]
+        elapsed = 1000 * (time.perf_counter() - start)
+        order = torch.argsort(scores, descending=True, stable=True).tolist()
+        return {
+            "model_id": model_id,
+            **options,
+            "blank": False,
+            "prediction": info["classes"][order[0]],
+            "top": [
+                {"label": info["classes"][i], "score": int(scores[i])}
+                for i in order[:5]
+            ],
+            "scores": [
+                {"label": c, "score": int(scores[i])}
+                for i, c in enumerate(info["classes"])
+            ],
+            "margin": int(scores[order[0]] - scores[order[1]]) if len(order) > 1 else 0,
+            "inference_ms": elapsed,
+        }
+
+    def compare(self, pixels, fusion="original", normalization="none"):
+        if (
+            not isinstance(pixels, list)
+            or not pixels
+            or not isinstance(pixels[0], list)
+            or not pixels[0]
+        ):
+            raise ValueError("Expected a rectangular binary pixel grid")
+        image = self.pixels(pixels, (len(pixels), len(pixels[0])))
+        results = []
+        for entry in self.registry()["models"]:
+            model, _ = self.model(entry["id"])
+            resized = model.config.preprocess(image)[0, 0].int().tolist()
+            results.append(self.predict(entry["id"], resized, fusion, normalization))
+        return results
+
+    @torch.no_grad()
+    def sample(self, model_id, label, index=0, source="validation"):
+        if source != "validation":
+            raise ValueError("Unknown example source")
+        model, info = self.model(model_id)
+        with self._lock:
+            if self._data is None:
+                self._data = load(self.data_path, required_splits=("validation",))
+        if label is None:
+            label = "A" if "A" in info["classes"] else info["classes"][0]
+        if label not in info["classes"] or label not in self._data["classes"]:
+            raise ValueError("Unknown sample label")
+        split = self._data["splits"]["validation"]
+        ids = torch.where(split["labels"] == self._data["classes"].index(label))[0]
+        i = int(ids[index % len(ids)])
+        image = model.config.preprocess(split["images"][i : i + 1])[0, 0]
+        return {
+            "pixels": image.int().tolist(),
+            "expected": label,
+            "index": index,
+            "source": "Validation example from the selected dataset",
+        }
+
+
+def make_handler(app):
+    class Handler(BaseHTTPRequestHandler):
+        def send(self, status, value, mime="application/json"):
+            raw = json.dumps(value).encode() if mime == "application/json" else value
+            self.send_response(status)
+            self.send_header(
+                "Content-Type",
+                mime
+                + (
+                    "; charset=utf-8"
+                    if mime.startswith("text/") or mime == "application/json"
+                    else ""
+                ),
+            )
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def do_GET(self):
+            parsed = urlsplit(self.path)
+            try:
+                if parsed.path == "/":
+                    self.send(
+                        200,
+                        Path(__file__)
+                        .with_name("web")
+                        .joinpath("index.html")
+                        .read_bytes(),
+                        "text/html",
+                    )
+                elif parsed.path == "/teacher":
+                    report = LETTERS / "artifacts/hex12-clean/teacher/index.html"
+                    if report.exists():
+                        self.send(200, report.read_bytes(), "text/html")
+                    else:
+                        self.send(404, {"error": "Teacher report is not generated yet"})
+                elif parsed.path == "/api/teacher-overview":
+                    report = LETTERS / "artifacts/hex12-clean/teacher/report.json"
+                    if report.exists():
+                        self.send(200, json.loads(report.read_text()))
+                    else:
+                        self.send(404, {"error": "Teacher report is not generated yet"})
+                elif parsed.path in {
+                    "/teacher/assets/misclassifications.png",
+                    "/teacher/assets/confident-errors.png",
+                    "/teacher/assets/human-errors.png",
+                }:
+                    report = (
+                        LETTERS
+                        / "artifacts/hex12-clean/teacher"
+                        / parsed.path.rsplit("/", 1)[1]
+                    )
+                    if report.exists():
+                        self.send(200, report.read_bytes(), "image/png")
+                    else:
+                        self.send(404, {"error": "Image not found"})
+                elif parsed.path == "/collect":
+                    self.send(
+                        200,
+                        Path(__file__)
+                        .with_name("web")
+                        .joinpath("collect.html")
+                        .read_bytes(),
+                        "text/html",
+                    )
+                elif parsed.path == "/api/collection/state":
+                    q = parse_qs(parsed.query)
+                    self.send(200, app.collection().state(q.get("session", [""])[0]))
+                elif parsed.path == "/api/collection/export":
+                    self.send(200, app.collection().export())
+                elif parsed.path == "/api/collection/job":
+                    self.send(200, app.collection_job())
+                elif parsed.path == "/api/models":
+                    self.send(200, app.models())
+                elif parsed.path == "/api/sample":
+                    q = parse_qs(parsed.query)
+                    self.send(
+                        200,
+                        app.sample(
+                            q.get("model", [app.registry()["default"]])[0],
+                            q.get("label", [None])[0],
+                            int(q.get("index", ["0"])[0]),
+                            q.get("source", ["validation"])[0],
+                        ),
+                    )
+                elif parsed.path == "/favicon.ico":
+                    self.send(204, b"", "image/x-icon")
+                else:
+                    self.send(404, {"error": "Not found"})
+            except (ValueError, KeyError) as exc:
+                self.send(400, {"error": str(exc)})
+
+        def do_POST(self):
+            try:
+                length = int(self.headers.get("Content-Length", 0))
+                if not 0 < length <= 65536:
+                    raise ValueError("Invalid request size")
+                body = json.loads(self.rfile.read(length))
+                if self.path == "/api/collection/start":
+                    self.send(200, app.collection().start(body.get("plan", "draw")))
+                elif self.path == "/api/collection/answer":
+                    self.send(200, app.collection().answer(body))
+                elif self.path == "/api/collection/finish":
+                    self.send(
+                        200,
+                        app.collection().finish(
+                            body["session"], body.get("active_seconds", 0)
+                        ),
+                    )
+                elif self.path == "/api/collection/train":
+                    self.send(200, app.collection_job(start=True))
+                elif self.path == "/api/predict":
+                    self.send(
+                        200,
+                        app.predict(
+                            body["model"],
+                            body["pixels"],
+                            body.get("fusion", "original"),
+                            body.get("normalization", "none"),
+                        ),
+                    )
+                elif self.path == "/api/compare":
+                    self.send(
+                        200,
+                        {
+                            "results": app.compare(
+                                body["pixels"],
+                                body.get("fusion", "original"),
+                                body.get("normalization", "none"),
+                            )
+                        },
+                    )
+                else:
+                    self.send(404, {"error": "Not found"})
+            except (ValueError, KeyError, TypeError) as exc:
+                self.send(400, {"error": str(exc)})
+            except Exception:
+                import traceback
+
+                traceback.print_exc()
+                self.send(500, {"error": "Inference failed; see the local server log"})
+
+    return Handler
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--models",
+        type=Path,
+        default=LETTERS / "artifacts/hex12-clean/models.json",
+    )
+    parser.add_argument("--data", type=Path, default=LETTERS / "data/hex12/preview.pt")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8766)
+    args = parser.parse_args(argv)
+    torch.set_num_threads(1)
+    app = LetterApp(args.models, args.data)
+    server = ThreadingHTTPServer((args.host, args.port), make_handler(app))
+    print(f"Pixel Letters: http://{args.host}:{server.server_port}", flush=True)
+    server.serve_forever()

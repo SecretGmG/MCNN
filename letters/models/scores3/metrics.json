@@ -1,0 +1,35 @@
+{
+  "validation": {
+    "samples": 5897,
+    "correct": 5321,
+    "accuracy": 0.9023232151941665,
+    "ties": 529
+  },
+  "human_validation": {
+    "samples": 13,
+    "correct": 9,
+    "accuracy": 0.6923076923076923,
+    "ties": 4
+  },
+  "pruned_test": {
+    "samples": 9895,
+    "correct": 8926,
+    "accuracy": 0.9020717534108136,
+    "ties": 826
+  },
+  "full_test": {
+    "samples": 10368,
+    "correct": 9032,
+    "accuracy": 0.871141975308642,
+    "ties": 979
+  },
+  "personal_diagnostic": {
+    "samples": 13,
+    "correct": 8,
+    "accuracy": 0.6153846153846154,
+    "ties": 1,
+    "unique_correct": 8
+  },
+  "checkpoint_sha256": "ec76646fb56bd4ddfc2cb182466c65249bd7d840f3ba850eab7be620172d06a9",
+  "note": "Fixed teacher-agreed benchmark; small reused human diagnostics. Tie handling is first-index argmax."
+}

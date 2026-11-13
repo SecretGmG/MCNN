@@ -1,0 +1,285 @@
+{
+  "architecture": {
+    "name": "hex10-binary56",
+    "image": [
+      10,
+      10
+    ],
+    "input_threshold": 0.4,
+    "conv": [],
+    "conv_replicas": [],
+    "pool_after": [],
+    "hidden": [
+      [
+        56,
+        1
+      ]
+    ],
+    "classes": 16,
+    "weight_bits": 4,
+    "rail_mode": "auto",
+    "learned_weight_scale": true,
+    "learned_activation_thresholds": true,
+    "learned_score_thresholds": true,
+    "score_bits": 4,
+    "score_step": 1.0,
+    "score_max": 15,
+    "rail_handoff_rt": 8,
+    "decision_rt": 20,
+    "input_resize": "pixel_area"
+  },
+  "training": {
+    "steps": 4200,
+    "batch_size": 128,
+    "learning_rate": 6e-05,
+    "validation_every": 350,
+    "checkpoint_every": 2100,
+    "quant_start": 0.0,
+    "quant_finish": 0.0,
+    "teacher_weight": 0.1,
+    "teacher_temperature": 2.0,
+    "label_smoothing": 0.01,
+    "weight_decay": 0.0001,
+    "augmentation": false,
+    "seed": 8310,
+    "warm_start": "/tmp/mcnn-small-displays/compact-binary-10-56/initial.pt",
+    "initialize_teacher_convs": false,
+    "recalibrate_weight_scales": false,
+    "classification_loss": "cross_entropy",
+    "one_hot_positive_weight": 2.0
+  },
+  "selected_step": 4200,
+  "validation": {
+    "samples": 7366,
+    "accuracy": 0.8201194678251426,
+    "tie_averaged_accuracy": 0.8125486469363744,
+    "tie_policy": "first-index argmax, matching the app",
+    "cross_entropy": 0.6461940407752991,
+    "unique_best_fraction": 0.9265544393157752
+  },
+  "history": [
+    {
+      "step": 0,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.8153679065978822,
+        "tie_averaged_accuracy": 0.8096298307539144,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.6666149497032166,
+        "unique_best_fraction": 0.9279120282378496
+      }
+    },
+    {
+      "step": 350,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7993483573174043,
+        "tie_averaged_accuracy": 0.7934134310797358,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.6558661460876465,
+        "unique_best_fraction": 0.9171870757534618
+      }
+    },
+    {
+      "step": 700,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.8007059462394787,
+        "tie_averaged_accuracy": 0.8006687741618506,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.6561079025268555,
+        "unique_best_fraction": 0.941623676350801
+      }
+    },
+    {
+      "step": 1050,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7986695628563671,
+        "tie_averaged_accuracy": 0.7975608652366731,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.6676140427589417,
+        "unique_best_fraction": 0.9473255498235135
+      }
+    },
+    {
+      "step": 1400,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7848221558512083,
+        "tie_averaged_accuracy": 0.7916598787220563,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.6544779539108276,
+        "unique_best_fraction": 0.9265544393157752
+      }
+    },
+    {
+      "step": 1750,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.805457507466739,
+        "tie_averaged_accuracy": 0.7978663227441397,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.6166929602622986,
+        "unique_best_fraction": 0.9319847950040727
+      }
+    },
+    {
+      "step": 2100,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.8198479500407276,
+        "tie_averaged_accuracy": 0.8132613811204634,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.578010082244873,
+        "unique_best_fraction": 0.9023893565028509
+      }
+    },
+    {
+      "step": 2450,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.8183546022264458,
+        "tie_averaged_accuracy": 0.8277988958276767,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.578324019908905,
+        "unique_best_fraction": 0.9318490361118653
+      }
+    },
+    {
+      "step": 2800,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7884876459408091,
+        "tie_averaged_accuracy": 0.7998280387365373,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.6206743717193604,
+        "unique_best_fraction": 0.915965245723595
+      }
+    },
+    {
+      "step": 3150,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7852294325278306,
+        "tie_averaged_accuracy": 0.795467915648475,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.6771042346954346,
+        "unique_best_fraction": 0.928047787130057
+      }
+    },
+    {
+      "step": 3500,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7890306815096388,
+        "tie_averaged_accuracy": 0.7878780238677062,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.6744720935821533,
+        "unique_best_fraction": 0.8961444474613087
+      }
+    },
+    {
+      "step": 3850,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.8053217485745316,
+        "tie_averaged_accuracy": 0.7949361933206625,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.630645215511322,
+        "unique_best_fraction": 0.9289980993755091
+      }
+    },
+    {
+      "step": 4200,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.8201194678251426,
+        "tie_averaged_accuracy": 0.8125486469363744,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.6461940407752991,
+        "unique_best_fraction": 0.9265544393157752
+      }
+    }
+  ],
+  "data_sha256": "c91990f0a7e24af418335baf94037c4beeb513ff518357bb89a6f18b9cfdc566",
+  "teacher_sha256": "35189e817466b27a60b9beed28c6b66f94b50de62689d849142d46760dae3199",
+  "timing": {
+    "stages": [
+      {
+        "inputs": 100,
+        "outputs": 56,
+        "input_bits": 1,
+        "output_bits": 1,
+        "output_max": 1,
+        "kernel": null,
+        "stride": 1,
+        "map": null,
+        "windows": 1,
+        "final": false,
+        "dual_rails": false,
+        "physical_binary_inputs": 100,
+        "engine_copies": 1,
+        "parallel_output_rows": 112,
+        "lead_rt": 108,
+        "scan_rt": 0,
+        "rail_handoff_rt": 8,
+        "total_rt": 116
+      },
+      {
+        "inputs": 56,
+        "outputs": 16,
+        "input_bits": 1,
+        "output_bits": 4,
+        "output_max": 15,
+        "kernel": null,
+        "stride": 1,
+        "map": null,
+        "windows": 1,
+        "final": true,
+        "dual_rails": false,
+        "physical_binary_inputs": 56,
+        "engine_copies": 1,
+        "parallel_output_rows": 16,
+        "lead_rt": 64,
+        "scan_rt": 0,
+        "rail_handoff_rt": 8,
+        "total_rt": 72
+      }
+    ],
+    "decision_rt": 20,
+    "total_rt": 208,
+    "cold_seconds": 20.8,
+    "under_300_seconds": true,
+    "status": "conditional planning estimate, not measured hardware",
+    "assumptions": [
+      "all physical binary input rails counted; complements omitted only when every signed bit coefficient fits both row bounds [-15,15]",
+      "binary engine n+8 RT; windows 2 RT each per recorded engine replica, channels parallel",
+      "pooling has a dedicated binary engine per local channel/window; all bit inputs charged",
+      "arbitrary output activations emit individual bits/complements or score nibbles within the 8 RT tail",
+      "extra 8 RT per stage for rail creation/handoff; 60 RT three-nibble class selection",
+      "no size constraint; binary expansion duplicates many weight rows",
+      "physical input image is preloaded at the recorded resolution; resizing is offline preprocessing"
+    ]
+  },
+  "physicality": {
+    "valid": true,
+    "stages": [
+      {
+        "valid": true,
+        "maximum_raw_sum": 236,
+        "maximum_starting_signal": 1556,
+        "maximum_bookshelf_constant": 22
+      },
+      {
+        "valid": true,
+        "maximum_raw_sum": 159,
+        "maximum_starting_signal": 944,
+        "maximum_bookshelf_constant": 22
+      }
+    ],
+    "activation_hardware": "hidden bit/complement activations remain external; final <=15 threshold-tail export is available, with user-supplied count readout"
+  },
+  "training_seconds": 102.63575783499982,
+  "test": "not evaluated during exploration"
+}

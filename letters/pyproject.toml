@@ -1,0 +1,28 @@
+[project]
+name = "mcnn-letters"
+version = "0.1.0"
+description = "Quantized character classifiers with typed binary/ternary network export."
+requires-python = ">=3.11"
+dependencies = ["mcnn-neural", "numpy"]
+[project.scripts]
+mcnn-letters = "mcnn_letters.cli:main"
+mcnn-letters-web = "mcnn_letters.webapp:main"
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["src"]
+[dependency-groups]
+dev = ["pytest"]
+[tool.pytest.ini_options]
+pythonpath = ["src", "../neural/src", "../binary/src", "../ternary/src", "../shared/src"]
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+[tool.uv.sources]
+mcnn-neural = { path = "../neural", editable = true }
+mcnn-binary = { path = "../binary", editable = true }
+mcnn = { path = "../ternary", editable = true }
+mcnn-hardware = { path = "../shared", editable = true }
+
+[tool.setuptools.package-data]
+mcnn_letters = ["web/*.html"]

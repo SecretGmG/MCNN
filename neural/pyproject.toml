@@ -1,0 +1,24 @@
+[project]
+name = "mcnn-neural"
+version = "0.1.0"
+description = "Typed binary/ternary network builder, shared training blocks and schematic export."
+requires-python = ">=3.11"
+dependencies = ["torch", "mcnn-binary", "mcnn"]
+[project.scripts]
+mcnn-network-export = "mcnn_neural.cli:main"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.uv.sources]
+mcnn-binary = { path = "../binary", editable = true }
+mcnn = { path = "../ternary", editable = true }
+mcnn-hardware = { path = "../shared", editable = true }
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "../binary/src", "../ternary/src", "../shared/src"]

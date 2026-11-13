@@ -1,0 +1,819 @@
+{
+  "format": "mcnn.binary.threshold_schematic.v1",
+  "constant_source": "bookshelf",
+  "input_size": 64,
+  "paste_origin": [
+    0,
+    0,
+    0
+  ],
+  "input_control_blocks": [
+    [
+      0,
+      -3,
+      2
+    ],
+    [
+      2,
+      -3,
+      2
+    ],
+    [
+      4,
+      -3,
+      2
+    ],
+    [
+      6,
+      -3,
+      2
+    ],
+    [
+      8,
+      -3,
+      2
+    ],
+    [
+      10,
+      -3,
+      2
+    ],
+    [
+      12,
+      -3,
+      2
+    ],
+    [
+      14,
+      -3,
+      2
+    ],
+    [
+      16,
+      -3,
+      2
+    ],
+    [
+      18,
+      -3,
+      2
+    ],
+    [
+      20,
+      -3,
+      2
+    ],
+    [
+      22,
+      -3,
+      2
+    ],
+    [
+      24,
+      -3,
+      2
+    ],
+    [
+      26,
+      -3,
+      2
+    ],
+    [
+      28,
+      -3,
+      2
+    ],
+    [
+      30,
+      -3,
+      2
+    ],
+    [
+      32,
+      -3,
+      2
+    ],
+    [
+      34,
+      -3,
+      2
+    ],
+    [
+      36,
+      -3,
+      2
+    ],
+    [
+      38,
+      -3,
+      2
+    ],
+    [
+      40,
+      -3,
+      2
+    ],
+    [
+      42,
+      -3,
+      2
+    ],
+    [
+      44,
+      -3,
+      2
+    ],
+    [
+      46,
+      -3,
+      2
+    ],
+    [
+      48,
+      -3,
+      2
+    ],
+    [
+      50,
+      -3,
+      2
+    ],
+    [
+      52,
+      -3,
+      2
+    ],
+    [
+      54,
+      -3,
+      2
+    ],
+    [
+      56,
+      -3,
+      2
+    ],
+    [
+      58,
+      -3,
+      2
+    ],
+    [
+      60,
+      -3,
+      2
+    ],
+    [
+      62,
+      -3,
+      2
+    ],
+    [
+      64,
+      -3,
+      2
+    ],
+    [
+      66,
+      -3,
+      2
+    ],
+    [
+      68,
+      -3,
+      2
+    ],
+    [
+      70,
+      -3,
+      2
+    ],
+    [
+      72,
+      -3,
+      2
+    ],
+    [
+      74,
+      -3,
+      2
+    ],
+    [
+      76,
+      -3,
+      2
+    ],
+    [
+      78,
+      -3,
+      2
+    ],
+    [
+      80,
+      -3,
+      2
+    ],
+    [
+      82,
+      -3,
+      2
+    ],
+    [
+      84,
+      -3,
+      2
+    ],
+    [
+      86,
+      -3,
+      2
+    ],
+    [
+      88,
+      -3,
+      2
+    ],
+    [
+      90,
+      -3,
+      2
+    ],
+    [
+      92,
+      -3,
+      2
+    ],
+    [
+      94,
+      -3,
+      2
+    ],
+    [
+      96,
+      -3,
+      2
+    ],
+    [
+      98,
+      -3,
+      2
+    ],
+    [
+      100,
+      -3,
+      2
+    ],
+    [
+      102,
+      -3,
+      2
+    ],
+    [
+      104,
+      -3,
+      2
+    ],
+    [
+      106,
+      -3,
+      2
+    ],
+    [
+      108,
+      -3,
+      2
+    ],
+    [
+      110,
+      -3,
+      2
+    ],
+    [
+      112,
+      -3,
+      2
+    ],
+    [
+      114,
+      -3,
+      2
+    ],
+    [
+      116,
+      -3,
+      2
+    ],
+    [
+      118,
+      -3,
+      2
+    ],
+    [
+      120,
+      -3,
+      2
+    ],
+    [
+      122,
+      -3,
+      2
+    ],
+    [
+      124,
+      -3,
+      2
+    ],
+    [
+      126,
+      -3,
+      2
+    ]
+  ],
+  "activation_anchor": [
+    128,
+    0,
+    0
+  ],
+  "neurons": [
+    {
+      "index": 0,
+      "weights": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        -1,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        2,
+        -7,
+        -5,
+        -6,
+        -7,
+        -6,
+        -4,
+        -2,
+        -2,
+        -1,
+        -7,
+        -7,
+        -7,
+        -7,
+        -7,
+        -7,
+        -7
+      ],
+      "affine_bias_after_shift": 90,
+      "initial_signal": 903,
+      "bias_position": [
+        -1,
+        1,
+        0
+      ],
+      "thresholds_before_shift": [
+        94
+      ],
+      "activation_shift": 0,
+      "output_range": [
+        0,
+        1
+      ],
+      "stages": [
+        {
+          "index": 0,
+          "subtract": 94,
+          "comparator": [
+            128,
+            1,
+            0
+          ],
+          "constant_reader": [
+            128,
+            1,
+            1
+          ],
+          "constant": [
+            128,
+            1,
+            2
+          ],
+          "output_block": [
+            129,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "weights": [
+        1,
+        -1,
+        -1,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        -1,
+        2,
+        2,
+        5,
+        3,
+        2,
+        1,
+        0,
+        0,
+        1,
+        1,
+        4,
+        7,
+        7,
+        7,
+        7,
+        3,
+        1,
+        0,
+        -1,
+        -1,
+        0,
+        1,
+        0,
+        3,
+        0,
+        0,
+        -1,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "affine_bias_after_shift": 20,
+      "initial_signal": 605,
+      "bias_position": [
+        0,
+        2,
+        0
+      ],
+      "thresholds_before_shift": [
+        21
+      ],
+      "activation_shift": 0,
+      "output_range": [
+        0,
+        1
+      ],
+      "stages": [
+        {
+          "index": 0,
+          "subtract": 21,
+          "comparator": [
+            129,
+            2,
+            0
+          ],
+          "constant_reader": [
+            129,
+            2,
+            1
+          ],
+          "constant": [
+            129,
+            2,
+            2
+          ],
+          "output_block": [
+            130,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "weights": [
+        -4,
+        -1,
+        -1,
+        -4,
+        -4,
+        -4,
+        -2,
+        -2,
+        -1,
+        -1,
+        -2,
+        -1,
+        0,
+        -1,
+        -1,
+        -1,
+        -4,
+        -3,
+        -1,
+        0,
+        -1,
+        -1,
+        -2,
+        -2,
+        1,
+        2,
+        1,
+        0,
+        -1,
+        0,
+        -1,
+        -4,
+        4,
+        4,
+        5,
+        4,
+        5,
+        3,
+        4,
+        -1,
+        4,
+        2,
+        6,
+        7,
+        7,
+        7,
+        5,
+        6,
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        2,
+        1,
+        -1,
+        -1,
+        -3,
+        -2,
+        -1,
+        0,
+        0,
+        3
+      ],
+      "affine_bias_after_shift": 59,
+      "initial_signal": 962,
+      "bias_position": [
+        1,
+        3,
+        0
+      ],
+      "thresholds_before_shift": [
+        63
+      ],
+      "activation_shift": 0,
+      "output_range": [
+        0,
+        1
+      ],
+      "stages": [
+        {
+          "index": 0,
+          "subtract": 63,
+          "comparator": [
+            130,
+            3,
+            0
+          ],
+          "constant_reader": [
+            130,
+            3,
+            1
+          ],
+          "constant": [
+            130,
+            3,
+            2
+          ],
+          "output_block": [
+            131,
+            3,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "weights": [
+        2,
+        1,
+        -2,
+        -4,
+        -3,
+        -3,
+        0,
+        2,
+        1,
+        0,
+        1,
+        -7,
+        -2,
+        0,
+        0,
+        2,
+        1,
+        2,
+        -7,
+        -7,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        -7,
+        -7,
+        2,
+        -1,
+        -1,
+        -1,
+        0,
+        -1,
+        -7,
+        -1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        -7,
+        -4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -2,
+        -2,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        -2,
+        -2,
+        -2,
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "affine_bias_after_shift": 84,
+      "initial_signal": 774,
+      "bias_position": [
+        2,
+        4,
+        0
+      ],
+      "thresholds_before_shift": [
+        81
+      ],
+      "activation_shift": 0,
+      "output_range": [
+        0,
+        1
+      ],
+      "stages": [
+        {
+          "index": 0,
+          "subtract": 81,
+          "comparator": [
+            131,
+            4,
+            0
+          ],
+          "constant_reader": [
+            131,
+            4,
+            1
+          ],
+          "constant": [
+            131,
+            4,
+            2
+          ],
+          "output_block": [
+            132,
+            4,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "semantics": "output = count(raw_affine > original threshold); strict >; equality is off",
+  "readout": "Not included. Count positive activation-tail comparators only; do not count affine comparators.",
+  "bias_note": "Full schematic includes required bias shifts. For the tail-only overlay apply listed initial_signal bias constants if activation_shift is nonzero.",
+  "layout": "Same two-block chain pitch; ungated side comparators read constants at z+2, one block closer than gated weights at z+3.",
+  "hardware_validation": "Integer trace and geometry checked; not simulated in Minecraft.",
+  "timing_status": "The placed activation tail and user count-readout have not been timed in-game; previous arbitrary-activation latency estimates are not a measured runtime for this schematic.",
+  "metadata": {},
+  "activation_only": {
+    "schematic": "window-filter.activation.schem",
+    "paste_anchor_in_full_schematic": [
+      128,
+      0,
+      0
+    ],
+    "note": "Tail-only schematic uses a local origin at the first activation-module support. It has no input gates, affine weights, or readout."
+  },
+  "full_bounds": {
+    "min": [
+      -1,
+      -3,
+      0
+    ],
+    "max": [
+      132,
+      4,
+      3
+    ]
+  },
+  "activation_only_bounds": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      4,
+      4,
+      2
+    ]
+  }
+}

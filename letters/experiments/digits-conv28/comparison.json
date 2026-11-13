@@ -1,0 +1,1638 @@
+{
+  "selection_metric": "50% MNIST, 35% thin PenDigits, 15% thick PenDigits validation",
+  "selected_reasons": {
+    "28-binary-4": "Best short-run accuracy and one bit per captured feature.",
+    "28-binary-2bit": "Half as many filters and feature values as the leading binary design.",
+    "28-ternary-4-overlap": "Strongest ternary candidate in the initial short screening."
+  },
+  "screen": {
+    "16-binary-4": {
+      "architecture": [
+        16,
+        8,
+        4,
+        4,
+        1,
+        "binary",
+        0
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 2000,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.6491666666666667,
+            "correct": 3895,
+            "samples": 6000,
+            "ties": 1158
+          },
+          "pen_val": {
+            "accuracy": 0.612,
+            "correct": 765,
+            "samples": 1250,
+            "ties": 194
+          },
+          "pen_val_thick": {
+            "accuracy": 0.5928,
+            "correct": 741,
+            "samples": 1250,
+            "ties": 225
+          }
+        },
+        "objective": 0.6277033333333333
+      }
+    },
+    "16-binary-4-overlap": {
+      "architecture": [
+        16,
+        7,
+        3,
+        4,
+        1,
+        "binary",
+        0
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 2400,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.6983333333333334,
+            "correct": 4190,
+            "samples": 6000,
+            "ties": 988
+          },
+          "pen_val": {
+            "accuracy": 0.632,
+            "correct": 790,
+            "samples": 1250,
+            "ties": 210
+          },
+          "pen_val_thick": {
+            "accuracy": 0.5176,
+            "correct": 647,
+            "samples": 1250,
+            "ties": 248
+          }
+        },
+        "objective": 0.6480066666666666
+      }
+    },
+    "16-binary-6-overlap": {
+      "architecture": [
+        16,
+        7,
+        3,
+        6,
+        1,
+        "binary",
+        0
+      ],
+      "steps": 3200,
+      "best_validation": {
+        "step": 2800,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.723,
+            "correct": 4338,
+            "samples": 6000,
+            "ties": 854
+          },
+          "pen_val": {
+            "accuracy": 0.7064,
+            "correct": 883,
+            "samples": 1250,
+            "ties": 142
+          },
+          "pen_val_thick": {
+            "accuracy": 0.6872,
+            "correct": 859,
+            "samples": 1250,
+            "ties": 122
+          }
+        },
+        "objective": 0.7118199999999999
+      }
+    },
+    "16-ternary-2bit": {
+      "architecture": [
+        16,
+        8,
+        4,
+        4,
+        2,
+        "ternary",
+        0
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 1200,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.6331666666666667,
+            "correct": 3799,
+            "samples": 6000,
+            "ties": 1488
+          },
+          "pen_val": {
+            "accuracy": 0.48,
+            "correct": 600,
+            "samples": 1250,
+            "ties": 321
+          },
+          "pen_val_thick": {
+            "accuracy": 0.4472,
+            "correct": 559,
+            "samples": 1250,
+            "ties": 346
+          }
+        },
+        "objective": 0.5516633333333333
+      }
+    },
+    "28-binary-2": {
+      "architecture": [
+        28,
+        8,
+        5,
+        2,
+        1,
+        "binary",
+        0
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 2400,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.7281666666666666,
+            "correct": 4369,
+            "samples": 6000,
+            "ties": 831
+          },
+          "pen_val": {
+            "accuracy": 0.724,
+            "correct": 905,
+            "samples": 1250,
+            "ties": 125
+          },
+          "pen_val_thick": {
+            "accuracy": 0.724,
+            "correct": 905,
+            "samples": 1250,
+            "ties": 144
+          }
+        },
+        "objective": 0.7260833333333333
+      }
+    },
+    "28-binary-2bit": {
+      "architecture": [
+        28,
+        8,
+        5,
+        2,
+        2,
+        "binary",
+        0
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 2000,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.7505,
+            "correct": 4503,
+            "samples": 6000,
+            "ties": 675
+          },
+          "pen_val": {
+            "accuracy": 0.74,
+            "correct": 925,
+            "samples": 1250,
+            "ties": 126
+          },
+          "pen_val_thick": {
+            "accuracy": 0.7216,
+            "correct": 902,
+            "samples": 1250,
+            "ties": 141
+          }
+        },
+        "objective": 0.74249
+      }
+    },
+    "28-binary-3-overlap": {
+      "architecture": [
+        28,
+        8,
+        5,
+        3,
+        1,
+        "binary",
+        0
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 2400,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.7818333333333334,
+            "correct": 4691,
+            "samples": 6000,
+            "ties": 703
+          },
+          "pen_val": {
+            "accuracy": 0.7,
+            "correct": 875,
+            "samples": 1250,
+            "ties": 136
+          },
+          "pen_val_thick": {
+            "accuracy": 0.7048,
+            "correct": 881,
+            "samples": 1250,
+            "ties": 118
+          }
+        },
+        "objective": 0.7416366666666667
+      }
+    },
+    "28-binary-3-tiled-2bit": {
+      "architecture": [
+        28,
+        8,
+        7,
+        3,
+        2,
+        "binary",
+        1
+      ],
+      "steps": 3200,
+      "best_validation": {
+        "step": 3200,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.7715,
+            "correct": 4629,
+            "samples": 6000,
+            "ties": 706
+          },
+          "pen_val": {
+            "accuracy": 0.7088,
+            "correct": 886,
+            "samples": 1250,
+            "ties": 142
+          },
+          "pen_val_thick": {
+            "accuracy": 0.6864,
+            "correct": 858,
+            "samples": 1250,
+            "ties": 129
+          }
+        },
+        "objective": 0.7367899999999998
+      }
+    },
+    "28-binary-4": {
+      "architecture": [
+        28,
+        8,
+        5,
+        4,
+        1,
+        "binary",
+        0
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 2400,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.834,
+            "correct": 5004,
+            "samples": 6000,
+            "ties": 499
+          },
+          "pen_val": {
+            "accuracy": 0.784,
+            "correct": 980,
+            "samples": 1250,
+            "ties": 105
+          },
+          "pen_val_thick": {
+            "accuracy": 0.7568,
+            "correct": 946,
+            "samples": 1250,
+            "ties": 90
+          }
+        },
+        "objective": 0.80492
+      }
+    },
+    "28-binary-4-small": {
+      "architecture": [
+        28,
+        6,
+        6,
+        4,
+        1,
+        "binary",
+        1
+      ],
+      "steps": 3200,
+      "best_validation": {
+        "step": 2400,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.7946666666666666,
+            "correct": 4768,
+            "samples": 6000,
+            "ties": 661
+          },
+          "pen_val": {
+            "accuracy": 0.7152,
+            "correct": 894,
+            "samples": 1250,
+            "ties": 152
+          },
+          "pen_val_thick": {
+            "accuracy": 0.7192,
+            "correct": 899,
+            "samples": 1250,
+            "ties": 145
+          }
+        },
+        "objective": 0.7555333333333333
+      }
+    },
+    "28-binary-4-tiled": {
+      "architecture": [
+        28,
+        8,
+        7,
+        4,
+        1,
+        "binary",
+        1
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 2400,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.7645,
+            "correct": 4587,
+            "samples": 6000,
+            "ties": 667
+          },
+          "pen_val": {
+            "accuracy": 0.712,
+            "correct": 890,
+            "samples": 1250,
+            "ties": 138
+          },
+          "pen_val_thick": {
+            "accuracy": 0.7096,
+            "correct": 887,
+            "samples": 1250,
+            "ties": 146
+          }
+        },
+        "objective": 0.7378899999999999
+      }
+    },
+    "28-binary-4-tiled-2bit": {
+      "architecture": [
+        28,
+        8,
+        7,
+        4,
+        2,
+        "binary",
+        1
+      ],
+      "steps": 3200,
+      "best_validation": {
+        "step": 3200,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.8181666666666667,
+            "correct": 4909,
+            "samples": 6000,
+            "ties": 482
+          },
+          "pen_val": {
+            "accuracy": 0.7512,
+            "correct": 939,
+            "samples": 1250,
+            "ties": 113
+          },
+          "pen_val_thick": {
+            "accuracy": 0.716,
+            "correct": 895,
+            "samples": 1250,
+            "ties": 130
+          }
+        },
+        "objective": 0.7794033333333332
+      }
+    },
+    "28-binary-6-small": {
+      "architecture": [
+        28,
+        6,
+        6,
+        6,
+        1,
+        "binary",
+        1
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 2400,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.8238333333333333,
+            "correct": 4943,
+            "samples": 6000,
+            "ties": 596
+          },
+          "pen_val": {
+            "accuracy": 0.7312,
+            "correct": 914,
+            "samples": 1250,
+            "ties": 105
+          },
+          "pen_val_thick": {
+            "accuracy": 0.716,
+            "correct": 895,
+            "samples": 1250,
+            "ties": 134
+          }
+        },
+        "objective": 0.7752366666666666
+      }
+    },
+    "28-ternary-1bit": {
+      "architecture": [
+        28,
+        8,
+        5,
+        2,
+        1,
+        "ternary",
+        0
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 2000,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.6641666666666667,
+            "correct": 3985,
+            "samples": 6000,
+            "ties": 1158
+          },
+          "pen_val": {
+            "accuracy": 0.6384,
+            "correct": 798,
+            "samples": 1250,
+            "ties": 230
+          },
+          "pen_val_thick": {
+            "accuracy": 0.5936,
+            "correct": 742,
+            "samples": 1250,
+            "ties": 227
+          }
+        },
+        "objective": 0.6445633333333334
+      }
+    },
+    "28-ternary-2bit": {
+      "architecture": [
+        28,
+        8,
+        5,
+        2,
+        2,
+        "ternary",
+        0
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 1200,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.6785,
+            "correct": 4071,
+            "samples": 6000,
+            "ties": 1137
+          },
+          "pen_val": {
+            "accuracy": 0.58,
+            "correct": 725,
+            "samples": 1250,
+            "ties": 269
+          },
+          "pen_val_thick": {
+            "accuracy": 0.6136,
+            "correct": 767,
+            "samples": 1250,
+            "ties": 226
+          }
+        },
+        "objective": 0.63429
+      }
+    },
+    "28-ternary-2bit-tight": {
+      "architecture": [
+        28,
+        7,
+        7,
+        2,
+        2,
+        "ternary",
+        0
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 1200,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.5011666666666666,
+            "correct": 3007,
+            "samples": 6000,
+            "ties": 1477
+          },
+          "pen_val": {
+            "accuracy": 0.4704,
+            "correct": 588,
+            "samples": 1250,
+            "ties": 375
+          },
+          "pen_val_thick": {
+            "accuracy": 0.5296,
+            "correct": 662,
+            "samples": 1250,
+            "ties": 186
+          }
+        },
+        "objective": 0.4946633333333333
+      }
+    },
+    "28-ternary-3-overlap": {
+      "architecture": [
+        28,
+        8,
+        5,
+        3,
+        2,
+        "ternary",
+        0
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 2400,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.6925,
+            "correct": 4155,
+            "samples": 6000,
+            "ties": 1081
+          },
+          "pen_val": {
+            "accuracy": 0.6312,
+            "correct": 789,
+            "samples": 1250,
+            "ties": 205
+          },
+          "pen_val_thick": {
+            "accuracy": 0.6432,
+            "correct": 804,
+            "samples": 1250,
+            "ties": 219
+          }
+        },
+        "objective": 0.66365
+      }
+    },
+    "28-ternary-4-overlap": {
+      "architecture": [
+        28,
+        8,
+        5,
+        4,
+        2,
+        "ternary",
+        0
+      ],
+      "steps": 3200,
+      "best_validation": {
+        "step": 2000,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.8101666666666667,
+            "correct": 4861,
+            "samples": 6000,
+            "ties": 592
+          },
+          "pen_val": {
+            "accuracy": 0.7552,
+            "correct": 944,
+            "samples": 1250,
+            "ties": 120
+          },
+          "pen_val_thick": {
+            "accuracy": 0.732,
+            "correct": 915,
+            "samples": 1250,
+            "ties": 130
+          }
+        },
+        "objective": 0.7792033333333334
+      }
+    },
+    "28-ternary-4-overlap-1bit": {
+      "architecture": [
+        28,
+        8,
+        5,
+        4,
+        1,
+        "ternary",
+        0
+      ],
+      "steps": 3200,
+      "best_validation": {
+        "step": 2800,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.7918333333333333,
+            "correct": 4751,
+            "samples": 6000,
+            "ties": 632
+          },
+          "pen_val": {
+            "accuracy": 0.6592,
+            "correct": 824,
+            "samples": 1250,
+            "ties": 165
+          },
+          "pen_val_thick": {
+            "accuracy": 0.7136,
+            "correct": 892,
+            "samples": 1250,
+            "ties": 166
+          }
+        },
+        "objective": 0.7336766666666666
+      }
+    },
+    "28-ternary-4-overlap-4bit": {
+      "architecture": [
+        28,
+        8,
+        5,
+        4,
+        4,
+        "ternary",
+        0
+      ],
+      "steps": 3200,
+      "best_validation": {
+        "step": 2400,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.7246666666666667,
+            "correct": 4348,
+            "samples": 6000,
+            "ties": 974
+          },
+          "pen_val": {
+            "accuracy": 0.6704,
+            "correct": 838,
+            "samples": 1250,
+            "ties": 221
+          },
+          "pen_val_thick": {
+            "accuracy": 0.6776,
+            "correct": 847,
+            "samples": 1250,
+            "ties": 191
+          }
+        },
+        "objective": 0.6986133333333333
+      }
+    },
+    "28-ternary-4-tiled": {
+      "architecture": [
+        28,
+        8,
+        7,
+        4,
+        2,
+        "ternary",
+        1
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 2400,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.6826666666666666,
+            "correct": 4096,
+            "samples": 6000,
+            "ties": 913
+          },
+          "pen_val": {
+            "accuracy": 0.5384,
+            "correct": 673,
+            "samples": 1250,
+            "ties": 269
+          },
+          "pen_val_thick": {
+            "accuracy": 0.5944,
+            "correct": 743,
+            "samples": 1250,
+            "ties": 214
+          }
+        },
+        "objective": 0.6189333333333333
+      }
+    },
+    "28-ternary-4bit": {
+      "architecture": [
+        28,
+        8,
+        5,
+        2,
+        4,
+        "ternary",
+        0
+      ],
+      "steps": 2400,
+      "best_validation": {
+        "step": 2000,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.697,
+            "correct": 4182,
+            "samples": 6000,
+            "ties": 1074
+          },
+          "pen_val": {
+            "accuracy": 0.5288,
+            "correct": 661,
+            "samples": 1250,
+            "ties": 294
+          },
+          "pen_val_thick": {
+            "accuracy": 0.5776,
+            "correct": 722,
+            "samples": 1250,
+            "ties": 229
+          }
+        },
+        "objective": 0.62022
+      }
+    },
+    "28-ternary-6-small": {
+      "architecture": [
+        28,
+        6,
+        6,
+        6,
+        2,
+        "ternary",
+        1
+      ],
+      "steps": 3200,
+      "best_validation": {
+        "step": 2800,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.761,
+            "correct": 4566,
+            "samples": 6000,
+            "ties": 885
+          },
+          "pen_val": {
+            "accuracy": 0.6208,
+            "correct": 776,
+            "samples": 1250,
+            "ties": 229
+          },
+          "pen_val_thick": {
+            "accuracy": 0.62,
+            "correct": 775,
+            "samples": 1250,
+            "ties": 215
+          }
+        },
+        "objective": 0.69078
+      }
+    }
+  },
+  "final": {
+    "28-binary-4": {
+      "checkpoint": "long",
+      "validation": {
+        "step": 36000,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.868,
+            "correct": 5208,
+            "samples": 6000,
+            "ties": 374
+          },
+          "pen_val": {
+            "accuracy": 0.7944,
+            "correct": 993,
+            "samples": 1250,
+            "ties": 77
+          },
+          "pen_val_thick": {
+            "accuracy": 0.7976,
+            "correct": 997,
+            "samples": 1250,
+            "ties": 100
+          }
+        },
+        "objective": 0.83168
+      },
+      "test": {
+        "mnist_test": {
+          "accuracy": 0.8728,
+          "correct": 8728,
+          "samples": 10000,
+          "ties": 631
+        },
+        "pen_test": {
+          "accuracy": 0.842481417953116,
+          "correct": 2947,
+          "samples": 3498,
+          "ties": 203
+        },
+        "pen_test_thick": {
+          "accuracy": 0.8036020583190394,
+          "correct": 2811,
+          "samples": 3498,
+          "ties": 274
+        }
+      },
+      "circuit": {
+        "complete_build": false,
+        "window_filter": "window-filter.schem",
+        "filter_manifest": "window-filter.manifest.json",
+        "filter_non_air_blocks": 2087,
+        "display_bits": 784,
+        "window_order": "row-major",
+        "window_pixel_order": "row-major, top left first",
+        "capture_order": "filter-major, then row-major within each filter",
+        "window_origins": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            15
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            5,
+            20
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            20
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            20,
+            10
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "kernel_hw": [
+          8,
+          8
+        ],
+        "input_window_bits": 64,
+        "feature_range": [
+          0,
+          1
+        ],
+        "feature_values": 100,
+        "manual_interfaces": [
+          "window feeder",
+          "feature capture and transfer",
+          "final survival-count readout"
+        ],
+        "output_labels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "output_range": [
+          0,
+          15
+        ],
+        "head_schematic": "head/part-00-binary.schem",
+        "head_non_air_blocks": 8123,
+        "head_input_rails": 100,
+        "head_encoding": "binary bits per feature, least significant bit first",
+        "schedule_seconds": 26.6,
+        "exported_part_blocks": 10210,
+        "timing_scope": "Model schedule estimate, excludes unspecified external wiring and readout latency."
+      },
+      "sha256": "a0606db0c23f841d821eea6ed18cb8379e44a558eec83f09d3ceda93b778d419"
+    },
+    "28-binary-2bit": {
+      "checkpoint": "long",
+      "validation": {
+        "step": 12000,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.8118333333333333,
+            "correct": 4871,
+            "samples": 6000,
+            "ties": 548
+          },
+          "pen_val": {
+            "accuracy": 0.7768,
+            "correct": 971,
+            "samples": 1250,
+            "ties": 116
+          },
+          "pen_val_thick": {
+            "accuracy": 0.7664,
+            "correct": 958,
+            "samples": 1250,
+            "ties": 120
+          }
+        },
+        "objective": 0.7927566666666666
+      },
+      "test": {
+        "mnist_test": {
+          "accuracy": 0.8181,
+          "correct": 8181,
+          "samples": 10000,
+          "ties": 941
+        },
+        "pen_test": {
+          "accuracy": 0.8001715265866209,
+          "correct": 2799,
+          "samples": 3498,
+          "ties": 307
+        },
+        "pen_test_thick": {
+          "accuracy": 0.7981703830760435,
+          "correct": 2792,
+          "samples": 3498,
+          "ties": 300
+        }
+      },
+      "circuit": {
+        "complete_build": false,
+        "window_filter": "window-filter.schem",
+        "filter_manifest": "window-filter.manifest.json",
+        "filter_non_air_blocks": 1215,
+        "display_bits": 784,
+        "window_order": "row-major",
+        "window_pixel_order": "row-major, top left first",
+        "capture_order": "filter-major, then row-major within each filter",
+        "window_origins": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            15
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            5,
+            20
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            20
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            20,
+            10
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "kernel_hw": [
+          8,
+          8
+        ],
+        "input_window_bits": 64,
+        "feature_range": [
+          0,
+          3
+        ],
+        "feature_values": 50,
+        "manual_interfaces": [
+          "window feeder",
+          "feature capture and transfer",
+          "count readout and 0\u20133 to two-bit encoding",
+          "final survival-count readout"
+        ],
+        "output_labels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "output_range": [
+          0,
+          15
+        ],
+        "head_schematic": "head/part-00-binary.schem",
+        "head_non_air_blocks": 8167,
+        "head_input_rails": 100,
+        "head_encoding": "binary bits per feature, least significant bit first",
+        "schedule_seconds": 26.6,
+        "exported_part_blocks": 9382,
+        "timing_scope": "Model schedule estimate, excludes unspecified external wiring and readout latency."
+      },
+      "sha256": "8dba231fe48d78b44aef347f68576bfa90926be12d0561738d0792127794b427"
+    },
+    "28-ternary-4-overlap": {
+      "checkpoint": "long",
+      "validation": {
+        "step": 30000,
+        "scores": {
+          "mnist_val": {
+            "accuracy": 0.7985,
+            "correct": 4791,
+            "samples": 6000,
+            "ties": 706
+          },
+          "pen_val": {
+            "accuracy": 0.7848,
+            "correct": 981,
+            "samples": 1250,
+            "ties": 121
+          },
+          "pen_val_thick": {
+            "accuracy": 0.792,
+            "correct": 990,
+            "samples": 1250,
+            "ties": 107
+          }
+        },
+        "objective": 0.7927299999999999
+      },
+      "test": {
+        "mnist_test": {
+          "accuracy": 0.8026,
+          "correct": 8026,
+          "samples": 10000,
+          "ties": 1101
+        },
+        "pen_test": {
+          "accuracy": 0.7804459691252144,
+          "correct": 2730,
+          "samples": 3498,
+          "ties": 328
+        },
+        "pen_test_thick": {
+          "accuracy": 0.8093196112064036,
+          "correct": 2831,
+          "samples": 3498,
+          "ties": 373
+        }
+      },
+      "circuit": {
+        "complete_build": false,
+        "window_filter": "window-filter.schem",
+        "filter_manifest": "window-filter.manifest.json",
+        "filter_non_air_blocks": 2151,
+        "display_bits": 784,
+        "window_order": "row-major",
+        "window_pixel_order": "row-major, top left first",
+        "capture_order": "filter-major, then row-major within each filter",
+        "window_origins": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            15
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            5,
+            20
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            20
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            20,
+            10
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "kernel_hw": [
+          8,
+          8
+        ],
+        "input_window_bits": 64,
+        "feature_range": [
+          0,
+          3
+        ],
+        "feature_values": 100,
+        "manual_interfaces": [
+          "window feeder",
+          "feature capture and transfer",
+          "count readout into native ternary strength",
+          "native ternary engine",
+          "first ten logical outputs to class selection"
+        ],
+        "output_labels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "output_range": [
+          0,
+          15
+        ],
+        "head_rom": "ternary-head.schem",
+        "head_manifest": "ternary-head.json",
+        "head_non_air_blocks": 39666,
+        "native_width": 100,
+        "head_input_rails": 100,
+        "head_encoding": "one native signal strength per feature",
+        "physical_slot_to_logical_index": [
+          0,
+          25,
+          50,
+          75,
+          1,
+          26,
+          51,
+          76,
+          2,
+          27,
+          52,
+          77,
+          3,
+          28,
+          53,
+          78,
+          4,
+          29,
+          54,
+          79,
+          5,
+          30,
+          55,
+          80,
+          6,
+          31,
+          56,
+          81,
+          7,
+          32,
+          57,
+          82,
+          8,
+          33,
+          58,
+          83,
+          9,
+          34,
+          59,
+          84,
+          10,
+          35,
+          60,
+          85,
+          11,
+          36,
+          61,
+          86,
+          12,
+          37,
+          62,
+          87,
+          13,
+          38,
+          63,
+          88,
+          14,
+          39,
+          64,
+          89,
+          15,
+          40,
+          65,
+          90,
+          16,
+          41,
+          66,
+          91,
+          17,
+          42,
+          67,
+          92,
+          18,
+          43,
+          68,
+          93,
+          19,
+          44,
+          69,
+          94,
+          20,
+          45,
+          70,
+          95,
+          21,
+          46,
+          71,
+          96,
+          22,
+          47,
+          72,
+          97,
+          23,
+          48,
+          73,
+          98,
+          24,
+          49,
+          74,
+          99
+        ],
+        "physicality": {
+          "neurons_per_ram_slice": 4,
+          "activation_steps": 15,
+          "accumulator_limit": 512,
+          "layers": [
+            {
+              "input_size": 100,
+              "output_size": 100,
+              "active_output_size": 10,
+              "shifter_phase_cycles": 25,
+              "weight_cycles": 101,
+              "activation_steps": 15,
+              "connection_slots": 1000,
+              "active_output_connection_slots": 1000,
+              "active_connections": 607,
+              "active_fraction": 0.607,
+              "max_active_fan_in": 64,
+              "maximum_signal": 129,
+              "maximum_post_bias_signal": 512,
+              "threshold_min": -6,
+              "threshold_max": 522,
+              "bias_min": -6,
+              "bias_max": 512,
+              "subtraction_min": 0,
+              "subtraction_max": 2,
+              "ram_encodable": true
+            }
+          ],
+          "active_connections": 607,
+          "connection_slots": 1000,
+          "maximum_signal": 129,
+          "maximum_post_bias_signal": 512,
+          "within_accumulator_limit": true
+        },
+        "schedule_seconds": 109.4,
+        "exported_part_blocks": 41817,
+        "timing_scope": "Model schedule estimate, excludes unspecified external wiring and readout latency."
+      },
+      "sha256": "0e8aa633f57790c3776bbd0a756fa253faff5026e7963c769fffb0f6975f0362"
+    }
+  },
+  "mnist_only_control": {
+    "validation": {
+      "step": 26000,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.8783333333333333,
+          "correct": 5270,
+          "samples": 6000,
+          "ties": 296
+        },
+        "pen_val": {
+          "accuracy": 0.5344,
+          "correct": 668,
+          "samples": 1250,
+          "ties": 130
+        },
+        "pen_val_thick": {
+          "accuracy": 0.5152,
+          "correct": 644,
+          "samples": 1250,
+          "ties": 102
+        }
+      },
+      "objective": 0.7034866666666666
+    },
+    "test": {
+      "mnist_test": {
+        "accuracy": 0.8815,
+        "correct": 8815,
+        "samples": 10000,
+        "ties": 476
+      },
+      "pen_test": {
+        "accuracy": 0.52715837621498,
+        "correct": 1844,
+        "samples": 3498,
+        "ties": 364
+      },
+      "pen_test_thick": {
+        "accuracy": 0.501429388221841,
+        "correct": 1754,
+        "samples": 3498,
+        "ties": 286
+      }
+    }
+  },
+  "existing_digits10_reference": {
+    "mnist_test": {
+      "samples": 10000,
+      "correct": 6896,
+      "accuracy": 0.6896
+    },
+    "pen_test": {
+      "samples": 3498,
+      "correct": 2204,
+      "accuracy": 0.6300743281875357
+    },
+    "pen_test_thick": {
+      "samples": 3498,
+      "correct": 1171,
+      "accuracy": 0.3347627215551744
+    }
+  }
+}

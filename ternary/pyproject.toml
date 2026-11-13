@@ -6,7 +6,12 @@ requires-python = ">=3.11"
 dependencies = [
   "torch",
   "mcschematic",
+  "mcnn-hardware",
 ]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
 
 [dependency-groups]
 dev = [
@@ -15,7 +20,10 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = ["src", ".", "../shared/src"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.uv.sources]
+mcnn-hardware = { path = "../shared", editable = true }

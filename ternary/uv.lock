@@ -217,8 +217,9 @@ wheels = [
 [[package]]
 name = "mcnn"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
+    { name = "mcnn-hardware" },
     { name = "mcschematic" },
     { name = "torch" },
 ]
@@ -231,9 +232,27 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "mcnn-hardware", editable = "../shared" },
     { name = "mcschematic" },
     { name = "torch" },
 ]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "nbtlib" },
+    { name = "pytest" },
+]
+
+[[package]]
+name = "mcnn-hardware"
+version = "0.1.0"
+source = { editable = "../shared" }
+dependencies = [
+    { name = "mcschematic" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "mcschematic" }]
 
 [package.metadata.requires-dev]
 dev = [

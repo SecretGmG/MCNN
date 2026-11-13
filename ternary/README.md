@@ -81,3 +81,20 @@ multiple layers, sparse cyclic strips, activation ranges, and padded handoffs.
 - [`docs/hardware_debug.md`](docs/hardware_debug.md): validation ROMs
 - [`hardware/streamed_neuron_reference.schem`](hardware/streamed_neuron_reference.schem):
   canonical hand-authored hardware
+
+
+## Shared export tools
+
+The local `../shared` package (`mcnn-hardware`) provides the canonical barrel
+encoding and full barrel-library generator. `uv sync` installs this dependency
+in editable mode. Existing `mcnn.high_signal` imports and the debug ROM build
+command continue to work. The 99-item stack limit, bows, text labels, signal
+range 0–1387, and generated barrel library are preserved.
+
+Generate only the shared barrel library with:
+
+```bash
+uv run mcnn-barrel-library --output artifacts/hardware_debug/high_signal_barrels.schem
+```
+
+See [`../shared/README.md`](../shared/README.md) for the shared API and tests.

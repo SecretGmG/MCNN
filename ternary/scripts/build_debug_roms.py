@@ -29,52 +29,8 @@ from mcnn.hardware_debug import (
     validation_manifest,
     validation_program,
 )
-from mcnn.high_signal import BARREL_SLOTS, MAX_SIGNAL_STRENGTH, barrel_item
+from mcnn_hardware.library import build_barrel_library
 from mcnn.rom_schematic import build_paste_ready_schematic, save_rom
-
-
-DOUBLE_CHEST_SLOTS = 2 * BARREL_SLOTS
-
-
-def _chest_block(first: int, last: int, range_first: int, range_last: int, chest_type: str) -> str:
-    name = f"Signals {range_first:04d}-{range_last:04d}"
-    items = ",".join(
-        barrel_item(signal, signal - first) for signal in range(first, last + 1)
-    )
-    return (
-        f"minecraft:chest[facing=north,type={chest_type},waterlogged=false]{{"
-        f'CustomName:{{text:"{name}",italic:0b}},Items:[{items}]'
-        "}"
-    )
-
-
-def _range_sign(first: int, last: int) -> str:
-    return (
-        "minecraft:oak_wall_sign[facing=north,waterlogged=false]{"
-        "front_text:{color:\"black\",has_glowing_text:0b,"
-        f'messages:[\'Signals\',\'{first:04d}-{last:04d}\',\'\',\'\']}}'
-        ",back_text:{color:\"black\",has_glowing_text:0b,"
-        "messages:['','','','']},is_waxed:0b}"
-    )
-
-
-def build_barrel_library() -> mcschematic.MCSchematic:
-    schematic = mcschematic.MCSchematic()
-    chest_count = (MAX_SIGNAL_STRENGTH + DOUBLE_CHEST_SLOTS) // DOUBLE_CHEST_SLOTS
-    for chest_index in range(chest_count):
-        first = chest_index * DOUBLE_CHEST_SLOTS
-        last = min(first + DOUBLE_CHEST_SLOTS - 1, MAX_SIGNAL_STRENGTH)
-        split = min(first + BARREL_SLOTS, last + 1)
-        schematic.setBlock(
-            (0, chest_index, 0),
-            _chest_block(split, last, first, last, "left"),
-        )
-        schematic.setBlock(
-            (1, chest_index, 0),
-            _chest_block(first, split - 1, first, last, "right"),
-        )
-        schematic.setBlock((0, chest_index, -1), _range_sign(first, last))
-    return schematic
 
 
 def save_validation_rom(output_dir: Path) -> tuple[Path, Path]:

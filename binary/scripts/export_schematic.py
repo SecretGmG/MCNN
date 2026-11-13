@@ -11,9 +11,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--constant-source", choices=("barrel", "bookshelf"), default="barrel"
+    )
     args = parser.parse_args()
     path = args.output or args.model.with_suffix(".schem")
-    for output in export_network(BinaryNetwork.load(args.model), path):
+    for output in export_network(
+        BinaryNetwork.load(args.model), path, constant_source=args.constant_source
+    ):
         print(output)
 
 

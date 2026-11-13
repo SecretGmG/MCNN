@@ -1,0 +1,31 @@
+{
+  "image": [
+    8,
+    8
+  ],
+  "hidden": [
+    [
+      40,
+      1
+    ]
+  ],
+  "classes": 16,
+  "score_max": 15,
+  "input_resize": "adaptive",
+  "input_threshold": 0.4,
+  "ternary": {
+    "input_size": 40,
+    "layers": [
+      {
+        "output_size": 40,
+        "weight_cycles": 41,
+        "activation_steps": 15,
+        "active_output_size": 16
+      }
+    ],
+    "input_max": 1,
+    "accumulator_limit": 512,
+    "initial_weight_std": 0.8,
+    "surrogate_temperature": 1.0
+  }
+}

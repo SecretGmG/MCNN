@@ -1,0 +1,17 @@
+{
+  "primary_teacher": 0,
+  "alternate_teacher": 1,
+  "threshold": 0.4,
+  "shape": [
+    12,
+    12
+  ],
+  "filter": "argmax teacher == source label; no confidence cutoff",
+  "training_teacher": "source-held-out fold teacher",
+  "validation_test_teacher": "fixed teacher 0",
+  "teacher_sha256": {
+    "0": "35189e817466b27a60b9beed28c6b66f94b50de62689d849142d46760dae3199",
+    "1": "a98473e8c1bbfdd2b23ae68c53995fd550e4e2098913eb8d249c35f5b7a972cc"
+  },
+  "test_rule_frozen_before_predictions": true
+}

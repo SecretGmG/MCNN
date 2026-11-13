@@ -1,0 +1,1018 @@
+{
+  "selection": "Best scanned validation per width; fewest exported non-air blocks within one percentage point of the best scanned validation in each model family and display size.",
+  "size_scope": "Hybrid exported blocks include the binary stage and ROM. Existing native ternary engine and handoff are additional.",
+  "data_version": "3bfaa65ca20f75208e964e9392cc19d34235d144e273b90ef1bda00dea5dcd7a",
+  "candidates": [
+    {
+      "trial": "area-binary-10-24",
+      "mode": "binary",
+      "size": 10,
+      "hidden": 24,
+      "resize": "pixel_area",
+      "step": 9000,
+      "scan": {
+        "samples": 5897,
+        "correct": 4673,
+        "accuracy": 0.7924368322876039
+      },
+      "human": {
+        "samples": 13,
+        "correct": 9,
+        "accuracy": 0.6923076923076923
+      },
+      "seconds": 17.6,
+      "weights": 2784,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 21519,
+          "bounds_xyz": [
+            296,
+            29,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 21519,
+      "export_directory": "/tmp/mcnn-small-displays/exports/area-binary-10-24"
+    },
+    {
+      "trial": "area-binary-10-40",
+      "mode": "binary",
+      "size": 10,
+      "hidden": 40,
+      "resize": "pixel_area",
+      "step": 7800,
+      "scan": {
+        "samples": 5897,
+        "correct": 4939,
+        "accuracy": 0.8375445141597423
+      },
+      "human": {
+        "samples": 13,
+        "correct": 7,
+        "accuracy": 0.5384615384615384
+      },
+      "seconds": 19.2,
+      "weights": 4640,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 35340,
+          "bounds_xyz": [
+            328,
+            45,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 35340,
+      "export_directory": "/tmp/mcnn-small-displays/exports/area-binary-10-40"
+    },
+    {
+      "trial": "area-binary-10-56",
+      "mode": "binary",
+      "size": 10,
+      "hidden": 56,
+      "resize": "pixel_area",
+      "step": 1800,
+      "scan": {
+        "samples": 5897,
+        "correct": 4989,
+        "accuracy": 0.846023401729693
+      },
+      "human": {
+        "samples": 13,
+        "correct": 9,
+        "accuracy": 0.6923076923076923
+      }
+    },
+    {
+      "trial": "area-binary-8-24",
+      "mode": "binary",
+      "size": 8,
+      "hidden": 24,
+      "resize": "pixel_area",
+      "step": 7200,
+      "scan": {
+        "samples": 5897,
+        "correct": 4302,
+        "accuracy": 0.7295234865185688
+      },
+      "human": {
+        "samples": 13,
+        "correct": 7,
+        "accuracy": 0.5384615384615384
+      },
+      "seconds": 14.0,
+      "weights": 1920,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 15785,
+          "bounds_xyz": [
+            224,
+            29,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 15785,
+      "export_directory": "/tmp/mcnn-small-displays/exports/area-binary-8-24"
+    },
+    {
+      "trial": "area-binary-8-40",
+      "mode": "binary",
+      "size": 8,
+      "hidden": 40,
+      "resize": "pixel_area",
+      "step": 6600,
+      "scan": {
+        "samples": 5897,
+        "correct": 4631,
+        "accuracy": 0.7853145667288451
+      },
+      "human": {
+        "samples": 13,
+        "correct": 7,
+        "accuracy": 0.5384615384615384
+      },
+      "seconds": 15.6,
+      "weights": 3200,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 25808,
+          "bounds_xyz": [
+            256,
+            45,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 25808,
+      "export_directory": "/tmp/mcnn-small-displays/exports/area-binary-8-40"
+    },
+    {
+      "trial": "area-binary-8-56",
+      "mode": "binary",
+      "size": 8,
+      "hidden": 56,
+      "resize": "pixel_area",
+      "step": 7200,
+      "scan": {
+        "samples": 5897,
+        "correct": 4775,
+        "accuracy": 0.8097337629303035
+      },
+      "human": {
+        "samples": 13,
+        "correct": 6,
+        "accuracy": 0.46153846153846156
+      },
+      "seconds": 17.2,
+      "weights": 4480,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 36327,
+          "bounds_xyz": [
+            288,
+            61,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 36327,
+      "export_directory": "/tmp/mcnn-small-displays/exports/area-binary-8-56"
+    },
+    {
+      "trial": "area-hybrid-8-24",
+      "mode": "hybrid",
+      "size": 8,
+      "hidden": 24,
+      "resize": "pixel_area",
+      "step": 600,
+      "scan": {
+        "samples": 5897,
+        "correct": 4110,
+        "accuracy": 0.6969645582499576
+      },
+      "human": {
+        "samples": 13,
+        "correct": 7,
+        "accuracy": 0.5384615384615384
+      }
+    },
+    {
+      "trial": "area-hybrid-8-40",
+      "mode": "hybrid",
+      "size": 8,
+      "hidden": 40,
+      "resize": "pixel_area",
+      "step": 2400,
+      "scan": {
+        "samples": 5897,
+        "correct": 4394,
+        "accuracy": 0.7451246396472783
+      },
+      "human": {
+        "samples": 13,
+        "correct": 7,
+        "accuracy": 0.5384615384615384
+      }
+    },
+    {
+      "trial": "binary-10-24",
+      "mode": "binary",
+      "size": 10,
+      "hidden": 24,
+      "resize": "adaptive",
+      "step": 7800,
+      "scan": {
+        "samples": 5897,
+        "correct": 4522,
+        "accuracy": 0.7668305918263524
+      },
+      "human": {
+        "samples": 13,
+        "correct": 8,
+        "accuracy": 0.6153846153846154
+      }
+    },
+    {
+      "trial": "binary-10-40",
+      "mode": "binary",
+      "size": 10,
+      "hidden": 40,
+      "resize": "adaptive",
+      "step": 5400,
+      "scan": {
+        "samples": 5897,
+        "correct": 4792,
+        "accuracy": 0.8126165847040868
+      },
+      "human": {
+        "samples": 13,
+        "correct": 9,
+        "accuracy": 0.6923076923076923
+      }
+    },
+    {
+      "trial": "binary-10-56",
+      "mode": "binary",
+      "size": 10,
+      "hidden": 56,
+      "resize": "adaptive",
+      "step": 7800,
+      "scan": {
+        "samples": 5897,
+        "correct": 4999,
+        "accuracy": 0.8477191792436832
+      },
+      "human": {
+        "samples": 13,
+        "correct": 8,
+        "accuracy": 0.6153846153846154
+      }
+    },
+    {
+      "trial": "binary-8-24",
+      "mode": "binary",
+      "size": 8,
+      "hidden": 24,
+      "resize": "adaptive",
+      "step": 9000,
+      "scan": {
+        "samples": 5897,
+        "correct": 4105,
+        "accuracy": 0.6961166694929625
+      },
+      "human": {
+        "samples": 13,
+        "correct": 7,
+        "accuracy": 0.5384615384615384
+      }
+    },
+    {
+      "trial": "binary-8-40",
+      "mode": "binary",
+      "size": 8,
+      "hidden": 40,
+      "resize": "adaptive",
+      "step": 9000,
+      "scan": {
+        "samples": 5897,
+        "correct": 4475,
+        "accuracy": 0.7588604375105986
+      },
+      "human": {
+        "samples": 13,
+        "correct": 6,
+        "accuracy": 0.46153846153846156
+      }
+    },
+    {
+      "trial": "binary-8-56",
+      "mode": "binary",
+      "size": 8,
+      "hidden": 56,
+      "resize": "adaptive",
+      "step": 5400,
+      "scan": {
+        "samples": 5897,
+        "correct": 4658,
+        "accuracy": 0.7898931660166186
+      },
+      "human": {
+        "samples": 13,
+        "correct": 7,
+        "accuracy": 0.5384615384615384
+      }
+    },
+    {
+      "trial": "compact-binary-10-48",
+      "mode": "binary",
+      "size": 10,
+      "hidden": 48,
+      "resize": "pixel_area",
+      "step": 350,
+      "scan": {
+        "samples": 5897,
+        "correct": 4876,
+        "accuracy": 0.8268611158216042
+      },
+      "human": {
+        "samples": 13,
+        "correct": 8,
+        "accuracy": 0.6153846153846154
+      },
+      "seconds": 20.0,
+      "weights": 5568,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 42059,
+          "bounds_xyz": [
+            344,
+            53,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 42059,
+      "export_directory": "/tmp/mcnn-small-displays/exports/compact-binary-10-48"
+    },
+    {
+      "trial": "compact-binary-10-56",
+      "mode": "binary",
+      "size": 10,
+      "hidden": 56,
+      "resize": "pixel_area",
+      "step": 4200,
+      "scan": {
+        "samples": 5897,
+        "correct": 5024,
+        "accuracy": 0.8519586230286587
+      },
+      "human": {
+        "samples": 13,
+        "correct": 9,
+        "accuracy": 0.6923076923076923
+      },
+      "seconds": 20.8,
+      "weights": 6496,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 49371,
+          "bounds_xyz": [
+            360,
+            61,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 49371,
+      "export_directory": "/tmp/mcnn-small-displays/exports/compact-binary-10-56"
+    },
+    {
+      "trial": "compact-binary-8-48",
+      "mode": "binary",
+      "size": 8,
+      "hidden": 48,
+      "resize": "pixel_area",
+      "step": 3500,
+      "scan": {
+        "samples": 5897,
+        "correct": 4665,
+        "accuracy": 0.7910802102764117
+      },
+      "human": {
+        "samples": 13,
+        "correct": 6,
+        "accuracy": 0.46153846153846156
+      },
+      "seconds": 16.4,
+      "weights": 3840,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 30949,
+          "bounds_xyz": [
+            272,
+            53,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 30949,
+      "export_directory": "/tmp/mcnn-small-displays/exports/compact-binary-8-48"
+    },
+    {
+      "trial": "compact-binary-8-56",
+      "mode": "binary",
+      "size": 8,
+      "hidden": 56,
+      "resize": "pixel_area",
+      "step": 4200,
+      "scan": {
+        "samples": 5897,
+        "correct": 4758,
+        "accuracy": 0.8068509411565202
+      },
+      "human": {
+        "samples": 13,
+        "correct": 7,
+        "accuracy": 0.5384615384615384
+      }
+    },
+    {
+      "trial": "hybrid-8-24",
+      "mode": "hybrid",
+      "size": 8,
+      "hidden": 24,
+      "resize": "adaptive",
+      "step": 9000,
+      "scan": {
+        "samples": 5897,
+        "correct": 4122,
+        "accuracy": 0.6989994912667458
+      },
+      "human": {
+        "samples": 13,
+        "correct": 7,
+        "accuracy": 0.5384615384615384
+      },
+      "seconds": 42.800000000000004,
+      "weights": 1920,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 10543,
+          "bounds_xyz": [
+            154,
+            28,
+            4
+          ]
+        },
+        {
+          "schematic": "part-01-ternary.schem",
+          "non_air_blocks": 7282,
+          "bounds_xyz": [
+            156,
+            20,
+            4
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 17825,
+      "export_directory": "/tmp/mcnn-small-displays/exports/hybrid-8-24"
+    },
+    {
+      "trial": "hybrid-8-40",
+      "mode": "hybrid",
+      "size": 8,
+      "hidden": 40,
+      "resize": "adaptive",
+      "step": 8400,
+      "scan": {
+        "samples": 5897,
+        "correct": 4410,
+        "accuracy": 0.7478378836696625
+      },
+      "human": {
+        "samples": 13,
+        "correct": 8,
+        "accuracy": 0.6153846153846154
+      },
+      "seconds": 55.60000000000001,
+      "weights": 3200,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 17331,
+          "bounds_xyz": [
+            170,
+            44,
+            4
+          ]
+        },
+        {
+          "schematic": "part-01-ternary.schem",
+          "non_air_blocks": 11415,
+          "bounds_xyz": [
+            166,
+            28,
+            4
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 28746,
+      "export_directory": "/tmp/mcnn-small-displays/exports/hybrid-8-40"
+    }
+  ],
+  "best_per_width": [
+    {
+      "trial": "area-binary-10-24",
+      "mode": "binary",
+      "size": 10,
+      "hidden": 24,
+      "resize": "pixel_area",
+      "step": 9000,
+      "scan": {
+        "samples": 5897,
+        "correct": 4673,
+        "accuracy": 0.7924368322876039
+      },
+      "human": {
+        "samples": 13,
+        "correct": 9,
+        "accuracy": 0.6923076923076923
+      },
+      "seconds": 17.6,
+      "weights": 2784,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 21519,
+          "bounds_xyz": [
+            296,
+            29,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 21519
+    },
+    {
+      "trial": "area-binary-10-40",
+      "mode": "binary",
+      "size": 10,
+      "hidden": 40,
+      "resize": "pixel_area",
+      "step": 7800,
+      "scan": {
+        "samples": 5897,
+        "correct": 4939,
+        "accuracy": 0.8375445141597423
+      },
+      "human": {
+        "samples": 13,
+        "correct": 7,
+        "accuracy": 0.5384615384615384
+      },
+      "seconds": 19.2,
+      "weights": 4640,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 35340,
+          "bounds_xyz": [
+            328,
+            45,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 35340
+    },
+    {
+      "trial": "compact-binary-10-48",
+      "mode": "binary",
+      "size": 10,
+      "hidden": 48,
+      "resize": "pixel_area",
+      "step": 350,
+      "scan": {
+        "samples": 5897,
+        "correct": 4876,
+        "accuracy": 0.8268611158216042
+      },
+      "human": {
+        "samples": 13,
+        "correct": 8,
+        "accuracy": 0.6153846153846154
+      },
+      "seconds": 20.0,
+      "weights": 5568,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 42059,
+          "bounds_xyz": [
+            344,
+            53,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 42059
+    },
+    {
+      "trial": "compact-binary-10-56",
+      "mode": "binary",
+      "size": 10,
+      "hidden": 56,
+      "resize": "pixel_area",
+      "step": 4200,
+      "scan": {
+        "samples": 5897,
+        "correct": 5024,
+        "accuracy": 0.8519586230286587
+      },
+      "human": {
+        "samples": 13,
+        "correct": 9,
+        "accuracy": 0.6923076923076923
+      },
+      "seconds": 20.8,
+      "weights": 6496,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 49371,
+          "bounds_xyz": [
+            360,
+            61,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 49371
+    },
+    {
+      "trial": "area-binary-8-24",
+      "mode": "binary",
+      "size": 8,
+      "hidden": 24,
+      "resize": "pixel_area",
+      "step": 7200,
+      "scan": {
+        "samples": 5897,
+        "correct": 4302,
+        "accuracy": 0.7295234865185688
+      },
+      "human": {
+        "samples": 13,
+        "correct": 7,
+        "accuracy": 0.5384615384615384
+      },
+      "seconds": 14.0,
+      "weights": 1920,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 15785,
+          "bounds_xyz": [
+            224,
+            29,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 15785
+    },
+    {
+      "trial": "area-binary-8-40",
+      "mode": "binary",
+      "size": 8,
+      "hidden": 40,
+      "resize": "pixel_area",
+      "step": 6600,
+      "scan": {
+        "samples": 5897,
+        "correct": 4631,
+        "accuracy": 0.7853145667288451
+      },
+      "human": {
+        "samples": 13,
+        "correct": 7,
+        "accuracy": 0.5384615384615384
+      },
+      "seconds": 15.6,
+      "weights": 3200,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 25808,
+          "bounds_xyz": [
+            256,
+            45,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 25808
+    },
+    {
+      "trial": "compact-binary-8-48",
+      "mode": "binary",
+      "size": 8,
+      "hidden": 48,
+      "resize": "pixel_area",
+      "step": 3500,
+      "scan": {
+        "samples": 5897,
+        "correct": 4665,
+        "accuracy": 0.7910802102764117
+      },
+      "human": {
+        "samples": 13,
+        "correct": 6,
+        "accuracy": 0.46153846153846156
+      },
+      "seconds": 16.4,
+      "weights": 3840,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 30949,
+          "bounds_xyz": [
+            272,
+            53,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 30949
+    },
+    {
+      "trial": "area-binary-8-56",
+      "mode": "binary",
+      "size": 8,
+      "hidden": 56,
+      "resize": "pixel_area",
+      "step": 7200,
+      "scan": {
+        "samples": 5897,
+        "correct": 4775,
+        "accuracy": 0.8097337629303035
+      },
+      "human": {
+        "samples": 13,
+        "correct": 6,
+        "accuracy": 0.46153846153846156
+      },
+      "seconds": 17.2,
+      "weights": 4480,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 36327,
+          "bounds_xyz": [
+            288,
+            61,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 36327
+    },
+    {
+      "trial": "hybrid-8-24",
+      "mode": "hybrid",
+      "size": 8,
+      "hidden": 24,
+      "resize": "adaptive",
+      "step": 9000,
+      "scan": {
+        "samples": 5897,
+        "correct": 4122,
+        "accuracy": 0.6989994912667458
+      },
+      "human": {
+        "samples": 13,
+        "correct": 7,
+        "accuracy": 0.5384615384615384
+      },
+      "seconds": 42.800000000000004,
+      "weights": 1920,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 10543,
+          "bounds_xyz": [
+            154,
+            28,
+            4
+          ]
+        },
+        {
+          "schematic": "part-01-ternary.schem",
+          "non_air_blocks": 7282,
+          "bounds_xyz": [
+            156,
+            20,
+            4
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 17825
+    },
+    {
+      "trial": "hybrid-8-40",
+      "mode": "hybrid",
+      "size": 8,
+      "hidden": 40,
+      "resize": "adaptive",
+      "step": 8400,
+      "scan": {
+        "samples": 5897,
+        "correct": 4410,
+        "accuracy": 0.7478378836696625
+      },
+      "human": {
+        "samples": 13,
+        "correct": 8,
+        "accuracy": 0.6153846153846154
+      },
+      "seconds": 55.60000000000001,
+      "weights": 3200,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 17331,
+          "bounds_xyz": [
+            170,
+            44,
+            4
+          ]
+        },
+        {
+          "schematic": "part-01-ternary.schem",
+          "non_air_blocks": 11415,
+          "bounds_xyz": [
+            166,
+            28,
+            4
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 28746
+    }
+  ],
+  "selected": {
+    "binary10": {
+      "trial": "compact-binary-10-56",
+      "mode": "binary",
+      "size": 10,
+      "hidden": 56,
+      "resize": "pixel_area",
+      "step": 4200,
+      "scan": {
+        "samples": 5897,
+        "correct": 5024,
+        "accuracy": 0.8519586230286587
+      },
+      "human": {
+        "samples": 13,
+        "correct": 9,
+        "accuracy": 0.6923076923076923
+      },
+      "seconds": 20.8,
+      "weights": 6496,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 49371,
+          "bounds_xyz": [
+            360,
+            61,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 49371,
+      "metrics": {
+        "pruned_test": {
+          "samples": 9895,
+          "correct": 8444,
+          "accuracy": 0.8533602829711976
+        },
+        "full_test": {
+          "samples": 10368,
+          "correct": 8546,
+          "accuracy": 0.824266975308642
+        }
+      }
+    },
+    "binary8": {
+      "trial": "area-binary-8-56",
+      "mode": "binary",
+      "size": 8,
+      "hidden": 56,
+      "resize": "pixel_area",
+      "step": 7200,
+      "scan": {
+        "samples": 5897,
+        "correct": 4775,
+        "accuracy": 0.8097337629303035
+      },
+      "human": {
+        "samples": 13,
+        "correct": 6,
+        "accuracy": 0.46153846153846156
+      },
+      "seconds": 17.2,
+      "weights": 4480,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 36327,
+          "bounds_xyz": [
+            288,
+            61,
+            10
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 36327,
+      "metrics": {
+        "pruned_test": {
+          "samples": 9895,
+          "correct": 8076,
+          "accuracy": 0.8161697827185447
+        },
+        "full_test": {
+          "samples": 10368,
+          "correct": 8183,
+          "accuracy": 0.7892554012345679
+        }
+      }
+    },
+    "hybrid8": {
+      "trial": "hybrid-8-40",
+      "mode": "hybrid",
+      "size": 8,
+      "hidden": 40,
+      "resize": "adaptive",
+      "step": 8400,
+      "scan": {
+        "samples": 5897,
+        "correct": 4410,
+        "accuracy": 0.7478378836696625
+      },
+      "human": {
+        "samples": 13,
+        "correct": 8,
+        "accuracy": 0.6153846153846154
+      },
+      "seconds": 55.60000000000001,
+      "weights": 3200,
+      "export_parts": [
+        {
+          "schematic": "part-00-binary.schem",
+          "non_air_blocks": 17331,
+          "bounds_xyz": [
+            170,
+            44,
+            4
+          ]
+        },
+        {
+          "schematic": "part-01-ternary.schem",
+          "non_air_blocks": 11415,
+          "bounds_xyz": [
+            166,
+            28,
+            4
+          ]
+        }
+      ],
+      "exported_non_air_blocks": 28746,
+      "metrics": {
+        "pruned_test": {
+          "samples": 9895,
+          "correct": 7493,
+          "accuracy": 0.7572511369378474
+        },
+        "full_test": {
+          "samples": 10368,
+          "correct": 7593,
+          "accuracy": 0.7323495370370371
+        }
+      }
+    }
+  }
+}

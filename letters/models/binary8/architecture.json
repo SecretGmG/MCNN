@@ -1,0 +1,29 @@
+{
+  "name": "hex8-binary56",
+  "image": [
+    8,
+    8
+  ],
+  "input_threshold": 0.4,
+  "conv": [],
+  "conv_replicas": [],
+  "pool_after": [],
+  "hidden": [
+    [
+      56,
+      1
+    ]
+  ],
+  "classes": 16,
+  "weight_bits": 4,
+  "rail_mode": "auto",
+  "learned_weight_scale": true,
+  "learned_activation_thresholds": true,
+  "learned_score_thresholds": true,
+  "score_bits": 4,
+  "score_step": 1.0,
+  "score_max": 15,
+  "rail_handoff_rt": 8,
+  "decision_rt": 20,
+  "input_resize": "pixel_area"
+}

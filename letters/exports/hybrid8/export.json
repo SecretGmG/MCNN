@@ -1,0 +1,85 @@
+{
+  "format": "mcnn.network.export.v1",
+  "network": "network.json",
+  "parts": [
+    {
+      "index": 0,
+      "engine": "binary",
+      "modules": [
+        "layer0.affine",
+        "layer0.activation"
+      ],
+      "lowerings": [],
+      "schematic": "part-00-binary.schem",
+      "manifest": "part-00-binary.json",
+      "input": {
+        "width": 64,
+        "maximum": 1,
+        "encoding": "binary"
+      },
+      "physical_input": "binary control blocks",
+      "physical_output": "activation comparator survival prefix",
+      "output": {
+        "width": 40,
+        "maximum": 1,
+        "encoding": "count"
+      }
+    },
+    {
+      "index": 1,
+      "engine": "ternary",
+      "modules": [
+        "layer1.ternary"
+      ],
+      "lowerings": [],
+      "schematic": "part-01-ternary.schem",
+      "manifest": "part-01-ternary.json",
+      "input": {
+        "width": 40,
+        "maximum": 1,
+        "encoding": "count"
+      },
+      "physical_input": "hex strengths for existing ternary engine",
+      "physical_output": "native hex strengths",
+      "output": {
+        "width": 40,
+        "maximum": 15,
+        "encoding": "hex"
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "from_part": 0,
+      "to_part": 1,
+      "reason": "survival-count/binary controls to native hex engine interface",
+      "adapters": [],
+      "input": {
+        "width": 40,
+        "maximum": 1,
+        "encoding": "count"
+      },
+      "output": {
+        "width": 40,
+        "maximum": 1,
+        "encoding": "count"
+      },
+      "target_encoding": "hex strengths",
+      "hardware_status": "explicit external interface; no connection is silently generated"
+    }
+  ],
+  "elided_identity_modules": [],
+  "input": {
+    "width": 64,
+    "maximum": 1,
+    "encoding": "binary"
+  },
+  "output": {
+    "width": 40,
+    "maximum": 15,
+    "encoding": "hex"
+  },
+  "internal_interfaces_complete": false,
+  "terminal_readout": "native output interface",
+  "validation": "Arithmetic, type contracts and schematic structure checked; not simulated or timed in Minecraft."
+}

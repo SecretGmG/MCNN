@@ -1,0 +1,25 @@
+{
+  "validation": {
+    "samples": 5897,
+    "correct": 5368,
+    "accuracy": 0.9102933695099203
+  },
+  "human_validation": {
+    "samples": 13,
+    "correct": 9,
+    "accuracy": 0.6923076923076923
+  },
+  "pruned_test": {
+    "samples": 9895,
+    "correct": 9009,
+    "accuracy": 0.9104598281960586
+  },
+  "full_test": {
+    "samples": 10368,
+    "correct": 9109,
+    "accuracy": 0.8785686728395061
+  },
+  "personal_diagnostic": "not evaluated; excluded from training and selection",
+  "note": "Strictly binary hidden activations. Final class scores 0..15. Fixed reused teacher-agreed benchmark; first-index argmax. Selected only on validation.",
+  "checkpoint_sha256": "f48a70ae7fb17d077c7b3be784d4c3b803f6d611660ca75ff539bfaf076b3c42"
+}

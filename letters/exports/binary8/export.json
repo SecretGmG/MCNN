@@ -1,0 +1,46 @@
+{
+  "format": "mcnn.network.export.v1",
+  "network": "network.json",
+  "parts": [
+    {
+      "index": 0,
+      "engine": "binary",
+      "modules": [
+        "layer0.affine",
+        "layer0.activation",
+        "layer1.affine",
+        "layer1.activation"
+      ],
+      "lowerings": [],
+      "schematic": "part-00-binary.schem",
+      "manifest": "part-00-binary.json",
+      "input": {
+        "width": 64,
+        "maximum": 1,
+        "encoding": "binary"
+      },
+      "physical_input": "binary control blocks",
+      "physical_output": "activation comparator survival prefix",
+      "output": {
+        "width": 16,
+        "maximum": 15,
+        "encoding": "count"
+      }
+    }
+  ],
+  "boundaries": [],
+  "elided_identity_modules": [],
+  "input": {
+    "width": 64,
+    "maximum": 1,
+    "encoding": "binary"
+  },
+  "output": {
+    "width": 16,
+    "maximum": 15,
+    "encoding": "count"
+  },
+  "internal_interfaces_complete": true,
+  "terminal_readout": "user supplied survival-count readout",
+  "validation": "Arithmetic, type contracts and schematic structure checked; not simulated or timed in Minecraft."
+}

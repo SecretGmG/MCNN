@@ -1,7 +1,5 @@
 import copy
-import importlib.util
 import itertools
-import sys
 from pathlib import Path
 
 import pytest
@@ -19,41 +17,33 @@ from mcnn_binary.portable import (
 from scripts.build_debug_network import build
 
 
-def legacy_class():
-    path = Path(__file__).parents[1] / "reference/model_legacy.py"
-    spec = importlib.util.spec_from_file_location("legacy_binary_model", path)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return module.MCNNModel
+def test_frozen_integer_model_parity_and_legacy_import():
+    import json
+
+    fixture = json.loads(
+        (Path(__file__).parent / "fixtures/arithmetic.json").read_text()
+    )
+    for case in fixture["cases"]:
+        state = case["state"]
+        for row in state["layers"]:
+            row["weight"] = torch.tensor(row["weight"])
+            row["bias"] = torch.tensor(row["bias"])
+        new = BinaryNetwork.from_legacy_state(state)
+        inputs = torch.tensor(case["inputs"], dtype=torch.float32)
+        expected = torch.tensor(case["outputs"])
+        assert torch.equal(new(inputs, mode="exact"), expected)
+        assert torch.equal(new(inputs, mode="ste"), expected)
+        assert [infer(portable_model(new), row) for row in case["inputs"]] == case[
+            "outputs"
+        ]
 
 
-def test_legacy_parity_for_random_integer_models_and_import():
-    generator = torch.Generator().manual_seed(97)
-    Legacy = legacy_class()
-    for activation in ("binary_step", "bounded_integer"):
-        for _ in range(8):
-            old = Legacy([3, 7, 4], output_activation=activation, bias_min=-15)
-            with torch.no_grad():
-                for weight in old.weights:
-                    weight.copy_(
-                        torch.randint(-15, 16, weight.shape, generator=generator)
-                    )
-                for bias in old.biases:
-                    bias.copy_(torch.randint(-15, 16, bias.shape, generator=generator))
-            new = BinaryNetwork.from_legacy_state(old.artifact_state())
-            inputs = torch.randint(0, 16, (64, 3), generator=generator).float()
-            expected = old(inputs, mode="exact")
-            assert torch.equal(new(inputs, mode="exact"), expected)
-            assert torch.equal(new(inputs, mode="ste"), expected)
-            model = portable_model(new)
-            assert [
-                infer(model, row) for row in inputs.int().tolist()
-            ] == expected.int().tolist()
+def test_quantization_gradients_match_frozen_reference():
+    import json
 
-
-def test_quantization_and_legacy_gradients_match():
-    old = legacy_class()([2, 3, 2], bias_min=0)
+    case = json.loads((Path(__file__).parent / "fixtures/arithmetic.json").read_text())[
+        "gradient"
+    ]
     new = BinaryNetwork(
         BinaryNetworkConfig(
             2,
@@ -62,16 +52,15 @@ def test_quantization_and_legacy_gradients_match():
         )
     )
     with torch.no_grad():
-        for index, layer in enumerate(new.layers):
-            layer.weight.copy_(old.weights[index])
-            layer.bias.copy_(old.biases[index])
-    inputs = torch.tensor([[1.0, 0.0], [0.0, 1.0], [15.0, 15.0]])
-    assert torch.equal(old(inputs), new(inputs))
-    old(inputs).sum().backward()
+        for i, layer in enumerate(new.layers):
+            layer.weight.copy_(torch.tensor(case["weights"][i]))
+            layer.bias.copy_(torch.tensor(case["bias"][i]))
+    inputs = torch.tensor(case["inputs"])
+    assert torch.equal(new(inputs), torch.tensor(case["outputs"]))
     new(inputs).sum().backward()
-    for index, layer in enumerate(new.layers):
-        assert torch.equal(layer.weight.grad, old.weights[index].grad)
-        assert torch.equal(layer.bias.grad, old.biases[index].grad)
+    for i, layer in enumerate(new.layers):
+        assert torch.equal(layer.weight.grad, torch.tensor(case["weight_grad"][i]))
+        assert torch.equal(layer.bias.grad, torch.tensor(case["bias_grad"][i]))
 
 
 def test_strict_step_and_rounding_boundaries():

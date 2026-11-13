@@ -1,0 +1,8026 @@
+{
+  "format": "mcnn.queuennect4.suite.v1",
+  "seed": 2026,
+  "column_indexing": "zero-based",
+  "positions": [
+    {
+      "id": 0,
+      "columns": "xooxo|ooxxx|xoxxxo|xxooo|oox|xoooxx|xoxoox",
+      "turn": 1,
+      "game_id": 91,
+      "history": [
+        1,
+        3,
+        6,
+        6,
+        4,
+        3,
+        5,
+        2,
+        5,
+        6,
+        6,
+        5,
+        2,
+        3,
+        2,
+        6,
+        1,
+        5,
+        2,
+        0,
+        6,
+        2,
+        2,
+        5,
+        1,
+        4,
+        0,
+        1,
+        3,
+        0,
+        3,
+        1,
+        5,
+        0,
+        0,
+        4
+      ],
+      "wins": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "exact_move_values": {
+        "0": 1,
+        "1": 1,
+        "3": 1,
+        "4": 1
+      }
+    },
+    {
+      "id": 1,
+      "columns": "oxxxox|ooxxxo|xoo|oxxx|oxoxox|oxoxoo|xoxoo",
+      "turn": 1,
+      "game_id": 40,
+      "history": [
+        3,
+        2,
+        3,
+        2,
+        3,
+        1,
+        1,
+        6,
+        1,
+        5,
+        1,
+        6,
+        4,
+        4,
+        0,
+        1,
+        4,
+        0,
+        0,
+        5,
+        0,
+        1,
+        6,
+        4,
+        4,
+        6,
+        0,
+        4,
+        5,
+        0,
+        6,
+        5,
+        5,
+        5,
+        2,
+        3
+      ],
+      "wins": [
+        2,
+        6
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        3
+      ],
+      "safe": [
+        2,
+        6
+      ],
+      "exact_move_values": {
+        "2": 1,
+        "3": -1,
+        "6": 1
+      }
+    },
+    {
+      "id": 2,
+      "columns": "oxxxo|xoxooo|xoxoxo|ooox|xxx|ooxxox|oooxxx",
+      "turn": 1,
+      "game_id": 49,
+      "history": [
+        6,
+        0,
+        3,
+        2,
+        2,
+        1,
+        4,
+        2,
+        6,
+        1,
+        0,
+        3,
+        5,
+        5,
+        2,
+        1,
+        0,
+        2,
+        6,
+        6,
+        5,
+        3,
+        5,
+        6,
+        1,
+        1,
+        2,
+        5,
+        4,
+        5,
+        1,
+        3,
+        0,
+        6,
+        4,
+        0
+      ],
+      "wins": [
+        3,
+        4
+      ],
+      "self_losses": [
+        0
+      ],
+      "reply_losses": [],
+      "safe": [
+        3,
+        4
+      ],
+      "exact_move_values": {
+        "0": -1,
+        "3": 1,
+        "4": 1
+      }
+    },
+    {
+      "id": 3,
+      "columns": "xxooxo|oooxxx|oxooox|ooxxx|xxxo|xoxooo|oxoxx",
+      "turn": 1,
+      "game_id": 76,
+      "history": [
+        2,
+        0,
+        6,
+        4,
+        3,
+        2,
+        3,
+        2,
+        6,
+        5,
+        1,
+        6,
+        1,
+        5,
+        1,
+        5,
+        0,
+        0,
+        3,
+        2,
+        6,
+        0,
+        4,
+        1,
+        2,
+        6,
+        0,
+        1,
+        0,
+        3,
+        4,
+        2,
+        4,
+        3,
+        5,
+        5,
+        5,
+        1
+      ],
+      "wins": [
+        4,
+        6
+      ],
+      "self_losses": [
+        3
+      ],
+      "reply_losses": [],
+      "safe": [
+        4,
+        6
+      ],
+      "exact_move_values": {
+        "3": -1,
+        "4": 1,
+        "6": 1
+      }
+    },
+    {
+      "id": 4,
+      "columns": "oxoxxx|xxooo|xxxox|oooxxx|oxooo|xxxoox|xooo",
+      "turn": -1,
+      "game_id": 8,
+      "history": [
+        0,
+        6,
+        3,
+        4,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        3,
+        0,
+        5,
+        5,
+        0,
+        5,
+        5,
+        2,
+        3,
+        4,
+        2,
+        3,
+        2,
+        0,
+        2,
+        4,
+        5,
+        6,
+        5,
+        3,
+        1,
+        6,
+        4,
+        4,
+        6,
+        3,
+        1
+      ],
+      "wins": [
+        2,
+        6
+      ],
+      "self_losses": [
+        4
+      ],
+      "reply_losses": [
+        1
+      ],
+      "safe": [
+        2,
+        6
+      ],
+      "exact_move_values": {
+        "1": -1,
+        "2": 1,
+        "4": -1,
+        "6": 1
+      }
+    },
+    {
+      "id": 5,
+      "columns": "xoxoxo|oxoxxo|xx|xooxox|oxxxoo|xooxxo|ooxox",
+      "turn": -1,
+      "game_id": 47,
+      "history": [
+        3,
+        1,
+        6,
+        0,
+        0,
+        6,
+        1,
+        0,
+        6,
+        5,
+        5,
+        4,
+        0,
+        3,
+        3,
+        3,
+        2,
+        6,
+        5,
+        0,
+        1,
+        1,
+        1,
+        4,
+        0,
+        3,
+        4,
+        1,
+        2,
+        5,
+        3,
+        6,
+        4,
+        5,
+        4,
+        4,
+        5
+      ],
+      "wins": [],
+      "self_losses": [
+        2,
+        6
+      ],
+      "reply_losses": [],
+      "safe": [],
+      "exact_move_values": {
+        "2": -1,
+        "6": -1
+      }
+    },
+    {
+      "id": 6,
+      "columns": "ooo|oxooox|xoxxx|oxooox|xxoxxx|xxxoo|ooxoxx",
+      "turn": -1,
+      "game_id": 1,
+      "history": [
+        1,
+        0,
+        3,
+        5,
+        4,
+        3,
+        2,
+        5,
+        4,
+        3,
+        2,
+        0,
+        6,
+        3,
+        4,
+        1,
+        3,
+        4,
+        5,
+        0,
+        2,
+        1,
+        6,
+        2,
+        5,
+        6,
+        6,
+        1,
+        1,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        6,
+        4
+      ],
+      "wins": [
+        0
+      ],
+      "self_losses": [
+        2,
+        5
+      ],
+      "reply_losses": [],
+      "safe": [
+        0
+      ],
+      "exact_move_values": {
+        "0": 1,
+        "2": -1,
+        "5": -1
+      }
+    },
+    {
+      "id": 7,
+      "columns": "ooxxox|oxxxoo|xxooox|oo|xxxoox|xoxxox|oxoox",
+      "turn": -1,
+      "game_id": 37,
+      "history": [
+        0,
+        3,
+        6,
+        6,
+        2,
+        1,
+        5,
+        6,
+        4,
+        1,
+        1,
+        5,
+        5,
+        4,
+        1,
+        4,
+        1,
+        2,
+        6,
+        0,
+        0,
+        2,
+        5,
+        2,
+        4,
+        1,
+        4,
+        5,
+        0,
+        6,
+        4,
+        3,
+        2,
+        0,
+        2,
+        0,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        3,
+        6
+      ],
+      "safe": [],
+      "exact_move_values": {
+        "3": -1,
+        "6": -1
+      }
+    },
+    {
+      "id": 8,
+      "columns": "oooxxo|xoxoox|xoxooo|oxxx|oxooxx|xoxxx|xoooxx",
+      "turn": -1,
+      "game_id": 42,
+      "history": [
+        6,
+        2,
+        1,
+        0,
+        0,
+        1,
+        3,
+        2,
+        4,
+        2,
+        4,
+        4,
+        6,
+        1,
+        0,
+        6,
+        3,
+        6,
+        1,
+        1,
+        5,
+        6,
+        5,
+        4,
+        4,
+        4,
+        2,
+        0,
+        3,
+        0,
+        6,
+        0,
+        1,
+        3,
+        5,
+        5,
+        5,
+        2,
+        2
+      ],
+      "wins": [],
+      "self_losses": [
+        3,
+        5
+      ],
+      "reply_losses": [],
+      "safe": [],
+      "exact_move_values": {
+        "3": -1,
+        "5": -1
+      }
+    },
+    {
+      "id": 9,
+      "columns": "ooox|xxoo|xoxxoo|xoooxx|oxxo|xooxxx|xooxox",
+      "turn": 1,
+      "game_id": 15,
+      "history": [
+        5,
+        2,
+        6,
+        1,
+        5,
+        6,
+        3,
+        2,
+        3,
+        4,
+        4,
+        3,
+        2,
+        3,
+        6,
+        6,
+        2,
+        6,
+        5,
+        3,
+        0,
+        0,
+        6,
+        1,
+        1,
+        2,
+        4,
+        5,
+        2,
+        5,
+        1,
+        4,
+        5,
+        0,
+        3,
+        0
+      ],
+      "wins": [
+        0
+      ],
+      "self_losses": [
+        4
+      ],
+      "reply_losses": [
+        1
+      ],
+      "safe": [
+        0
+      ],
+      "exact_move_values": {
+        "0": 1,
+        "1": -1,
+        "4": -1
+      }
+    },
+    {
+      "id": 10,
+      "columns": "ooxoox|oxooox|xoxoxx|xxx|ooox|xoxoxx|xoxoxo",
+      "turn": -1,
+      "game_id": 59,
+      "history": [
+        0,
+        0,
+        3,
+        0,
+        1,
+        6,
+        0,
+        1,
+        2,
+        0,
+        3,
+        1,
+        3,
+        1,
+        6,
+        6,
+        4,
+        4,
+        5,
+        0,
+        2,
+        2,
+        6,
+        6,
+        6,
+        4,
+        2,
+        4,
+        5,
+        5,
+        5,
+        2,
+        2,
+        5,
+        1,
+        1,
+        5
+      ],
+      "wins": [
+        3,
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        3,
+        4
+      ],
+      "exact_move_values": {
+        "3": 1,
+        "4": 1
+      }
+    },
+    {
+      "id": 11,
+      "columns": "oxoox|xooxx|xxooxx|ox|oxxxoo|ooxoxx|xoxooo",
+      "turn": 1,
+      "game_id": 32,
+      "history": [
+        5,
+        6,
+        0,
+        4,
+        5,
+        4,
+        1,
+        6,
+        1,
+        1,
+        3,
+        6,
+        2,
+        0,
+        2,
+        2,
+        4,
+        5,
+        5,
+        5,
+        6,
+        2,
+        2,
+        6,
+        2,
+        1,
+        4,
+        5,
+        6,
+        3,
+        1,
+        0,
+        4,
+        4,
+        0,
+        0
+      ],
+      "wins": [
+        1,
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        3
+      ],
+      "exact_move_values": {
+        "0": 1,
+        "1": 1,
+        "3": 1
+      }
+    },
+    {
+      "id": 12,
+      "columns": "xxx|oo|ox|xxx|o|o|oxoo",
+      "turn": 1,
+      "game_id": 3,
+      "history": [
+        3,
+        4,
+        0,
+        1,
+        2,
+        6,
+        3,
+        2,
+        3,
+        5,
+        0,
+        1,
+        0,
+        6,
+        6,
+        6
+      ],
+      "wins": [
+        0,
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "safe": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 13,
+      "columns": "ooo|xooox|oxxx|xooox|oxxx|xxoo|xoxx",
+      "turn": -1,
+      "game_id": 1,
+      "history": [
+        1,
+        0,
+        3,
+        5,
+        4,
+        3,
+        2,
+        5,
+        4,
+        3,
+        2,
+        0,
+        6,
+        3,
+        4,
+        1,
+        3,
+        4,
+        5,
+        0,
+        2,
+        1,
+        6,
+        2,
+        5,
+        6,
+        6,
+        1,
+        1
+      ],
+      "wins": [
+        0,
+        2
+      ],
+      "self_losses": [
+        3,
+        5
+      ],
+      "reply_losses": [
+        1,
+        4,
+        6
+      ],
+      "safe": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": 14,
+      "columns": "oxxx|xooxoo|o|xxxoxx|oooxx|xooo|-",
+      "turn": 1,
+      "game_id": 69,
+      "history": [
+        3,
+        1,
+        0,
+        1,
+        1,
+        5,
+        3,
+        3,
+        4,
+        1,
+        0,
+        1,
+        3,
+        5,
+        4,
+        4,
+        3,
+        5,
+        1,
+        4,
+        3,
+        4,
+        5,
+        2,
+        0,
+        0
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        2,
+        4,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 15,
+      "columns": "-|x|-|-|oo|-|x",
+      "turn": 1,
+      "game_id": 20,
+      "history": [
+        1,
+        4,
+        6,
+        4
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 16,
+      "columns": "xxxoxx|oxxo|ooxooo|x|oxoxxx|oxxoo|ooxo",
+      "turn": 1,
+      "game_id": 31,
+      "history": [
+        0,
+        6,
+        0,
+        2,
+        6,
+        0,
+        4,
+        2,
+        4,
+        5,
+        0,
+        5,
+        4,
+        2,
+        0,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        6,
+        1,
+        1,
+        5,
+        4,
+        4,
+        4,
+        5,
+        5,
+        3,
+        6
+      ],
+      "wins": [
+        6
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        5
+      ],
+      "safe": [
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "id": 17,
+      "columns": "xxooo|x|oxxx|oxooo|ooxxx|xox|oxo",
+      "turn": 1,
+      "game_id": 89,
+      "history": [
+        4,
+        3,
+        2,
+        6,
+        4,
+        0,
+        5,
+        5,
+        5,
+        0,
+        4,
+        3,
+        1,
+        3,
+        2,
+        0,
+        6,
+        4,
+        3,
+        3,
+        0,
+        4,
+        2,
+        6,
+        0,
+        2
+      ],
+      "wins": [
+        1,
+        3
+      ],
+      "self_losses": [
+        4
+      ],
+      "reply_losses": [
+        0,
+        2,
+        5,
+        6
+      ],
+      "safe": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": 18,
+      "columns": "oxoox|oxx|xxooxo|o|xo|xxooox|xoxx",
+      "turn": -1,
+      "game_id": 6,
+      "history": [
+        5,
+        4,
+        0,
+        5,
+        1,
+        2,
+        2,
+        3,
+        6,
+        5,
+        4,
+        5,
+        5,
+        2,
+        1,
+        0,
+        6,
+        0,
+        0,
+        1,
+        5,
+        2,
+        2,
+        6,
+        2,
+        0,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "safe": [
+        4
+      ]
+    },
+    {
+      "id": 19,
+      "columns": "oxo|xo|-|x|-|o|xox",
+      "turn": 1,
+      "game_id": 47,
+      "history": [
+        3,
+        1,
+        6,
+        0,
+        0,
+        6,
+        1,
+        0,
+        6,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 20,
+      "columns": "ox|xoxxxo|xxxoxo|xxx|ooo|ooxoxo|ooxoox",
+      "turn": 1,
+      "game_id": 28,
+      "history": [
+        6,
+        5,
+        3,
+        4,
+        5,
+        2,
+        2,
+        2,
+        0,
+        0,
+        2,
+        1,
+        3,
+        6,
+        1,
+        6,
+        1,
+        5,
+        5,
+        5,
+        1,
+        5,
+        6,
+        1,
+        1,
+        4,
+        2,
+        4,
+        3,
+        6,
+        2,
+        6
+      ],
+      "wins": [
+        0,
+        3,
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 21,
+      "columns": "oxxoox|ooxox|xoxoox|xxo|xxx|ooo|oxx",
+      "turn": -1,
+      "game_id": 44,
+      "history": [
+        0,
+        5,
+        2,
+        2,
+        1,
+        0,
+        4,
+        2,
+        2,
+        1,
+        6,
+        0,
+        1,
+        5,
+        4,
+        3,
+        0,
+        2,
+        6,
+        1,
+        4,
+        1,
+        0,
+        5,
+        3,
+        6,
+        2,
+        0,
+        3
+      ],
+      "wins": [
+        3,
+        5
+      ],
+      "self_losses": [
+        1
+      ],
+      "reply_losses": [
+        6
+      ],
+      "safe": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 22,
+      "columns": "o|oo|xoxxx|xx|ox|o|oox",
+      "turn": 1,
+      "game_id": 77,
+      "history": [
+        6,
+        6,
+        2,
+        6,
+        3,
+        5,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        4,
+        4,
+        3,
+        0
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "safe": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 23,
+      "columns": "-|-|xx|ox|o|-|-",
+      "turn": -1,
+      "game_id": 86,
+      "history": [
+        3,
+        3,
+        2,
+        4,
+        2
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 24,
+      "columns": "ox|o|xx|o|o|-|xxox",
+      "turn": -1,
+      "game_id": 22,
+      "history": [
+        6,
+        1,
+        2,
+        3,
+        0,
+        6,
+        6,
+        0,
+        2,
+        4,
+        6
+      ],
+      "wins": [
+        2
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 25,
+      "columns": "xoxo|xoooxo|xxooox|oxxx|oxooo|xoxxx|oxxxo",
+      "turn": -1,
+      "game_id": 66,
+      "history": [
+        5,
+        4,
+        3,
+        1,
+        3,
+        6,
+        2,
+        0,
+        6,
+        2,
+        1,
+        4,
+        5,
+        1,
+        6,
+        2,
+        6,
+        1,
+        5,
+        1,
+        3,
+        2,
+        1,
+        3,
+        0,
+        4,
+        4,
+        0,
+        2,
+        5,
+        5,
+        4,
+        2,
+        6,
+        0
+      ],
+      "wins": [
+        3
+      ],
+      "self_losses": [
+        4,
+        5
+      ],
+      "reply_losses": [
+        0,
+        6
+      ],
+      "safe": [
+        3
+      ]
+    },
+    {
+      "id": 26,
+      "columns": "oxoxo|xooo|o|xxx|-|oxxoo|xxx",
+      "turn": -1,
+      "game_id": 13,
+      "history": [
+        6,
+        5,
+        6,
+        5,
+        3,
+        0,
+        0,
+        0,
+        5,
+        2,
+        6,
+        1,
+        5,
+        1,
+        0,
+        1,
+        3,
+        0,
+        3,
+        5,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 27,
+      "columns": "o|-|x|xx|-|o|-",
+      "turn": -1,
+      "game_id": 18,
+      "history": [
+        3,
+        5,
+        2,
+        0,
+        3
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 28,
+      "columns": "xooxoo|xx|o|oxx|x|oxxo|-",
+      "turn": -1,
+      "game_id": 23,
+      "history": [
+        3,
+        0,
+        3,
+        5,
+        4,
+        0,
+        5,
+        2,
+        0,
+        0,
+        5,
+        3,
+        1,
+        5,
+        1,
+        0,
+        0
+      ],
+      "wins": [
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 29,
+      "columns": "xoooxo|ox|oxoxxx|xooo|oxxxoo|oxx|xxxo",
+      "turn": -1,
+      "game_id": 26,
+      "history": [
+        5,
+        6,
+        5,
+        0,
+        2,
+        3,
+        1,
+        4,
+        6,
+        3,
+        2,
+        1,
+        2,
+        3,
+        0,
+        4,
+        6,
+        0,
+        6,
+        0,
+        4,
+        0,
+        4,
+        5,
+        3,
+        2,
+        4,
+        4,
+        2,
+        2,
+        0
+      ],
+      "wins": [
+        1
+      ],
+      "self_losses": [
+        3,
+        6
+      ],
+      "reply_losses": [
+        5
+      ],
+      "safe": [
+        1
+      ]
+    },
+    {
+      "id": 30,
+      "columns": "ooxoxx|oxxxo|-|x|o|oox|ooxx",
+      "turn": 1,
+      "game_id": 24,
+      "history": [
+        6,
+        4,
+        0,
+        1,
+        0,
+        0,
+        6,
+        6,
+        0,
+        6,
+        5,
+        5,
+        1,
+        5,
+        1,
+        0,
+        3,
+        0,
+        1,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        2,
+        3
+      ],
+      "safe": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 31,
+      "columns": "-|oo|-|-|-|-|xxoxx",
+      "turn": -1,
+      "game_id": 17,
+      "history": [
+        6,
+        1,
+        6,
+        6,
+        6,
+        1,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 32,
+      "columns": "x|oo|xx|x|oxx|oo|o",
+      "turn": 1,
+      "game_id": 71,
+      "history": [
+        2,
+        5,
+        0,
+        1,
+        3,
+        5,
+        4,
+        1,
+        4,
+        4,
+        2,
+        6
+      ],
+      "wins": [
+        1
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        2,
+        3
+      ],
+      "safe": [
+        1,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 33,
+      "columns": "oxxoox|ooxox|xoxoox|xxo|xxx|ooo|xooxx",
+      "turn": -1,
+      "game_id": 44,
+      "history": [
+        0,
+        5,
+        2,
+        2,
+        1,
+        0,
+        4,
+        2,
+        2,
+        1,
+        6,
+        0,
+        1,
+        5,
+        4,
+        3,
+        0,
+        2,
+        6,
+        1,
+        4,
+        1,
+        0,
+        5,
+        3,
+        6,
+        2,
+        0,
+        3,
+        6,
+        6
+      ],
+      "wins": [
+        3,
+        5
+      ],
+      "self_losses": [
+        1
+      ],
+      "reply_losses": [
+        6
+      ],
+      "safe": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 34,
+      "columns": "oxoo|x|o|oxx|x|oxxo|-",
+      "turn": 1,
+      "game_id": 23,
+      "history": [
+        3,
+        0,
+        3,
+        5,
+        4,
+        0,
+        5,
+        2,
+        0,
+        0,
+        5,
+        3,
+        1,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 35,
+      "columns": "-|o|-|-|-|-|xoxx",
+      "turn": -1,
+      "game_id": 17,
+      "history": [
+        6,
+        1,
+        6,
+        6,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 36,
+      "columns": "xxoox|ooxox|oxoox|o|xxx|oo|xx",
+      "turn": -1,
+      "game_id": 44,
+      "history": [
+        0,
+        5,
+        2,
+        2,
+        1,
+        0,
+        4,
+        2,
+        2,
+        1,
+        6,
+        0,
+        1,
+        5,
+        4,
+        3,
+        0,
+        2,
+        6,
+        1,
+        4,
+        1,
+        0
+      ],
+      "wins": [
+        0,
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "safe": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": 37,
+      "columns": "xxooox|oooxox|o|ooxxxo|xx|oxxox|xxoxoo",
+      "turn": 1,
+      "game_id": 83,
+      "history": [
+        1,
+        6,
+        0,
+        3,
+        3,
+        0,
+        4,
+        6,
+        3,
+        0,
+        6,
+        0,
+        3,
+        6,
+        4,
+        2,
+        0,
+        3,
+        6,
+        1,
+        1,
+        1,
+        5,
+        1,
+        0,
+        3,
+        6,
+        5,
+        5,
+        1,
+        5,
+        5
+      ],
+      "wins": [
+        4
+      ],
+      "self_losses": [
+        2
+      ],
+      "reply_losses": [
+        5
+      ],
+      "safe": [
+        4
+      ]
+    },
+    {
+      "id": 38,
+      "columns": "xxo|oxoox|ooo|xx|ooxx|xx|oooxx",
+      "turn": 1,
+      "game_id": 42,
+      "history": [
+        6,
+        2,
+        1,
+        0,
+        0,
+        1,
+        3,
+        2,
+        4,
+        2,
+        4,
+        4,
+        6,
+        1,
+        0,
+        6,
+        3,
+        6,
+        1,
+        1,
+        5,
+        6,
+        5,
+        4
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 39,
+      "columns": "o|xox|xxo|-|-|xxo|oox",
+      "turn": -1,
+      "game_id": 74,
+      "history": [
+        6,
+        6,
+        1,
+        5,
+        5,
+        2,
+        2,
+        6,
+        5,
+        0,
+        2,
+        1,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 40,
+      "columns": "xxoxx|-|ooo|-|xxx|oo|xo",
+      "turn": -1,
+      "game_id": 31,
+      "history": [
+        0,
+        6,
+        0,
+        2,
+        6,
+        0,
+        4,
+        2,
+        4,
+        5,
+        0,
+        5,
+        4,
+        2,
+        0
+      ],
+      "wins": [
+        2
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        3,
+        5,
+        6
+      ],
+      "safe": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": 41,
+      "columns": "xxoxxo|ooox|o|ooox|xxooxx|oxx|xo",
+      "turn": 1,
+      "game_id": 16,
+      "history": [
+        1,
+        1,
+        3,
+        6,
+        4,
+        0,
+        0,
+        3,
+        4,
+        4,
+        5,
+        1,
+        0,
+        0,
+        5,
+        4,
+        0,
+        1,
+        4,
+        3,
+        0,
+        3,
+        4,
+        2,
+        6,
+        5
+      ],
+      "wins": [],
+      "self_losses": [
+        2
+      ],
+      "reply_losses": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 42,
+      "columns": "oox|xox|xoox|-|x|o|x",
+      "turn": -1,
+      "game_id": 44,
+      "history": [
+        0,
+        5,
+        2,
+        2,
+        1,
+        0,
+        4,
+        2,
+        2,
+        1,
+        6,
+        0,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        5,
+        6
+      ],
+      "safe": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 43,
+      "columns": "-|x|x|-|o|-|o",
+      "turn": 1,
+      "game_id": 35,
+      "history": [
+        1,
+        6,
+        2,
+        4
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 44,
+      "columns": "oox|xxooox|xx|oo|oxo|xxxo|oxoxxo",
+      "turn": 1,
+      "game_id": 21,
+      "history": [
+        2,
+        6,
+        6,
+        5,
+        6,
+        3,
+        5,
+        4,
+        1,
+        3,
+        5,
+        6,
+        0,
+        1,
+        6,
+        1,
+        5,
+        0,
+        4,
+        1,
+        1,
+        6,
+        1,
+        4,
+        2,
+        0
+      ],
+      "wins": [
+        3,
+        5
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        2
+      ],
+      "safe": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 45,
+      "columns": "ox|xxoox|oox|xoxo|xx|oo|xox",
+      "turn": -1,
+      "game_id": 90,
+      "history": [
+        6,
+        5,
+        2,
+        3,
+        4,
+        2,
+        1,
+        1,
+        3,
+        2,
+        0,
+        3,
+        3,
+        6,
+        4,
+        1,
+        6,
+        0,
+        1,
+        5,
+        1
+      ],
+      "wins": [],
+      "self_losses": [
+        2
+      ],
+      "reply_losses": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 46,
+      "columns": "oox|xxox|xo|-|xxooox|xooxx|oox",
+      "turn": -1,
+      "game_id": 27,
+      "history": [
+        0,
+        2,
+        5,
+        0,
+        4,
+        4,
+        6,
+        4,
+        2,
+        0,
+        1,
+        4,
+        5,
+        1,
+        1,
+        6,
+        1,
+        6,
+        4,
+        5,
+        4,
+        5,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        3,
+        5,
+        6
+      ],
+      "safe": [
+        2
+      ]
+    },
+    {
+      "id": 47,
+      "columns": "xo|ox|-|x|x|-|o",
+      "turn": -1,
+      "game_id": 16,
+      "history": [
+        1,
+        1,
+        3,
+        6,
+        4,
+        0,
+        0
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 48,
+      "columns": "xoxxx|xxxoxx|ooo|x|oxox|ooxoo|xooo",
+      "turn": 1,
+      "game_id": 45,
+      "history": [
+        1,
+        6,
+        4,
+        2,
+        0,
+        2,
+        1,
+        2,
+        0,
+        1,
+        1,
+        4,
+        1,
+        5,
+        1,
+        5,
+        5,
+        6,
+        4,
+        6,
+        3,
+        4,
+        0,
+        0,
+        0,
+        5,
+        6,
+        5
+      ],
+      "wins": [
+        2
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        2
+      ]
+    },
+    {
+      "id": 49,
+      "columns": "xooxxx|xxoox|oxx|xooo|xoxooo|oxxo|oxx",
+      "turn": -1,
+      "game_id": 56,
+      "history": [
+        1,
+        3,
+        0,
+        5,
+        6,
+        3,
+        0,
+        1,
+        2,
+        4,
+        0,
+        4,
+        5,
+        0,
+        2,
+        3,
+        5,
+        0,
+        0,
+        4,
+        6,
+        1,
+        4,
+        5,
+        1,
+        4,
+        4,
+        2,
+        3,
+        6,
+        1
+      ],
+      "wins": [],
+      "self_losses": [
+        1
+      ],
+      "reply_losses": [
+        3,
+        5,
+        6
+      ],
+      "safe": [
+        2
+      ]
+    },
+    {
+      "id": 50,
+      "columns": "ooxoxx|ooxxxo|x|oxx|oxoo|xoxoox|oxooxx",
+      "turn": 1,
+      "game_id": 24,
+      "history": [
+        6,
+        4,
+        0,
+        1,
+        0,
+        0,
+        6,
+        6,
+        0,
+        6,
+        5,
+        5,
+        1,
+        5,
+        1,
+        0,
+        3,
+        0,
+        1,
+        1,
+        5,
+        5,
+        3,
+        1,
+        5,
+        4,
+        4,
+        3,
+        2,
+        4,
+        6,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        3,
+        4
+      ],
+      "safe": [
+        2
+      ]
+    },
+    {
+      "id": 51,
+      "columns": "ox|-|o|-|ox|x|x",
+      "turn": -1,
+      "game_id": 27,
+      "history": [
+        0,
+        2,
+        5,
+        0,
+        4,
+        4,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 52,
+      "columns": "x|oo|xooxxx|xx|oxoxx|ooo|o",
+      "turn": 1,
+      "game_id": 71,
+      "history": [
+        2,
+        5,
+        0,
+        1,
+        3,
+        5,
+        4,
+        1,
+        4,
+        4,
+        2,
+        6,
+        4,
+        5,
+        2,
+        2,
+        3,
+        2,
+        2,
+        4
+      ],
+      "wins": [
+        1
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        3,
+        4,
+        6
+      ],
+      "safe": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": 53,
+      "columns": "xooox|ox|xoxx|x|oxoxxo|oxoox|xooxox",
+      "turn": -1,
+      "game_id": 84,
+      "history": [
+        0,
+        0,
+        2,
+        4,
+        6,
+        0,
+        5,
+        6,
+        2,
+        5,
+        3,
+        0,
+        6,
+        6,
+        1,
+        2,
+        4,
+        5,
+        5,
+        6,
+        4,
+        4,
+        4,
+        4,
+        6,
+        5,
+        0,
+        1,
+        2
+      ],
+      "wins": [],
+      "self_losses": [
+        5
+      ],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "safe": []
+    },
+    {
+      "id": 54,
+      "columns": "oo|-|-|o|x|xx|x",
+      "turn": -1,
+      "game_id": 19,
+      "history": [
+        5,
+        0,
+        4,
+        3,
+        5,
+        0,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "safe": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 55,
+      "columns": "xooox|x|o|oxxxo|xx|-|xoxoo",
+      "turn": -1,
+      "game_id": 83,
+      "history": [
+        1,
+        6,
+        0,
+        3,
+        3,
+        0,
+        4,
+        6,
+        3,
+        0,
+        6,
+        0,
+        3,
+        6,
+        4,
+        2,
+        0,
+        3,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 56,
+      "columns": "ox|oxoo|ooxoo|xoxox|xxx|oxo|xoxxox",
+      "turn": 1,
+      "game_id": 61,
+      "history": [
+        3,
+        3,
+        6,
+        5,
+        5,
+        6,
+        0,
+        1,
+        6,
+        2,
+        6,
+        6,
+        6,
+        1,
+        1,
+        1,
+        4,
+        2,
+        2,
+        0,
+        4,
+        5,
+        3,
+        3,
+        3,
+        2,
+        4,
+        2
+      ],
+      "wins": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        2
+      ],
+      "safe": [
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 57,
+      "columns": "ooxoox|ooox|xoxx|xxx|oox|x|xoxoxo",
+      "turn": -1,
+      "game_id": 59,
+      "history": [
+        0,
+        0,
+        3,
+        0,
+        1,
+        6,
+        0,
+        1,
+        2,
+        0,
+        3,
+        1,
+        3,
+        1,
+        6,
+        6,
+        4,
+        4,
+        5,
+        0,
+        2,
+        2,
+        6,
+        6,
+        6,
+        4,
+        2
+      ],
+      "wins": [
+        3
+      ],
+      "self_losses": [
+        1
+      ],
+      "reply_losses": [
+        2,
+        4,
+        5
+      ],
+      "safe": [
+        3
+      ]
+    },
+    {
+      "id": 58,
+      "columns": "x|xx|ooo|-|x|-|o",
+      "turn": 1,
+      "game_id": 45,
+      "history": [
+        1,
+        6,
+        4,
+        2,
+        0,
+        2,
+        1,
+        2
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        2
+      ]
+    },
+    {
+      "id": 59,
+      "columns": "-|ox|-|x|-|-|o",
+      "turn": 1,
+      "game_id": 16,
+      "history": [
+        1,
+        1,
+        3,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 60,
+      "columns": "ooox|xoxx|xx|ooo|xxooxo|-|xx",
+      "turn": -1,
+      "game_id": 58,
+      "history": [
+        2,
+        4,
+        4,
+        3,
+        0,
+        4,
+        6,
+        0,
+        2,
+        3,
+        1,
+        0,
+        1,
+        0,
+        6,
+        4,
+        4,
+        3,
+        4,
+        1,
+        1
+      ],
+      "wins": [
+        0,
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        2,
+        5,
+        6
+      ],
+      "safe": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": 61,
+      "columns": "xxoo|ooxxx|xxo|oooxo|xxxo|oxooox|oxoxx",
+      "turn": 1,
+      "game_id": 34,
+      "history": [
+        5,
+        2,
+        6,
+        4,
+        1,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        5,
+        3,
+        0,
+        4,
+        6,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        6,
+        6,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        3
+      ],
+      "wins": [
+        4
+      ],
+      "self_losses": [
+        1,
+        6
+      ],
+      "reply_losses": [
+        0,
+        2,
+        3
+      ],
+      "safe": [
+        4
+      ]
+    },
+    {
+      "id": 62,
+      "columns": "xo|xo|-|x|-|-|ox",
+      "turn": -1,
+      "game_id": 47,
+      "history": [
+        3,
+        1,
+        6,
+        0,
+        0,
+        6,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": 63,
+      "columns": "ox|x|o|-|-|-|-",
+      "turn": 1,
+      "game_id": 65,
+      "history": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 64,
+      "columns": "oxooox|ooo|xoxoxo|xxx|ooo|oxx|xxoxxx",
+      "turn": 1,
+      "game_id": 67,
+      "history": [
+        0,
+        4,
+        3,
+        4,
+        3,
+        0,
+        6,
+        0,
+        6,
+        1,
+        5,
+        2,
+        3,
+        4,
+        5,
+        0,
+        6,
+        6,
+        6,
+        1,
+        0,
+        0,
+        6,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5
+      ],
+      "wins": [
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        4,
+        5
+      ],
+      "safe": [
+        3
+      ]
+    },
+    {
+      "id": 65,
+      "columns": "xooxxo|xxxox|oo|oooxx|xxxoo|xoox|oxxxoo",
+      "turn": -1,
+      "game_id": 33,
+      "history": [
+        1,
+        0,
+        3,
+        4,
+        0,
+        1,
+        3,
+        3,
+        1,
+        6,
+        5,
+        4,
+        0,
+        6,
+        4,
+        0,
+        1,
+        5,
+        6,
+        5,
+        1,
+        2,
+        6,
+        3,
+        6,
+        0,
+        4,
+        3,
+        5,
+        6,
+        4,
+        2,
+        0
+      ],
+      "wins": [
+        1,
+        3
+      ],
+      "self_losses": [
+        4
+      ],
+      "reply_losses": [
+        2,
+        5
+      ],
+      "safe": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": 66,
+      "columns": "ooo|ox|ox|xox|-|xx|-",
+      "turn": 1,
+      "game_id": 48,
+      "history": [
+        5,
+        0,
+        3,
+        3,
+        1,
+        0,
+        3,
+        1,
+        2,
+        2,
+        5,
+        0
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        0
+      ]
+    },
+    {
+      "id": 67,
+      "columns": "x|x|o|-|x|-|o",
+      "turn": -1,
+      "game_id": 45,
+      "history": [
+        1,
+        6,
+        4,
+        2,
+        0
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 68,
+      "columns": "xooxoo|ooxxx|oxxo|oooxx|xx|xxoxxo|oo",
+      "turn": 1,
+      "game_id": 23,
+      "history": [
+        3,
+        0,
+        3,
+        5,
+        4,
+        0,
+        5,
+        2,
+        0,
+        0,
+        5,
+        3,
+        1,
+        5,
+        1,
+        0,
+        0,
+        3,
+        5,
+        6,
+        1,
+        6,
+        2,
+        3,
+        5,
+        1,
+        2,
+        1,
+        4,
+        2
+      ],
+      "wins": [
+        2,
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        4,
+        6
+      ],
+      "safe": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 69,
+      "columns": "xo|oxoxo|xoooxx|xoxxx|oxxo|xooo|oxxox",
+      "turn": -1,
+      "game_id": 64,
+      "history": [
+        2,
+        4,
+        6,
+        1,
+        4,
+        0,
+        4,
+        5,
+        3,
+        6,
+        2,
+        2,
+        6,
+        5,
+        1,
+        5,
+        3,
+        2,
+        3,
+        2,
+        6,
+        1,
+        1,
+        3,
+        3,
+        1,
+        2,
+        4,
+        0,
+        6,
+        5
+      ],
+      "wins": [
+        1,
+        3,
+        4
+      ],
+      "self_losses": [
+        5
+      ],
+      "reply_losses": [
+        0,
+        6
+      ],
+      "safe": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 70,
+      "columns": "xx|oo|ox|-|oxxox|oxo|-",
+      "turn": 1,
+      "game_id": 46,
+      "history": [
+        4,
+        5,
+        2,
+        4,
+        0,
+        1,
+        0,
+        1,
+        4,
+        2,
+        4,
+        4,
+        5,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        5,
+        6
+      ],
+      "safe": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 71,
+      "columns": "-|x|o|-|x|-|o",
+      "turn": 1,
+      "game_id": 45,
+      "history": [
+        1,
+        6,
+        4,
+        2
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 72,
+      "columns": "ooox|xx|xx|ooo|xxooxo|-|xx",
+      "turn": -1,
+      "game_id": 58,
+      "history": [
+        2,
+        4,
+        4,
+        3,
+        0,
+        4,
+        6,
+        0,
+        2,
+        3,
+        1,
+        0,
+        1,
+        0,
+        6,
+        4,
+        4,
+        3,
+        4
+      ],
+      "wins": [
+        0,
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        5,
+        6
+      ],
+      "safe": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 73,
+      "columns": "x|x|xo|o|xo|ooox|x",
+      "turn": 1,
+      "game_id": 6,
+      "history": [
+        5,
+        4,
+        0,
+        5,
+        1,
+        2,
+        2,
+        3,
+        6,
+        5,
+        4,
+        5
+      ],
+      "wins": [],
+      "self_losses": [
+        3
+      ],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 74,
+      "columns": "oox|o|-|xx|o|xo|xx",
+      "turn": -1,
+      "game_id": 88,
+      "history": [
+        0,
+        0,
+        3,
+        5,
+        6,
+        0,
+        3,
+        4,
+        5,
+        1,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "safe": [
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 75,
+      "columns": "x|o|-|x|-|-|o",
+      "turn": 1,
+      "game_id": 41,
+      "history": [
+        3,
+        6,
+        0,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 76,
+      "columns": "ox|xxxox|ooxoxx|o|oo|x|xoo",
+      "turn": 1,
+      "game_id": 36,
+      "history": [
+        2,
+        6,
+        1,
+        6,
+        2,
+        1,
+        0,
+        4,
+        1,
+        0,
+        5,
+        2,
+        2,
+        2,
+        6,
+        4,
+        1,
+        3,
+        1,
+        2
+      ],
+      "wins": [
+        1
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": 77,
+      "columns": "xxxo|oxxoxx|xoxxx|xxooo|ooox|oxxooo|xooxo",
+      "turn": -1,
+      "game_id": 39,
+      "history": [
+        2,
+        5,
+        1,
+        0,
+        1,
+        3,
+        2,
+        3,
+        2,
+        6,
+        4,
+        5,
+        0,
+        5,
+        6,
+        1,
+        1,
+        6,
+        5,
+        4,
+        0,
+        3,
+        5,
+        4,
+        1,
+        1,
+        3,
+        2,
+        0,
+        5,
+        2,
+        4,
+        3,
+        6,
+        6
+      ],
+      "wins": [
+        4
+      ],
+      "self_losses": [
+        2,
+        3
+      ],
+      "reply_losses": [
+        0,
+        6
+      ],
+      "safe": [
+        4
+      ]
+    },
+    {
+      "id": 78,
+      "columns": "oxo|xo|oxxo|ooo|xx|ox|xoxoxx",
+      "turn": 1,
+      "game_id": 11,
+      "history": [
+        4,
+        3,
+        6,
+        1,
+        1,
+        2,
+        4,
+        0,
+        5,
+        3,
+        0,
+        3,
+        6,
+        0,
+        2,
+        6,
+        6,
+        6,
+        6,
+        5,
+        2,
+        2
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "safe": [
+        3
+      ]
+    },
+    {
+      "id": 79,
+      "columns": "o|x|ox|x|-|-|-",
+      "turn": -1,
+      "game_id": 63,
+      "history": [
+        2,
+        2,
+        3,
+        0,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 80,
+      "columns": "o|x|oox|xx|o|o|xx",
+      "turn": -1,
+      "game_id": 76,
+      "history": [
+        2,
+        0,
+        6,
+        4,
+        3,
+        2,
+        3,
+        2,
+        6,
+        5,
+        1
+      ],
+      "wins": [
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 81,
+      "columns": "oxoxo|xoxooo|xo|xxx|oo|xoxxoo|xxx",
+      "turn": -1,
+      "game_id": 13,
+      "history": [
+        6,
+        5,
+        6,
+        5,
+        3,
+        0,
+        0,
+        0,
+        5,
+        2,
+        6,
+        1,
+        5,
+        1,
+        0,
+        1,
+        3,
+        0,
+        3,
+        5,
+        1,
+        1,
+        5,
+        4,
+        2,
+        4,
+        1
+      ],
+      "wins": [],
+      "self_losses": [
+        2
+      ],
+      "reply_losses": [
+        0,
+        3,
+        4,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 82,
+      "columns": "-|o|xxoo|ooxx|xo|xxx|ooxox",
+      "turn": -1,
+      "game_id": 15,
+      "history": [
+        5,
+        2,
+        6,
+        1,
+        5,
+        6,
+        3,
+        2,
+        3,
+        4,
+        4,
+        3,
+        2,
+        3,
+        6,
+        6,
+        2,
+        6,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "safe": [
+        5
+      ]
+    },
+    {
+      "id": 83,
+      "columns": "x|-|xx|-|o|o|-",
+      "turn": -1,
+      "game_id": 10,
+      "history": [
+        2,
+        4,
+        0,
+        5,
+        2
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 84,
+      "columns": "o|ox|xx|xoxoo|ooo|xx|x",
+      "turn": 1,
+      "game_id": 81,
+      "history": [
+        1,
+        3,
+        2,
+        4,
+        2,
+        3,
+        5,
+        0,
+        6,
+        1,
+        3,
+        3,
+        5,
+        4,
+        3,
+        4
+      ],
+      "wins": [
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "safe": [
+        4
+      ]
+    },
+    {
+      "id": 85,
+      "columns": "xxoox|oxo|ox|xox|xoxoxo|oo|xx",
+      "turn": -1,
+      "game_id": 2,
+      "history": [
+        2,
+        4,
+        6,
+        5,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        3,
+        1,
+        1,
+        0,
+        0,
+        3,
+        0,
+        6,
+        2,
+        0,
+        5,
+        0
+      ],
+      "wins": [
+        2
+      ],
+      "self_losses": [
+        3
+      ],
+      "reply_losses": [
+        0,
+        1,
+        5,
+        6
+      ],
+      "safe": [
+        2
+      ]
+    },
+    {
+      "id": 86,
+      "columns": "-|ox|ox|xo|x|o|x",
+      "turn": -1,
+      "game_id": 90,
+      "history": [
+        6,
+        5,
+        2,
+        3,
+        4,
+        2,
+        1,
+        1,
+        3
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "safe": [
+        6
+      ]
+    },
+    {
+      "id": 87,
+      "columns": "o|-|-|xx|x|o|-",
+      "turn": -1,
+      "game_id": 23,
+      "history": [
+        3,
+        0,
+        3,
+        5,
+        4
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 88,
+      "columns": "xoxxoo|xx|oxoxxx|oooxx|oo|xxxo|xooxoo",
+      "turn": -1,
+      "game_id": 18,
+      "history": [
+        3,
+        5,
+        2,
+        0,
+        3,
+        0,
+        2,
+        4,
+        0,
+        3,
+        2,
+        3,
+        1,
+        3,
+        5,
+        6,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        5,
+        6,
+        6,
+        6,
+        5,
+        6,
+        1,
+        4,
+        6
+      ],
+      "wins": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 89,
+      "columns": "ooxo|xxoo|oxx|oo|xoxo|oxxo|xxxox",
+      "turn": 1,
+      "game_id": 30,
+      "history": [
+        2,
+        0,
+        6,
+        6,
+        2,
+        5,
+        5,
+        1,
+        6,
+        4,
+        4,
+        1,
+        0,
+        3,
+        5,
+        4,
+        1,
+        0,
+        1,
+        0,
+        4,
+        3,
+        6,
+        5,
+        6,
+        2
+      ],
+      "wins": [
+        6
+      ],
+      "self_losses": [
+        2,
+        4
+      ],
+      "reply_losses": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "safe": [
+        6
+      ]
+    },
+    {
+      "id": 90,
+      "columns": "oo|-|x|o|xxx|xox|o",
+      "turn": -1,
+      "game_id": 89,
+      "history": [
+        4,
+        3,
+        2,
+        6,
+        4,
+        0,
+        5,
+        5,
+        5,
+        0,
+        4
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "safe": [
+        4
+      ]
+    },
+    {
+      "id": 91,
+      "columns": "-|x|-|o|-|-|-",
+      "turn": 1,
+      "game_id": 56,
+      "history": [
+        1,
+        3
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 92,
+      "columns": "xox|oxxxo|xooxxx|ooxo|xoo|oxx|o",
+      "turn": -1,
+      "game_id": 79,
+      "history": [
+        5,
+        1,
+        0,
+        3,
+        2,
+        4,
+        2,
+        0,
+        2,
+        4,
+        3,
+        2,
+        1,
+        3,
+        4,
+        3,
+        1,
+        2,
+        5,
+        6,
+        1,
+        5,
+        2,
+        1,
+        0
+      ],
+      "wins": [
+        1,
+        4,
+        5
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        3
+      ],
+      "safe": [
+        1,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 93,
+      "columns": "xooxxx|xoox|oxx|ooo|xoxooo|oxxo|xx",
+      "turn": 1,
+      "game_id": 56,
+      "history": [
+        1,
+        3,
+        0,
+        5,
+        6,
+        3,
+        0,
+        1,
+        2,
+        4,
+        0,
+        4,
+        5,
+        0,
+        2,
+        3,
+        5,
+        0,
+        0,
+        4,
+        6,
+        1,
+        4,
+        5,
+        1,
+        4,
+        4,
+        2
+      ],
+      "wins": [],
+      "self_losses": [
+        2
+      ],
+      "reply_losses": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 94,
+      "columns": "xooo|ooxxox|x|xxo|oxooxx|xo|x",
+      "turn": -1,
+      "game_id": 12,
+      "history": [
+        4,
+        3,
+        4,
+        4,
+        1,
+        0,
+        6,
+        1,
+        2,
+        4,
+        4,
+        5,
+        1,
+        0,
+        1,
+        4,
+        3,
+        0,
+        5,
+        1,
+        0,
+        1,
+        3
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        2,
+        5,
+        6
+      ],
+      "safe": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 95,
+      "columns": "-|o|-|o|x|-|x",
+      "turn": 1,
+      "game_id": 11,
+      "history": [
+        4,
+        3,
+        6,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 96,
+      "columns": "oox|x|xo|-|ooox|xx|x",
+      "turn": -1,
+      "game_id": 27,
+      "history": [
+        0,
+        2,
+        5,
+        0,
+        4,
+        4,
+        6,
+        4,
+        2,
+        0,
+        1,
+        4,
+        5
+      ],
+      "wins": [
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 97,
+      "columns": "oo|xoo|xoxxx|xx|ox|xo|oox",
+      "turn": -1,
+      "game_id": 77,
+      "history": [
+        6,
+        6,
+        2,
+        6,
+        3,
+        5,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        4,
+        4,
+        3,
+        0,
+        1,
+        0,
+        5
+      ],
+      "wins": [],
+      "self_losses": [
+        3
+      ],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 98,
+      "columns": "o|xx|oox|xx|o|oo|oxx",
+      "turn": 1,
+      "game_id": 76,
+      "history": [
+        2,
+        0,
+        6,
+        4,
+        3,
+        2,
+        3,
+        2,
+        6,
+        5,
+        1,
+        6,
+        1,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "safe": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": 99,
+      "columns": "ox|-|xo|-|oox|x|x",
+      "turn": -1,
+      "game_id": 27,
+      "history": [
+        0,
+        2,
+        5,
+        0,
+        4,
+        4,
+        6,
+        4,
+        2
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 100,
+      "columns": "xoxo|xo|-|xox|o|xo|xox",
+      "turn": -1,
+      "game_id": 47,
+      "history": [
+        3,
+        1,
+        6,
+        0,
+        0,
+        6,
+        1,
+        0,
+        6,
+        5,
+        5,
+        4,
+        0,
+        3,
+        3
+      ],
+      "wins": [
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        5,
+        6
+      ],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 101,
+      "columns": "oxxxoo|ooxxx|xxxo|oooxo|xxxo|oxooox|oxoxx",
+      "turn": -1,
+      "game_id": 34,
+      "history": [
+        5,
+        2,
+        6,
+        4,
+        1,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        5,
+        3,
+        0,
+        4,
+        6,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        6,
+        6,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        3,
+        0,
+        0,
+        2
+      ],
+      "wins": [
+        3,
+        4,
+        6
+      ],
+      "self_losses": [
+        2
+      ],
+      "reply_losses": [
+        1
+      ],
+      "safe": [
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "id": 102,
+      "columns": "xxxoxx|xoxx|-|ooo|oxoxo|ooo|x",
+      "turn": 1,
+      "game_id": 70,
+      "history": [
+        0,
+        4,
+        0,
+        0,
+        0,
+        5,
+        0,
+        3,
+        1,
+        5,
+        0,
+        5,
+        1,
+        3,
+        4,
+        3,
+        6,
+        1,
+        1,
+        4,
+        4,
+        4
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 103,
+      "columns": "o|o|-|x|-|-|x",
+      "turn": 1,
+      "game_id": 47,
+      "history": [
+        3,
+        1,
+        6,
+        0
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 104,
+      "columns": "xoxooo|oxo|xox|xxo|ooox|oxxx|xx",
+      "turn": -1,
+      "game_id": 19,
+      "history": [
+        5,
+        0,
+        4,
+        3,
+        5,
+        0,
+        6,
+        1,
+        2,
+        4,
+        1,
+        1,
+        5,
+        0,
+        3,
+        4,
+        0,
+        5,
+        6,
+        2,
+        2,
+        0,
+        0,
+        4,
+        3
+      ],
+      "wins": [
+        2,
+        3,
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        5,
+        6
+      ],
+      "safe": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 105,
+      "columns": "xo|oxxx|oxoxoo|xxoo|ooox|oxxx|oxxxoo",
+      "turn": 1,
+      "game_id": 7,
+      "history": [
+        4,
+        2,
+        5,
+        3,
+        1,
+        3,
+        5,
+        6,
+        3,
+        4,
+        1,
+        4,
+        1,
+        2,
+        3,
+        6,
+        2,
+        2,
+        2,
+        0,
+        6,
+        4,
+        5,
+        2,
+        6,
+        1,
+        6,
+        5,
+        0,
+        6
+      ],
+      "wins": [
+        0
+      ],
+      "self_losses": [
+        5
+      ],
+      "reply_losses": [
+        1,
+        3,
+        4
+      ],
+      "safe": [
+        0
+      ]
+    },
+    {
+      "id": 106,
+      "columns": "o|xox|-|ox|xoo|x|x",
+      "turn": -1,
+      "game_id": 20,
+      "history": [
+        1,
+        4,
+        6,
+        4,
+        4,
+        1,
+        3,
+        0,
+        1,
+        3,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "safe": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 107,
+      "columns": "-|-|-|o|oxx|-|-",
+      "turn": 1,
+      "game_id": 12,
+      "history": [
+        4,
+        3,
+        4,
+        4
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 108,
+      "columns": "xo|ox|ooo|x|oxx|-|xx",
+      "turn": -1,
+      "game_id": 42,
+      "history": [
+        6,
+        2,
+        1,
+        0,
+        0,
+        1,
+        3,
+        2,
+        4,
+        2,
+        4,
+        4,
+        6
+      ],
+      "wins": [
+        2,
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 109,
+      "columns": "oxxoo|oox|oxxx|xxoxoo|xooo|oxxx|oxoxox",
+      "turn": 1,
+      "game_id": 81,
+      "history": [
+        1,
+        3,
+        2,
+        4,
+        2,
+        3,
+        5,
+        0,
+        6,
+        1,
+        3,
+        3,
+        5,
+        4,
+        3,
+        4,
+        2,
+        6,
+        6,
+        0,
+        0,
+        6,
+        6,
+        6,
+        0,
+        1,
+        3,
+        2,
+        4,
+        0,
+        5,
+        5
+      ],
+      "wins": [
+        0,
+        1,
+        4
+      ],
+      "self_losses": [
+        2
+      ],
+      "reply_losses": [
+        5
+      ],
+      "safe": [
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "id": 110,
+      "columns": "x|oo|oxxx|x|xoxx|ooo|o",
+      "turn": 1,
+      "game_id": 71,
+      "history": [
+        2,
+        5,
+        0,
+        1,
+        3,
+        5,
+        4,
+        1,
+        4,
+        4,
+        2,
+        6,
+        4,
+        5,
+        2,
+        2
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "safe": [
+        5
+      ]
+    },
+    {
+      "id": 111,
+      "columns": "x|o|-|-|-|x|-",
+      "turn": -1,
+      "game_id": 78,
+      "history": [
+        0,
+        1,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 112,
+      "columns": "xxoox|ooxox|oxoox|xo|xxx|ooo|xx",
+      "turn": -1,
+      "game_id": 44,
+      "history": [
+        0,
+        5,
+        2,
+        2,
+        1,
+        0,
+        4,
+        2,
+        2,
+        1,
+        6,
+        0,
+        1,
+        5,
+        4,
+        3,
+        0,
+        2,
+        6,
+        1,
+        4,
+        1,
+        0,
+        5,
+        3
+      ],
+      "wins": [
+        0,
+        4,
+        5
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "safe": [
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 113,
+      "columns": "o|oxoxo|xoooxx|xoxxx|oxxo|ooo|xxox",
+      "turn": 1,
+      "game_id": 64,
+      "history": [
+        2,
+        4,
+        6,
+        1,
+        4,
+        0,
+        4,
+        5,
+        3,
+        6,
+        2,
+        2,
+        6,
+        5,
+        1,
+        5,
+        3,
+        2,
+        3,
+        2,
+        6,
+        1,
+        1,
+        3,
+        3,
+        1,
+        2,
+        4
+      ],
+      "wins": [],
+      "self_losses": [
+        1,
+        3,
+        4
+      ],
+      "reply_losses": [
+        0,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 114,
+      "columns": "xxxoxx|ox|oxxo|ooo|x|oox|oxoxo",
+      "turn": 1,
+      "game_id": 4,
+      "history": [
+        0,
+        2,
+        5,
+        6,
+        6,
+        5,
+        4,
+        3,
+        1,
+        3,
+        0,
+        5,
+        2,
+        6,
+        6,
+        0,
+        2,
+        6,
+        0,
+        3,
+        0,
+        2,
+        0,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        3
+      ]
+    },
+    {
+      "id": 115,
+      "columns": "-|-|o|-|-|xx|-",
+      "turn": -1,
+      "game_id": 82,
+      "history": [
+        5,
+        2,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 116,
+      "columns": "x|oo|oxxx|xx|xoxx|ooo|o",
+      "turn": -1,
+      "game_id": 71,
+      "history": [
+        2,
+        5,
+        0,
+        1,
+        3,
+        5,
+        4,
+        1,
+        4,
+        4,
+        2,
+        6,
+        4,
+        5,
+        2,
+        2,
+        3
+      ],
+      "wins": [
+        5
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        3
+      ],
+      "safe": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 117,
+      "columns": "ox|xxo|xoxo|xx|o|xo|oox",
+      "turn": -1,
+      "game_id": 28,
+      "history": [
+        6,
+        5,
+        3,
+        4,
+        5,
+        2,
+        2,
+        2,
+        0,
+        0,
+        2,
+        1,
+        3,
+        6,
+        1,
+        6,
+        1
+      ],
+      "wins": [],
+      "self_losses": [
+        2
+      ],
+      "reply_losses": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 118,
+      "columns": "xx|oxx|ooo|-|x|-|o",
+      "turn": 1,
+      "game_id": 45,
+      "history": [
+        1,
+        6,
+        4,
+        2,
+        0,
+        2,
+        1,
+        2,
+        0,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        2
+      ]
+    },
+    {
+      "id": 119,
+      "columns": "-|-|-|-|-|xx|o",
+      "turn": -1,
+      "game_id": 26,
+      "history": [
+        5,
+        6,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 120,
+      "columns": "ooox|x|xxx|oo|xo|o|xxxoxo",
+      "turn": -1,
+      "game_id": 38,
+      "history": [
+        0,
+        5,
+        2,
+        3,
+        2,
+        6,
+        2,
+        0,
+        6,
+        6,
+        6,
+        0,
+        1,
+        4,
+        6,
+        3,
+        6,
+        0,
+        4
+      ],
+      "wins": [
+        0
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "safe": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": 121,
+      "columns": "ooxoxx|ooxxxo|-|xx|xoo|xoxoox|ooxx",
+      "turn": -1,
+      "game_id": 24,
+      "history": [
+        6,
+        4,
+        0,
+        1,
+        0,
+        0,
+        6,
+        6,
+        0,
+        6,
+        5,
+        5,
+        1,
+        5,
+        1,
+        0,
+        3,
+        0,
+        1,
+        1,
+        5,
+        5,
+        3,
+        1,
+        5,
+        4,
+        4
+      ],
+      "wins": [],
+      "self_losses": [
+        4
+      ],
+      "reply_losses": [
+        2,
+        6
+      ],
+      "safe": [
+        3
+      ]
+    },
+    {
+      "id": 122,
+      "columns": "x|oo|xx|x|oxx|oo|-",
+      "turn": -1,
+      "game_id": 71,
+      "history": [
+        2,
+        5,
+        0,
+        1,
+        3,
+        5,
+        4,
+        1,
+        4,
+        4,
+        2
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 123,
+      "columns": "ox|-|-|-|x|o|-",
+      "turn": 1,
+      "game_id": 53,
+      "history": [
+        4,
+        5,
+        0,
+        0
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 124,
+      "columns": "x|oo|ox|o|x|xxoxx|o",
+      "turn": -1,
+      "game_id": 14,
+      "history": [
+        5,
+        3,
+        2,
+        2,
+        5,
+        5,
+        0,
+        1,
+        4,
+        6,
+        5,
+        1,
+        5
+      ],
+      "wins": [
+        0,
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 125,
+      "columns": "xxoo|xox|oxo|ox|xoo|xx|ooxx",
+      "turn": -1,
+      "game_id": 20,
+      "history": [
+        1,
+        4,
+        6,
+        4,
+        4,
+        1,
+        3,
+        0,
+        1,
+        3,
+        5,
+        2,
+        6,
+        0,
+        2,
+        6,
+        0,
+        2,
+        0,
+        6,
+        5
+      ],
+      "wins": [],
+      "self_losses": [
+        1,
+        4
+      ],
+      "reply_losses": [
+        0,
+        2,
+        5,
+        6
+      ],
+      "safe": [
+        3
+      ]
+    },
+    {
+      "id": 126,
+      "columns": "oxox|x|xoo|ox|xox|-|ox",
+      "turn": -1,
+      "game_id": 55,
+      "history": [
+        0,
+        2,
+        3,
+        2,
+        4,
+        4,
+        2,
+        3,
+        6,
+        6,
+        1,
+        0,
+        0,
+        0,
+        4
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "safe": [
+        4
+      ]
+    },
+    {
+      "id": 127,
+      "columns": "ox|-|-|x|-|o|-",
+      "turn": 1,
+      "game_id": 88,
+      "history": [
+        0,
+        0,
+        3,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 128,
+      "columns": "oox|xooxx|xxooxx|ox|oxxxoo|ooxoxx|xoxooo",
+      "turn": 1,
+      "game_id": 32,
+      "history": [
+        5,
+        6,
+        0,
+        4,
+        5,
+        4,
+        1,
+        6,
+        1,
+        1,
+        3,
+        6,
+        2,
+        0,
+        2,
+        2,
+        4,
+        5,
+        5,
+        5,
+        6,
+        2,
+        2,
+        6,
+        2,
+        1,
+        4,
+        5,
+        6,
+        3,
+        1,
+        0,
+        4,
+        4
+      ],
+      "wins": [
+        1,
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": 129,
+      "columns": "oxxxo|xxxox|oo|ooxooo|oxoxx|xxo|oxoxox",
+      "turn": 1,
+      "game_id": 43,
+      "history": [
+        4,
+        0,
+        1,
+        3,
+        4,
+        1,
+        6,
+        5,
+        0,
+        3,
+        0,
+        2,
+        0,
+        3,
+        3,
+        3,
+        1,
+        0,
+        5,
+        6,
+        6,
+        3,
+        5,
+        6,
+        6,
+        6,
+        1,
+        2,
+        1,
+        4,
+        4,
+        4
+      ],
+      "wins": [
+        1
+      ],
+      "self_losses": [
+        2,
+        5
+      ],
+      "reply_losses": [
+        0,
+        4
+      ],
+      "safe": [
+        1
+      ]
+    },
+    {
+      "id": 130,
+      "columns": "ox|-|o|o|xx|x|o",
+      "turn": 1,
+      "game_id": 72,
+      "history": [
+        4,
+        3,
+        4,
+        2,
+        0,
+        6,
+        5,
+        0
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 131,
+      "columns": "-|-|-|x|o|-|ox",
+      "turn": 1,
+      "game_id": 87,
+      "history": [
+        6,
+        4,
+        3,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 132,
+      "columns": "-|xx|xxxo|ooo|x|ooxx|oxoox",
+      "turn": -1,
+      "game_id": 91,
+      "history": [
+        1,
+        3,
+        6,
+        6,
+        4,
+        3,
+        5,
+        2,
+        5,
+        6,
+        6,
+        5,
+        2,
+        3,
+        2,
+        6,
+        1,
+        5,
+        2
+      ],
+      "wins": [
+        3,
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        5,
+        6
+      ],
+      "safe": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 133,
+      "columns": "xox|xxxoo|oox|o|oox|xox|xoox",
+      "turn": 1,
+      "game_id": 37,
+      "history": [
+        0,
+        3,
+        6,
+        6,
+        2,
+        1,
+        5,
+        6,
+        4,
+        1,
+        1,
+        5,
+        5,
+        4,
+        1,
+        4,
+        1,
+        2,
+        6,
+        0,
+        0,
+        2
+      ],
+      "wins": [
+        1
+      ],
+      "self_losses": [
+        3
+      ],
+      "reply_losses": [
+        0,
+        2,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        1
+      ]
+    },
+    {
+      "id": 134,
+      "columns": "xox|o|xxoxxo|xoo|o|xxx|oo",
+      "turn": -1,
+      "game_id": 78,
+      "history": [
+        0,
+        1,
+        5,
+        3,
+        5,
+        2,
+        5,
+        3,
+        3,
+        6,
+        2,
+        4,
+        2,
+        0,
+        0,
+        2,
+        2,
+        6,
+        2
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 135,
+      "columns": "-|-|x|o|x|-|o",
+      "turn": 1,
+      "game_id": 89,
+      "history": [
+        4,
+        3,
+        2,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 136,
+      "columns": "x|o|ox|xxx|o|-|o",
+      "turn": -1,
+      "game_id": 3,
+      "history": [
+        3,
+        4,
+        0,
+        1,
+        2,
+        6,
+        3,
+        2,
+        3
+      ],
+      "wins": [
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        3
+      ]
+    },
+    {
+      "id": 137,
+      "columns": "oxxoxo|xx|ox|xoo|xoxooo|oo|xxx",
+      "turn": 1,
+      "game_id": 80,
+      "history": [
+        6,
+        0,
+        0,
+        5,
+        6,
+        0,
+        1,
+        3,
+        0,
+        4,
+        1,
+        4,
+        2,
+        4,
+        4,
+        3,
+        0,
+        5,
+        6,
+        4,
+        4,
+        2,
+        3,
+        0
+      ],
+      "wins": [
+        3,
+        5,
+        6
+      ],
+      "self_losses": [
+        2
+      ],
+      "reply_losses": [
+        1
+      ],
+      "safe": [
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 138,
+      "columns": "ox|o|xx|o|o|x|-",
+      "turn": 1,
+      "game_id": 79,
+      "history": [
+        5,
+        1,
+        0,
+        3,
+        2,
+        4,
+        2,
+        0
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        2,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": 139,
+      "columns": "-|-|xx|oox|o|-|-",
+      "turn": 1,
+      "game_id": 86,
+      "history": [
+        3,
+        3,
+        2,
+        4,
+        2,
+        3
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 140,
+      "columns": "oxoxox|xox|ooxxoo|ox|xxxox|xooo|xooxox",
+      "turn": 1,
+      "game_id": 55,
+      "history": [
+        0,
+        2,
+        3,
+        2,
+        4,
+        4,
+        2,
+        3,
+        6,
+        6,
+        1,
+        0,
+        0,
+        0,
+        4,
+        5,
+        2,
+        5,
+        6,
+        5,
+        0,
+        6,
+        5,
+        1,
+        1,
+        0,
+        4,
+        6,
+        6,
+        2,
+        4,
+        2
+      ],
+      "wins": [
+        1,
+        3,
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 141,
+      "columns": "ox|oxoo|xoo|ox|xx|xo|xoxxox",
+      "turn": -1,
+      "game_id": 61,
+      "history": [
+        3,
+        3,
+        6,
+        5,
+        5,
+        6,
+        0,
+        1,
+        6,
+        2,
+        6,
+        6,
+        6,
+        1,
+        1,
+        1,
+        4,
+        2,
+        2,
+        0,
+        4
+      ],
+      "wins": [],
+      "self_losses": [
+        2
+      ],
+      "reply_losses": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "safe": []
+    },
+    {
+      "id": 142,
+      "columns": "xxo|oox|ooo|xx|oxx|-|ooxx",
+      "turn": 1,
+      "game_id": 42,
+      "history": [
+        6,
+        2,
+        1,
+        0,
+        0,
+        1,
+        3,
+        2,
+        4,
+        2,
+        4,
+        4,
+        6,
+        1,
+        0,
+        6,
+        3,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        2
+      ]
+    },
+    {
+      "id": 143,
+      "columns": "x|-|oo|x|x|-|-",
+      "turn": -1,
+      "game_id": 55,
+      "history": [
+        0,
+        2,
+        3,
+        2,
+        4
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 144,
+      "columns": "x|xxx|oo|-|oox|oxoxx|xoo",
+      "turn": -1,
+      "game_id": 82,
+      "history": [
+        5,
+        2,
+        5,
+        2,
+        0,
+        5,
+        1,
+        6,
+        5,
+        6,
+        4,
+        4,
+        6,
+        5,
+        1,
+        4,
+        1
+      ],
+      "wins": [
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        2,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": 145,
+      "columns": "oxo|ooxxxo|oxoxox|xxx|oooxo|xoxxo|xxo",
+      "turn": -1,
+      "game_id": 57,
+      "history": [
+        2,
+        1,
+        1,
+        4,
+        1,
+        5,
+        1,
+        2,
+        5,
+        6,
+        2,
+        1,
+        4,
+        4,
+        6,
+        0,
+        3,
+        2,
+        6,
+        1,
+        0,
+        4,
+        3,
+        0,
+        3,
+        4,
+        2,
+        2,
+        5,
+        5,
+        5
+      ],
+      "wins": [
+        4
+      ],
+      "self_losses": [
+        3,
+        5
+      ],
+      "reply_losses": [
+        0,
+        6
+      ],
+      "safe": [
+        4
+      ]
+    },
+    {
+      "id": 146,
+      "columns": "xxoo|oox|oxxx|xxoxoo|ooo|xx|oxoxox",
+      "turn": 1,
+      "game_id": 81,
+      "history": [
+        1,
+        3,
+        2,
+        4,
+        2,
+        3,
+        5,
+        0,
+        6,
+        1,
+        3,
+        3,
+        5,
+        4,
+        3,
+        4,
+        2,
+        6,
+        6,
+        0,
+        0,
+        6,
+        6,
+        6,
+        0,
+        1,
+        3,
+        2
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "safe": []
+    },
+    {
+      "id": 147,
+      "columns": "-|-|-|ox|-|xo|ox",
+      "turn": 1,
+      "game_id": 61,
+      "history": [
+        3,
+        3,
+        6,
+        5,
+        5,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 148,
+      "columns": "ox|oxx|oxx|x|oo|xx|ooo",
+      "turn": 1,
+      "game_id": 32,
+      "history": [
+        5,
+        6,
+        0,
+        4,
+        5,
+        4,
+        1,
+        6,
+        1,
+        1,
+        3,
+        6,
+        2,
+        0,
+        2,
+        2
+      ],
+      "wins": [
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "safe": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 149,
+      "columns": "xox|xxxox|ooxoxx|o|xoo|oox|xoo",
+      "turn": 1,
+      "game_id": 36,
+      "history": [
+        2,
+        6,
+        1,
+        6,
+        2,
+        1,
+        0,
+        4,
+        1,
+        0,
+        5,
+        2,
+        2,
+        2,
+        6,
+        4,
+        1,
+        3,
+        1,
+        2,
+        4,
+        5,
+        0,
+        5
+      ],
+      "wins": [
+        1
+      ],
+      "self_losses": [
+        3
+      ],
+      "reply_losses": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        1
+      ]
+    },
+    {
+      "id": 150,
+      "columns": "ox|o|oxxx|xo|oo|x|-",
+      "turn": 1,
+      "game_id": 79,
+      "history": [
+        5,
+        1,
+        0,
+        3,
+        2,
+        4,
+        2,
+        0,
+        2,
+        4,
+        3,
+        2
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 151,
+      "columns": "-|-|o|-|o|x|x",
+      "turn": 1,
+      "game_id": 34,
+      "history": [
+        5,
+        2,
+        6,
+        4
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 152,
+      "columns": "xo|xoooxo|ooox|oxxx|oo|xxx|xxxo",
+      "turn": -1,
+      "game_id": 66,
+      "history": [
+        5,
+        4,
+        3,
+        1,
+        3,
+        6,
+        2,
+        0,
+        6,
+        2,
+        1,
+        4,
+        5,
+        1,
+        6,
+        2,
+        6,
+        1,
+        5,
+        1,
+        3,
+        2,
+        1,
+        3,
+        0
+      ],
+      "wins": [
+        2,
+        3,
+        5
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        4,
+        6
+      ],
+      "safe": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "id": 153,
+      "columns": "xooxxo|xxxox|xooo|oooxx|xxxoo|xoox|oxxxoo",
+      "turn": -1,
+      "game_id": 33,
+      "history": [
+        1,
+        0,
+        3,
+        4,
+        0,
+        1,
+        3,
+        3,
+        1,
+        6,
+        5,
+        4,
+        0,
+        6,
+        4,
+        0,
+        1,
+        5,
+        6,
+        5,
+        1,
+        2,
+        6,
+        3,
+        6,
+        0,
+        4,
+        3,
+        5,
+        6,
+        4,
+        2,
+        0,
+        2,
+        2
+      ],
+      "wins": [
+        1,
+        3
+      ],
+      "self_losses": [
+        4
+      ],
+      "reply_losses": [
+        2,
+        5
+      ],
+      "safe": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": 154,
+      "columns": "x|xx|oxo|o|xo|xooox|x",
+      "turn": -1,
+      "game_id": 6,
+      "history": [
+        5,
+        4,
+        0,
+        5,
+        1,
+        2,
+        2,
+        3,
+        6,
+        5,
+        4,
+        5,
+        5,
+        2,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        3
+      ],
+      "safe": [
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 155,
+      "columns": "xo|-|o|-|xox|xx|o",
+      "turn": -1,
+      "game_id": 52,
+      "history": [
+        4,
+        0,
+        0,
+        6,
+        5,
+        4,
+        5,
+        2,
+        4
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 156,
+      "columns": "xoxxx|ooo|x|xx|o|ox|o",
+      "turn": -1,
+      "game_id": 8,
+      "history": [
+        0,
+        6,
+        3,
+        4,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        3,
+        0,
+        5,
+        5,
+        0
+      ],
+      "wins": [
+        1,
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 157,
+      "columns": "oxxoxo|x|xooxoo|oxooo|ooxxox|xxx|xxxo",
+      "turn": -1,
+      "game_id": 52,
+      "history": [
+        4,
+        0,
+        0,
+        6,
+        5,
+        4,
+        5,
+        2,
+        4,
+        0,
+        6,
+        2,
+        5,
+        3,
+        0,
+        3,
+        4,
+        4,
+        0,
+        3,
+        6,
+        0,
+        2,
+        4,
+        3,
+        2,
+        1,
+        3,
+        6,
+        2,
+        2
+      ],
+      "wins": [],
+      "self_losses": [
+        3,
+        5
+      ],
+      "reply_losses": [
+        1,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 158,
+      "columns": "xxox|xoxox|-|ooo|oo|ox|xx",
+      "turn": 1,
+      "game_id": 68,
+      "history": [
+        1,
+        1,
+        1,
+        3,
+        6,
+        3,
+        0,
+        0,
+        5,
+        1,
+        6,
+        3,
+        1,
+        4,
+        0,
+        5,
+        0,
+        4
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        3
+      ]
+    },
+    {
+      "id": 159,
+      "columns": "-|oxxxo|xox|-|o|xo|o",
+      "turn": 1,
+      "game_id": 57,
+      "history": [
+        2,
+        1,
+        1,
+        4,
+        1,
+        5,
+        1,
+        2,
+        5,
+        6,
+        2,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 160,
+      "columns": "xx|xo|oxoxx|oooxx|o|xooo|xxox",
+      "turn": -1,
+      "game_id": 87,
+      "history": [
+        6,
+        4,
+        3,
+        6,
+        3,
+        5,
+        2,
+        1,
+        6,
+        5,
+        1,
+        3,
+        0,
+        3,
+        2,
+        5,
+        0,
+        3,
+        5,
+        2,
+        2,
+        2,
+        6
+      ],
+      "wins": [
+        1,
+        3,
+        5
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        2
+      ],
+      "safe": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 161,
+      "columns": "xxo|xooo|oxox|xx|-|xoo|x",
+      "turn": -1,
+      "game_id": 50,
+      "history": [
+        2,
+        5,
+        3,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        1,
+        6,
+        1,
+        3,
+        5,
+        5,
+        2,
+        1
+      ],
+      "wins": [],
+      "self_losses": [
+        1
+      ],
+      "reply_losses": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 162,
+      "columns": "x|oxoo|ox|o|xx|oxxoxx|oo",
+      "turn": 1,
+      "game_id": 14,
+      "history": [
+        5,
+        3,
+        2,
+        2,
+        5,
+        5,
+        0,
+        1,
+        4,
+        6,
+        5,
+        1,
+        5,
+        5,
+        1,
+        1,
+        4,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        4,
+        6
+      ],
+      "safe": [
+        3
+      ]
+    },
+    {
+      "id": 163,
+      "columns": "xxox|x|o|o|-|xoo|xox",
+      "turn": -1,
+      "game_id": 65,
+      "history": [
+        0,
+        0,
+        1,
+        2,
+        6,
+        5,
+        0,
+        5,
+        0,
+        3,
+        5,
+        6,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 164,
+      "columns": "xxxoxx|xox|oxxo|ooo|x|oox|oxoxo",
+      "turn": -1,
+      "game_id": 4,
+      "history": [
+        0,
+        2,
+        5,
+        6,
+        6,
+        5,
+        4,
+        3,
+        1,
+        3,
+        0,
+        5,
+        2,
+        6,
+        6,
+        0,
+        2,
+        6,
+        0,
+        3,
+        0,
+        2,
+        0,
+        1,
+        1
+      ],
+      "wins": [
+        3,
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 165,
+      "columns": "oox|xooxx|xxooxx|ox|xxxoo|ooxoxx|xoxooo",
+      "turn": -1,
+      "game_id": 32,
+      "history": [
+        5,
+        6,
+        0,
+        4,
+        5,
+        4,
+        1,
+        6,
+        1,
+        1,
+        3,
+        6,
+        2,
+        0,
+        2,
+        2,
+        4,
+        5,
+        5,
+        5,
+        6,
+        2,
+        2,
+        6,
+        2,
+        1,
+        4,
+        5,
+        6,
+        3,
+        1,
+        0,
+        4
+      ],
+      "wins": [],
+      "self_losses": [
+        1,
+        3
+      ],
+      "reply_losses": [
+        0,
+        4
+      ],
+      "safe": []
+    },
+    {
+      "id": 166,
+      "columns": "oxo|-|-|x|-|xoo|xx",
+      "turn": -1,
+      "game_id": 13,
+      "history": [
+        6,
+        5,
+        6,
+        5,
+        3,
+        0,
+        0,
+        0,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "safe": [
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 167,
+      "columns": "x|oo|ox|-|x|-|ox",
+      "turn": 1,
+      "game_id": 9,
+      "history": [
+        2,
+        2,
+        4,
+        1,
+        6,
+        6,
+        0,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 168,
+      "columns": "ooox|xx|xx|oo|xooxo|-|xx",
+      "turn": -1,
+      "game_id": 58,
+      "history": [
+        2,
+        4,
+        4,
+        3,
+        0,
+        4,
+        6,
+        0,
+        2,
+        3,
+        1,
+        0,
+        1,
+        0,
+        6,
+        4,
+        4
+      ],
+      "wins": [
+        0
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "safe": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "id": 169,
+      "columns": "ox|oxxxo|xooxxx|ooxo|xoo|oxx|o",
+      "turn": 1,
+      "game_id": 79,
+      "history": [
+        5,
+        1,
+        0,
+        3,
+        2,
+        4,
+        2,
+        0,
+        2,
+        4,
+        3,
+        2,
+        1,
+        3,
+        4,
+        3,
+        1,
+        2,
+        5,
+        6,
+        1,
+        5,
+        2,
+        1
+      ],
+      "wins": [],
+      "self_losses": [
+        1,
+        5
+      ],
+      "reply_losses": [
+        0,
+        3,
+        4,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 170,
+      "columns": "ox|x|-|xo|x|-|o",
+      "turn": -1,
+      "game_id": 83,
+      "history": [
+        1,
+        6,
+        0,
+        3,
+        3,
+        0,
+        4
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        2,
+        5,
+        6
+      ],
+      "safe": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 171,
+      "columns": "xo|-|-|-|-|o|xx",
+      "turn": -1,
+      "game_id": 80,
+      "history": [
+        6,
+        0,
+        0,
+        5,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 172,
+      "columns": "ox|o|xxx|o|oo|x|-",
+      "turn": 1,
+      "game_id": 79,
+      "history": [
+        5,
+        1,
+        0,
+        3,
+        2,
+        4,
+        2,
+        0,
+        2,
+        4
+      ],
+      "wins": [
+        2
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 173,
+      "columns": "oxxo|xxxox|o|oxx|xoo|oox|xoo",
+      "turn": 1,
+      "game_id": 33,
+      "history": [
+        1,
+        0,
+        3,
+        4,
+        0,
+        1,
+        3,
+        3,
+        1,
+        6,
+        5,
+        4,
+        0,
+        6,
+        4,
+        0,
+        1,
+        5,
+        6,
+        5,
+        1,
+        2
+      ],
+      "wins": [
+        1
+      ],
+      "self_losses": [
+        3
+      ],
+      "reply_losses": [
+        0,
+        2,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        1
+      ]
+    },
+    {
+      "id": 174,
+      "columns": "xoo|-|o|xx|x|xo|-",
+      "turn": -1,
+      "game_id": 23,
+      "history": [
+        3,
+        0,
+        3,
+        5,
+        4,
+        0,
+        5,
+        2,
+        0
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        6
+      ],
+      "safe": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 175,
+      "columns": "ox|x|o|-|-|-|x",
+      "turn": -1,
+      "game_id": 65,
+      "history": [
+        0,
+        0,
+        1,
+        2,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 176,
+      "columns": "xxooo|xx|ooox|xx|ooo|xxox|ox",
+      "turn": 1,
+      "game_id": 63,
+      "history": [
+        2,
+        2,
+        3,
+        0,
+        1,
+        0,
+        1,
+        4,
+        6,
+        4,
+        5,
+        0,
+        0,
+        5,
+        3,
+        4,
+        5,
+        2,
+        0,
+        6,
+        5,
+        2
+      ],
+      "wins": [
+        2
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        2
+      ]
+    },
+    {
+      "id": 177,
+      "columns": "xoxxxo|ooxxox|oo|oxoxox|xxoxo|ooo|oxxx",
+      "turn": 1,
+      "game_id": 85,
+      "history": [
+        6,
+        4,
+        1,
+        0,
+        4,
+        1,
+        3,
+        5,
+        0,
+        5,
+        1,
+        5,
+        1,
+        1,
+        0,
+        1,
+        6,
+        4,
+        4,
+        2,
+        6,
+        6,
+        0,
+        3,
+        3,
+        0,
+        0,
+        3,
+        3,
+        3,
+        4,
+        2
+      ],
+      "wins": [],
+      "self_losses": [
+        2,
+        4
+      ],
+      "reply_losses": [
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 178,
+      "columns": "oxxx|oxo|-|xo|xoo|xx|o",
+      "turn": -1,
+      "game_id": 73,
+      "history": [
+        0,
+        6,
+        0,
+        3,
+        5,
+        1,
+        0,
+        4,
+        1,
+        4,
+        3,
+        0,
+        4,
+        1,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        6
+      ],
+      "safe": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 179,
+      "columns": "-|-|-|x|-|o|x",
+      "turn": -1,
+      "game_id": 28,
+      "history": [
+        6,
+        5,
+        3
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 180,
+      "columns": "xoo|oxxx|xxo|ooxo|xxxo|oxooox|oxoxx",
+      "turn": -1,
+      "game_id": 34,
+      "history": [
+        5,
+        2,
+        6,
+        4,
+        1,
+        5,
+        4,
+        3,
+        6,
+        5,
+        4,
+        5,
+        3,
+        0,
+        4,
+        6,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        6,
+        6,
+        1,
+        0,
+        0,
+        1,
+        2
+      ],
+      "wins": [
+        2,
+        4,
+        6
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        3
+      ],
+      "safe": [
+        1,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": 181,
+      "columns": "xooo|xoox|ox|oxxox|o|xx|ox",
+      "turn": 1,
+      "game_id": 48,
+      "history": [
+        5,
+        0,
+        3,
+        3,
+        1,
+        0,
+        3,
+        1,
+        2,
+        2,
+        5,
+        0,
+        6,
+        1,
+        3,
+        6,
+        1,
+        4,
+        0,
+        3
+      ],
+      "wins": [],
+      "self_losses": [
+        2
+      ],
+      "reply_losses": [
+        0,
+        1,
+        3,
+        5,
+        6
+      ],
+      "safe": [
+        4
+      ]
+    },
+    {
+      "id": 182,
+      "columns": "oox|xox|xo|-|ooox|xx|ox",
+      "turn": 1,
+      "game_id": 27,
+      "history": [
+        0,
+        2,
+        5,
+        0,
+        4,
+        4,
+        6,
+        4,
+        2,
+        0,
+        1,
+        4,
+        5,
+        1,
+        1,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "safe": [
+        4
+      ]
+    },
+    {
+      "id": 183,
+      "columns": "-|-|-|x|-|oo|xx",
+      "turn": -1,
+      "game_id": 13,
+      "history": [
+        6,
+        5,
+        6,
+        5,
+        3
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 184,
+      "columns": "xoo|xooxo|ooxox|xx|o|xoxxx|oox",
+      "turn": 1,
+      "game_id": 60,
+      "history": [
+        5,
+        4,
+        5,
+        1,
+        2,
+        2,
+        1,
+        1,
+        5,
+        0,
+        2,
+        2,
+        3,
+        2,
+        6,
+        0,
+        0,
+        6,
+        3,
+        1,
+        1,
+        5,
+        5,
+        6
+      ],
+      "wins": [
+        2,
+        4
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        0
+      ],
+      "safe": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 185,
+      "columns": "oxxx|oxo|ooxoxx|xoooxx|oo|xxooo|xoxxox",
+      "turn": 1,
+      "game_id": 87,
+      "history": [
+        6,
+        4,
+        3,
+        6,
+        3,
+        5,
+        2,
+        1,
+        6,
+        5,
+        1,
+        3,
+        0,
+        3,
+        2,
+        5,
+        0,
+        3,
+        5,
+        2,
+        2,
+        2,
+        6,
+        4,
+        3,
+        1,
+        5,
+        2,
+        0,
+        6,
+        6,
+        0
+      ],
+      "wins": [],
+      "self_losses": [
+        1,
+        4
+      ],
+      "reply_losses": [
+        0,
+        5
+      ],
+      "safe": []
+    },
+    {
+      "id": 186,
+      "columns": "xoxx|xo|-|-|o|oox|ooxx",
+      "turn": 1,
+      "game_id": 24,
+      "history": [
+        6,
+        4,
+        0,
+        1,
+        0,
+        0,
+        6,
+        6,
+        0,
+        6,
+        5,
+        5,
+        1,
+        5
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "safe": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 187,
+      "columns": "-|x|xo|-|-|xo|oox",
+      "turn": 1,
+      "game_id": 74,
+      "history": [
+        6,
+        6,
+        1,
+        5,
+        5,
+        2,
+        2,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 188,
+      "columns": "xooxoo|xooxxx|oxxo|oooxx|xx|xxoxxo|ooo",
+      "turn": 1,
+      "game_id": 23,
+      "history": [
+        3,
+        0,
+        3,
+        5,
+        4,
+        0,
+        5,
+        2,
+        0,
+        0,
+        5,
+        3,
+        1,
+        5,
+        1,
+        0,
+        0,
+        3,
+        5,
+        6,
+        1,
+        6,
+        2,
+        3,
+        5,
+        1,
+        2,
+        1,
+        4,
+        2,
+        1,
+        6
+      ],
+      "wins": [
+        2
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        3,
+        4,
+        6
+      ],
+      "safe": [
+        2
+      ]
+    },
+    {
+      "id": 189,
+      "columns": "xoxoxo|xoxxo|x|ooxox|oo|xxo|oxox",
+      "turn": 1,
+      "game_id": 47,
+      "history": [
+        3,
+        1,
+        6,
+        0,
+        0,
+        6,
+        1,
+        0,
+        6,
+        5,
+        5,
+        4,
+        0,
+        3,
+        3,
+        3,
+        2,
+        6,
+        5,
+        0,
+        1,
+        1,
+        1,
+        4,
+        0,
+        3
+      ],
+      "wins": [
+        3
+      ],
+      "self_losses": [
+        6
+      ],
+      "reply_losses": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "safe": [
+        3
+      ]
+    },
+    {
+      "id": 190,
+      "columns": "o|ox|xx|oxoo|o|x|x",
+      "turn": 1,
+      "game_id": 81,
+      "history": [
+        1,
+        3,
+        2,
+        4,
+        2,
+        3,
+        5,
+        0,
+        6,
+        1,
+        3,
+        3
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        2,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": 191,
+      "columns": "-|o|o|-|-|xx|ox",
+      "turn": 1,
+      "game_id": 15,
+      "history": [
+        5,
+        2,
+        6,
+        1,
+        5,
+        6
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 192,
+      "columns": "xooxxx|xoox|xx|ooo|xoxooo|oxxo|xx",
+      "turn": -1,
+      "game_id": 56,
+      "history": [
+        1,
+        3,
+        0,
+        5,
+        6,
+        3,
+        0,
+        1,
+        2,
+        4,
+        0,
+        4,
+        5,
+        0,
+        2,
+        3,
+        5,
+        0,
+        0,
+        4,
+        6,
+        1,
+        4,
+        5,
+        1,
+        4,
+        4
+      ],
+      "wins": [
+        3
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        5,
+        6
+      ],
+      "safe": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 193,
+      "columns": "xoooxo|ox|oxoxxx|xooo|oxxxoo|xooxx|xxxo",
+      "turn": -1,
+      "game_id": 26,
+      "history": [
+        5,
+        6,
+        5,
+        0,
+        2,
+        3,
+        1,
+        4,
+        6,
+        3,
+        2,
+        1,
+        2,
+        3,
+        0,
+        4,
+        6,
+        0,
+        6,
+        0,
+        4,
+        0,
+        4,
+        5,
+        3,
+        2,
+        4,
+        4,
+        2,
+        2,
+        0,
+        5,
+        5
+      ],
+      "wins": [
+        1
+      ],
+      "self_losses": [
+        3
+      ],
+      "reply_losses": [
+        5,
+        6
+      ],
+      "safe": [
+        1
+      ]
+    },
+    {
+      "id": 194,
+      "columns": "-|xxxo|oo|xxx|-|o|o",
+      "turn": -1,
+      "game_id": 40,
+      "history": [
+        3,
+        2,
+        3,
+        2,
+        3,
+        1,
+        1,
+        6,
+        1,
+        5,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "safe": []
+    },
+    {
+      "id": 195,
+      "columns": "oxo|x|-|-|-|o|xx",
+      "turn": -1,
+      "game_id": 80,
+      "history": [
+        6,
+        0,
+        0,
+        5,
+        6,
+        0,
+        1
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 196,
+      "columns": "xxxooo|xxx|ooox|xx|ooo|xoxxox|ooox",
+      "turn": 1,
+      "game_id": 63,
+      "history": [
+        2,
+        2,
+        3,
+        0,
+        1,
+        0,
+        1,
+        4,
+        6,
+        4,
+        5,
+        0,
+        0,
+        5,
+        3,
+        4,
+        5,
+        2,
+        0,
+        6,
+        5,
+        2,
+        0,
+        6,
+        1,
+        5,
+        5,
+        6
+      ],
+      "wins": [
+        1,
+        2
+      ],
+      "self_losses": [],
+      "reply_losses": [
+        3,
+        4,
+        6
+      ],
+      "safe": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 197,
+      "columns": "oox|xxoo|xox|oooxx|oxooo|oxxx|xx",
+      "turn": 1,
+      "game_id": 62,
+      "history": [
+        0,
+        0,
+        3,
+        1,
+        5,
+        1,
+        6,
+        4,
+        2,
+        2,
+        3,
+        4,
+        1,
+        3,
+        2,
+        0,
+        1,
+        3,
+        5,
+        4,
+        4,
+        3,
+        5,
+        4,
+        6,
+        5
+      ],
+      "wins": [
+        0,
+        4
+      ],
+      "self_losses": [
+        2
+      ],
+      "reply_losses": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "safe": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": 198,
+      "columns": "xoxo|xo|-|x|o|xo|xox",
+      "turn": -1,
+      "game_id": 47,
+      "history": [
+        3,
+        1,
+        6,
+        0,
+        0,
+        6,
+        1,
+        0,
+        6,
+        5,
+        5,
+        4,
+        0
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "safe": [
+        3
+      ]
+    },
+    {
+      "id": 199,
+      "columns": "xoo|o|xox|-|oxo|x|xx",
+      "turn": -1,
+      "game_id": 75,
+      "history": [
+        5,
+        4,
+        6,
+        0,
+        4,
+        1,
+        2,
+        4,
+        6,
+        2,
+        2,
+        0,
+        0
+      ],
+      "wins": [],
+      "self_losses": [],
+      "reply_losses": [],
+      "safe": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "sampling": "Reachable histories; continuing nonterminal moves deliberately overrepresents late games. Stratified tactical sample, not a natural-play distribution.",
+  "exact_cases": 12
+}

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import torch
 
-from .network import BinaryNetwork, BinaryNetworkConfig
+from .network import BinaryNetwork, BinaryNetworkConfig, weight_bounds
 
 FORMAT = "mcnn.binary.portable.v1"
 
@@ -45,12 +45,10 @@ def validate(model: dict) -> BinaryNetworkConfig:
             raise ValueError("invalid output dimensions")
         if any(len(w) != size for w in weights):
             raise ValueError("invalid input dimensions")
-        if any(
-            type(w) is not int or not config.weight_min <= w <= config.weight_max
-            for ws in weights
-            for w in ws
-        ):
-            raise ValueError("invalid integer weights")
+        for output, weights_row in enumerate(weights):
+            low, high = weight_bounds(config, output)
+            if any(type(w) is not int or not low <= w <= high for w in weights_row):
+                raise ValueError("invalid integer weights")
         if any(type(b) is not int or b < config.bias_min for b in bias):
             raise ValueError("invalid integer biases")
         size = layer.output_size

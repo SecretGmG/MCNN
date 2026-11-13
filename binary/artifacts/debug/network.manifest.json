@@ -314,7 +314,8 @@
     }
   ],
   "minecraft_version": "Java 1.21.5",
-  "barrel_stack_limit": 64,
+  "barrel_stack_limit": 99,
+  "barrel_max_signal": 1387,
   "bounds": {
     "min": [
       -1,

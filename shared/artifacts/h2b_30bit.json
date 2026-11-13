@@ -1,0 +1,1515 @@
+{
+  "format": "mcnn.h2b.v1",
+  "bits": 30,
+  "input_range": [
+    0,
+    1073741823
+  ],
+  "initial_input": 0,
+  "input_bookshelf": [
+    0,
+    0,
+    0
+  ],
+  "set_input": "last_interacted_slot = value - 1; zero uses -1",
+  "fixed_maximum_bookshelf": [
+    1,
+    0,
+    2
+  ],
+  "fixed_maximum": 1073742273,
+  "required_zero_air_input": [
+    2,
+    0,
+    1
+  ],
+  "overhead": 450,
+  "paste_origin": "input bookshelf at (0,0,0); paste with air",
+  "bounds": [
+    [
+      -120,
+      -1,
+      -2
+    ],
+    [
+      2,
+      1,
+      2
+    ]
+  ],
+  "source_sha256": "7bd60e7b960a996b9e711f929a8df272e96a595df942cd53512d0f3e5e0c06e7",
+  "source_constants": [
+    {
+      "bit": 4,
+      "gate": 31,
+      "threshold": 31
+    },
+    {
+      "bit": 5,
+      "gate": 47,
+      "threshold": 62
+    },
+    {
+      "bit": 6,
+      "gate": 79,
+      "threshold": 109
+    },
+    {
+      "bit": 7,
+      "gate": 143,
+      "threshold": 188
+    }
+  ],
+  "outputs": [
+    {
+      "bit": 0,
+      "weight": 1,
+      "torch": [
+        -119,
+        0,
+        0
+      ],
+      "gate_constant": 16,
+      "threshold_constant": 16
+    },
+    {
+      "bit": 1,
+      "weight": 2,
+      "torch": [
+        -115,
+        0,
+        0
+      ],
+      "gate_constant": 17,
+      "threshold_constant": 32
+    },
+    {
+      "bit": 2,
+      "weight": 4,
+      "torch": [
+        -111,
+        0,
+        0
+      ],
+      "gate_constant": 19,
+      "threshold_constant": 49
+    },
+    {
+      "bit": 3,
+      "weight": 8,
+      "torch": [
+        -107,
+        0,
+        0
+      ],
+      "gate_constant": 23,
+      "threshold_constant": 68
+    },
+    {
+      "bit": 4,
+      "weight": 16,
+      "torch": [
+        -103,
+        0,
+        0
+      ],
+      "gate_constant": 31,
+      "threshold_constant": 91
+    },
+    {
+      "bit": 5,
+      "weight": 32,
+      "torch": [
+        -99,
+        0,
+        0
+      ],
+      "gate_constant": 47,
+      "threshold_constant": 122
+    },
+    {
+      "bit": 6,
+      "weight": 64,
+      "torch": [
+        -95,
+        0,
+        0
+      ],
+      "gate_constant": 79,
+      "threshold_constant": 169
+    },
+    {
+      "bit": 7,
+      "weight": 128,
+      "torch": [
+        -91,
+        0,
+        0
+      ],
+      "gate_constant": 143,
+      "threshold_constant": 248
+    },
+    {
+      "bit": 8,
+      "weight": 256,
+      "torch": [
+        -87,
+        0,
+        0
+      ],
+      "gate_constant": 271,
+      "threshold_constant": 391
+    },
+    {
+      "bit": 9,
+      "weight": 512,
+      "torch": [
+        -83,
+        0,
+        0
+      ],
+      "gate_constant": 527,
+      "threshold_constant": 662
+    },
+    {
+      "bit": 10,
+      "weight": 1024,
+      "torch": [
+        -79,
+        0,
+        0
+      ],
+      "gate_constant": 1039,
+      "threshold_constant": 1189
+    },
+    {
+      "bit": 11,
+      "weight": 2048,
+      "torch": [
+        -75,
+        0,
+        0
+      ],
+      "gate_constant": 2063,
+      "threshold_constant": 2228
+    },
+    {
+      "bit": 12,
+      "weight": 4096,
+      "torch": [
+        -71,
+        0,
+        0
+      ],
+      "gate_constant": 4111,
+      "threshold_constant": 4291
+    },
+    {
+      "bit": 13,
+      "weight": 8192,
+      "torch": [
+        -67,
+        0,
+        0
+      ],
+      "gate_constant": 8207,
+      "threshold_constant": 8402
+    },
+    {
+      "bit": 14,
+      "weight": 16384,
+      "torch": [
+        -63,
+        0,
+        0
+      ],
+      "gate_constant": 16399,
+      "threshold_constant": 16609
+    },
+    {
+      "bit": 15,
+      "weight": 32768,
+      "torch": [
+        -59,
+        0,
+        0
+      ],
+      "gate_constant": 32783,
+      "threshold_constant": 33008
+    },
+    {
+      "bit": 16,
+      "weight": 65536,
+      "torch": [
+        -55,
+        0,
+        0
+      ],
+      "gate_constant": 65551,
+      "threshold_constant": 65791
+    },
+    {
+      "bit": 17,
+      "weight": 131072,
+      "torch": [
+        -51,
+        0,
+        0
+      ],
+      "gate_constant": 131087,
+      "threshold_constant": 131342
+    },
+    {
+      "bit": 18,
+      "weight": 262144,
+      "torch": [
+        -47,
+        0,
+        0
+      ],
+      "gate_constant": 262159,
+      "threshold_constant": 262429
+    },
+    {
+      "bit": 19,
+      "weight": 524288,
+      "torch": [
+        -43,
+        0,
+        0
+      ],
+      "gate_constant": 524303,
+      "threshold_constant": 524588
+    },
+    {
+      "bit": 20,
+      "weight": 1048576,
+      "torch": [
+        -39,
+        0,
+        0
+      ],
+      "gate_constant": 1048591,
+      "threshold_constant": 1048891
+    },
+    {
+      "bit": 21,
+      "weight": 2097152,
+      "torch": [
+        -35,
+        0,
+        0
+      ],
+      "gate_constant": 2097167,
+      "threshold_constant": 2097482
+    },
+    {
+      "bit": 22,
+      "weight": 4194304,
+      "torch": [
+        -31,
+        0,
+        0
+      ],
+      "gate_constant": 4194319,
+      "threshold_constant": 4194649
+    },
+    {
+      "bit": 23,
+      "weight": 8388608,
+      "torch": [
+        -27,
+        0,
+        0
+      ],
+      "gate_constant": 8388623,
+      "threshold_constant": 8388968
+    },
+    {
+      "bit": 24,
+      "weight": 16777216,
+      "torch": [
+        -23,
+        0,
+        0
+      ],
+      "gate_constant": 16777231,
+      "threshold_constant": 16777591
+    },
+    {
+      "bit": 25,
+      "weight": 33554432,
+      "torch": [
+        -19,
+        0,
+        0
+      ],
+      "gate_constant": 33554447,
+      "threshold_constant": 33554822
+    },
+    {
+      "bit": 26,
+      "weight": 67108864,
+      "torch": [
+        -15,
+        0,
+        0
+      ],
+      "gate_constant": 67108879,
+      "threshold_constant": 67109269
+    },
+    {
+      "bit": 27,
+      "weight": 134217728,
+      "torch": [
+        -11,
+        0,
+        0
+      ],
+      "gate_constant": 134217743,
+      "threshold_constant": 134218148
+    },
+    {
+      "bit": 28,
+      "weight": 268435456,
+      "torch": [
+        -7,
+        0,
+        0
+      ],
+      "gate_constant": 268435471,
+      "threshold_constant": 268435891
+    },
+    {
+      "bit": 29,
+      "weight": 536870912,
+      "torch": [
+        -3,
+        0,
+        0
+      ],
+      "gate_constant": 536870927,
+      "threshold_constant": 536871362
+    }
+  ],
+  "validation_count": 2906,
+  "validation": "Arithmetic and NBT checked; actual redstone timing requires in-game testing.",
+  "trace_examples": [
+    {
+      "input": 0,
+      "bits_lsb_first": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reconstructed": 0,
+      "final_residual": 0,
+      "stages_msb_first": [
+        {
+          "bit": 29,
+          "input": 1073742273,
+          "threshold": 536871362,
+          "subtraction": 536870927,
+          "residual": 536871346,
+          "torch_bit": 0
+        },
+        {
+          "bit": 28,
+          "input": 536871346,
+          "threshold": 268435891,
+          "subtraction": 268435471,
+          "residual": 268435875,
+          "torch_bit": 0
+        },
+        {
+          "bit": 27,
+          "input": 268435875,
+          "threshold": 134218148,
+          "subtraction": 134217743,
+          "residual": 134218132,
+          "torch_bit": 0
+        },
+        {
+          "bit": 26,
+          "input": 134218132,
+          "threshold": 67109269,
+          "subtraction": 67108879,
+          "residual": 67109253,
+          "torch_bit": 0
+        },
+        {
+          "bit": 25,
+          "input": 67109253,
+          "threshold": 33554822,
+          "subtraction": 33554447,
+          "residual": 33554806,
+          "torch_bit": 0
+        },
+        {
+          "bit": 24,
+          "input": 33554806,
+          "threshold": 16777591,
+          "subtraction": 16777231,
+          "residual": 16777575,
+          "torch_bit": 0
+        },
+        {
+          "bit": 23,
+          "input": 16777575,
+          "threshold": 8388968,
+          "subtraction": 8388623,
+          "residual": 8388952,
+          "torch_bit": 0
+        },
+        {
+          "bit": 22,
+          "input": 8388952,
+          "threshold": 4194649,
+          "subtraction": 4194319,
+          "residual": 4194633,
+          "torch_bit": 0
+        },
+        {
+          "bit": 21,
+          "input": 4194633,
+          "threshold": 2097482,
+          "subtraction": 2097167,
+          "residual": 2097466,
+          "torch_bit": 0
+        },
+        {
+          "bit": 20,
+          "input": 2097466,
+          "threshold": 1048891,
+          "subtraction": 1048591,
+          "residual": 1048875,
+          "torch_bit": 0
+        },
+        {
+          "bit": 19,
+          "input": 1048875,
+          "threshold": 524588,
+          "subtraction": 524303,
+          "residual": 524572,
+          "torch_bit": 0
+        },
+        {
+          "bit": 18,
+          "input": 524572,
+          "threshold": 262429,
+          "subtraction": 262159,
+          "residual": 262413,
+          "torch_bit": 0
+        },
+        {
+          "bit": 17,
+          "input": 262413,
+          "threshold": 131342,
+          "subtraction": 131087,
+          "residual": 131326,
+          "torch_bit": 0
+        },
+        {
+          "bit": 16,
+          "input": 131326,
+          "threshold": 65791,
+          "subtraction": 65551,
+          "residual": 65775,
+          "torch_bit": 0
+        },
+        {
+          "bit": 15,
+          "input": 65775,
+          "threshold": 33008,
+          "subtraction": 32783,
+          "residual": 32992,
+          "torch_bit": 0
+        },
+        {
+          "bit": 14,
+          "input": 32992,
+          "threshold": 16609,
+          "subtraction": 16399,
+          "residual": 16593,
+          "torch_bit": 0
+        },
+        {
+          "bit": 13,
+          "input": 16593,
+          "threshold": 8402,
+          "subtraction": 8207,
+          "residual": 8386,
+          "torch_bit": 0
+        },
+        {
+          "bit": 12,
+          "input": 8386,
+          "threshold": 4291,
+          "subtraction": 4111,
+          "residual": 4275,
+          "torch_bit": 0
+        },
+        {
+          "bit": 11,
+          "input": 4275,
+          "threshold": 2228,
+          "subtraction": 2063,
+          "residual": 2212,
+          "torch_bit": 0
+        },
+        {
+          "bit": 10,
+          "input": 2212,
+          "threshold": 1189,
+          "subtraction": 1039,
+          "residual": 1173,
+          "torch_bit": 0
+        },
+        {
+          "bit": 9,
+          "input": 1173,
+          "threshold": 662,
+          "subtraction": 527,
+          "residual": 646,
+          "torch_bit": 0
+        },
+        {
+          "bit": 8,
+          "input": 646,
+          "threshold": 391,
+          "subtraction": 271,
+          "residual": 375,
+          "torch_bit": 0
+        },
+        {
+          "bit": 7,
+          "input": 375,
+          "threshold": 248,
+          "subtraction": 143,
+          "residual": 232,
+          "torch_bit": 0
+        },
+        {
+          "bit": 6,
+          "input": 232,
+          "threshold": 169,
+          "subtraction": 79,
+          "residual": 153,
+          "torch_bit": 0
+        },
+        {
+          "bit": 5,
+          "input": 153,
+          "threshold": 122,
+          "subtraction": 47,
+          "residual": 106,
+          "torch_bit": 0
+        },
+        {
+          "bit": 4,
+          "input": 106,
+          "threshold": 91,
+          "subtraction": 31,
+          "residual": 75,
+          "torch_bit": 0
+        },
+        {
+          "bit": 3,
+          "input": 75,
+          "threshold": 68,
+          "subtraction": 23,
+          "residual": 52,
+          "torch_bit": 0
+        },
+        {
+          "bit": 2,
+          "input": 52,
+          "threshold": 49,
+          "subtraction": 19,
+          "residual": 33,
+          "torch_bit": 0
+        },
+        {
+          "bit": 1,
+          "input": 33,
+          "threshold": 32,
+          "subtraction": 17,
+          "residual": 16,
+          "torch_bit": 0
+        },
+        {
+          "bit": 0,
+          "input": 16,
+          "threshold": 16,
+          "subtraction": 16,
+          "residual": 0,
+          "torch_bit": 0
+        }
+      ]
+    },
+    {
+      "input": 1,
+      "bits_lsb_first": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reconstructed": 1,
+      "final_residual": 0,
+      "stages_msb_first": [
+        {
+          "bit": 29,
+          "input": 1073742272,
+          "threshold": 536871362,
+          "subtraction": 536870927,
+          "residual": 536871345,
+          "torch_bit": 0
+        },
+        {
+          "bit": 28,
+          "input": 536871345,
+          "threshold": 268435891,
+          "subtraction": 268435471,
+          "residual": 268435874,
+          "torch_bit": 0
+        },
+        {
+          "bit": 27,
+          "input": 268435874,
+          "threshold": 134218148,
+          "subtraction": 134217743,
+          "residual": 134218131,
+          "torch_bit": 0
+        },
+        {
+          "bit": 26,
+          "input": 134218131,
+          "threshold": 67109269,
+          "subtraction": 67108879,
+          "residual": 67109252,
+          "torch_bit": 0
+        },
+        {
+          "bit": 25,
+          "input": 67109252,
+          "threshold": 33554822,
+          "subtraction": 33554447,
+          "residual": 33554805,
+          "torch_bit": 0
+        },
+        {
+          "bit": 24,
+          "input": 33554805,
+          "threshold": 16777591,
+          "subtraction": 16777231,
+          "residual": 16777574,
+          "torch_bit": 0
+        },
+        {
+          "bit": 23,
+          "input": 16777574,
+          "threshold": 8388968,
+          "subtraction": 8388623,
+          "residual": 8388951,
+          "torch_bit": 0
+        },
+        {
+          "bit": 22,
+          "input": 8388951,
+          "threshold": 4194649,
+          "subtraction": 4194319,
+          "residual": 4194632,
+          "torch_bit": 0
+        },
+        {
+          "bit": 21,
+          "input": 4194632,
+          "threshold": 2097482,
+          "subtraction": 2097167,
+          "residual": 2097465,
+          "torch_bit": 0
+        },
+        {
+          "bit": 20,
+          "input": 2097465,
+          "threshold": 1048891,
+          "subtraction": 1048591,
+          "residual": 1048874,
+          "torch_bit": 0
+        },
+        {
+          "bit": 19,
+          "input": 1048874,
+          "threshold": 524588,
+          "subtraction": 524303,
+          "residual": 524571,
+          "torch_bit": 0
+        },
+        {
+          "bit": 18,
+          "input": 524571,
+          "threshold": 262429,
+          "subtraction": 262159,
+          "residual": 262412,
+          "torch_bit": 0
+        },
+        {
+          "bit": 17,
+          "input": 262412,
+          "threshold": 131342,
+          "subtraction": 131087,
+          "residual": 131325,
+          "torch_bit": 0
+        },
+        {
+          "bit": 16,
+          "input": 131325,
+          "threshold": 65791,
+          "subtraction": 65551,
+          "residual": 65774,
+          "torch_bit": 0
+        },
+        {
+          "bit": 15,
+          "input": 65774,
+          "threshold": 33008,
+          "subtraction": 32783,
+          "residual": 32991,
+          "torch_bit": 0
+        },
+        {
+          "bit": 14,
+          "input": 32991,
+          "threshold": 16609,
+          "subtraction": 16399,
+          "residual": 16592,
+          "torch_bit": 0
+        },
+        {
+          "bit": 13,
+          "input": 16592,
+          "threshold": 8402,
+          "subtraction": 8207,
+          "residual": 8385,
+          "torch_bit": 0
+        },
+        {
+          "bit": 12,
+          "input": 8385,
+          "threshold": 4291,
+          "subtraction": 4111,
+          "residual": 4274,
+          "torch_bit": 0
+        },
+        {
+          "bit": 11,
+          "input": 4274,
+          "threshold": 2228,
+          "subtraction": 2063,
+          "residual": 2211,
+          "torch_bit": 0
+        },
+        {
+          "bit": 10,
+          "input": 2211,
+          "threshold": 1189,
+          "subtraction": 1039,
+          "residual": 1172,
+          "torch_bit": 0
+        },
+        {
+          "bit": 9,
+          "input": 1172,
+          "threshold": 662,
+          "subtraction": 527,
+          "residual": 645,
+          "torch_bit": 0
+        },
+        {
+          "bit": 8,
+          "input": 645,
+          "threshold": 391,
+          "subtraction": 271,
+          "residual": 374,
+          "torch_bit": 0
+        },
+        {
+          "bit": 7,
+          "input": 374,
+          "threshold": 248,
+          "subtraction": 143,
+          "residual": 231,
+          "torch_bit": 0
+        },
+        {
+          "bit": 6,
+          "input": 231,
+          "threshold": 169,
+          "subtraction": 79,
+          "residual": 152,
+          "torch_bit": 0
+        },
+        {
+          "bit": 5,
+          "input": 152,
+          "threshold": 122,
+          "subtraction": 47,
+          "residual": 105,
+          "torch_bit": 0
+        },
+        {
+          "bit": 4,
+          "input": 105,
+          "threshold": 91,
+          "subtraction": 31,
+          "residual": 74,
+          "torch_bit": 0
+        },
+        {
+          "bit": 3,
+          "input": 74,
+          "threshold": 68,
+          "subtraction": 23,
+          "residual": 51,
+          "torch_bit": 0
+        },
+        {
+          "bit": 2,
+          "input": 51,
+          "threshold": 49,
+          "subtraction": 19,
+          "residual": 32,
+          "torch_bit": 0
+        },
+        {
+          "bit": 1,
+          "input": 32,
+          "threshold": 32,
+          "subtraction": 17,
+          "residual": 15,
+          "torch_bit": 0
+        },
+        {
+          "bit": 0,
+          "input": 15,
+          "threshold": 16,
+          "subtraction": 15,
+          "residual": 0,
+          "torch_bit": 1
+        }
+      ]
+    },
+    {
+      "input": 536870912,
+      "bits_lsb_first": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "reconstructed": 536870912,
+      "final_residual": 0,
+      "stages_msb_first": [
+        {
+          "bit": 29,
+          "input": 536871361,
+          "threshold": 536871362,
+          "subtraction": 15,
+          "residual": 536871346,
+          "torch_bit": 1
+        },
+        {
+          "bit": 28,
+          "input": 536871346,
+          "threshold": 268435891,
+          "subtraction": 268435471,
+          "residual": 268435875,
+          "torch_bit": 0
+        },
+        {
+          "bit": 27,
+          "input": 268435875,
+          "threshold": 134218148,
+          "subtraction": 134217743,
+          "residual": 134218132,
+          "torch_bit": 0
+        },
+        {
+          "bit": 26,
+          "input": 134218132,
+          "threshold": 67109269,
+          "subtraction": 67108879,
+          "residual": 67109253,
+          "torch_bit": 0
+        },
+        {
+          "bit": 25,
+          "input": 67109253,
+          "threshold": 33554822,
+          "subtraction": 33554447,
+          "residual": 33554806,
+          "torch_bit": 0
+        },
+        {
+          "bit": 24,
+          "input": 33554806,
+          "threshold": 16777591,
+          "subtraction": 16777231,
+          "residual": 16777575,
+          "torch_bit": 0
+        },
+        {
+          "bit": 23,
+          "input": 16777575,
+          "threshold": 8388968,
+          "subtraction": 8388623,
+          "residual": 8388952,
+          "torch_bit": 0
+        },
+        {
+          "bit": 22,
+          "input": 8388952,
+          "threshold": 4194649,
+          "subtraction": 4194319,
+          "residual": 4194633,
+          "torch_bit": 0
+        },
+        {
+          "bit": 21,
+          "input": 4194633,
+          "threshold": 2097482,
+          "subtraction": 2097167,
+          "residual": 2097466,
+          "torch_bit": 0
+        },
+        {
+          "bit": 20,
+          "input": 2097466,
+          "threshold": 1048891,
+          "subtraction": 1048591,
+          "residual": 1048875,
+          "torch_bit": 0
+        },
+        {
+          "bit": 19,
+          "input": 1048875,
+          "threshold": 524588,
+          "subtraction": 524303,
+          "residual": 524572,
+          "torch_bit": 0
+        },
+        {
+          "bit": 18,
+          "input": 524572,
+          "threshold": 262429,
+          "subtraction": 262159,
+          "residual": 262413,
+          "torch_bit": 0
+        },
+        {
+          "bit": 17,
+          "input": 262413,
+          "threshold": 131342,
+          "subtraction": 131087,
+          "residual": 131326,
+          "torch_bit": 0
+        },
+        {
+          "bit": 16,
+          "input": 131326,
+          "threshold": 65791,
+          "subtraction": 65551,
+          "residual": 65775,
+          "torch_bit": 0
+        },
+        {
+          "bit": 15,
+          "input": 65775,
+          "threshold": 33008,
+          "subtraction": 32783,
+          "residual": 32992,
+          "torch_bit": 0
+        },
+        {
+          "bit": 14,
+          "input": 32992,
+          "threshold": 16609,
+          "subtraction": 16399,
+          "residual": 16593,
+          "torch_bit": 0
+        },
+        {
+          "bit": 13,
+          "input": 16593,
+          "threshold": 8402,
+          "subtraction": 8207,
+          "residual": 8386,
+          "torch_bit": 0
+        },
+        {
+          "bit": 12,
+          "input": 8386,
+          "threshold": 4291,
+          "subtraction": 4111,
+          "residual": 4275,
+          "torch_bit": 0
+        },
+        {
+          "bit": 11,
+          "input": 4275,
+          "threshold": 2228,
+          "subtraction": 2063,
+          "residual": 2212,
+          "torch_bit": 0
+        },
+        {
+          "bit": 10,
+          "input": 2212,
+          "threshold": 1189,
+          "subtraction": 1039,
+          "residual": 1173,
+          "torch_bit": 0
+        },
+        {
+          "bit": 9,
+          "input": 1173,
+          "threshold": 662,
+          "subtraction": 527,
+          "residual": 646,
+          "torch_bit": 0
+        },
+        {
+          "bit": 8,
+          "input": 646,
+          "threshold": 391,
+          "subtraction": 271,
+          "residual": 375,
+          "torch_bit": 0
+        },
+        {
+          "bit": 7,
+          "input": 375,
+          "threshold": 248,
+          "subtraction": 143,
+          "residual": 232,
+          "torch_bit": 0
+        },
+        {
+          "bit": 6,
+          "input": 232,
+          "threshold": 169,
+          "subtraction": 79,
+          "residual": 153,
+          "torch_bit": 0
+        },
+        {
+          "bit": 5,
+          "input": 153,
+          "threshold": 122,
+          "subtraction": 47,
+          "residual": 106,
+          "torch_bit": 0
+        },
+        {
+          "bit": 4,
+          "input": 106,
+          "threshold": 91,
+          "subtraction": 31,
+          "residual": 75,
+          "torch_bit": 0
+        },
+        {
+          "bit": 3,
+          "input": 75,
+          "threshold": 68,
+          "subtraction": 23,
+          "residual": 52,
+          "torch_bit": 0
+        },
+        {
+          "bit": 2,
+          "input": 52,
+          "threshold": 49,
+          "subtraction": 19,
+          "residual": 33,
+          "torch_bit": 0
+        },
+        {
+          "bit": 1,
+          "input": 33,
+          "threshold": 32,
+          "subtraction": 17,
+          "residual": 16,
+          "torch_bit": 0
+        },
+        {
+          "bit": 0,
+          "input": 16,
+          "threshold": 16,
+          "subtraction": 16,
+          "residual": 0,
+          "torch_bit": 0
+        }
+      ]
+    },
+    {
+      "input": 1073741823,
+      "bits_lsb_first": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reconstructed": 1073741823,
+      "final_residual": 0,
+      "stages_msb_first": [
+        {
+          "bit": 29,
+          "input": 450,
+          "threshold": 536871362,
+          "subtraction": 15,
+          "residual": 435,
+          "torch_bit": 1
+        },
+        {
+          "bit": 28,
+          "input": 435,
+          "threshold": 268435891,
+          "subtraction": 15,
+          "residual": 420,
+          "torch_bit": 1
+        },
+        {
+          "bit": 27,
+          "input": 420,
+          "threshold": 134218148,
+          "subtraction": 15,
+          "residual": 405,
+          "torch_bit": 1
+        },
+        {
+          "bit": 26,
+          "input": 405,
+          "threshold": 67109269,
+          "subtraction": 15,
+          "residual": 390,
+          "torch_bit": 1
+        },
+        {
+          "bit": 25,
+          "input": 390,
+          "threshold": 33554822,
+          "subtraction": 15,
+          "residual": 375,
+          "torch_bit": 1
+        },
+        {
+          "bit": 24,
+          "input": 375,
+          "threshold": 16777591,
+          "subtraction": 15,
+          "residual": 360,
+          "torch_bit": 1
+        },
+        {
+          "bit": 23,
+          "input": 360,
+          "threshold": 8388968,
+          "subtraction": 15,
+          "residual": 345,
+          "torch_bit": 1
+        },
+        {
+          "bit": 22,
+          "input": 345,
+          "threshold": 4194649,
+          "subtraction": 15,
+          "residual": 330,
+          "torch_bit": 1
+        },
+        {
+          "bit": 21,
+          "input": 330,
+          "threshold": 2097482,
+          "subtraction": 15,
+          "residual": 315,
+          "torch_bit": 1
+        },
+        {
+          "bit": 20,
+          "input": 315,
+          "threshold": 1048891,
+          "subtraction": 15,
+          "residual": 300,
+          "torch_bit": 1
+        },
+        {
+          "bit": 19,
+          "input": 300,
+          "threshold": 524588,
+          "subtraction": 15,
+          "residual": 285,
+          "torch_bit": 1
+        },
+        {
+          "bit": 18,
+          "input": 285,
+          "threshold": 262429,
+          "subtraction": 15,
+          "residual": 270,
+          "torch_bit": 1
+        },
+        {
+          "bit": 17,
+          "input": 270,
+          "threshold": 131342,
+          "subtraction": 15,
+          "residual": 255,
+          "torch_bit": 1
+        },
+        {
+          "bit": 16,
+          "input": 255,
+          "threshold": 65791,
+          "subtraction": 15,
+          "residual": 240,
+          "torch_bit": 1
+        },
+        {
+          "bit": 15,
+          "input": 240,
+          "threshold": 33008,
+          "subtraction": 15,
+          "residual": 225,
+          "torch_bit": 1
+        },
+        {
+          "bit": 14,
+          "input": 225,
+          "threshold": 16609,
+          "subtraction": 15,
+          "residual": 210,
+          "torch_bit": 1
+        },
+        {
+          "bit": 13,
+          "input": 210,
+          "threshold": 8402,
+          "subtraction": 15,
+          "residual": 195,
+          "torch_bit": 1
+        },
+        {
+          "bit": 12,
+          "input": 195,
+          "threshold": 4291,
+          "subtraction": 15,
+          "residual": 180,
+          "torch_bit": 1
+        },
+        {
+          "bit": 11,
+          "input": 180,
+          "threshold": 2228,
+          "subtraction": 15,
+          "residual": 165,
+          "torch_bit": 1
+        },
+        {
+          "bit": 10,
+          "input": 165,
+          "threshold": 1189,
+          "subtraction": 15,
+          "residual": 150,
+          "torch_bit": 1
+        },
+        {
+          "bit": 9,
+          "input": 150,
+          "threshold": 662,
+          "subtraction": 15,
+          "residual": 135,
+          "torch_bit": 1
+        },
+        {
+          "bit": 8,
+          "input": 135,
+          "threshold": 391,
+          "subtraction": 15,
+          "residual": 120,
+          "torch_bit": 1
+        },
+        {
+          "bit": 7,
+          "input": 120,
+          "threshold": 248,
+          "subtraction": 15,
+          "residual": 105,
+          "torch_bit": 1
+        },
+        {
+          "bit": 6,
+          "input": 105,
+          "threshold": 169,
+          "subtraction": 15,
+          "residual": 90,
+          "torch_bit": 1
+        },
+        {
+          "bit": 5,
+          "input": 90,
+          "threshold": 122,
+          "subtraction": 15,
+          "residual": 75,
+          "torch_bit": 1
+        },
+        {
+          "bit": 4,
+          "input": 75,
+          "threshold": 91,
+          "subtraction": 15,
+          "residual": 60,
+          "torch_bit": 1
+        },
+        {
+          "bit": 3,
+          "input": 60,
+          "threshold": 68,
+          "subtraction": 15,
+          "residual": 45,
+          "torch_bit": 1
+        },
+        {
+          "bit": 2,
+          "input": 45,
+          "threshold": 49,
+          "subtraction": 15,
+          "residual": 30,
+          "torch_bit": 1
+        },
+        {
+          "bit": 1,
+          "input": 30,
+          "threshold": 32,
+          "subtraction": 15,
+          "residual": 15,
+          "torch_bit": 1
+        },
+        {
+          "bit": 0,
+          "input": 15,
+          "threshold": 16,
+          "subtraction": 15,
+          "residual": 0,
+          "torch_bit": 1
+        }
+      ]
+    }
+  ]
+}

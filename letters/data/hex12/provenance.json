@@ -1,0 +1,8 @@
+{
+  "base_scan_rows": 221659,
+  "training_sha256": "aed45136d2f71e67f0fb31a9752527f0d82bfe25707e28a3dbeb4974db254427",
+  "task": "binary 12x12; digits 0-9, uppercase A-F",
+  "teacher_filter": "source-held-out screening; retained threshold .3/.4/.5 rasters and safe shifts",
+  "human_snapshot": "Current training pool includes previously screened human variants; new collection rebuilds replace this suffix.",
+  "seed": 640012
+}

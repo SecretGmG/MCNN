@@ -1,0 +1,371 @@
+{
+  "name": "28-binary-2bit",
+  "seed": 2830,
+  "steps": 10000,
+  "lr": 0.00012,
+  "warm": "/tmp/mcnn-conv28/long/28-binary-2bit/best.pt",
+  "mnist_only": false,
+  "elapsed_seconds": 81.0565337500002,
+  "history": [
+    {
+      "step": 0,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.8118333333333333,
+          "correct": 4871,
+          "samples": 6000,
+          "ties": 548
+        },
+        "pen_val": {
+          "accuracy": 0.7768,
+          "correct": 971,
+          "samples": 1250,
+          "ties": 116
+        },
+        "pen_val_thick": {
+          "accuracy": 0.7664,
+          "correct": 958,
+          "samples": 1250,
+          "ties": 120
+        }
+      },
+      "objective": 0.7927566666666666
+    },
+    {
+      "step": 750,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.8051666666666667,
+          "correct": 4831,
+          "samples": 6000,
+          "ties": 595
+        },
+        "pen_val": {
+          "accuracy": 0.7768,
+          "correct": 971,
+          "samples": 1250,
+          "ties": 121
+        },
+        "pen_val_thick": {
+          "accuracy": 0.7272,
+          "correct": 909,
+          "samples": 1250,
+          "ties": 130
+        }
+      },
+      "objective": 0.7835433333333334
+    },
+    {
+      "step": 1500,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.7955,
+          "correct": 4773,
+          "samples": 6000,
+          "ties": 585
+        },
+        "pen_val": {
+          "accuracy": 0.7408,
+          "correct": 926,
+          "samples": 1250,
+          "ties": 106
+        },
+        "pen_val_thick": {
+          "accuracy": 0.7536,
+          "correct": 942,
+          "samples": 1250,
+          "ties": 110
+        }
+      },
+      "objective": 0.77007
+    },
+    {
+      "step": 2250,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.8191666666666667,
+          "correct": 4915,
+          "samples": 6000,
+          "ties": 575
+        },
+        "pen_val": {
+          "accuracy": 0.7576,
+          "correct": 947,
+          "samples": 1250,
+          "ties": 88
+        },
+        "pen_val_thick": {
+          "accuracy": 0.7336,
+          "correct": 917,
+          "samples": 1250,
+          "ties": 111
+        }
+      },
+      "objective": 0.7847833333333334
+    },
+    {
+      "step": 3000,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.8001666666666667,
+          "correct": 4801,
+          "samples": 6000,
+          "ties": 638
+        },
+        "pen_val": {
+          "accuracy": 0.7512,
+          "correct": 939,
+          "samples": 1250,
+          "ties": 109
+        },
+        "pen_val_thick": {
+          "accuracy": 0.7424,
+          "correct": 928,
+          "samples": 1250,
+          "ties": 120
+        }
+      },
+      "objective": 0.7743633333333334
+    },
+    {
+      "step": 3750,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.7945,
+          "correct": 4767,
+          "samples": 6000,
+          "ties": 652
+        },
+        "pen_val": {
+          "accuracy": 0.7304,
+          "correct": 913,
+          "samples": 1250,
+          "ties": 116
+        },
+        "pen_val_thick": {
+          "accuracy": 0.712,
+          "correct": 890,
+          "samples": 1250,
+          "ties": 116
+        }
+      },
+      "objective": 0.75969
+    },
+    {
+      "step": 4500,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.8031666666666667,
+          "correct": 4819,
+          "samples": 6000,
+          "ties": 592
+        },
+        "pen_val": {
+          "accuracy": 0.7272,
+          "correct": 909,
+          "samples": 1250,
+          "ties": 103
+        },
+        "pen_val_thick": {
+          "accuracy": 0.7176,
+          "correct": 897,
+          "samples": 1250,
+          "ties": 100
+        }
+      },
+      "objective": 0.7637433333333332
+    },
+    {
+      "step": 5250,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.8106666666666666,
+          "correct": 4864,
+          "samples": 6000,
+          "ties": 484
+        },
+        "pen_val": {
+          "accuracy": 0.7624,
+          "correct": 953,
+          "samples": 1250,
+          "ties": 106
+        },
+        "pen_val_thick": {
+          "accuracy": 0.756,
+          "correct": 945,
+          "samples": 1250,
+          "ties": 108
+        }
+      },
+      "objective": 0.7855733333333332
+    },
+    {
+      "step": 6000,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.8045,
+          "correct": 4827,
+          "samples": 6000,
+          "ties": 585
+        },
+        "pen_val": {
+          "accuracy": 0.7168,
+          "correct": 896,
+          "samples": 1250,
+          "ties": 110
+        },
+        "pen_val_thick": {
+          "accuracy": 0.6872,
+          "correct": 859,
+          "samples": 1250,
+          "ties": 123
+        }
+      },
+      "objective": 0.75621
+    },
+    {
+      "step": 6750,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.7805,
+          "correct": 4683,
+          "samples": 6000,
+          "ties": 627
+        },
+        "pen_val": {
+          "accuracy": 0.764,
+          "correct": 955,
+          "samples": 1250,
+          "ties": 117
+        },
+        "pen_val_thick": {
+          "accuracy": 0.776,
+          "correct": 970,
+          "samples": 1250,
+          "ties": 97
+        }
+      },
+      "objective": 0.7740499999999999
+    },
+    {
+      "step": 7500,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.803,
+          "correct": 4818,
+          "samples": 6000,
+          "ties": 552
+        },
+        "pen_val": {
+          "accuracy": 0.7424,
+          "correct": 928,
+          "samples": 1250,
+          "ties": 109
+        },
+        "pen_val_thick": {
+          "accuracy": 0.6704,
+          "correct": 838,
+          "samples": 1250,
+          "ties": 116
+        }
+      },
+      "objective": 0.7619
+    },
+    {
+      "step": 8250,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.8031666666666667,
+          "correct": 4819,
+          "samples": 6000,
+          "ties": 598
+        },
+        "pen_val": {
+          "accuracy": 0.7592,
+          "correct": 949,
+          "samples": 1250,
+          "ties": 113
+        },
+        "pen_val_thick": {
+          "accuracy": 0.7392,
+          "correct": 924,
+          "samples": 1250,
+          "ties": 113
+        }
+      },
+      "objective": 0.7781833333333333
+    },
+    {
+      "step": 9000,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.8141666666666667,
+          "correct": 4885,
+          "samples": 6000,
+          "ties": 544
+        },
+        "pen_val": {
+          "accuracy": 0.7456,
+          "correct": 932,
+          "samples": 1250,
+          "ties": 117
+        },
+        "pen_val_thick": {
+          "accuracy": 0.7376,
+          "correct": 922,
+          "samples": 1250,
+          "ties": 122
+        }
+      },
+      "objective": 0.7786833333333333
+    },
+    {
+      "step": 9750,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.7995,
+          "correct": 4797,
+          "samples": 6000,
+          "ties": 552
+        },
+        "pen_val": {
+          "accuracy": 0.7288,
+          "correct": 911,
+          "samples": 1250,
+          "ties": 104
+        },
+        "pen_val_thick": {
+          "accuracy": 0.74,
+          "correct": 925,
+          "samples": 1250,
+          "ties": 116
+        }
+      },
+      "objective": 0.76583
+    },
+    {
+      "step": 10000,
+      "scores": {
+        "mnist_val": {
+          "accuracy": 0.807,
+          "correct": 4842,
+          "samples": 6000,
+          "ties": 540
+        },
+        "pen_val": {
+          "accuracy": 0.7776,
+          "correct": 972,
+          "samples": 1250,
+          "ties": 98
+        },
+        "pen_val_thick": {
+          "accuracy": 0.7328,
+          "correct": 916,
+          "samples": 1250,
+          "ties": 124
+        }
+      },
+      "objective": 0.78558
+    }
+  ]
+}

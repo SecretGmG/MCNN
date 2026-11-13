@@ -1,0 +1,403 @@
+{
+  "width": 40,
+  "steps": 10000,
+  "training_seconds": 161.83444095499726,
+  "history": [
+    {
+      "step": 0,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.4002034933016788,
+          "tie_averaged_accuracy": 0.39066037075618215,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 1.893215537071228,
+          "unique_best_fraction": 0.6752586060708835
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.23076923076923078,
+          "tie_averaged_accuracy": 0.23076923076923078,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 2.4164676666259766,
+          "unique_best_fraction": 0.9230769230769231
+        }
+      },
+      "objective": 0.3663166407951892
+    },
+    {
+      "step": 600,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.6745802950652874,
+          "tie_averaged_accuracy": 0.669232943304505,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 1.0755943059921265,
+          "unique_best_fraction": 0.8480583347464813
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.38461538461538464,
+          "tie_averaged_accuracy": 0.38461538461538464,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 2.50957989692688,
+          "unique_best_fraction": 0.7692307692307693
+        }
+      },
+      "objective": 0.6165873129753068
+    },
+    {
+      "step": 1200,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.6842462268950313,
+          "tie_averaged_accuracy": 0.6877790967158441,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 1.0644646883010864,
+          "unique_best_fraction": 0.8626420213667967
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.38461538461538464,
+          "tie_averaged_accuracy": 0.4230769230769231,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 2.232515573501587,
+          "unique_best_fraction": 0.9230769230769231
+        }
+      },
+      "objective": 0.624320058439102
+    },
+    {
+      "step": 1800,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7079871120908937,
+          "tie_averaged_accuracy": 0.7105025154033126,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 1.0008906126022339,
+          "unique_best_fraction": 0.8779040189927082
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.5384615384615384,
+          "tie_averaged_accuracy": 0.5384615384615384,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 1.3835657835006714,
+          "unique_best_fraction": 0.8461538461538461
+        }
+      },
+      "objective": 0.6740819973650227
+    },
+    {
+      "step": 2400,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7251144649821943,
+          "tie_averaged_accuracy": 0.7271437454072691,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.9570077061653137,
+          "unique_best_fraction": 0.8823130405290825
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.38461538461538464,
+          "tie_averaged_accuracy": 0.4102564102564103,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 1.9290752410888672,
+          "unique_best_fraction": 0.46153846153846156
+        }
+      },
+      "objective": 0.6570146489088324
+    },
+    {
+      "step": 3000,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7388502628455147,
+          "tie_averaged_accuracy": 0.739138545022893,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.8866934180259705,
+          "unique_best_fraction": 0.8711209089367475
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.46153846153846156,
+          "tie_averaged_accuracy": 0.5,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 2.3511576652526855,
+          "unique_best_fraction": 0.8461538461538461
+        }
+      },
+      "objective": 0.6833879025841041
+    },
+    {
+      "step": 3600,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7386806850941157,
+          "tie_averaged_accuracy": 0.7394013905375615,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.8827526569366455,
+          "unique_best_fraction": 0.8628115991181957
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.46153846153846156,
+          "tie_averaged_accuracy": 0.5,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 2.1635684967041016,
+          "unique_best_fraction": 0.9230769230769231
+        }
+      },
+      "objective": 0.6832522403829848
+    },
+    {
+      "step": 4200,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7076479565880957,
+          "tie_averaged_accuracy": 0.7226895031371884,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.9059767723083496,
+          "unique_best_fraction": 0.8634899101237917
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.46153846153846156,
+          "tie_averaged_accuracy": 0.47435897435897434,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 1.7957427501678467,
+          "unique_best_fraction": 0.46153846153846156
+        }
+      },
+      "objective": 0.6584260575781689
+    },
+    {
+      "step": 4800,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7322367305409531,
+          "tie_averaged_accuracy": 0.7287095133118534,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.9074405431747437,
+          "unique_best_fraction": 0.8643377988807869
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.38461538461538464,
+          "tie_averaged_accuracy": 0.46153846153846156,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 2.289130449295044,
+          "unique_best_fraction": 0.6153846153846154
+        }
+      },
+      "objective": 0.6627124613558395
+    },
+    {
+      "step": 5400,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7179921994234356,
+          "tie_averaged_accuracy": 0.7207845797298063,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.9108864665031433,
+          "unique_best_fraction": 0.8639986433779888
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.46153846153846156,
+          "tie_averaged_accuracy": 0.48717948717948717,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 2.025543689727783,
+          "unique_best_fraction": 0.9230769230769231
+        }
+      },
+      "objective": 0.6667014518464408
+    },
+    {
+      "step": 6000,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7264710869933865,
+          "tie_averaged_accuracy": 0.7335594370018652,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.8804976344108582,
+          "unique_best_fraction": 0.8697642869255554
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.38461538461538464,
+          "tie_averaged_accuracy": 0.38461538461538464,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 2.241472005844116,
+          "unique_best_fraction": 0.9230769230769231
+        }
+      },
+      "objective": 0.6580999465177861
+    },
+    {
+      "step": 6600,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7285060200101746,
+          "tie_averaged_accuracy": 0.7242270080832061,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.8940137624740601,
+          "unique_best_fraction": 0.8599287773444124
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.46153846153846156,
+          "tie_averaged_accuracy": 0.46153846153846156,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 2.330436944961548,
+          "unique_best_fraction": 0.7692307692307693
+        }
+      },
+      "objective": 0.675112508315832
+    },
+    {
+      "step": 7200,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7335933525521452,
+          "tie_averaged_accuracy": 0.7296789327906846,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.8729269504547119,
+          "unique_best_fraction": 0.8590808885874174
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.3076923076923077,
+          "tie_averaged_accuracy": 0.37179487179487175,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 1.9386366605758667,
+          "unique_best_fraction": 0.7692307692307693
+        }
+      },
+      "objective": 0.6484131435801778
+    },
+    {
+      "step": 7800,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7396981516025097,
+          "tie_averaged_accuracy": 0.7400885841872784,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.8549132347106934,
+          "unique_best_fraction": 0.8750211972189249
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.5384615384615384,
+          "tie_averaged_accuracy": 0.6025641025641025,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 1.5468720197677612,
+          "unique_best_fraction": 0.8461538461538461
+        }
+      },
+      "objective": 0.6994508289743155
+    },
+    {
+      "step": 8400,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7478378836696625,
+          "tie_averaged_accuracy": 0.7314029732632411,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.8466430306434631,
+          "unique_best_fraction": 0.86552484314058
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.6153846153846154,
+          "tie_averaged_accuracy": 0.6153846153846154,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 1.4060038328170776,
+          "unique_best_fraction": 0.9230769230769231
+        }
+      },
+      "objective": 0.7213472300126531
+    },
+    {
+      "step": 9000,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7451246396472783,
+          "tie_averaged_accuracy": 0.7368294613080096,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.8475809693336487,
+          "unique_best_fraction": 0.8673901984059691
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.5384615384615384,
+          "tie_averaged_accuracy": 0.6153846153846154,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 1.6221916675567627,
+          "unique_best_fraction": 0.6923076923076923
+        }
+      },
+      "objective": 0.7037920194101304
+    },
+    {
+      "step": 9600,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7388502628455147,
+          "tie_averaged_accuracy": 0.7375317958283873,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.8444321751594543,
+          "unique_best_fraction": 0.8673901984059691
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.6153846153846154,
+          "tie_averaged_accuracy": 0.641025641025641,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 1.587773084640503,
+          "unique_best_fraction": 0.9230769230769231
+        }
+      },
+      "objective": 0.7141571333533349
+    },
+    {
+      "step": 10000,
+      "validation": {
+        "scan": {
+          "samples": 5897,
+          "accuracy": 0.7371544853315245,
+          "tie_averaged_accuracy": 0.7434966932338477,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 0.8216219544410706,
+          "unique_best_fraction": 0.865694420891979
+        },
+        "human": {
+          "samples": 13,
+          "accuracy": 0.5384615384615384,
+          "tie_averaged_accuracy": 0.5769230769230769,
+          "tie_policy": "first-index argmax, matching the app",
+          "cross_entropy": 1.8248604536056519,
+          "unique_best_fraction": 0.6923076923076923
+        }
+      },
+      "objective": 0.6974158959575274
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+[project]
+name = "mcnn-hardware"
+version = "0.1.0"
+description = "Shared Minecraft barrel encoding and schematic export utilities."
+requires-python = ">=3.11"
+dependencies = ["mcschematic"]
+
+[project.scripts]
+mcnn-barrel-library = "mcnn_hardware.library:main"
+mcnn-bookshelf-library = "mcnn_hardware.bookshelf_library:main"
+mcnn-h2b = "mcnn_hardware.h2b:main"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[dependency-groups]
+dev = ["pytest", "nbtlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.setuptools.package-data]
+mcnn_hardware = ["templates/*.schem"]

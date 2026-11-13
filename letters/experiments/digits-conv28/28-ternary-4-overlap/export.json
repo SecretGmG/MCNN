@@ -1,0 +1,290 @@
+{
+  "complete_build": false,
+  "window_filter": "window-filter.schem",
+  "filter_manifest": "window-filter.manifest.json",
+  "filter_non_air_blocks": 2151,
+  "display_bits": 784,
+  "window_order": "row-major",
+  "window_pixel_order": "row-major, top left first",
+  "capture_order": "filter-major, then row-major within each filter",
+  "window_origins": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      0,
+      15
+    ],
+    [
+      0,
+      20
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      5,
+      20
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      10,
+      15
+    ],
+    [
+      10,
+      20
+    ],
+    [
+      15,
+      0
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      15,
+      10
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      15,
+      20
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      20,
+      5
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      20,
+      15
+    ],
+    [
+      20,
+      20
+    ]
+  ],
+  "kernel_hw": [
+    8,
+    8
+  ],
+  "input_window_bits": 64,
+  "feature_range": [
+    0,
+    3
+  ],
+  "feature_values": 100,
+  "manual_interfaces": [
+    "window feeder",
+    "feature capture and transfer",
+    "count readout into native ternary strength",
+    "native ternary engine",
+    "first ten logical outputs to class selection"
+  ],
+  "output_labels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "output_range": [
+    0,
+    15
+  ],
+  "head_rom": "ternary-head.schem",
+  "head_manifest": "ternary-head.json",
+  "head_non_air_blocks": 39666,
+  "native_width": 100,
+  "head_input_rails": 100,
+  "head_encoding": "one native signal strength per feature",
+  "physical_slot_to_logical_index": [
+    0,
+    25,
+    50,
+    75,
+    1,
+    26,
+    51,
+    76,
+    2,
+    27,
+    52,
+    77,
+    3,
+    28,
+    53,
+    78,
+    4,
+    29,
+    54,
+    79,
+    5,
+    30,
+    55,
+    80,
+    6,
+    31,
+    56,
+    81,
+    7,
+    32,
+    57,
+    82,
+    8,
+    33,
+    58,
+    83,
+    9,
+    34,
+    59,
+    84,
+    10,
+    35,
+    60,
+    85,
+    11,
+    36,
+    61,
+    86,
+    12,
+    37,
+    62,
+    87,
+    13,
+    38,
+    63,
+    88,
+    14,
+    39,
+    64,
+    89,
+    15,
+    40,
+    65,
+    90,
+    16,
+    41,
+    66,
+    91,
+    17,
+    42,
+    67,
+    92,
+    18,
+    43,
+    68,
+    93,
+    19,
+    44,
+    69,
+    94,
+    20,
+    45,
+    70,
+    95,
+    21,
+    46,
+    71,
+    96,
+    22,
+    47,
+    72,
+    97,
+    23,
+    48,
+    73,
+    98,
+    24,
+    49,
+    74,
+    99
+  ],
+  "physicality": {
+    "neurons_per_ram_slice": 4,
+    "activation_steps": 15,
+    "accumulator_limit": 512,
+    "layers": [
+      {
+        "input_size": 100,
+        "output_size": 100,
+        "active_output_size": 10,
+        "shifter_phase_cycles": 25,
+        "weight_cycles": 101,
+        "activation_steps": 15,
+        "connection_slots": 1000,
+        "active_output_connection_slots": 1000,
+        "active_connections": 607,
+        "active_fraction": 0.607,
+        "max_active_fan_in": 64,
+        "maximum_signal": 129,
+        "maximum_post_bias_signal": 512,
+        "threshold_min": -6,
+        "threshold_max": 522,
+        "bias_min": -6,
+        "bias_max": 512,
+        "subtraction_min": 0,
+        "subtraction_max": 2,
+        "ram_encodable": true
+      }
+    ],
+    "active_connections": 607,
+    "connection_slots": 1000,
+    "maximum_signal": 129,
+    "maximum_post_bias_signal": 512,
+    "within_accumulator_limit": true
+  },
+  "schedule_seconds": 109.4,
+  "exported_part_blocks": 41817,
+  "timing_scope": "Model schedule estimate, excludes unspecified external wiring and readout latency."
+}

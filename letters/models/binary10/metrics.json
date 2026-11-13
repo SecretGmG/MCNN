@@ -1,0 +1,37 @@
+{
+  "validation": {
+    "samples": 5897,
+    "correct": 5024,
+    "accuracy": 0.8519586230286587
+  },
+  "human_validation": {
+    "samples": 13,
+    "correct": 9,
+    "accuracy": 0.6923076923076923
+  },
+  "pruned_test": {
+    "samples": 9895,
+    "correct": 8444,
+    "accuracy": 0.8533602829711976
+  },
+  "full_test": {
+    "samples": 10368,
+    "correct": 8546,
+    "accuracy": 0.824266975308642
+  },
+  "test_filter": "Teacher agreement on the original 12\u00d712 source rasters; exact same glyph split across display sizes.",
+  "checkpoint_sha256": "02e08d4bd1fbfcb32beb79eeccd43f1dbbbe4b6ebc8041aba93fbaf5341bffd2",
+  "export_parts": [
+    {
+      "schematic": "part-00-binary.schem",
+      "non_air_blocks": 49371,
+      "bounds_xyz": [
+        360,
+        61,
+        10
+      ]
+    }
+  ],
+  "exported_non_air_blocks": 49371,
+  "runtime_seconds_estimate": 20.8
+}

@@ -1,0 +1,234 @@
+[
+  {
+    "path": "letters/src/mcnn_letters/comparison.py",
+    "sha256": "e5592f454a276620b5747ad31dac4a3583a8fd980f0140800af8d265eb642a70",
+    "bytes": 11098,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/config.py",
+    "sha256": "d480e7f841dc78447c308aafecd2934757e39ccf7c50036f162d110a8b6d061b",
+    "bytes": 4820,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/src/mcnn_letters/comparison.py",
+      "letters/src/mcnn_letters/model.py",
+      "letters/src/mcnn_letters/timing.py",
+      "letters/tests/test_letters.py",
+      "letters/tests/test_optimization.py",
+      "letters/tests/test_pipeline_upgrade.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/dense_hybrid.py",
+    "sha256": "0aef7156aa5c052a5f48baf1d1678480a7bff51e75fcf464eb08690f95208d65",
+    "bytes": 6099,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/scripts/select_pruned_hex12.py",
+      "letters/scripts/train_hybrid_hex12.py",
+      "letters/tests/test_dense_hybrid.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/ensemble.py",
+    "sha256": "768ba3a045f17ab6932cbc2336863e1013948e6deee7110f569886c88c4d3c6d",
+    "bytes": 2463,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/tests/test_optimization.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/migration.py",
+    "sha256": "99fb14ee02fe6cb51a0727415d75117fcd5c9d51faac136900e8433c4ba8afd8",
+    "bytes": 1134,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/src/mcnn_letters/training_experiment.py",
+      "letters/tests/test_pipeline_upgrade.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/model.py",
+    "sha256": "4bb32332d33ff37cea185369134304412bdf715cf4d286da92e784e7ee89cd72",
+    "bytes": 4793,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/src/mcnn_letters/comparison.py",
+      "letters/src/mcnn_letters/ensemble.py",
+      "letters/src/mcnn_letters/migration.py",
+      "letters/src/mcnn_letters/threshold_repair.py",
+      "letters/src/mcnn_letters/training.py",
+      "letters/src/mcnn_letters/training_experiment.py",
+      "letters/tests/test_letters.py",
+      "letters/tests/test_optimization.py",
+      "letters/tests/test_pipeline_upgrade.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/packed/ensemble.py",
+    "sha256": "23baa98de7f73fd83045ea473a46a4fee7cb0fe44e0bcaf291a60a62d48e1c74",
+    "bytes": 8348,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/scripts/packed_select.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/packed/experiments.py",
+    "sha256": "9b189534d8d9db7ce1e553143373eefb0793c23627827f02efb8a2d4e8f1e62d",
+    "bytes": 6381,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/scripts/packed_search.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/packed/export.py",
+    "sha256": "7e50d5169467c7145bf1d016c12b8c74c79ce9fa94bdd117c4b56d3106057078",
+    "bytes": 2719,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/scripts/export_final_activation.py",
+      "letters/tests/test_final_activation_export.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/packed/teacher.py",
+    "sha256": "a8ad6df50d610522622be29066fcda74c5e4afba6c877cab4850c30d78256b31",
+    "bytes": 5558,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/scripts/train_cnn_teacher.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/reference.py",
+    "sha256": "b5d97d8fa600313c9def9c2c42f44344632ca2b3d5d3597eab7981c689e7d4df",
+    "bytes": 3683,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/src/mcnn_letters/training.py",
+      "letters/tests/test_optimization.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/threshold_repair.py",
+    "sha256": "4f4b9a03028add0f7abef3dd3e4edce488ff74392c64af22ed764cf3d42ccf22",
+    "bytes": 6816,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/src/mcnn_letters/training_experiment.py",
+      "letters/tests/test_pipeline_upgrade.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/timing.py",
+    "sha256": "5dfced409fc5fa80011814eb27d8595adcf963e7af7b2142233db8846b929dd1",
+    "bytes": 3154,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/src/mcnn_letters/model.py",
+      "letters/src/mcnn_letters/training.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/training.py",
+    "sha256": "bdbd505769a6b277af54ed7a5521316c4d52451722f87485854849fb2c5a17e0",
+    "bytes": 18910,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/src/mcnn_letters/reference.py",
+      "letters/src/mcnn_letters/training_experiment.py",
+      "letters/tests/test_letters.py",
+      "letters/tests/test_optimization.py",
+      "letters/tests/test_pipeline_upgrade.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/src/mcnn_letters/training_experiment.py",
+    "sha256": "61c644fd4a66c0e6fd79ffdd3a03ee14ce5e663a29cefb4fc04d177d770d2b3d",
+    "bytes": 9556,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [
+      "letters/scripts/optimize_wide.py"
+    ],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/tests/test_dense_hybrid.py",
+    "sha256": "9ae9c581d8d231f3874b401281d3d42352d8d17d3006b41c2959f268587ce899",
+    "bytes": 2366,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/tests/test_final_activation_export.py",
+    "sha256": "2783fe61d55d9c740ed3634e96e062f6894323bbc71f0833326d9071fa16a523",
+    "bytes": 1251,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/tests/test_letters.py",
+    "sha256": "ff97a7bd6fab85788020cffc7555fee7b1bb22aed02bdccd9e054a54089c3b1a",
+    "bytes": 5885,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/tests/test_optimization.py",
+    "sha256": "3bbf69c40682eb7b66162046e493097ea7b80db6d0e2bd835938e18f41e40d77",
+    "bytes": 7241,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  },
+  {
+    "path": "letters/tests/test_pipeline_upgrade.py",
+    "sha256": "16d72330fe2f36f824cbbd3577d784d3303542523dcb2819b5f5c07e0f93e2ca",
+    "bytes": 7478,
+    "referenced_by_retired_files_only": true,
+    "active_references": [],
+    "retired_references": [],
+    "replacement": "mcnn_neural.builder + current packed training backend; obsolete sweep or former mixed application API"
+  }
+]

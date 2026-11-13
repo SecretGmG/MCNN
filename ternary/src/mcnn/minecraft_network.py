@@ -9,7 +9,6 @@ from typing import Literal
 import torch
 from torch import Tensor, nn
 
-
 NEURONS_PER_RAM_SLICE = 4
 ACTIVATION_STEPS = 15
 MAX_ENCODED_VALUE = 512
@@ -46,9 +45,7 @@ class MinecraftLayerConfig:
         if self.weight_cycles <= 0:
             raise ValueError("weight_cycles must be positive")
         if not 1 <= self.activation_steps <= ACTIVATION_STEPS:
-            raise ValueError(
-                f"activation_steps must be in [1, {ACTIVATION_STEPS}]"
-            )
+            raise ValueError(f"activation_steps must be in [1, {ACTIVATION_STEPS}]")
 
 
 @dataclass(frozen=True)
@@ -86,7 +83,8 @@ class MinecraftNetworkConfig:
     def from_dict(cls, values: dict[str, object]) -> MinecraftNetworkConfig:
         data = dict(values)
         data["layers"] = tuple(
-            MinecraftLayerConfig(**layer) for layer in data["layers"]  # type: ignore[arg-type]
+            MinecraftLayerConfig(**layer)
+            for layer in data["layers"]  # type: ignore[arg-type]
         )
         return cls(**data)  # type: ignore[arg-type]
 
@@ -237,6 +235,7 @@ class MinecraftLayer(nn.Module):
         self.surrogate_temperature = float(surrogate_temperature)
         self.shifter_phase_cycles = shifter_phase_cycles
         self.quantization_progress = 1.0
+        self.project_surrogate_support = False
         self.weight = nn.Parameter(
             torch.empty(config.output_size, input_size).normal_(std=initial_weight_std)
         )
@@ -299,16 +298,62 @@ class MinecraftLayer(nn.Module):
             if maximum_limit == 0:
                 discrete[candidates] = 0
                 continue
-            ranked = strengths.masked_fill(~candidates, -torch.inf).topk(
-                maximum_limit, dim=1
-            ).indices
-            valid_rank = torch.arange(
-                maximum_limit, device=discrete.device
-            )[None, :] < limits[:, None]
+            ranked = (
+                strengths.masked_fill(~candidates, -torch.inf)
+                .topk(maximum_limit, dim=1)
+                .indices
+            )
+            valid_rank = (
+                torch.arange(maximum_limit, device=discrete.device)[None, :]
+                < limits[:, None]
+            )
             keep = torch.zeros_like(candidates)
             keep.scatter_(1, ranked, valid_rank)
             discrete[candidates & ~keep] = 0
         return discrete
+
+    def projected_continuous_weight(self) -> Tensor:
+        """Continuous weights with the same safe sign fan-in limits as inference."""
+        values = self.weight.clamp(-1, 1) * self.connection_mask
+        bias = self.encoded_bias(rounded=True).detach()
+        limits_by_sign = (
+            (
+                1,
+                torch.div(
+                    self.accumulator_limit + bias.clamp(max=0),
+                    self.input_max,
+                    rounding_mode="floor",
+                ),
+            ),
+            (
+                -1,
+                torch.div(
+                    self.accumulator_limit - bias.clamp(min=0),
+                    self.input_max,
+                    rounding_mode="floor",
+                ),
+            ),
+        )
+        keep = torch.zeros_like(self.connection_mask)
+        strengths = values.detach().abs()
+        for sign, limits in limits_by_sign:
+            candidates = values.detach() * sign > 0
+            limits = limits.long().clamp(0, self.input_size)
+            maximum = int(limits.max())
+            if maximum == 0:
+                continue
+            indices = (
+                strengths.masked_fill(~candidates, -torch.inf)
+                .topk(maximum, dim=1)
+                .indices
+            )
+            valid_rank = (
+                torch.arange(maximum, device=values.device)[None, :] < limits[:, None]
+            )
+            selected = torch.zeros_like(candidates)
+            selected.scatter_(1, indices, valid_rank)
+            keep |= selected & candidates
+        return values * keep
 
     def ordered_post_bias_thresholds(self, *, rounded: bool) -> Tensor:
         threshold = self.threshold.clamp(0, MAX_ENCODED_VALUE).sort(dim=1).values
@@ -343,12 +388,18 @@ class MinecraftLayer(nn.Module):
     def forward(self, inputs: Tensor, mode: ForwardMode = "ste") -> Tensor:
         clipped_weight = self.weight.clamp(-1, 1) * self.connection_mask
         hard_weight = self.discrete_weight()
+        if self.project_surrogate_support and mode != "exact":
+            projected = self.projected_continuous_weight()
+            # Feasible forward support, but STE gradients can grow a currently
+            # inactive connection into the top-k set rather than freezing it.
+            clipped_weight = clipped_weight + (projected - clipped_weight).detach()
         if mode == "exact":
             weight = hard_weight
         elif mode == "ste":
-            weight = clipped_weight + self.quantization_progress * (
-                hard_weight - clipped_weight
-            ).detach()
+            weight = (
+                clipped_weight
+                + self.quantization_progress * (hard_weight - clipped_weight).detach()
+            )
         elif mode == "relaxed":
             weight = clipped_weight
         else:
@@ -356,9 +407,12 @@ class MinecraftLayer(nn.Module):
 
         preactivation = inputs @ weight.T
         soft_threshold = self.ordered_threshold(rounded=False)
-        hard_threshold = soft_threshold.round()
+        # RAM encodes the bias and post-subtraction thresholds separately.
+        hard_threshold = self.ordered_threshold(rounded=True)
         if mode == "exact":
-            return (preactivation.unsqueeze(-1) > hard_threshold).sum(-1).to(inputs.dtype)
+            return (
+                (preactivation.unsqueeze(-1) > hard_threshold).sum(-1).to(inputs.dtype)
+            )
 
         temperature = max(self.surrogate_temperature, 1e-3)
         soft = torch.sigmoid(

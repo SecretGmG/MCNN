@@ -1,9 +1,6 @@
 """Calibration, physical eligibility, legacy layout parity and file roundtrips."""
 
-import importlib.util
 import json
-import sys
-import types
 from pathlib import Path
 
 import mcschematic
@@ -22,32 +19,18 @@ from mcnn_binary.schematic import (
 )
 from mcnn_binary.signals import (
     MAX_SIGNAL,
+    STACK_LIMIT,
     barrel_block,
     item_count_for_signal,
     item_stacks,
 )
 
 
-def load_legacy_exporter():
-    root = Path(__file__).parents[1] / "reference"
-    package = types.ModuleType("legacy_schematic")
-    package.__path__ = [str(root)]
-    sys.modules[package.__name__] = package
-    for name, file in (("model", "model_legacy.py"), ("export", "export_legacy.py")):
-        spec = importlib.util.spec_from_file_location(
-            f"legacy_schematic.{name}", root / file
-        )
-        module = importlib.util.module_from_spec(spec)
-        sys.modules[spec.name] = module
-        spec.loader.exec_module(module)
-    return sys.modules["legacy_schematic.model"], sys.modules["legacy_schematic.export"]
-
-
 def test_every_barrel_strength_has_exact_inventory():
     for signal in range(MAX_SIGNAL + 1):
         counts = item_stacks(signal)
         assert len(counts) <= 27
-        assert all(1 <= count <= 64 for count in counts)
+        assert all(1 <= count <= STACK_LIMIT for count in counts)
         total = sum(counts)
         assert total == item_count_for_signal(signal)
         assert (0 if total == 0 else 1 + 14 * total // 27) == signal
@@ -69,47 +52,31 @@ def test_debug_plan_preserves_zero_signal_endpoint_weights():
     assert schematic.getBlockStateAt((21, 2, 3)) == "minecraft:air"
 
 
-def test_signal_plan_and_geometry_match_old_exporter():
-    old_model, old_export = load_legacy_exporter()
+def test_signal_plan_and_geometry_match_frozen_layout():
+    fixture = json.loads((Path(__file__).parent / "fixtures/layout.json").read_text())
     network = build_debug_network()
-    old = old_model.MCNNModel.from_discrete_layers(
-        [
-            {
-                "weight": layer.discrete_weight().int(),
-                "bias": layer.discrete_bias().int(),
-                "activation": layer.config.activation,
-                "output_min": 0,
-                "output_max": 15,
-            }
-            for layer in network.layers
-        ],
-        bias_min=-15,
-    )
-    expected_signals = old_export.compute_signal_strengths(old)
     plan = compile_export_plan(network)
-    for layer, (bias, weights) in zip(plan.layers, expected_signals, strict=True):
-        assert [neuron.bias_signal for neuron in layer.neurons] == bias.tolist()
+    for layer, (bias, weights) in zip(plan.layers, fixture["signals"], strict=True):
+        assert [n.bias_signal for n in layer.neurons] == bias
         assert [
-            [0 if signal is None else signal for signal in neuron.weight_signals]
-            for neuron in layer.neurons
-        ] == weights.tolist()
-    old_schematic = old_export.build_schematic(old)
-    new_schematic = build_schematic(plan)
-    old_positions = old_schematic.getStructure().getBlockStates()
-    new_positions = new_schematic.getStructure().getBlockStates()
-    assert set(old_positions) == set(new_positions)
-    for position in old_positions:
-        assert old_schematic.getBlockStateAt(position) == new_schematic.getBlockStateAt(
-            position
-        )
-        if new_schematic.getBlockStateAt(position) == "minecraft:barrel":
-            old_data = nbtlib.parse_nbt(
-                "{" + old_schematic.getBlockDataAt(position).split("{", 1)[1]
+            [0 if v is None else v for v in n.weight_signals] for n in layer.neurons
+        ] == weights
+    schematic = build_schematic(plan)
+    assert set(schematic.getStructure().getBlockStates()) == {
+        tuple(b["position"]) for b in fixture["blocks"]
+    }
+    for block in fixture["blocks"]:
+        pos = tuple(block["position"])
+        assert schematic.getBlockStateAt(pos) == block["state"]
+        if block["state"] == "minecraft:barrel":
+            entity = nbtlib.parse_nbt(
+                "{" + schematic.getBlockDataAt(pos).split("{", 1)[1]
             )
-            new_data = nbtlib.parse_nbt(
-                "{" + new_schematic.getBlockDataAt(position).split("{", 1)[1]
+            assert (
+                sum(int(i["count"]) for i in entity.get("Items", []))
+                == block["item_count"]
             )
-            assert old_data.get("Items", []) == new_data["Items"]
+            assert all(str(i["id"]) == "minecraft:bow" for i in entity.get("Items", []))
 
 
 def test_long_delay_connector_is_complete():
@@ -166,11 +133,11 @@ def test_rejects_unsupported_models_before_writing(tmp_path):
         models.append(model)
     oversized_weights = one_layer()
     oversized_weights.config = BinaryNetworkConfig(
-        1, (BinaryLayerConfig(1),), input_max=1, weight_max=20
+        1, (BinaryLayerConfig(1),), input_max=1, weight_max=MAX_SIGNAL
     )
     oversized_weights.layers[0].network_config = oversized_weights.config
     with torch.no_grad():
-        oversized_weights.layers[0].weight.fill_(16)
+        oversized_weights.layers[0].weight.fill_(MAX_SIGNAL)
     models.append(oversized_weights)
     for network in models:
         with pytest.raises(ValueError):
@@ -252,3 +219,15 @@ def test_saved_signs_use_plain_text_components(tmp_path):
             "",
             "",
         ]
+
+
+def test_binary_export_accepts_shared_capacity_above_old_limit(tmp_path):
+    network = one_layer()
+    with torch.no_grad():
+        network.layers[0].bias.fill_(MAX_SIGNAL - 16)
+    plan = compile_export_plan(network)
+    assert MAX_SIGNAL == 1387
+    assert plan.layers[0].neurons[0].bias_signal == 1387
+    path, manifest = export_network(network, tmp_path / "maximum.schem")
+    assert json.loads(manifest.read_text())["barrel_stack_limit"] == 99
+    assert path.is_file()

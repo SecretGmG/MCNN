@@ -7,9 +7,10 @@ from pathlib import Path
 
 import mcschematic
 
+from .constants import ConstantSource, constant_encoding
 from .export_plan import ExportPlan, compile_export_plan
 from .network import BinaryNetwork
-from .signals import barrel_block
+from .signals import MAX_SIGNAL, STACK_LIMIT
 
 Position = tuple[int, int, int]
 WEIGHT = "minecraft:light_gray_concrete"
@@ -42,7 +43,8 @@ def repeater(facing: str, delay: int = 1) -> str:
 class CircuitBuilder:
     """Small relative-coordinate templates keep circuit geometry explicit."""
 
-    def __init__(self) -> None:
+    def __init__(self, constant_source: ConstantSource = "barrel") -> None:
+        self.constant_block = constant_encoding(constant_source).block
         self.schematic = mcschematic.MCSchematic()
 
     def place(self, origin: Position, blocks: tuple[tuple[Position, str], ...]) -> None:
@@ -66,8 +68,26 @@ class CircuitBuilder:
         if signal is not None:
             self.place(
                 origin,
-                (((0, 1, 1), comparator("south")), ((0, 1, 3), barrel_block(signal))),
+                (
+                    ((0, 1, 1), comparator("south")),
+                    ((0, 1, 3), self.constant_block(signal)),
+                ),
             )
+
+    def activation_module(self, origin: Position, signal: int) -> None:
+        """Ungated subtraction stage: the constant is at z+2 rather than z+3."""
+        material = "minecraft:yellow_concrete"
+        self.place(
+            origin,
+            (
+                ((0, 0, 0), material),
+                ((0, 1, 0), comparator("west")),
+                ((1, 1, 0), material),
+                ((0, 0, 1), material),
+                ((0, 1, 1), comparator("south")),
+                ((0, 1, 2), self.constant_block(signal)),
+            ),
+        )
 
     def input_source(self, source: int) -> None:
         self.place(
@@ -175,11 +195,19 @@ class CircuitBuilder:
         )
 
 
-def build_schematic(network: BinaryNetwork | ExportPlan) -> mcschematic.MCSchematic:
+def build_schematic(
+    network: BinaryNetwork | ExportPlan,
+    *,
+    constant_source: ConstantSource | None = None,
+) -> mcschematic.MCSchematic:
     plan = (
-        compile_export_plan(network) if isinstance(network, BinaryNetwork) else network
+        compile_export_plan(network, constant_source=constant_source or "barrel")
+        if isinstance(network, BinaryNetwork)
+        else network
     )
-    builder = CircuitBuilder()
+    if constant_source is not None and constant_source != plan.constant_source:
+        raise ValueError("constant_source does not match the compiled plan")
+    builder = CircuitBuilder(plan.constant_source)
     for source in range(plan.layers[0].input_size):
         builder.input_source(source)
     for index, layer in enumerate(plan.layers):
@@ -189,7 +217,7 @@ def build_schematic(network: BinaryNetwork | ExportPlan) -> mcschematic.MCSchema
             for source, signal in enumerate(neuron.weight_signals):
                 builder.weight_module(layer.module_origin(output, source), signal)
             builder.schematic.setBlock(
-                layer.bias_position(output), barrel_block(neuron.bias_signal)
+                layer.bias_position(output), builder.constant_block(neuron.bias_signal)
             )
             if last:
                 builder.output(
@@ -217,17 +245,23 @@ def save_schematic(
     path: str | Path,
     *,
     version: mcschematic.Version = mcschematic.Version.JE_1_21_5,
+    constant_source: ConstantSource = "barrel",
 ) -> Path:
     path = Path(path).with_suffix(".schem")
-    schematic = build_schematic(network)
+    schematic = build_schematic(network, constant_source=constant_source)
     path.parent.mkdir(parents=True, exist_ok=True)
     schematic.save(str(path.parent), path.stem, version)
     return path
 
 
-def export_network(network: BinaryNetwork, path: str | Path) -> tuple[Path, Path]:
+def export_network(
+    network: BinaryNetwork,
+    path: str | Path,
+    *,
+    constant_source: ConstantSource = "barrel",
+) -> tuple[Path, Path]:
     """Save a schematic plus its calibrated signals and interface coordinates."""
-    plan = compile_export_plan(network)
+    plan = compile_export_plan(network, constant_source=constant_source)
     schematic = build_schematic(plan)
     path = Path(path).with_suffix(".schem")
     manifest = plan.to_dict()
@@ -235,7 +269,6 @@ def export_network(network: BinaryNetwork, path: str | Path) -> tuple[Path, Path
     manifest.update(
         {
             "minecraft_version": "Java 1.21.5",
-            "barrel_stack_limit": 64,
             "bounds": {"min": minimum, "max": maximum},
             "paste_origin": [0, 0, 0],
             "input_control_blocks": [
@@ -251,6 +284,12 @@ def export_network(network: BinaryNetwork, path: str | Path) -> tuple[Path, Path
             "hardware_validation": "Structure and signal encoding checked; not simulated in Minecraft.",
         }
     )
+    if constant_source == "barrel":
+        manifest.update(barrel_stack_limit=STACK_LIMIT, barrel_max_signal=MAX_SIGNAL)
+    else:
+        manifest["bookshelf_encoding"] = (
+            "last_interacted_slot = signal - 1; -1 represents zero"
+        )
     path.parent.mkdir(parents=True, exist_ok=True)
     schematic.save(str(path.parent), path.stem, mcschematic.Version.JE_1_21_5)
     manifest_path = path.with_suffix(".manifest.json")

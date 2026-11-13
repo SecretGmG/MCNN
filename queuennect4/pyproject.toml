@@ -1,0 +1,40 @@
+[project]
+name = "mcnn-queuennect4"
+version = "0.1.0"
+description = "Exact Queuennect 4 rules, search opponents and reproducible evaluation."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+neural = ["mcnn-neural"]
+
+[project.scripts]
+mcnn-q4 = "mcnn_queuennect4.cli:main"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "../neural/src", "../binary/src", "../ternary/src", "../shared/src"]
+
+[tool.ruff]
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.uv.sources]
+mcnn-neural = { path = "../neural", editable = true }
+mcnn-binary = { path = "../binary", editable = true }
+mcnn = { path = "../ternary", editable = true }
+mcnn-hardware = { path = "../shared", editable = true }
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_models.py" = ["E402"]

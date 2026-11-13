@@ -1,0 +1,318 @@
+{
+  "architecture": {
+    "name": "hex8-binary56",
+    "image": [
+      8,
+      8
+    ],
+    "input_threshold": 0.4,
+    "conv": [],
+    "conv_replicas": [],
+    "pool_after": [],
+    "hidden": [
+      [
+        56,
+        1
+      ]
+    ],
+    "classes": 16,
+    "weight_bits": 4,
+    "rail_mode": "auto",
+    "learned_weight_scale": true,
+    "learned_activation_thresholds": true,
+    "learned_score_thresholds": true,
+    "score_bits": 4,
+    "score_step": 1.0,
+    "score_max": 15,
+    "rail_handoff_rt": 8,
+    "decision_rt": 20,
+    "input_resize": "pixel_area"
+  },
+  "training": {
+    "steps": 9000,
+    "batch_size": 128,
+    "learning_rate": 0.00035,
+    "validation_every": 600,
+    "checkpoint_every": 2000,
+    "quant_start": 0.0,
+    "quant_finish": 0.15,
+    "teacher_weight": 0.15,
+    "teacher_temperature": 2.0,
+    "label_smoothing": 0.01,
+    "weight_decay": 0.0001,
+    "augmentation": false,
+    "seed": 7208,
+    "warm_start": "/tmp/mcnn-small-displays/area-binary-8-56/initial.pt",
+    "initialize_teacher_convs": false,
+    "recalibrate_weight_scales": false,
+    "classification_loss": "cross_entropy",
+    "one_hot_positive_weight": 2.0
+  },
+  "selected_step": 7200,
+  "validation": {
+    "samples": 7366,
+    "accuracy": 0.740293239207168,
+    "tie_averaged_accuracy": 0.7471264367816091,
+    "tie_policy": "first-index argmax, matching the app",
+    "cross_entropy": 0.7853281497955322,
+    "unique_best_fraction": 0.8970947597067608
+  },
+  "history": [
+    {
+      "step": 0,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.6737713820255227,
+        "tie_averaged_accuracy": 0.6663544212145895,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 1.188023567199707,
+        "unique_best_fraction": 0.9013032853651914
+      }
+    },
+    {
+      "step": 600,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.675128970947597,
+        "tie_averaged_accuracy": 0.6834555163363198,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 1.0638726949691772,
+        "unique_best_fraction": 0.8575889220743959
+      }
+    },
+    {
+      "step": 1200,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7120553896280206,
+        "tie_averaged_accuracy": 0.704031069392188,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.986754834651947,
+        "unique_best_fraction": 0.8535161553081727
+      }
+    },
+    {
+      "step": 1800,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7138202552267173,
+        "tie_averaged_accuracy": 0.7130057018734728,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.931740403175354,
+        "unique_best_fraction": 0.9037469454249253
+      }
+    },
+    {
+      "step": 2400,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7157208797176215,
+        "tie_averaged_accuracy": 0.7325675885341919,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.8171043992042542,
+        "unique_best_fraction": 0.8745587836003258
+      }
+    },
+    {
+      "step": 3000,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7165354330708661,
+        "tie_averaged_accuracy": 0.7091705131686126,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.8972902894020081,
+        "unique_best_fraction": 0.8782242736899267
+      }
+    },
+    {
+      "step": 3600,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7115123540591909,
+        "tie_averaged_accuracy": 0.7281450810028056,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.934775173664093,
+        "unique_best_fraction": 0.8942438229704046
+      }
+    },
+    {
+      "step": 4200,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7279391800162911,
+        "tie_averaged_accuracy": 0.735289554322951,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.8598664999008179,
+        "unique_best_fraction": 0.8741515069237035
+      }
+    },
+    {
+      "step": 4800,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7237306543578604,
+        "tie_averaged_accuracy": 0.7280274232962258,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.8435342311859131,
+        "unique_best_fraction": 0.8945153407548194
+      }
+    },
+    {
+      "step": 5400,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7216942709747488,
+        "tie_averaged_accuracy": 0.7337451353063627,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.822823166847229,
+        "unique_best_fraction": 0.865055661145805
+      }
+    },
+    {
+      "step": 6000,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7377138202552267,
+        "tie_averaged_accuracy": 0.7427527378043262,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.7942243814468384,
+        "unique_best_fraction": 0.8896280206353516
+      }
+    },
+    {
+      "step": 6600,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7254955199565571,
+        "tie_averaged_accuracy": 0.7271676169789121,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.8458149433135986,
+        "unique_best_fraction": 0.867499321205539
+      }
+    },
+    {
+      "step": 7200,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.740293239207168,
+        "tie_averaged_accuracy": 0.7471264367816091,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.7853281497955322,
+        "unique_best_fraction": 0.8970947597067608
+      }
+    },
+    {
+      "step": 7800,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.723594895465653,
+        "tie_averaged_accuracy": 0.7264277310163816,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.8245095014572144,
+        "unique_best_fraction": 0.8954656530002715
+      }
+    },
+    {
+      "step": 8400,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.7329622590279663,
+        "tie_averaged_accuracy": 0.7338288532898904,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.8375589847564697,
+        "unique_best_fraction": 0.8630192777626935
+      }
+    },
+    {
+      "step": 9000,
+      "validation": {
+        "samples": 7366,
+        "accuracy": 0.6984795004072767,
+        "tie_averaged_accuracy": 0.7177459498597157,
+        "tie_policy": "first-index argmax, matching the app",
+        "cross_entropy": 0.8803943395614624,
+        "unique_best_fraction": 0.8603040999185446
+      }
+    }
+  ],
+  "data_sha256": "c91990f0a7e24af418335baf94037c4beeb513ff518357bb89a6f18b9cfdc566",
+  "teacher_sha256": "35189e817466b27a60b9beed28c6b66f94b50de62689d849142d46760dae3199",
+  "timing": {
+    "stages": [
+      {
+        "inputs": 64,
+        "outputs": 56,
+        "input_bits": 1,
+        "output_bits": 1,
+        "output_max": 1,
+        "kernel": null,
+        "stride": 1,
+        "map": null,
+        "windows": 1,
+        "final": false,
+        "dual_rails": false,
+        "physical_binary_inputs": 64,
+        "engine_copies": 1,
+        "parallel_output_rows": 112,
+        "lead_rt": 72,
+        "scan_rt": 0,
+        "rail_handoff_rt": 8,
+        "total_rt": 80
+      },
+      {
+        "inputs": 56,
+        "outputs": 16,
+        "input_bits": 1,
+        "output_bits": 4,
+        "output_max": 15,
+        "kernel": null,
+        "stride": 1,
+        "map": null,
+        "windows": 1,
+        "final": true,
+        "dual_rails": false,
+        "physical_binary_inputs": 56,
+        "engine_copies": 1,
+        "parallel_output_rows": 16,
+        "lead_rt": 64,
+        "scan_rt": 0,
+        "rail_handoff_rt": 8,
+        "total_rt": 72
+      }
+    ],
+    "decision_rt": 20,
+    "total_rt": 172,
+    "cold_seconds": 17.2,
+    "under_300_seconds": true,
+    "status": "conditional planning estimate, not measured hardware",
+    "assumptions": [
+      "all physical binary input rails counted; complements omitted only when every signed bit coefficient fits both row bounds [-15,15]",
+      "binary engine n+8 RT; windows 2 RT each per recorded engine replica, channels parallel",
+      "pooling has a dedicated binary engine per local channel/window; all bit inputs charged",
+      "arbitrary output activations emit individual bits/complements or score nibbles within the 8 RT tail",
+      "extra 8 RT per stage for rail creation/handoff; 60 RT three-nibble class selection",
+      "no size constraint; binary expansion duplicates many weight rows",
+      "physical input image is preloaded at the recorded resolution; resizing is offline preprocessing"
+    ]
+  },
+  "physicality": {
+    "valid": true,
+    "stages": [
+      {
+        "valid": true,
+        "maximum_raw_sum": 156,
+        "maximum_starting_signal": 1006,
+        "maximum_bookshelf_constant": 22
+      },
+      {
+        "valid": true,
+        "maximum_raw_sum": 175,
+        "maximum_starting_signal": 956,
+        "maximum_bookshelf_constant": 22
+      }
+    ],
+    "activation_hardware": "hidden bit/complement activations remain external; final <=15 threshold-tail export is available, with user-supplied count readout"
+  },
+  "training_seconds": 232.14883071000077,
+  "test": "not evaluated during exploration"
+}

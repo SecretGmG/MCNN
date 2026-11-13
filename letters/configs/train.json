@@ -1,0 +1,15 @@
+{
+  "steps": 10000,
+  "batch_size": 128,
+  "learning_rate": 0.00025,
+  "validation_every": 1000,
+  "checkpoint_every": 2000,
+  "quant_start": 0.0,
+  "quant_finish": 0.0,
+  "teacher_weight": 0.1,
+  "teacher_temperature": 2.0,
+  "label_smoothing": 0.01,
+  "augmentation": false,
+  "seed": 6415,
+  "recalibrate_weight_scales": false
+}

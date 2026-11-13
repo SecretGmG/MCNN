@@ -1,0 +1,166 @@
+{
+  "validation": {
+    "samples": 3717,
+    "correct": 3433,
+    "accuracy": 0.9235942964756524
+  },
+  "human_validation": {
+    "samples": 8,
+    "correct": 6,
+    "accuracy": 0.75
+  },
+  "pruned_test": {
+    "samples": 6250,
+    "correct": 5754,
+    "accuracy": 0.92064
+  },
+  "full_test": {
+    "samples": 6480,
+    "correct": 5859,
+    "accuracy": 0.9041666666666667
+  },
+  "test_filter": "Digit examples from the original held-out split. Teacher agreement is measured on the 12\u00d712 source rasters.",
+  "selection": "Smallest measured export within one percentage point of the best scanned validation accuracy. Test evaluated after selection.",
+  "trials": [
+    {
+      "width": 24,
+      "trial": "24",
+      "step": 6000,
+      "scanned_validation": {
+        "samples": 3717,
+        "correct": 3299,
+        "accuracy": 0.8875437180521927
+      },
+      "human_validation": {
+        "samples": 8,
+        "correct": 5,
+        "accuracy": 0.625
+      },
+      "exported_non_air_blocks": 20071,
+      "bounds_xyz": [
+        290,
+        29,
+        10
+      ],
+      "runtime_seconds_estimate": 17.6
+    },
+    {
+      "width": 32,
+      "trial": "32",
+      "step": 2500,
+      "scanned_validation": {
+        "samples": 3717,
+        "correct": 3318,
+        "accuracy": 0.8926553672316384
+      },
+      "human_validation": {
+        "samples": 8,
+        "correct": 6,
+        "accuracy": 0.75
+      },
+      "exported_non_air_blocks": 26480,
+      "bounds_xyz": [
+        306,
+        37,
+        10
+      ],
+      "runtime_seconds_estimate": 18.4
+    },
+    {
+      "width": 40,
+      "trial": "40",
+      "step": 5500,
+      "scanned_validation": {
+        "samples": 3717,
+        "correct": 3403,
+        "accuracy": 0.9155232714554749
+      },
+      "human_validation": {
+        "samples": 8,
+        "correct": 4,
+        "accuracy": 0.5
+      },
+      "exported_non_air_blocks": 33108,
+      "bounds_xyz": [
+        322,
+        45,
+        10
+      ],
+      "runtime_seconds_estimate": 19.2
+    },
+    {
+      "width": 48,
+      "trial": "48",
+      "step": 6000,
+      "scanned_validation": {
+        "samples": 3717,
+        "correct": 3433,
+        "accuracy": 0.9235942964756524
+      },
+      "human_validation": {
+        "samples": 8,
+        "correct": 6,
+        "accuracy": 0.75
+      },
+      "exported_non_air_blocks": 39943,
+      "bounds_xyz": [
+        338,
+        53,
+        10
+      ],
+      "runtime_seconds_estimate": 20.0
+    },
+    {
+      "width": 56,
+      "trial": "56",
+      "step": 6000,
+      "scanned_validation": {
+        "samples": 3717,
+        "correct": 3464,
+        "accuracy": 0.9319343556631692
+      },
+      "human_validation": {
+        "samples": 8,
+        "correct": 6,
+        "accuracy": 0.75
+      },
+      "exported_non_air_blocks": 46663,
+      "bounds_xyz": [
+        354,
+        61,
+        10
+      ],
+      "runtime_seconds_estimate": 20.8
+    },
+    {
+      "width": 48,
+      "trial": "48-refine",
+      "step": 300,
+      "scanned_validation": {
+        "samples": 3717,
+        "correct": 3437,
+        "accuracy": 0.9246704331450094
+      },
+      "human_validation": {
+        "samples": 8,
+        "correct": 6,
+        "accuracy": 0.75
+      },
+      "exported_non_air_blocks": 39945,
+      "bounds_xyz": [
+        338,
+        53,
+        10
+      ],
+      "runtime_seconds_estimate": 20.0
+    }
+  ],
+  "exported_non_air_blocks": 39943,
+  "bounds_xyz": [
+    338,
+    53,
+    10
+  ],
+  "runtime_seconds_estimate": 20.0,
+  "checkpoint_sha256": "996b5e0f2c7d5add7659bd816ddba186801db4e43b9f22b88d9f2c1e73b8aea2"
+}
