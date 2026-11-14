@@ -1,0 +1,51 @@
+"""Block states and schematic output shared by both binary layouts."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import mcschematic
+
+Position = tuple[int, int, int]
+GRAY = "minecraft:light_gray_concrete"
+LIGHT_BLUE = "minecraft:light_blue_concrete"
+GREEN = "minecraft:green_concrete"
+DEFAULT_VERSION = mcschematic.Version.JE_1_21_5
+
+
+def comparator(facing: str, *, subtract: bool = True, signal: int | None = None) -> str:
+    mode = "subtract" if subtract else "compare"
+    powered = str(signal is not None and signal > 0).lower()
+    state = f"minecraft:comparator[facing={facing},mode={mode},powered={powered}]"
+    return state if signal is None else f"{state}{{OutputSignal:{signal}}}"
+
+
+def wall_torch(facing: str, *, lit: bool = True) -> str:
+    return f"minecraft:redstone_wall_torch[facing={facing},lit={str(lit).lower()}]"
+
+
+def repeater(facing: str, delay: int = 1, *, powered: bool = False) -> str:
+    if not 1 <= delay <= 4:
+        raise ValueError("repeater delay must be in [1, 4]")
+    return (
+        f"minecraft:repeater[delay={delay},facing={facing},locked=false,"
+        f"powered={str(powered).lower()}]"
+    )
+
+
+def write_schematic(
+    schematic: mcschematic.MCSchematic,
+    path: str | Path,
+    version: mcschematic.Version = DEFAULT_VERSION,
+) -> Path:
+    path = Path(path).with_suffix(".schem")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    schematic.save(str(path.parent), path.stem, version)
+    return path
+
+
+def write_manifest(schematic_path: Path, manifest: dict) -> Path:
+    path = schematic_path.with_suffix(".manifest.json")
+    path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return path

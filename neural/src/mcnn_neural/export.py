@@ -11,8 +11,8 @@ import torch
 from mcnn.minecraft_network import MinecraftNetwork, MinecraftNetworkConfig
 from mcnn.ram import compile_network_stacked_ram
 from mcnn.rom_schematic import save_rom
-from mcnn_binary.activation_export import compile_threshold_plan
-from mcnn_binary.schematic import CircuitBuilder
+from mcnn_binary.v1 import compile_threshold_plan
+from mcnn_binary.v1.schematic import CircuitBuilder
 
 from .builder import BinaryAffine, EncodeBits, MonotonicActivation, Network, Ternary
 
@@ -238,14 +238,10 @@ def _build_binary(section, constant_source):
     for index, plan in enumerate(section.plans):
         layer = plan.affine
         delays = []
-        for output, (neuron, activation) in enumerate(
+        for output, (_, activation) in enumerate(
             zip(layer.neurons, plan.rows, strict=True)
         ):
-            for source, signal in enumerate(neuron.weight_signals):
-                builder.weight_module(layer.module_origin(output, source), signal)
-            builder.schematic.setBlock(
-                layer.bias_position(output), builder.constant_block(neuron.bias_signal)
-            )
+            builder.affine_row(layer, output)
             for j, delta in enumerate(activation.subtractions):
                 builder.activation_module(
                     layer.module_origin(output, layer.input_size + j), delta

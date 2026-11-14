@@ -3,17 +3,13 @@
 from __future__ import annotations
 
 import argparse
-import json
 from itertools import product
 from pathlib import Path
 
-import mcschematic
+from mcnn_binary.hardware import write_manifest, write_schematic
+from mcnn_binary.v2 import build_folded_layer, input_launch_phases
+from scripts.folded_fixture import WEIGHTS
 
-from mcnn_binary.folded import build_folded_layer
-
-# Neighboring inputs have different weights, with both signs on each rail.
-PATTERN = (9, -6, 4, -8, 11, -3, 6, -12)
-WEIGHTS = tuple(PATTERN[i:] + PATTERN[:i] for i in range(8))
 BIASES = (-2, 1, -4, 3, -1, 2, -3, 0)
 
 
@@ -34,21 +30,30 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="directory for the schematic and manifest")
     args = parser.parse_args()
-    output = args.output
-    output.mkdir(parents=True, exist_ok=True)
     layer = build_folded_layer(WEIGHTS, BIASES)
-    layer.schematic.save(str(output), "folded_debug", mcschematic.Version.JE_1_21_5)
+    path = write_schematic(layer.schematic, args.output / "folded_debug.schem")
 
     manifest = {
         "weights": WEIGHTS,
         "biases": BIASES,
         "input_levers": layer.inputs,
+        "weight_wall": {
+            "origin": [0, 0, 3],
+            "size": [8, 8],
+            "input_at_column_by_row": [
+                [x ^ (y % 2) for x in range(8)] for y in range(8)
+            ],
+        },
         "output_repeaters": layer.outputs,
+        "pipeline": {
+            "input_launch_rt": input_launch_phases(len(WEIGHTS[0])),
+            "output_sample_rt": list(range(18, 26)),
+            "tested_stream": {"period_rt": 4, "vectors": 48},
+            "tested_burst": {"period_rt": 2, "vectors": 14},
+        },
         "cases": list(cases()),
     }
-    (output / "folded_debug.manifest.json").write_text(
-        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
-    )
+    write_manifest(path, manifest)
 
 
 if __name__ == "__main__":

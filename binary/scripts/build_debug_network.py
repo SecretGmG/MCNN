@@ -10,7 +10,7 @@ import torch
 
 from mcnn_binary.debug import build_debug_network
 from mcnn_binary.portable import infer, portable_model, save_portable_model
-from mcnn_binary.schematic import export_network
+from mcnn_binary.v1.schematic import export_network
 
 
 def build(output: Path) -> None:
@@ -62,5 +62,5 @@ def build(output: Path) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("artifacts/debug"))
+    parser.add_argument("--output", type=Path, default=Path("artifacts/v1/debug"))
     build(parser.parse_args().output)

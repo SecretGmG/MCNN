@@ -9,9 +9,9 @@ from pathlib import Path
 import torch
 
 from mcnn_binary.bookshelf_debug import OUTPUT_NAMES, build_bookshelf_debug_network
-from mcnn_binary.export_plan import compile_export_plan, trace_export_plan
+from mcnn_binary.v1.export_plan import compile_export_plan, trace_export_plan
 from mcnn_binary.portable import infer, portable_model, save_portable_model
-from mcnn_binary.schematic import export_network
+from mcnn_binary.v1.schematic import export_network
 
 
 @torch.no_grad()
@@ -73,6 +73,6 @@ def build(output: Path) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output", type=Path, default=Path("artifacts/bookshelf_debug")
+        "--output", type=Path, default=Path("artifacts/v1/bookshelf_debug")
     )
     build(parser.parse_args().output)

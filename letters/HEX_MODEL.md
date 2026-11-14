@@ -6,7 +6,7 @@ The 12×12 input recognizes digits 0–9 and uppercase A–F. Architecture:
 144 binary pixels → 64 binary step neurons (0/1) → 16 monotonic class scores (0..15)
 ```
 
-All hidden signals are single bits. Each hidden neuron has exactly one learned threshold. Each final class score has 15 ordered thresholds. There is no bit encoder between layers. Both dense layers and activation tails, including the hidden normalization and routing, are in `exports/binary64/part-00-binary.schem`. The user supplies the final survival-count readout.
+All hidden signals are single bits. Each hidden neuron has exactly one learned threshold. Each final class score has 15 ordered thresholds. There is no bit encoder between layers. Both dense layers and activation tails, including the hidden normalization and routing, are in `exports/binary64/part_00_binary.schem`. The user supplies the final survival-count readout.
 
 | Metric | Result |
 |---|---:|
@@ -22,6 +22,32 @@ Selection compared 48 and 64 strictly binary neurons, then refined the better 64
 Training initialized the dense weights from previous models, changed the hidden quantizer to one bit, then retrained; it did not claim to preserve the old two-bit model's predictions. Exact final weights, trainable shadow, architecture, training recipe, metrics and typed network are in `models/binary64/`. The comparison report is `artifacts/hex12-clean/training/binary-hidden/report.json`.
 
 The benchmark is the fixed reused teacher-agreed test; filtering makes the task easier, and 13 human validation drawings are a small diagnostic. The runtime remains a planning estimate: activation/readout propagation, physical transport and reset have not been timed in Minecraft.
+
+## Folded v2 export
+
+The [v2 schematic](exports/binary64-v2/binary64.schem) uses the same
+`binary64` checkpoint. Its bounding box is **155 × 68 × 33 blocks**, with
+**81,644 placed blocks**. Yellow marks the 180° fold. The orange end-cap
+turns the residual toward negative z. Adjacent rows share a column and
+interlace their subtraction stages.
+The lime threshold and decoder chains turn the active comparator count into
+one **0–15 signal strength per class**. The class selector is external.
+
+The [manifest](exports/binary64-v2/binary64.manifest.json) gives the input levers,
+launch phases, interlayer permutation, threshold taps, and final 16 analog output
+coordinates. Start with all inputs off and verify the handoff bulbs are unlit
+after paste and reset. Hold each input bit until it changes.
+
+Minecraft Java 1.21.11 produced all 16 possible strengths in a dedicated
+decoder test. In a separate classifier test, all 16 scores matched the
+checkpoint on five inputs, sampled at 405 RT. The local paste generated
+updates, and the test required a separate handoff reset before inference.
+
+Regenerate from the repository root:
+
+```sh
+uv run --project letters python letters/scripts/export_folded_classifier.py letters/models/binary64/network.json letters/exports/binary64-v2/binary64.schem
+```
 
 ## Older software references
 

@@ -5,6 +5,18 @@ kept alongside `../ternary`. The name **binary** describes the activation, not
 the weights. This model has dense layers of arbitrary positive width; it does
 not impose the ternary model's cyclic connectivity or four-neuron slices.
 
+Both hardware layouts use the same binary model semantics and bookshelf
+encoding. The layout determines which models can be exported.
+
+| Layout | Source | Reference schematics |
+| --- | --- | --- |
+| **v1** · Unfolded comparator chains, layers stacked along x | `mcnn_binary.v1` | [v1 artifacts](artifacts/v1/) |
+| **v2** · Folded bookshelf walls, layers stacked along z | `mcnn_binary.v2` | [v2 layer](artifacts/v2/layer/), [v2 stack](artifacts/v2/stack/) |
+
+The package-root export functions and the typed network builder use v1.
+The v2 exporter builds one folded layer from integer weights and biases.
+The wired v2 stack is available through the 8 → 8 → 8 debug generator.
+
 Each layer computes `s = inputs @ round(weights).T + round(bias)`:
 
 - Weights are clamped to integers in **[-15, 15]** by default.
@@ -50,9 +62,9 @@ An optional positive `surrogate_temperature` selects the legacy sigmoid
 bounded parameters and the surrogate activation. It accepts fractional inputs.
 Use `exact` for evaluation and export; surrogate arithmetic uses floating point.
 
-## Debug reference
+## v1 debug reference
 
-`artifacts/debug/` contains a deterministic **3 → 4 → 4 → 3** network:
+`artifacts/v1/debug/` contains a deterministic **3 → 4 → 4 → 3** network:
 
 1. Inputs: `x`, `y`, and `distractor`, each 0 or 1.
 2. First layer: `x`, `y`, `x AND y`, `distractor`.
@@ -83,13 +95,13 @@ gradient and circuit-layout contracts are frozen in `tests/fixtures/` and tested
 against the maintained implementation. `BinaryNetwork.from_legacy_state()` still
 loads saved integer snapshots; the old training/pruning implementation is not needed.
 
-## Minecraft schematic export
+## v1 schematic export
 
 Export a saved checkpoint from this directory:
 
 ```bash
-uv run python -m scripts.export_schematic artifacts/debug/model.pt \
-  --output artifacts/debug/network.schem
+uv run python -m scripts.export_schematic artifacts/v1/debug/model.pt \
+  --output artifacts/v1/debug/network.schem
 ```
 
 The same API is available in Python:
@@ -97,8 +109,8 @@ The same API is available in Python:
 ```python
 from mcnn_binary import BinaryNetwork, export_network
 
-network = BinaryNetwork.load("artifacts/debug/model.pt")
-schematic_path, manifest_path = export_network(network, "artifacts/debug/network.schem")
+network = BinaryNetwork.load("artifacts/v1/debug/model.pt")
+schematic_path, manifest_path = export_network(network, "artifacts/v1/debug/network.schem")
 ```
 
 `export_network()` writes a Sponge schematic for **Java 1.21.5** and a JSON
@@ -173,8 +185,8 @@ See [`../shared/README.md`](../shared/README.md) for the common API and tests.
 Use bookshelves in the existing circuit by selecting the constant source:
 
 ```bash
-uv run python -m scripts.export_schematic artifacts/debug/model.pt \
-  --constant-source bookshelf --output artifacts/debug/bookshelf.schem
+uv run python -m scripts.export_schematic artifacts/v1/debug/model.pt \
+  --constant-source bookshelf --output artifacts/v1/debug/bookshelf.schem
 ```
 
 Barrels remain the default. `compile_export_plan()`, `build_schematic()`,
@@ -230,7 +242,7 @@ model, not an in-game redstone simulation.
 uv run python -m scripts.build_bookshelf_debug
 ```
 
-[`artifacts/bookshelf_debug/`](artifacts/bookshelf_debug/README.md) contains a
+[`artifacts/v1/bookshelf_debug/`](artifacts/v1/bookshelf_debug/README.md) contains a
 **3 → 10 → 4** reference, model checkpoint/JSON, bookshelf schematic, manifest,
 complete truth table, and logical/physical arithmetic traces. The first layer
 is dense and exercises both polarities at the maximum strength and at the
@@ -249,6 +261,51 @@ will overwrite programmed bookshelf values.
 
 ## Ordered-threshold activation export
 
-`mcnn_binary.activation_export` extends the affine comparator chain with ungated subtraction stages. The first shelf subtracts the first threshold in accumulator coordinates; later shelves subtract threshold gaps. Constants move from z+3 to z+2, and activation modules have no input gates. `compile_threshold_plan` and `export_threshold_schematic` are available from the package root. Exports include the complete affine-plus-tail schematic, a tail-only overlay and a manifest of container strengths and comparator coordinates. The user supplies the survival-count readout.
+`mcnn_binary.v1.activation_export` extends the affine comparator chain with ungated subtraction stages. The first shelf subtracts the first threshold in accumulator coordinates; later shelves subtract threshold gaps. Constants move from z+3 to z+2, and activation modules have no input gates. `compile_threshold_plan` and `export_threshold_schematic` are available from the package root. Exports include the complete affine-plus-tail schematic, a tail-only overlay and a manifest of container strengths and comparator coordinates. The user supplies the survival-count readout.
 
-Negative first thresholds are supported by shifting the affine bias and thresholds together; capacity checks reject overflow. Zero gaps preserve repeated thresholds, and equality produces no surviving stage. The debug circuit at `artifacts/activation_debug/network.schem` covers these cases. For trained letter classifiers use `letters/scripts/export_final_activation.py` from the repository root; it maps the saved integer final stage onto the existing physical binary engine before appending its threshold tail. Hardware timing and game simulation are not claimed.
+Negative first thresholds are supported by shifting the affine bias and thresholds together; capacity checks reject overflow. Zero gaps preserve repeated thresholds, and equality produces no surviving stage. The debug circuit at `artifacts/v1/activation_debug/network.schem` covers these cases. For trained letter classifiers use `letters/scripts/export_final_activation.py` from the repository root; it maps the saved integer final stage onto the existing physical binary engine before appending its threshold tail. Hardware timing and game simulation are not claimed.
+
+## v2 folded debug schematics
+
+The folded layer stores one weight per bookshelf in a solid wall. The ordered
+stack aligns two layers along z and routes the first layer's output taps into
+the second layer's inputs through two observer banks. The stack exporter
+permutes the second layer's weight columns to match the physical lane order.
+
+```bash
+uv run python -m scripts.build_folded_debug artifacts/v2/layer
+uv run python -m scripts.build_ordered_stack artifacts/v2/stack
+```
+
+The second command generates `ordered_debug_8_8_8.schem` and its manifest,
+which records the lane permutation, launch phases, and tower probe coordinates.
+An in-game check verified all 25 handoff bulbs were off after paste and
+reset. Holding each input bit until it changed gave 16 of 16 correct
+end-to-end output vectors at a 4 RT frame period. All 44 comparator
+edges produced one bulb toggle each. The phase-adjusted handoff delay
+was 11 RT. Using 2 RT input pulses instead caused the first observer to
+emit one pulse per comparator pulse, which made the bulbs accumulate XOR.
+
+## Exact v1 and v2 comparison
+
+Both exports use the same dense **8 → 8 → 8** binary-step network and
+bookshelf signal constants. Dimensions include input, handoff, and output
+circuitry.
+
+| Measurement | v1 unfolded | v2 folded |
+| --- | ---: | ---: |
+| Bounding-box dimensions (x × y × z), in blocks | 40 × 14 × 10 | 12 × 12 × 17 |
+| Sum of bounding-box lengths, in blocks | 64 | 41 |
+| Bounding-box volume, in block positions | 5,600 | 2,448 |
+| Placed blocks | 1,316 | 1,356 |
+| First output latency, in redstone ticks | Unverified | 43.5 |
+| Last output latency, in redstone ticks | Unverified | 50.5 |
+| Verified interval between input frames, in redstone ticks | Unverified | 4 |
+
+Latency is measured from the first scheduled input update of a frame.
+The v2 Minecraft Java 1.21.11 trace measured output transitions at game
+ticks 87, 89, 91, 93, 95, 97, 99, and 101 relative to that update. Two game
+ticks equal one redstone tick. All 16 output vectors matched after the
+bulbs were reset, with inputs held until they changed. The v1 bookshelf
+export did not reproduce the reference outputs in the local Minecraft test,
+so that run provides no valid inference timing for v1.

@@ -3,7 +3,7 @@
 Minecraft neural-network engines with one typed network builder and exporter.
 
 - [`neural/`](neural/README.md): the canonical `Network` model, explicit arithmetic/activation/encoding modules, and hardware-section compiler.
-- [`binary/`](binary/README.md): integer-weight binary-input engines and comparator geometry.
+- [`binary/`](binary/README.md): integer-weight binary-input model with unfolded x-stacked v1 and folded z-stacked v2 hardware layouts.
 - [`ternary/`](ternary/README.md): native ternary-weight streamed engine and event-ROM compiler.
 - [`shared/`](shared/README.md): canonical barrel/bookshelf constants, named block/item encoding and hardware utilities.
 - [`letters/`](letters/README.md): the current 12×12 hexadecimal recognizer, curated data, training and webapp.

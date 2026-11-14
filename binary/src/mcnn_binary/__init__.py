@@ -1,9 +1,14 @@
 """Binary-activation MCNN model family."""
 
-from .activation_export import compile_threshold_plan, export_threshold_schematic
-from .export_plan import compile_export_plan
 from .network import BinaryLayer, BinaryLayerConfig, BinaryNetwork, BinaryNetworkConfig
-from .schematic import build_schematic, export_network, save_schematic
+from .v1 import (
+    build_schematic,
+    compile_export_plan,
+    compile_threshold_plan,
+    export_network,
+    export_threshold_schematic,
+    save_schematic,
+)
 
 __all__ = [
     "BinaryLayer",

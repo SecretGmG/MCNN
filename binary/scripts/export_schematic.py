@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 from mcnn_binary import BinaryNetwork
-from mcnn_binary.schematic import export_network
+from mcnn_binary.v1.schematic import export_network
 
 
 def main() -> None:
