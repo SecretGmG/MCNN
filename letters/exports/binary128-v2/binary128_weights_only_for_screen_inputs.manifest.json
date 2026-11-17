@@ -1,0 +1,9873 @@
+{
+  "format": "mcnn.binary.folded_classifier.v2",
+  "name": "hex12-capped-128-refined",
+  "metadata": {
+    "image": [
+      12,
+      12
+    ],
+    "classes": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "data_version": "3bfaa65ca20f75208e964e9392cc19d34235d144e273b90ef1bda00dea5dcd7a"
+  },
+  "sizes": [
+    144,
+    128,
+    16
+  ],
+  "bounds": {
+    "min": [
+      -2,
+      0,
+      -15
+    ],
+    "max": [
+      146,
+      127,
+      15
+    ]
+  },
+  "paste_origin": [
+    -1,
+    -2,
+    0
+  ],
+  "paste_offset": [
+    -1,
+    2,
+    -15
+  ],
+  "weights_only": true,
+  "circuit_bounds": {
+    "min": [
+      -8,
+      -6,
+      -17
+    ],
+    "max": [
+      146,
+      127,
+      15
+    ]
+  },
+  "paste_command": "//paste -a",
+  "placed_blocks": 20992,
+  "inputs": [
+    [
+      -4,
+      29,
+      -14
+    ],
+    [
+      -4,
+      29,
+      -13
+    ],
+    [
+      -4,
+      29,
+      -12
+    ],
+    [
+      -4,
+      29,
+      -11
+    ],
+    [
+      -4,
+      29,
+      -10
+    ],
+    [
+      -4,
+      29,
+      -9
+    ],
+    [
+      -4,
+      29,
+      -8
+    ],
+    [
+      -4,
+      29,
+      -7
+    ],
+    [
+      -4,
+      29,
+      -6
+    ],
+    [
+      -4,
+      29,
+      -5
+    ],
+    [
+      -4,
+      29,
+      -4
+    ],
+    [
+      -4,
+      29,
+      -3
+    ],
+    [
+      -4,
+      28,
+      -14
+    ],
+    [
+      -4,
+      28,
+      -13
+    ],
+    [
+      -4,
+      28,
+      -12
+    ],
+    [
+      -4,
+      28,
+      -11
+    ],
+    [
+      -4,
+      28,
+      -10
+    ],
+    [
+      -4,
+      28,
+      -9
+    ],
+    [
+      -4,
+      28,
+      -8
+    ],
+    [
+      -4,
+      28,
+      -7
+    ],
+    [
+      -4,
+      28,
+      -6
+    ],
+    [
+      -4,
+      28,
+      -5
+    ],
+    [
+      -4,
+      28,
+      -4
+    ],
+    [
+      -4,
+      28,
+      -3
+    ],
+    [
+      -4,
+      27,
+      -14
+    ],
+    [
+      -4,
+      27,
+      -13
+    ],
+    [
+      -4,
+      27,
+      -12
+    ],
+    [
+      -4,
+      27,
+      -11
+    ],
+    [
+      -4,
+      27,
+      -10
+    ],
+    [
+      -4,
+      27,
+      -9
+    ],
+    [
+      -4,
+      27,
+      -8
+    ],
+    [
+      -4,
+      27,
+      -7
+    ],
+    [
+      -4,
+      27,
+      -6
+    ],
+    [
+      -4,
+      27,
+      -5
+    ],
+    [
+      -4,
+      27,
+      -4
+    ],
+    [
+      -4,
+      27,
+      -3
+    ],
+    [
+      -4,
+      26,
+      -14
+    ],
+    [
+      -4,
+      26,
+      -13
+    ],
+    [
+      -4,
+      26,
+      -12
+    ],
+    [
+      -4,
+      26,
+      -11
+    ],
+    [
+      -4,
+      26,
+      -10
+    ],
+    [
+      -4,
+      26,
+      -9
+    ],
+    [
+      -4,
+      26,
+      -8
+    ],
+    [
+      -4,
+      26,
+      -7
+    ],
+    [
+      -4,
+      26,
+      -6
+    ],
+    [
+      -4,
+      26,
+      -5
+    ],
+    [
+      -4,
+      26,
+      -4
+    ],
+    [
+      -4,
+      26,
+      -3
+    ],
+    [
+      -4,
+      25,
+      -14
+    ],
+    [
+      -4,
+      25,
+      -13
+    ],
+    [
+      -4,
+      25,
+      -12
+    ],
+    [
+      -4,
+      25,
+      -11
+    ],
+    [
+      -4,
+      25,
+      -10
+    ],
+    [
+      -4,
+      25,
+      -9
+    ],
+    [
+      -4,
+      25,
+      -8
+    ],
+    [
+      -4,
+      25,
+      -7
+    ],
+    [
+      -4,
+      25,
+      -6
+    ],
+    [
+      -4,
+      25,
+      -5
+    ],
+    [
+      -4,
+      25,
+      -4
+    ],
+    [
+      -4,
+      25,
+      -3
+    ],
+    [
+      -4,
+      24,
+      -14
+    ],
+    [
+      -4,
+      24,
+      -13
+    ],
+    [
+      -4,
+      24,
+      -12
+    ],
+    [
+      -4,
+      24,
+      -11
+    ],
+    [
+      -4,
+      24,
+      -10
+    ],
+    [
+      -4,
+      24,
+      -9
+    ],
+    [
+      -4,
+      24,
+      -8
+    ],
+    [
+      -4,
+      24,
+      -7
+    ],
+    [
+      -4,
+      24,
+      -6
+    ],
+    [
+      -4,
+      24,
+      -5
+    ],
+    [
+      -4,
+      24,
+      -4
+    ],
+    [
+      -4,
+      24,
+      -3
+    ],
+    [
+      -4,
+      23,
+      -14
+    ],
+    [
+      -4,
+      23,
+      -13
+    ],
+    [
+      -4,
+      23,
+      -12
+    ],
+    [
+      -4,
+      23,
+      -11
+    ],
+    [
+      -4,
+      23,
+      -10
+    ],
+    [
+      -4,
+      23,
+      -9
+    ],
+    [
+      -4,
+      23,
+      -8
+    ],
+    [
+      -4,
+      23,
+      -7
+    ],
+    [
+      -4,
+      23,
+      -6
+    ],
+    [
+      -4,
+      23,
+      -5
+    ],
+    [
+      -4,
+      23,
+      -4
+    ],
+    [
+      -4,
+      23,
+      -3
+    ],
+    [
+      -4,
+      22,
+      -14
+    ],
+    [
+      -4,
+      22,
+      -13
+    ],
+    [
+      -4,
+      22,
+      -12
+    ],
+    [
+      -4,
+      22,
+      -11
+    ],
+    [
+      -4,
+      22,
+      -10
+    ],
+    [
+      -4,
+      22,
+      -9
+    ],
+    [
+      -4,
+      22,
+      -8
+    ],
+    [
+      -4,
+      22,
+      -7
+    ],
+    [
+      -4,
+      22,
+      -6
+    ],
+    [
+      -4,
+      22,
+      -5
+    ],
+    [
+      -4,
+      22,
+      -4
+    ],
+    [
+      -4,
+      22,
+      -3
+    ],
+    [
+      -4,
+      21,
+      -14
+    ],
+    [
+      -4,
+      21,
+      -13
+    ],
+    [
+      -4,
+      21,
+      -12
+    ],
+    [
+      -4,
+      21,
+      -11
+    ],
+    [
+      -4,
+      21,
+      -10
+    ],
+    [
+      -4,
+      21,
+      -9
+    ],
+    [
+      -4,
+      21,
+      -8
+    ],
+    [
+      -4,
+      21,
+      -7
+    ],
+    [
+      -4,
+      21,
+      -6
+    ],
+    [
+      -4,
+      21,
+      -5
+    ],
+    [
+      -4,
+      21,
+      -4
+    ],
+    [
+      -4,
+      21,
+      -3
+    ],
+    [
+      -4,
+      20,
+      -14
+    ],
+    [
+      -4,
+      20,
+      -13
+    ],
+    [
+      -4,
+      20,
+      -12
+    ],
+    [
+      -4,
+      20,
+      -11
+    ],
+    [
+      -4,
+      20,
+      -10
+    ],
+    [
+      -4,
+      20,
+      -9
+    ],
+    [
+      -4,
+      20,
+      -8
+    ],
+    [
+      -4,
+      20,
+      -7
+    ],
+    [
+      -4,
+      20,
+      -6
+    ],
+    [
+      -4,
+      20,
+      -5
+    ],
+    [
+      -4,
+      20,
+      -4
+    ],
+    [
+      -4,
+      20,
+      -3
+    ],
+    [
+      -4,
+      19,
+      -14
+    ],
+    [
+      -4,
+      19,
+      -13
+    ],
+    [
+      -4,
+      19,
+      -12
+    ],
+    [
+      -4,
+      19,
+      -11
+    ],
+    [
+      -4,
+      19,
+      -10
+    ],
+    [
+      -4,
+      19,
+      -9
+    ],
+    [
+      -4,
+      19,
+      -8
+    ],
+    [
+      -4,
+      19,
+      -7
+    ],
+    [
+      -4,
+      19,
+      -6
+    ],
+    [
+      -4,
+      19,
+      -5
+    ],
+    [
+      -4,
+      19,
+      -4
+    ],
+    [
+      -4,
+      19,
+      -3
+    ],
+    [
+      -4,
+      18,
+      -14
+    ],
+    [
+      -4,
+      18,
+      -13
+    ],
+    [
+      -4,
+      18,
+      -12
+    ],
+    [
+      -4,
+      18,
+      -11
+    ],
+    [
+      -4,
+      18,
+      -10
+    ],
+    [
+      -4,
+      18,
+      -9
+    ],
+    [
+      -4,
+      18,
+      -8
+    ],
+    [
+      -4,
+      18,
+      -7
+    ],
+    [
+      -4,
+      18,
+      -6
+    ],
+    [
+      -4,
+      18,
+      -5
+    ],
+    [
+      -4,
+      18,
+      -4
+    ],
+    [
+      -4,
+      18,
+      -3
+    ]
+  ],
+  "input_screen": {
+    "pixel_on": "Place an ordinary inert solid block against the west-facing observer.",
+    "pixel_off": "Remove that block.",
+    "pixel_order": "Rows from top to bottom, columns from left to right facing the screen.",
+    "physical_to_logical_inputs": [
+      143,
+      142,
+      141,
+      140,
+      139,
+      138,
+      137,
+      136,
+      135,
+      134,
+      133,
+      132,
+      131,
+      130,
+      129,
+      128,
+      127,
+      126,
+      125,
+      124,
+      123,
+      122,
+      121,
+      120,
+      119,
+      118,
+      117,
+      116,
+      115,
+      114,
+      113,
+      112,
+      111,
+      110,
+      109,
+      108,
+      107,
+      106,
+      105,
+      104,
+      103,
+      102,
+      101,
+      100,
+      99,
+      98,
+      97,
+      96,
+      95,
+      94,
+      93,
+      92,
+      91,
+      90,
+      89,
+      88,
+      87,
+      86,
+      85,
+      84,
+      83,
+      82,
+      81,
+      80,
+      79,
+      78,
+      77,
+      76,
+      75,
+      74,
+      73,
+      72,
+      71,
+      70,
+      69,
+      68,
+      67,
+      66,
+      65,
+      64,
+      63,
+      62,
+      61,
+      60,
+      59,
+      58,
+      57,
+      56,
+      55,
+      54,
+      53,
+      52,
+      51,
+      50,
+      49,
+      48,
+      47,
+      46,
+      45,
+      44,
+      43,
+      42,
+      41,
+      40,
+      39,
+      38,
+      37,
+      36,
+      35,
+      34,
+      33,
+      32,
+      31,
+      30,
+      29,
+      28,
+      27,
+      26,
+      25,
+      24,
+      23,
+      22,
+      21,
+      20,
+      19,
+      18,
+      17,
+      16,
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "longest_pixel_path_rt": 76,
+    "pixels": [
+      {
+        "row": 0,
+        "column": 0,
+        "logical_input": 0,
+        "position": [
+          -4,
+          29,
+          -14
+        ],
+        "guard_lane": 143,
+        "terminal_bulb": [
+          142,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 73
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "logical_input": 1,
+        "position": [
+          -4,
+          29,
+          -13
+        ],
+        "guard_lane": 142,
+        "terminal_bulb": [
+          142,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 71
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "logical_input": 2,
+        "position": [
+          -4,
+          29,
+          -12
+        ],
+        "guard_lane": 141,
+        "terminal_bulb": [
+          140,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 76
+      },
+      {
+        "row": 0,
+        "column": 3,
+        "logical_input": 3,
+        "position": [
+          -4,
+          29,
+          -11
+        ],
+        "guard_lane": 140,
+        "terminal_bulb": [
+          140,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 65
+      },
+      {
+        "row": 0,
+        "column": 4,
+        "logical_input": 4,
+        "position": [
+          -4,
+          29,
+          -10
+        ],
+        "guard_lane": 139,
+        "terminal_bulb": [
+          138,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 73
+      },
+      {
+        "row": 0,
+        "column": 5,
+        "logical_input": 5,
+        "position": [
+          -4,
+          29,
+          -9
+        ],
+        "guard_lane": 138,
+        "terminal_bulb": [
+          138,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 67
+      },
+      {
+        "row": 0,
+        "column": 6,
+        "logical_input": 6,
+        "position": [
+          -4,
+          29,
+          -8
+        ],
+        "guard_lane": 137,
+        "terminal_bulb": [
+          136,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 72
+      },
+      {
+        "row": 0,
+        "column": 7,
+        "logical_input": 7,
+        "position": [
+          -4,
+          29,
+          -7
+        ],
+        "guard_lane": 136,
+        "terminal_bulb": [
+          136,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 65
+      },
+      {
+        "row": 0,
+        "column": 8,
+        "logical_input": 8,
+        "position": [
+          -4,
+          29,
+          -6
+        ],
+        "guard_lane": 135,
+        "terminal_bulb": [
+          134,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 69
+      },
+      {
+        "row": 0,
+        "column": 9,
+        "logical_input": 9,
+        "position": [
+          -4,
+          29,
+          -5
+        ],
+        "guard_lane": 134,
+        "terminal_bulb": [
+          134,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 63
+      },
+      {
+        "row": 0,
+        "column": 10,
+        "logical_input": 10,
+        "position": [
+          -4,
+          29,
+          -4
+        ],
+        "guard_lane": 133,
+        "terminal_bulb": [
+          132,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 72
+      },
+      {
+        "row": 0,
+        "column": 11,
+        "logical_input": 11,
+        "position": [
+          -4,
+          29,
+          -3
+        ],
+        "guard_lane": 132,
+        "terminal_bulb": [
+          132,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 60
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "logical_input": 12,
+        "position": [
+          -4,
+          28,
+          -14
+        ],
+        "guard_lane": 131,
+        "terminal_bulb": [
+          130,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 68
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "logical_input": 13,
+        "position": [
+          -4,
+          28,
+          -13
+        ],
+        "guard_lane": 130,
+        "terminal_bulb": [
+          130,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 66
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "logical_input": 14,
+        "position": [
+          -4,
+          28,
+          -12
+        ],
+        "guard_lane": 129,
+        "terminal_bulb": [
+          128,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 71
+      },
+      {
+        "row": 1,
+        "column": 3,
+        "logical_input": 15,
+        "position": [
+          -4,
+          28,
+          -11
+        ],
+        "guard_lane": 128,
+        "terminal_bulb": [
+          128,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 60
+      },
+      {
+        "row": 1,
+        "column": 4,
+        "logical_input": 16,
+        "position": [
+          -4,
+          28,
+          -10
+        ],
+        "guard_lane": 127,
+        "terminal_bulb": [
+          126,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 68
+      },
+      {
+        "row": 1,
+        "column": 5,
+        "logical_input": 17,
+        "position": [
+          -4,
+          28,
+          -9
+        ],
+        "guard_lane": 126,
+        "terminal_bulb": [
+          126,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 62
+      },
+      {
+        "row": 1,
+        "column": 6,
+        "logical_input": 18,
+        "position": [
+          -4,
+          28,
+          -8
+        ],
+        "guard_lane": 125,
+        "terminal_bulb": [
+          124,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 67
+      },
+      {
+        "row": 1,
+        "column": 7,
+        "logical_input": 19,
+        "position": [
+          -4,
+          28,
+          -7
+        ],
+        "guard_lane": 124,
+        "terminal_bulb": [
+          124,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 60
+      },
+      {
+        "row": 1,
+        "column": 8,
+        "logical_input": 20,
+        "position": [
+          -4,
+          28,
+          -6
+        ],
+        "guard_lane": 123,
+        "terminal_bulb": [
+          122,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 64
+      },
+      {
+        "row": 1,
+        "column": 9,
+        "logical_input": 21,
+        "position": [
+          -4,
+          28,
+          -5
+        ],
+        "guard_lane": 122,
+        "terminal_bulb": [
+          122,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 58
+      },
+      {
+        "row": 1,
+        "column": 10,
+        "logical_input": 22,
+        "position": [
+          -4,
+          28,
+          -4
+        ],
+        "guard_lane": 121,
+        "terminal_bulb": [
+          120,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 67
+      },
+      {
+        "row": 1,
+        "column": 11,
+        "logical_input": 23,
+        "position": [
+          -4,
+          28,
+          -3
+        ],
+        "guard_lane": 120,
+        "terminal_bulb": [
+          120,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 55
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "logical_input": 24,
+        "position": [
+          -4,
+          27,
+          -14
+        ],
+        "guard_lane": 119,
+        "terminal_bulb": [
+          118,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 63
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "logical_input": 25,
+        "position": [
+          -4,
+          27,
+          -13
+        ],
+        "guard_lane": 118,
+        "terminal_bulb": [
+          118,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 61
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "logical_input": 26,
+        "position": [
+          -4,
+          27,
+          -12
+        ],
+        "guard_lane": 117,
+        "terminal_bulb": [
+          116,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 66
+      },
+      {
+        "row": 2,
+        "column": 3,
+        "logical_input": 27,
+        "position": [
+          -4,
+          27,
+          -11
+        ],
+        "guard_lane": 116,
+        "terminal_bulb": [
+          116,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 55
+      },
+      {
+        "row": 2,
+        "column": 4,
+        "logical_input": 28,
+        "position": [
+          -4,
+          27,
+          -10
+        ],
+        "guard_lane": 115,
+        "terminal_bulb": [
+          114,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 63
+      },
+      {
+        "row": 2,
+        "column": 5,
+        "logical_input": 29,
+        "position": [
+          -4,
+          27,
+          -9
+        ],
+        "guard_lane": 114,
+        "terminal_bulb": [
+          114,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 57
+      },
+      {
+        "row": 2,
+        "column": 6,
+        "logical_input": 30,
+        "position": [
+          -4,
+          27,
+          -8
+        ],
+        "guard_lane": 113,
+        "terminal_bulb": [
+          112,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 62
+      },
+      {
+        "row": 2,
+        "column": 7,
+        "logical_input": 31,
+        "position": [
+          -4,
+          27,
+          -7
+        ],
+        "guard_lane": 112,
+        "terminal_bulb": [
+          112,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 55
+      },
+      {
+        "row": 2,
+        "column": 8,
+        "logical_input": 32,
+        "position": [
+          -4,
+          27,
+          -6
+        ],
+        "guard_lane": 111,
+        "terminal_bulb": [
+          110,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 59
+      },
+      {
+        "row": 2,
+        "column": 9,
+        "logical_input": 33,
+        "position": [
+          -4,
+          27,
+          -5
+        ],
+        "guard_lane": 110,
+        "terminal_bulb": [
+          110,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 53
+      },
+      {
+        "row": 2,
+        "column": 10,
+        "logical_input": 34,
+        "position": [
+          -4,
+          27,
+          -4
+        ],
+        "guard_lane": 109,
+        "terminal_bulb": [
+          108,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 62
+      },
+      {
+        "row": 2,
+        "column": 11,
+        "logical_input": 35,
+        "position": [
+          -4,
+          27,
+          -3
+        ],
+        "guard_lane": 108,
+        "terminal_bulb": [
+          108,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 50
+      },
+      {
+        "row": 3,
+        "column": 0,
+        "logical_input": 36,
+        "position": [
+          -4,
+          26,
+          -14
+        ],
+        "guard_lane": 107,
+        "terminal_bulb": [
+          106,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 60
+      },
+      {
+        "row": 3,
+        "column": 1,
+        "logical_input": 37,
+        "position": [
+          -4,
+          26,
+          -13
+        ],
+        "guard_lane": 106,
+        "terminal_bulb": [
+          106,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 58
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "logical_input": 38,
+        "position": [
+          -4,
+          26,
+          -12
+        ],
+        "guard_lane": 105,
+        "terminal_bulb": [
+          104,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 63
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "logical_input": 39,
+        "position": [
+          -4,
+          26,
+          -11
+        ],
+        "guard_lane": 104,
+        "terminal_bulb": [
+          104,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 52
+      },
+      {
+        "row": 3,
+        "column": 4,
+        "logical_input": 40,
+        "position": [
+          -4,
+          26,
+          -10
+        ],
+        "guard_lane": 103,
+        "terminal_bulb": [
+          102,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 60
+      },
+      {
+        "row": 3,
+        "column": 5,
+        "logical_input": 41,
+        "position": [
+          -4,
+          26,
+          -9
+        ],
+        "guard_lane": 102,
+        "terminal_bulb": [
+          102,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 54
+      },
+      {
+        "row": 3,
+        "column": 6,
+        "logical_input": 42,
+        "position": [
+          -4,
+          26,
+          -8
+        ],
+        "guard_lane": 101,
+        "terminal_bulb": [
+          100,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 59
+      },
+      {
+        "row": 3,
+        "column": 7,
+        "logical_input": 43,
+        "position": [
+          -4,
+          26,
+          -7
+        ],
+        "guard_lane": 100,
+        "terminal_bulb": [
+          100,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 52
+      },
+      {
+        "row": 3,
+        "column": 8,
+        "logical_input": 44,
+        "position": [
+          -4,
+          26,
+          -6
+        ],
+        "guard_lane": 99,
+        "terminal_bulb": [
+          98,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 56
+      },
+      {
+        "row": 3,
+        "column": 9,
+        "logical_input": 45,
+        "position": [
+          -4,
+          26,
+          -5
+        ],
+        "guard_lane": 98,
+        "terminal_bulb": [
+          98,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 50
+      },
+      {
+        "row": 3,
+        "column": 10,
+        "logical_input": 46,
+        "position": [
+          -4,
+          26,
+          -4
+        ],
+        "guard_lane": 97,
+        "terminal_bulb": [
+          96,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 59
+      },
+      {
+        "row": 3,
+        "column": 11,
+        "logical_input": 47,
+        "position": [
+          -4,
+          26,
+          -3
+        ],
+        "guard_lane": 96,
+        "terminal_bulb": [
+          96,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 47
+      },
+      {
+        "row": 4,
+        "column": 0,
+        "logical_input": 48,
+        "position": [
+          -4,
+          25,
+          -14
+        ],
+        "guard_lane": 95,
+        "terminal_bulb": [
+          94,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 55
+      },
+      {
+        "row": 4,
+        "column": 1,
+        "logical_input": 49,
+        "position": [
+          -4,
+          25,
+          -13
+        ],
+        "guard_lane": 94,
+        "terminal_bulb": [
+          94,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 53
+      },
+      {
+        "row": 4,
+        "column": 2,
+        "logical_input": 50,
+        "position": [
+          -4,
+          25,
+          -12
+        ],
+        "guard_lane": 93,
+        "terminal_bulb": [
+          92,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 58
+      },
+      {
+        "row": 4,
+        "column": 3,
+        "logical_input": 51,
+        "position": [
+          -4,
+          25,
+          -11
+        ],
+        "guard_lane": 92,
+        "terminal_bulb": [
+          92,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 47
+      },
+      {
+        "row": 4,
+        "column": 4,
+        "logical_input": 52,
+        "position": [
+          -4,
+          25,
+          -10
+        ],
+        "guard_lane": 91,
+        "terminal_bulb": [
+          90,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 55
+      },
+      {
+        "row": 4,
+        "column": 5,
+        "logical_input": 53,
+        "position": [
+          -4,
+          25,
+          -9
+        ],
+        "guard_lane": 90,
+        "terminal_bulb": [
+          90,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 49
+      },
+      {
+        "row": 4,
+        "column": 6,
+        "logical_input": 54,
+        "position": [
+          -4,
+          25,
+          -8
+        ],
+        "guard_lane": 89,
+        "terminal_bulb": [
+          88,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 54
+      },
+      {
+        "row": 4,
+        "column": 7,
+        "logical_input": 55,
+        "position": [
+          -4,
+          25,
+          -7
+        ],
+        "guard_lane": 88,
+        "terminal_bulb": [
+          88,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 47
+      },
+      {
+        "row": 4,
+        "column": 8,
+        "logical_input": 56,
+        "position": [
+          -4,
+          25,
+          -6
+        ],
+        "guard_lane": 87,
+        "terminal_bulb": [
+          86,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 51
+      },
+      {
+        "row": 4,
+        "column": 9,
+        "logical_input": 57,
+        "position": [
+          -4,
+          25,
+          -5
+        ],
+        "guard_lane": 86,
+        "terminal_bulb": [
+          86,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 45
+      },
+      {
+        "row": 4,
+        "column": 10,
+        "logical_input": 58,
+        "position": [
+          -4,
+          25,
+          -4
+        ],
+        "guard_lane": 85,
+        "terminal_bulb": [
+          84,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 54
+      },
+      {
+        "row": 4,
+        "column": 11,
+        "logical_input": 59,
+        "position": [
+          -4,
+          25,
+          -3
+        ],
+        "guard_lane": 84,
+        "terminal_bulb": [
+          84,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 42
+      },
+      {
+        "row": 5,
+        "column": 0,
+        "logical_input": 60,
+        "position": [
+          -4,
+          24,
+          -14
+        ],
+        "guard_lane": 83,
+        "terminal_bulb": [
+          82,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 50
+      },
+      {
+        "row": 5,
+        "column": 1,
+        "logical_input": 61,
+        "position": [
+          -4,
+          24,
+          -13
+        ],
+        "guard_lane": 82,
+        "terminal_bulb": [
+          82,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 48
+      },
+      {
+        "row": 5,
+        "column": 2,
+        "logical_input": 62,
+        "position": [
+          -4,
+          24,
+          -12
+        ],
+        "guard_lane": 81,
+        "terminal_bulb": [
+          80,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 53
+      },
+      {
+        "row": 5,
+        "column": 3,
+        "logical_input": 63,
+        "position": [
+          -4,
+          24,
+          -11
+        ],
+        "guard_lane": 80,
+        "terminal_bulb": [
+          80,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 42
+      },
+      {
+        "row": 5,
+        "column": 4,
+        "logical_input": 64,
+        "position": [
+          -4,
+          24,
+          -10
+        ],
+        "guard_lane": 79,
+        "terminal_bulb": [
+          78,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 50
+      },
+      {
+        "row": 5,
+        "column": 5,
+        "logical_input": 65,
+        "position": [
+          -4,
+          24,
+          -9
+        ],
+        "guard_lane": 78,
+        "terminal_bulb": [
+          78,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 44
+      },
+      {
+        "row": 5,
+        "column": 6,
+        "logical_input": 66,
+        "position": [
+          -4,
+          24,
+          -8
+        ],
+        "guard_lane": 77,
+        "terminal_bulb": [
+          76,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 49
+      },
+      {
+        "row": 5,
+        "column": 7,
+        "logical_input": 67,
+        "position": [
+          -4,
+          24,
+          -7
+        ],
+        "guard_lane": 76,
+        "terminal_bulb": [
+          76,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 42
+      },
+      {
+        "row": 5,
+        "column": 8,
+        "logical_input": 68,
+        "position": [
+          -4,
+          24,
+          -6
+        ],
+        "guard_lane": 75,
+        "terminal_bulb": [
+          74,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 46
+      },
+      {
+        "row": 5,
+        "column": 9,
+        "logical_input": 69,
+        "position": [
+          -4,
+          24,
+          -5
+        ],
+        "guard_lane": 74,
+        "terminal_bulb": [
+          74,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 40
+      },
+      {
+        "row": 5,
+        "column": 10,
+        "logical_input": 70,
+        "position": [
+          -4,
+          24,
+          -4
+        ],
+        "guard_lane": 73,
+        "terminal_bulb": [
+          72,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 49
+      },
+      {
+        "row": 5,
+        "column": 11,
+        "logical_input": 71,
+        "position": [
+          -4,
+          24,
+          -3
+        ],
+        "guard_lane": 72,
+        "terminal_bulb": [
+          72,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 37
+      },
+      {
+        "row": 6,
+        "column": 0,
+        "logical_input": 72,
+        "position": [
+          -4,
+          23,
+          -14
+        ],
+        "guard_lane": 71,
+        "terminal_bulb": [
+          70,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 47
+      },
+      {
+        "row": 6,
+        "column": 1,
+        "logical_input": 73,
+        "position": [
+          -4,
+          23,
+          -13
+        ],
+        "guard_lane": 70,
+        "terminal_bulb": [
+          70,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 45
+      },
+      {
+        "row": 6,
+        "column": 2,
+        "logical_input": 74,
+        "position": [
+          -4,
+          23,
+          -12
+        ],
+        "guard_lane": 69,
+        "terminal_bulb": [
+          68,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 50
+      },
+      {
+        "row": 6,
+        "column": 3,
+        "logical_input": 75,
+        "position": [
+          -4,
+          23,
+          -11
+        ],
+        "guard_lane": 68,
+        "terminal_bulb": [
+          68,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 39
+      },
+      {
+        "row": 6,
+        "column": 4,
+        "logical_input": 76,
+        "position": [
+          -4,
+          23,
+          -10
+        ],
+        "guard_lane": 67,
+        "terminal_bulb": [
+          66,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 47
+      },
+      {
+        "row": 6,
+        "column": 5,
+        "logical_input": 77,
+        "position": [
+          -4,
+          23,
+          -9
+        ],
+        "guard_lane": 66,
+        "terminal_bulb": [
+          66,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 41
+      },
+      {
+        "row": 6,
+        "column": 6,
+        "logical_input": 78,
+        "position": [
+          -4,
+          23,
+          -8
+        ],
+        "guard_lane": 65,
+        "terminal_bulb": [
+          64,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 46
+      },
+      {
+        "row": 6,
+        "column": 7,
+        "logical_input": 79,
+        "position": [
+          -4,
+          23,
+          -7
+        ],
+        "guard_lane": 64,
+        "terminal_bulb": [
+          64,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 39
+      },
+      {
+        "row": 6,
+        "column": 8,
+        "logical_input": 80,
+        "position": [
+          -4,
+          23,
+          -6
+        ],
+        "guard_lane": 63,
+        "terminal_bulb": [
+          62,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 43
+      },
+      {
+        "row": 6,
+        "column": 9,
+        "logical_input": 81,
+        "position": [
+          -4,
+          23,
+          -5
+        ],
+        "guard_lane": 62,
+        "terminal_bulb": [
+          62,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 37
+      },
+      {
+        "row": 6,
+        "column": 10,
+        "logical_input": 82,
+        "position": [
+          -4,
+          23,
+          -4
+        ],
+        "guard_lane": 61,
+        "terminal_bulb": [
+          60,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 46
+      },
+      {
+        "row": 6,
+        "column": 11,
+        "logical_input": 83,
+        "position": [
+          -4,
+          23,
+          -3
+        ],
+        "guard_lane": 60,
+        "terminal_bulb": [
+          60,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 34
+      },
+      {
+        "row": 7,
+        "column": 0,
+        "logical_input": 84,
+        "position": [
+          -4,
+          22,
+          -14
+        ],
+        "guard_lane": 59,
+        "terminal_bulb": [
+          58,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 42
+      },
+      {
+        "row": 7,
+        "column": 1,
+        "logical_input": 85,
+        "position": [
+          -4,
+          22,
+          -13
+        ],
+        "guard_lane": 58,
+        "terminal_bulb": [
+          58,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 40
+      },
+      {
+        "row": 7,
+        "column": 2,
+        "logical_input": 86,
+        "position": [
+          -4,
+          22,
+          -12
+        ],
+        "guard_lane": 57,
+        "terminal_bulb": [
+          56,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 45
+      },
+      {
+        "row": 7,
+        "column": 3,
+        "logical_input": 87,
+        "position": [
+          -4,
+          22,
+          -11
+        ],
+        "guard_lane": 56,
+        "terminal_bulb": [
+          56,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 34
+      },
+      {
+        "row": 7,
+        "column": 4,
+        "logical_input": 88,
+        "position": [
+          -4,
+          22,
+          -10
+        ],
+        "guard_lane": 55,
+        "terminal_bulb": [
+          54,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 42
+      },
+      {
+        "row": 7,
+        "column": 5,
+        "logical_input": 89,
+        "position": [
+          -4,
+          22,
+          -9
+        ],
+        "guard_lane": 54,
+        "terminal_bulb": [
+          54,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 36
+      },
+      {
+        "row": 7,
+        "column": 6,
+        "logical_input": 90,
+        "position": [
+          -4,
+          22,
+          -8
+        ],
+        "guard_lane": 53,
+        "terminal_bulb": [
+          52,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 41
+      },
+      {
+        "row": 7,
+        "column": 7,
+        "logical_input": 91,
+        "position": [
+          -4,
+          22,
+          -7
+        ],
+        "guard_lane": 52,
+        "terminal_bulb": [
+          52,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 34
+      },
+      {
+        "row": 7,
+        "column": 8,
+        "logical_input": 92,
+        "position": [
+          -4,
+          22,
+          -6
+        ],
+        "guard_lane": 51,
+        "terminal_bulb": [
+          50,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 38
+      },
+      {
+        "row": 7,
+        "column": 9,
+        "logical_input": 93,
+        "position": [
+          -4,
+          22,
+          -5
+        ],
+        "guard_lane": 50,
+        "terminal_bulb": [
+          50,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 32
+      },
+      {
+        "row": 7,
+        "column": 10,
+        "logical_input": 94,
+        "position": [
+          -4,
+          22,
+          -4
+        ],
+        "guard_lane": 49,
+        "terminal_bulb": [
+          48,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 41
+      },
+      {
+        "row": 7,
+        "column": 11,
+        "logical_input": 95,
+        "position": [
+          -4,
+          22,
+          -3
+        ],
+        "guard_lane": 48,
+        "terminal_bulb": [
+          48,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 29
+      },
+      {
+        "row": 8,
+        "column": 0,
+        "logical_input": 96,
+        "position": [
+          -4,
+          21,
+          -14
+        ],
+        "guard_lane": 47,
+        "terminal_bulb": [
+          46,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 37
+      },
+      {
+        "row": 8,
+        "column": 1,
+        "logical_input": 97,
+        "position": [
+          -4,
+          21,
+          -13
+        ],
+        "guard_lane": 46,
+        "terminal_bulb": [
+          46,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 35
+      },
+      {
+        "row": 8,
+        "column": 2,
+        "logical_input": 98,
+        "position": [
+          -4,
+          21,
+          -12
+        ],
+        "guard_lane": 45,
+        "terminal_bulb": [
+          44,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 40
+      },
+      {
+        "row": 8,
+        "column": 3,
+        "logical_input": 99,
+        "position": [
+          -4,
+          21,
+          -11
+        ],
+        "guard_lane": 44,
+        "terminal_bulb": [
+          44,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 29
+      },
+      {
+        "row": 8,
+        "column": 4,
+        "logical_input": 100,
+        "position": [
+          -4,
+          21,
+          -10
+        ],
+        "guard_lane": 43,
+        "terminal_bulb": [
+          42,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 37
+      },
+      {
+        "row": 8,
+        "column": 5,
+        "logical_input": 101,
+        "position": [
+          -4,
+          21,
+          -9
+        ],
+        "guard_lane": 42,
+        "terminal_bulb": [
+          42,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 31
+      },
+      {
+        "row": 8,
+        "column": 6,
+        "logical_input": 102,
+        "position": [
+          -4,
+          21,
+          -8
+        ],
+        "guard_lane": 41,
+        "terminal_bulb": [
+          40,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 36
+      },
+      {
+        "row": 8,
+        "column": 7,
+        "logical_input": 103,
+        "position": [
+          -4,
+          21,
+          -7
+        ],
+        "guard_lane": 40,
+        "terminal_bulb": [
+          40,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 29
+      },
+      {
+        "row": 8,
+        "column": 8,
+        "logical_input": 104,
+        "position": [
+          -4,
+          21,
+          -6
+        ],
+        "guard_lane": 39,
+        "terminal_bulb": [
+          38,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 33
+      },
+      {
+        "row": 8,
+        "column": 9,
+        "logical_input": 105,
+        "position": [
+          -4,
+          21,
+          -5
+        ],
+        "guard_lane": 38,
+        "terminal_bulb": [
+          38,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 27
+      },
+      {
+        "row": 8,
+        "column": 10,
+        "logical_input": 106,
+        "position": [
+          -4,
+          21,
+          -4
+        ],
+        "guard_lane": 37,
+        "terminal_bulb": [
+          36,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 36
+      },
+      {
+        "row": 8,
+        "column": 11,
+        "logical_input": 107,
+        "position": [
+          -4,
+          21,
+          -3
+        ],
+        "guard_lane": 36,
+        "terminal_bulb": [
+          36,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 24
+      },
+      {
+        "row": 9,
+        "column": 0,
+        "logical_input": 108,
+        "position": [
+          -4,
+          20,
+          -14
+        ],
+        "guard_lane": 35,
+        "terminal_bulb": [
+          34,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 34
+      },
+      {
+        "row": 9,
+        "column": 1,
+        "logical_input": 109,
+        "position": [
+          -4,
+          20,
+          -13
+        ],
+        "guard_lane": 34,
+        "terminal_bulb": [
+          34,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 32
+      },
+      {
+        "row": 9,
+        "column": 2,
+        "logical_input": 110,
+        "position": [
+          -4,
+          20,
+          -12
+        ],
+        "guard_lane": 33,
+        "terminal_bulb": [
+          32,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 37
+      },
+      {
+        "row": 9,
+        "column": 3,
+        "logical_input": 111,
+        "position": [
+          -4,
+          20,
+          -11
+        ],
+        "guard_lane": 32,
+        "terminal_bulb": [
+          32,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 26
+      },
+      {
+        "row": 9,
+        "column": 4,
+        "logical_input": 112,
+        "position": [
+          -4,
+          20,
+          -10
+        ],
+        "guard_lane": 31,
+        "terminal_bulb": [
+          30,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 34
+      },
+      {
+        "row": 9,
+        "column": 5,
+        "logical_input": 113,
+        "position": [
+          -4,
+          20,
+          -9
+        ],
+        "guard_lane": 30,
+        "terminal_bulb": [
+          30,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 28
+      },
+      {
+        "row": 9,
+        "column": 6,
+        "logical_input": 114,
+        "position": [
+          -4,
+          20,
+          -8
+        ],
+        "guard_lane": 29,
+        "terminal_bulb": [
+          28,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 33
+      },
+      {
+        "row": 9,
+        "column": 7,
+        "logical_input": 115,
+        "position": [
+          -4,
+          20,
+          -7
+        ],
+        "guard_lane": 28,
+        "terminal_bulb": [
+          28,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 26
+      },
+      {
+        "row": 9,
+        "column": 8,
+        "logical_input": 116,
+        "position": [
+          -4,
+          20,
+          -6
+        ],
+        "guard_lane": 27,
+        "terminal_bulb": [
+          26,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 30
+      },
+      {
+        "row": 9,
+        "column": 9,
+        "logical_input": 117,
+        "position": [
+          -4,
+          20,
+          -5
+        ],
+        "guard_lane": 26,
+        "terminal_bulb": [
+          26,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 24
+      },
+      {
+        "row": 9,
+        "column": 10,
+        "logical_input": 118,
+        "position": [
+          -4,
+          20,
+          -4
+        ],
+        "guard_lane": 25,
+        "terminal_bulb": [
+          24,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 33
+      },
+      {
+        "row": 9,
+        "column": 11,
+        "logical_input": 119,
+        "position": [
+          -4,
+          20,
+          -3
+        ],
+        "guard_lane": 24,
+        "terminal_bulb": [
+          24,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 21
+      },
+      {
+        "row": 10,
+        "column": 0,
+        "logical_input": 120,
+        "position": [
+          -4,
+          19,
+          -14
+        ],
+        "guard_lane": 23,
+        "terminal_bulb": [
+          22,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 29
+      },
+      {
+        "row": 10,
+        "column": 1,
+        "logical_input": 121,
+        "position": [
+          -4,
+          19,
+          -13
+        ],
+        "guard_lane": 22,
+        "terminal_bulb": [
+          22,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 27
+      },
+      {
+        "row": 10,
+        "column": 2,
+        "logical_input": 122,
+        "position": [
+          -4,
+          19,
+          -12
+        ],
+        "guard_lane": 21,
+        "terminal_bulb": [
+          20,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 32
+      },
+      {
+        "row": 10,
+        "column": 3,
+        "logical_input": 123,
+        "position": [
+          -4,
+          19,
+          -11
+        ],
+        "guard_lane": 20,
+        "terminal_bulb": [
+          20,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 21
+      },
+      {
+        "row": 10,
+        "column": 4,
+        "logical_input": 124,
+        "position": [
+          -4,
+          19,
+          -10
+        ],
+        "guard_lane": 19,
+        "terminal_bulb": [
+          18,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 29
+      },
+      {
+        "row": 10,
+        "column": 5,
+        "logical_input": 125,
+        "position": [
+          -4,
+          19,
+          -9
+        ],
+        "guard_lane": 18,
+        "terminal_bulb": [
+          18,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 23
+      },
+      {
+        "row": 10,
+        "column": 6,
+        "logical_input": 126,
+        "position": [
+          -4,
+          19,
+          -8
+        ],
+        "guard_lane": 17,
+        "terminal_bulb": [
+          16,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 28
+      },
+      {
+        "row": 10,
+        "column": 7,
+        "logical_input": 127,
+        "position": [
+          -4,
+          19,
+          -7
+        ],
+        "guard_lane": 16,
+        "terminal_bulb": [
+          16,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 21
+      },
+      {
+        "row": 10,
+        "column": 8,
+        "logical_input": 128,
+        "position": [
+          -4,
+          19,
+          -6
+        ],
+        "guard_lane": 15,
+        "terminal_bulb": [
+          14,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 25
+      },
+      {
+        "row": 10,
+        "column": 9,
+        "logical_input": 129,
+        "position": [
+          -4,
+          19,
+          -5
+        ],
+        "guard_lane": 14,
+        "terminal_bulb": [
+          14,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 19
+      },
+      {
+        "row": 10,
+        "column": 10,
+        "logical_input": 130,
+        "position": [
+          -4,
+          19,
+          -4
+        ],
+        "guard_lane": 13,
+        "terminal_bulb": [
+          12,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 28
+      },
+      {
+        "row": 10,
+        "column": 11,
+        "logical_input": 131,
+        "position": [
+          -4,
+          19,
+          -3
+        ],
+        "guard_lane": 12,
+        "terminal_bulb": [
+          12,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 16
+      },
+      {
+        "row": 11,
+        "column": 0,
+        "logical_input": 132,
+        "position": [
+          -4,
+          18,
+          -14
+        ],
+        "guard_lane": 11,
+        "terminal_bulb": [
+          10,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 24
+      },
+      {
+        "row": 11,
+        "column": 1,
+        "logical_input": 133,
+        "position": [
+          -4,
+          18,
+          -13
+        ],
+        "guard_lane": 10,
+        "terminal_bulb": [
+          10,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 22
+      },
+      {
+        "row": 11,
+        "column": 2,
+        "logical_input": 134,
+        "position": [
+          -4,
+          18,
+          -12
+        ],
+        "guard_lane": 9,
+        "terminal_bulb": [
+          8,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 27
+      },
+      {
+        "row": 11,
+        "column": 3,
+        "logical_input": 135,
+        "position": [
+          -4,
+          18,
+          -11
+        ],
+        "guard_lane": 8,
+        "terminal_bulb": [
+          8,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 16
+      },
+      {
+        "row": 11,
+        "column": 4,
+        "logical_input": 136,
+        "position": [
+          -4,
+          18,
+          -10
+        ],
+        "guard_lane": 7,
+        "terminal_bulb": [
+          6,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 24
+      },
+      {
+        "row": 11,
+        "column": 5,
+        "logical_input": 137,
+        "position": [
+          -4,
+          18,
+          -9
+        ],
+        "guard_lane": 6,
+        "terminal_bulb": [
+          6,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 18
+      },
+      {
+        "row": 11,
+        "column": 6,
+        "logical_input": 138,
+        "position": [
+          -4,
+          18,
+          -8
+        ],
+        "guard_lane": 5,
+        "terminal_bulb": [
+          4,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 23
+      },
+      {
+        "row": 11,
+        "column": 7,
+        "logical_input": 139,
+        "position": [
+          -4,
+          18,
+          -7
+        ],
+        "guard_lane": 4,
+        "terminal_bulb": [
+          4,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 16
+      },
+      {
+        "row": 11,
+        "column": 8,
+        "logical_input": 140,
+        "position": [
+          -4,
+          18,
+          -6
+        ],
+        "guard_lane": 3,
+        "terminal_bulb": [
+          2,
+          -3,
+          7
+        ],
+        "pixel_to_data_rt": 20
+      },
+      {
+        "row": 11,
+        "column": 9,
+        "logical_input": 141,
+        "position": [
+          -4,
+          18,
+          -5
+        ],
+        "guard_lane": 2,
+        "terminal_bulb": [
+          2,
+          -5,
+          -2
+        ],
+        "pixel_to_data_rt": 14
+      },
+      {
+        "row": 11,
+        "column": 10,
+        "logical_input": 142,
+        "position": [
+          -4,
+          18,
+          -4
+        ],
+        "guard_lane": 1,
+        "terminal_bulb": [
+          0,
+          -5,
+          7
+        ],
+        "pixel_to_data_rt": 23
+      },
+      {
+        "row": 11,
+        "column": 11,
+        "logical_input": 143,
+        "position": [
+          -4,
+          18,
+          -3
+        ],
+        "guard_lane": 0,
+        "terminal_bulb": [
+          0,
+          -3,
+          -2
+        ],
+        "pixel_to_data_rt": 11
+      }
+    ]
+  },
+  "input_guard": {
+    "clock_output": [
+      -3,
+      -4,
+      3
+    ],
+    "run_switch": [
+      -4,
+      -4,
+      4
+    ],
+    "run_switch_powered_means": "paused",
+    "clock_period_rt": 4,
+    "clock_idle_strength": 15,
+    "clock_low_rt": 2,
+    "clock_initialization_rt": 152,
+    "minimum_launch_interval_rt": 4,
+    "ports": [
+      {
+        "data": [
+          0,
+          -3,
+          -1
+        ],
+        "output": [
+          0,
+          0,
+          2
+        ],
+        "launch_rt": 8
+      },
+      {
+        "data": [
+          0,
+          -5,
+          6
+        ],
+        "output": [
+          1,
+          0,
+          4
+        ],
+        "launch_rt": 156
+      },
+      {
+        "data": [
+          2,
+          -5,
+          -1
+        ],
+        "output": [
+          2,
+          0,
+          2
+        ],
+        "launch_rt": 9
+      },
+      {
+        "data": [
+          2,
+          -3,
+          6
+        ],
+        "output": [
+          3,
+          0,
+          4
+        ],
+        "launch_rt": 155
+      },
+      {
+        "data": [
+          4,
+          -3,
+          -1
+        ],
+        "output": [
+          4,
+          0,
+          2
+        ],
+        "launch_rt": 10
+      },
+      {
+        "data": [
+          4,
+          -5,
+          6
+        ],
+        "output": [
+          5,
+          0,
+          4
+        ],
+        "launch_rt": 154
+      },
+      {
+        "data": [
+          6,
+          -5,
+          -1
+        ],
+        "output": [
+          6,
+          0,
+          2
+        ],
+        "launch_rt": 11
+      },
+      {
+        "data": [
+          6,
+          -3,
+          6
+        ],
+        "output": [
+          7,
+          0,
+          4
+        ],
+        "launch_rt": 153
+      },
+      {
+        "data": [
+          8,
+          -3,
+          -1
+        ],
+        "output": [
+          8,
+          0,
+          2
+        ],
+        "launch_rt": 12
+      },
+      {
+        "data": [
+          8,
+          -5,
+          6
+        ],
+        "output": [
+          9,
+          0,
+          4
+        ],
+        "launch_rt": 152
+      },
+      {
+        "data": [
+          10,
+          -5,
+          -1
+        ],
+        "output": [
+          10,
+          0,
+          2
+        ],
+        "launch_rt": 13
+      },
+      {
+        "data": [
+          10,
+          -3,
+          6
+        ],
+        "output": [
+          11,
+          0,
+          4
+        ],
+        "launch_rt": 151
+      },
+      {
+        "data": [
+          12,
+          -3,
+          -1
+        ],
+        "output": [
+          12,
+          0,
+          2
+        ],
+        "launch_rt": 14
+      },
+      {
+        "data": [
+          12,
+          -5,
+          6
+        ],
+        "output": [
+          13,
+          0,
+          4
+        ],
+        "launch_rt": 150
+      },
+      {
+        "data": [
+          14,
+          -5,
+          -1
+        ],
+        "output": [
+          14,
+          0,
+          2
+        ],
+        "launch_rt": 15
+      },
+      {
+        "data": [
+          14,
+          -3,
+          6
+        ],
+        "output": [
+          15,
+          0,
+          4
+        ],
+        "launch_rt": 149
+      },
+      {
+        "data": [
+          16,
+          -3,
+          -1
+        ],
+        "output": [
+          16,
+          0,
+          2
+        ],
+        "launch_rt": 16
+      },
+      {
+        "data": [
+          16,
+          -5,
+          6
+        ],
+        "output": [
+          17,
+          0,
+          4
+        ],
+        "launch_rt": 148
+      },
+      {
+        "data": [
+          18,
+          -5,
+          -1
+        ],
+        "output": [
+          18,
+          0,
+          2
+        ],
+        "launch_rt": 17
+      },
+      {
+        "data": [
+          18,
+          -3,
+          6
+        ],
+        "output": [
+          19,
+          0,
+          4
+        ],
+        "launch_rt": 147
+      },
+      {
+        "data": [
+          20,
+          -3,
+          -1
+        ],
+        "output": [
+          20,
+          0,
+          2
+        ],
+        "launch_rt": 18
+      },
+      {
+        "data": [
+          20,
+          -5,
+          6
+        ],
+        "output": [
+          21,
+          0,
+          4
+        ],
+        "launch_rt": 146
+      },
+      {
+        "data": [
+          22,
+          -5,
+          -1
+        ],
+        "output": [
+          22,
+          0,
+          2
+        ],
+        "launch_rt": 19
+      },
+      {
+        "data": [
+          22,
+          -3,
+          6
+        ],
+        "output": [
+          23,
+          0,
+          4
+        ],
+        "launch_rt": 145
+      },
+      {
+        "data": [
+          24,
+          -3,
+          -1
+        ],
+        "output": [
+          24,
+          0,
+          2
+        ],
+        "launch_rt": 20
+      },
+      {
+        "data": [
+          24,
+          -5,
+          6
+        ],
+        "output": [
+          25,
+          0,
+          4
+        ],
+        "launch_rt": 144
+      },
+      {
+        "data": [
+          26,
+          -5,
+          -1
+        ],
+        "output": [
+          26,
+          0,
+          2
+        ],
+        "launch_rt": 21
+      },
+      {
+        "data": [
+          26,
+          -3,
+          6
+        ],
+        "output": [
+          27,
+          0,
+          4
+        ],
+        "launch_rt": 143
+      },
+      {
+        "data": [
+          28,
+          -3,
+          -1
+        ],
+        "output": [
+          28,
+          0,
+          2
+        ],
+        "launch_rt": 22
+      },
+      {
+        "data": [
+          28,
+          -5,
+          6
+        ],
+        "output": [
+          29,
+          0,
+          4
+        ],
+        "launch_rt": 142
+      },
+      {
+        "data": [
+          30,
+          -5,
+          -1
+        ],
+        "output": [
+          30,
+          0,
+          2
+        ],
+        "launch_rt": 23
+      },
+      {
+        "data": [
+          30,
+          -3,
+          6
+        ],
+        "output": [
+          31,
+          0,
+          4
+        ],
+        "launch_rt": 141
+      },
+      {
+        "data": [
+          32,
+          -3,
+          -1
+        ],
+        "output": [
+          32,
+          0,
+          2
+        ],
+        "launch_rt": 24
+      },
+      {
+        "data": [
+          32,
+          -5,
+          6
+        ],
+        "output": [
+          33,
+          0,
+          4
+        ],
+        "launch_rt": 140
+      },
+      {
+        "data": [
+          34,
+          -5,
+          -1
+        ],
+        "output": [
+          34,
+          0,
+          2
+        ],
+        "launch_rt": 25
+      },
+      {
+        "data": [
+          34,
+          -3,
+          6
+        ],
+        "output": [
+          35,
+          0,
+          4
+        ],
+        "launch_rt": 139
+      },
+      {
+        "data": [
+          36,
+          -3,
+          -1
+        ],
+        "output": [
+          36,
+          0,
+          2
+        ],
+        "launch_rt": 26
+      },
+      {
+        "data": [
+          36,
+          -5,
+          6
+        ],
+        "output": [
+          37,
+          0,
+          4
+        ],
+        "launch_rt": 138
+      },
+      {
+        "data": [
+          38,
+          -5,
+          -1
+        ],
+        "output": [
+          38,
+          0,
+          2
+        ],
+        "launch_rt": 27
+      },
+      {
+        "data": [
+          38,
+          -3,
+          6
+        ],
+        "output": [
+          39,
+          0,
+          4
+        ],
+        "launch_rt": 137
+      },
+      {
+        "data": [
+          40,
+          -3,
+          -1
+        ],
+        "output": [
+          40,
+          0,
+          2
+        ],
+        "launch_rt": 28
+      },
+      {
+        "data": [
+          40,
+          -5,
+          6
+        ],
+        "output": [
+          41,
+          0,
+          4
+        ],
+        "launch_rt": 136
+      },
+      {
+        "data": [
+          42,
+          -5,
+          -1
+        ],
+        "output": [
+          42,
+          0,
+          2
+        ],
+        "launch_rt": 29
+      },
+      {
+        "data": [
+          42,
+          -3,
+          6
+        ],
+        "output": [
+          43,
+          0,
+          4
+        ],
+        "launch_rt": 135
+      },
+      {
+        "data": [
+          44,
+          -3,
+          -1
+        ],
+        "output": [
+          44,
+          0,
+          2
+        ],
+        "launch_rt": 30
+      },
+      {
+        "data": [
+          44,
+          -5,
+          6
+        ],
+        "output": [
+          45,
+          0,
+          4
+        ],
+        "launch_rt": 134
+      },
+      {
+        "data": [
+          46,
+          -5,
+          -1
+        ],
+        "output": [
+          46,
+          0,
+          2
+        ],
+        "launch_rt": 31
+      },
+      {
+        "data": [
+          46,
+          -3,
+          6
+        ],
+        "output": [
+          47,
+          0,
+          4
+        ],
+        "launch_rt": 133
+      },
+      {
+        "data": [
+          48,
+          -3,
+          -1
+        ],
+        "output": [
+          48,
+          0,
+          2
+        ],
+        "launch_rt": 32
+      },
+      {
+        "data": [
+          48,
+          -5,
+          6
+        ],
+        "output": [
+          49,
+          0,
+          4
+        ],
+        "launch_rt": 132
+      },
+      {
+        "data": [
+          50,
+          -5,
+          -1
+        ],
+        "output": [
+          50,
+          0,
+          2
+        ],
+        "launch_rt": 33
+      },
+      {
+        "data": [
+          50,
+          -3,
+          6
+        ],
+        "output": [
+          51,
+          0,
+          4
+        ],
+        "launch_rt": 131
+      },
+      {
+        "data": [
+          52,
+          -3,
+          -1
+        ],
+        "output": [
+          52,
+          0,
+          2
+        ],
+        "launch_rt": 34
+      },
+      {
+        "data": [
+          52,
+          -5,
+          6
+        ],
+        "output": [
+          53,
+          0,
+          4
+        ],
+        "launch_rt": 130
+      },
+      {
+        "data": [
+          54,
+          -5,
+          -1
+        ],
+        "output": [
+          54,
+          0,
+          2
+        ],
+        "launch_rt": 35
+      },
+      {
+        "data": [
+          54,
+          -3,
+          6
+        ],
+        "output": [
+          55,
+          0,
+          4
+        ],
+        "launch_rt": 129
+      },
+      {
+        "data": [
+          56,
+          -3,
+          -1
+        ],
+        "output": [
+          56,
+          0,
+          2
+        ],
+        "launch_rt": 36
+      },
+      {
+        "data": [
+          56,
+          -5,
+          6
+        ],
+        "output": [
+          57,
+          0,
+          4
+        ],
+        "launch_rt": 128
+      },
+      {
+        "data": [
+          58,
+          -5,
+          -1
+        ],
+        "output": [
+          58,
+          0,
+          2
+        ],
+        "launch_rt": 37
+      },
+      {
+        "data": [
+          58,
+          -3,
+          6
+        ],
+        "output": [
+          59,
+          0,
+          4
+        ],
+        "launch_rt": 127
+      },
+      {
+        "data": [
+          60,
+          -3,
+          -1
+        ],
+        "output": [
+          60,
+          0,
+          2
+        ],
+        "launch_rt": 38
+      },
+      {
+        "data": [
+          60,
+          -5,
+          6
+        ],
+        "output": [
+          61,
+          0,
+          4
+        ],
+        "launch_rt": 126
+      },
+      {
+        "data": [
+          62,
+          -5,
+          -1
+        ],
+        "output": [
+          62,
+          0,
+          2
+        ],
+        "launch_rt": 39
+      },
+      {
+        "data": [
+          62,
+          -3,
+          6
+        ],
+        "output": [
+          63,
+          0,
+          4
+        ],
+        "launch_rt": 125
+      },
+      {
+        "data": [
+          64,
+          -3,
+          -1
+        ],
+        "output": [
+          64,
+          0,
+          2
+        ],
+        "launch_rt": 40
+      },
+      {
+        "data": [
+          64,
+          -5,
+          6
+        ],
+        "output": [
+          65,
+          0,
+          4
+        ],
+        "launch_rt": 124
+      },
+      {
+        "data": [
+          66,
+          -5,
+          -1
+        ],
+        "output": [
+          66,
+          0,
+          2
+        ],
+        "launch_rt": 41
+      },
+      {
+        "data": [
+          66,
+          -3,
+          6
+        ],
+        "output": [
+          67,
+          0,
+          4
+        ],
+        "launch_rt": 123
+      },
+      {
+        "data": [
+          68,
+          -3,
+          -1
+        ],
+        "output": [
+          68,
+          0,
+          2
+        ],
+        "launch_rt": 42
+      },
+      {
+        "data": [
+          68,
+          -5,
+          6
+        ],
+        "output": [
+          69,
+          0,
+          4
+        ],
+        "launch_rt": 122
+      },
+      {
+        "data": [
+          70,
+          -5,
+          -1
+        ],
+        "output": [
+          70,
+          0,
+          2
+        ],
+        "launch_rt": 43
+      },
+      {
+        "data": [
+          70,
+          -3,
+          6
+        ],
+        "output": [
+          71,
+          0,
+          4
+        ],
+        "launch_rt": 121
+      },
+      {
+        "data": [
+          72,
+          -3,
+          -1
+        ],
+        "output": [
+          72,
+          0,
+          2
+        ],
+        "launch_rt": 44
+      },
+      {
+        "data": [
+          72,
+          -5,
+          6
+        ],
+        "output": [
+          73,
+          0,
+          4
+        ],
+        "launch_rt": 120
+      },
+      {
+        "data": [
+          74,
+          -5,
+          -1
+        ],
+        "output": [
+          74,
+          0,
+          2
+        ],
+        "launch_rt": 45
+      },
+      {
+        "data": [
+          74,
+          -3,
+          6
+        ],
+        "output": [
+          75,
+          0,
+          4
+        ],
+        "launch_rt": 119
+      },
+      {
+        "data": [
+          76,
+          -3,
+          -1
+        ],
+        "output": [
+          76,
+          0,
+          2
+        ],
+        "launch_rt": 46
+      },
+      {
+        "data": [
+          76,
+          -5,
+          6
+        ],
+        "output": [
+          77,
+          0,
+          4
+        ],
+        "launch_rt": 118
+      },
+      {
+        "data": [
+          78,
+          -5,
+          -1
+        ],
+        "output": [
+          78,
+          0,
+          2
+        ],
+        "launch_rt": 47
+      },
+      {
+        "data": [
+          78,
+          -3,
+          6
+        ],
+        "output": [
+          79,
+          0,
+          4
+        ],
+        "launch_rt": 117
+      },
+      {
+        "data": [
+          80,
+          -3,
+          -1
+        ],
+        "output": [
+          80,
+          0,
+          2
+        ],
+        "launch_rt": 48
+      },
+      {
+        "data": [
+          80,
+          -5,
+          6
+        ],
+        "output": [
+          81,
+          0,
+          4
+        ],
+        "launch_rt": 116
+      },
+      {
+        "data": [
+          82,
+          -5,
+          -1
+        ],
+        "output": [
+          82,
+          0,
+          2
+        ],
+        "launch_rt": 49
+      },
+      {
+        "data": [
+          82,
+          -3,
+          6
+        ],
+        "output": [
+          83,
+          0,
+          4
+        ],
+        "launch_rt": 115
+      },
+      {
+        "data": [
+          84,
+          -3,
+          -1
+        ],
+        "output": [
+          84,
+          0,
+          2
+        ],
+        "launch_rt": 50
+      },
+      {
+        "data": [
+          84,
+          -5,
+          6
+        ],
+        "output": [
+          85,
+          0,
+          4
+        ],
+        "launch_rt": 114
+      },
+      {
+        "data": [
+          86,
+          -5,
+          -1
+        ],
+        "output": [
+          86,
+          0,
+          2
+        ],
+        "launch_rt": 51
+      },
+      {
+        "data": [
+          86,
+          -3,
+          6
+        ],
+        "output": [
+          87,
+          0,
+          4
+        ],
+        "launch_rt": 113
+      },
+      {
+        "data": [
+          88,
+          -3,
+          -1
+        ],
+        "output": [
+          88,
+          0,
+          2
+        ],
+        "launch_rt": 52
+      },
+      {
+        "data": [
+          88,
+          -5,
+          6
+        ],
+        "output": [
+          89,
+          0,
+          4
+        ],
+        "launch_rt": 112
+      },
+      {
+        "data": [
+          90,
+          -5,
+          -1
+        ],
+        "output": [
+          90,
+          0,
+          2
+        ],
+        "launch_rt": 53
+      },
+      {
+        "data": [
+          90,
+          -3,
+          6
+        ],
+        "output": [
+          91,
+          0,
+          4
+        ],
+        "launch_rt": 111
+      },
+      {
+        "data": [
+          92,
+          -3,
+          -1
+        ],
+        "output": [
+          92,
+          0,
+          2
+        ],
+        "launch_rt": 54
+      },
+      {
+        "data": [
+          92,
+          -5,
+          6
+        ],
+        "output": [
+          93,
+          0,
+          4
+        ],
+        "launch_rt": 110
+      },
+      {
+        "data": [
+          94,
+          -5,
+          -1
+        ],
+        "output": [
+          94,
+          0,
+          2
+        ],
+        "launch_rt": 55
+      },
+      {
+        "data": [
+          94,
+          -3,
+          6
+        ],
+        "output": [
+          95,
+          0,
+          4
+        ],
+        "launch_rt": 109
+      },
+      {
+        "data": [
+          96,
+          -3,
+          -1
+        ],
+        "output": [
+          96,
+          0,
+          2
+        ],
+        "launch_rt": 56
+      },
+      {
+        "data": [
+          96,
+          -5,
+          6
+        ],
+        "output": [
+          97,
+          0,
+          4
+        ],
+        "launch_rt": 108
+      },
+      {
+        "data": [
+          98,
+          -5,
+          -1
+        ],
+        "output": [
+          98,
+          0,
+          2
+        ],
+        "launch_rt": 57
+      },
+      {
+        "data": [
+          98,
+          -3,
+          6
+        ],
+        "output": [
+          99,
+          0,
+          4
+        ],
+        "launch_rt": 107
+      },
+      {
+        "data": [
+          100,
+          -3,
+          -1
+        ],
+        "output": [
+          100,
+          0,
+          2
+        ],
+        "launch_rt": 58
+      },
+      {
+        "data": [
+          100,
+          -5,
+          6
+        ],
+        "output": [
+          101,
+          0,
+          4
+        ],
+        "launch_rt": 106
+      },
+      {
+        "data": [
+          102,
+          -5,
+          -1
+        ],
+        "output": [
+          102,
+          0,
+          2
+        ],
+        "launch_rt": 59
+      },
+      {
+        "data": [
+          102,
+          -3,
+          6
+        ],
+        "output": [
+          103,
+          0,
+          4
+        ],
+        "launch_rt": 105
+      },
+      {
+        "data": [
+          104,
+          -3,
+          -1
+        ],
+        "output": [
+          104,
+          0,
+          2
+        ],
+        "launch_rt": 60
+      },
+      {
+        "data": [
+          104,
+          -5,
+          6
+        ],
+        "output": [
+          105,
+          0,
+          4
+        ],
+        "launch_rt": 104
+      },
+      {
+        "data": [
+          106,
+          -5,
+          -1
+        ],
+        "output": [
+          106,
+          0,
+          2
+        ],
+        "launch_rt": 61
+      },
+      {
+        "data": [
+          106,
+          -3,
+          6
+        ],
+        "output": [
+          107,
+          0,
+          4
+        ],
+        "launch_rt": 103
+      },
+      {
+        "data": [
+          108,
+          -3,
+          -1
+        ],
+        "output": [
+          108,
+          0,
+          2
+        ],
+        "launch_rt": 62
+      },
+      {
+        "data": [
+          108,
+          -5,
+          6
+        ],
+        "output": [
+          109,
+          0,
+          4
+        ],
+        "launch_rt": 102
+      },
+      {
+        "data": [
+          110,
+          -5,
+          -1
+        ],
+        "output": [
+          110,
+          0,
+          2
+        ],
+        "launch_rt": 63
+      },
+      {
+        "data": [
+          110,
+          -3,
+          6
+        ],
+        "output": [
+          111,
+          0,
+          4
+        ],
+        "launch_rt": 101
+      },
+      {
+        "data": [
+          112,
+          -3,
+          -1
+        ],
+        "output": [
+          112,
+          0,
+          2
+        ],
+        "launch_rt": 64
+      },
+      {
+        "data": [
+          112,
+          -5,
+          6
+        ],
+        "output": [
+          113,
+          0,
+          4
+        ],
+        "launch_rt": 100
+      },
+      {
+        "data": [
+          114,
+          -5,
+          -1
+        ],
+        "output": [
+          114,
+          0,
+          2
+        ],
+        "launch_rt": 65
+      },
+      {
+        "data": [
+          114,
+          -3,
+          6
+        ],
+        "output": [
+          115,
+          0,
+          4
+        ],
+        "launch_rt": 99
+      },
+      {
+        "data": [
+          116,
+          -3,
+          -1
+        ],
+        "output": [
+          116,
+          0,
+          2
+        ],
+        "launch_rt": 66
+      },
+      {
+        "data": [
+          116,
+          -5,
+          6
+        ],
+        "output": [
+          117,
+          0,
+          4
+        ],
+        "launch_rt": 98
+      },
+      {
+        "data": [
+          118,
+          -5,
+          -1
+        ],
+        "output": [
+          118,
+          0,
+          2
+        ],
+        "launch_rt": 67
+      },
+      {
+        "data": [
+          118,
+          -3,
+          6
+        ],
+        "output": [
+          119,
+          0,
+          4
+        ],
+        "launch_rt": 97
+      },
+      {
+        "data": [
+          120,
+          -3,
+          -1
+        ],
+        "output": [
+          120,
+          0,
+          2
+        ],
+        "launch_rt": 68
+      },
+      {
+        "data": [
+          120,
+          -5,
+          6
+        ],
+        "output": [
+          121,
+          0,
+          4
+        ],
+        "launch_rt": 96
+      },
+      {
+        "data": [
+          122,
+          -5,
+          -1
+        ],
+        "output": [
+          122,
+          0,
+          2
+        ],
+        "launch_rt": 69
+      },
+      {
+        "data": [
+          122,
+          -3,
+          6
+        ],
+        "output": [
+          123,
+          0,
+          4
+        ],
+        "launch_rt": 95
+      },
+      {
+        "data": [
+          124,
+          -3,
+          -1
+        ],
+        "output": [
+          124,
+          0,
+          2
+        ],
+        "launch_rt": 70
+      },
+      {
+        "data": [
+          124,
+          -5,
+          6
+        ],
+        "output": [
+          125,
+          0,
+          4
+        ],
+        "launch_rt": 94
+      },
+      {
+        "data": [
+          126,
+          -5,
+          -1
+        ],
+        "output": [
+          126,
+          0,
+          2
+        ],
+        "launch_rt": 71
+      },
+      {
+        "data": [
+          126,
+          -3,
+          6
+        ],
+        "output": [
+          127,
+          0,
+          4
+        ],
+        "launch_rt": 93
+      },
+      {
+        "data": [
+          128,
+          -3,
+          -1
+        ],
+        "output": [
+          128,
+          0,
+          2
+        ],
+        "launch_rt": 72
+      },
+      {
+        "data": [
+          128,
+          -5,
+          6
+        ],
+        "output": [
+          129,
+          0,
+          4
+        ],
+        "launch_rt": 92
+      },
+      {
+        "data": [
+          130,
+          -5,
+          -1
+        ],
+        "output": [
+          130,
+          0,
+          2
+        ],
+        "launch_rt": 73
+      },
+      {
+        "data": [
+          130,
+          -3,
+          6
+        ],
+        "output": [
+          131,
+          0,
+          4
+        ],
+        "launch_rt": 91
+      },
+      {
+        "data": [
+          132,
+          -3,
+          -1
+        ],
+        "output": [
+          132,
+          0,
+          2
+        ],
+        "launch_rt": 74
+      },
+      {
+        "data": [
+          132,
+          -5,
+          6
+        ],
+        "output": [
+          133,
+          0,
+          4
+        ],
+        "launch_rt": 90
+      },
+      {
+        "data": [
+          134,
+          -5,
+          -1
+        ],
+        "output": [
+          134,
+          0,
+          2
+        ],
+        "launch_rt": 75
+      },
+      {
+        "data": [
+          134,
+          -3,
+          6
+        ],
+        "output": [
+          135,
+          0,
+          4
+        ],
+        "launch_rt": 89
+      },
+      {
+        "data": [
+          136,
+          -3,
+          -1
+        ],
+        "output": [
+          136,
+          0,
+          2
+        ],
+        "launch_rt": 76
+      },
+      {
+        "data": [
+          136,
+          -5,
+          6
+        ],
+        "output": [
+          137,
+          0,
+          4
+        ],
+        "launch_rt": 88
+      },
+      {
+        "data": [
+          138,
+          -5,
+          -1
+        ],
+        "output": [
+          138,
+          0,
+          2
+        ],
+        "launch_rt": 77
+      },
+      {
+        "data": [
+          138,
+          -3,
+          6
+        ],
+        "output": [
+          139,
+          0,
+          4
+        ],
+        "launch_rt": 87
+      },
+      {
+        "data": [
+          140,
+          -3,
+          -1
+        ],
+        "output": [
+          140,
+          0,
+          2
+        ],
+        "launch_rt": 78
+      },
+      {
+        "data": [
+          140,
+          -5,
+          6
+        ],
+        "output": [
+          141,
+          0,
+          4
+        ],
+        "launch_rt": 86
+      },
+      {
+        "data": [
+          142,
+          -5,
+          -1
+        ],
+        "output": [
+          142,
+          0,
+          2
+        ],
+        "launch_rt": 79
+      },
+      {
+        "data": [
+          142,
+          -3,
+          6
+        ],
+        "output": [
+          143,
+          0,
+          4
+        ],
+        "launch_rt": 85
+      }
+    ]
+  },
+  "input_launch_phases_rt": [
+    0,
+    148,
+    1,
+    147,
+    2,
+    146,
+    3,
+    145,
+    4,
+    144,
+    5,
+    143,
+    6,
+    142,
+    7,
+    141,
+    8,
+    140,
+    9,
+    139,
+    10,
+    138,
+    11,
+    137,
+    12,
+    136,
+    13,
+    135,
+    14,
+    134,
+    15,
+    133,
+    16,
+    132,
+    17,
+    131,
+    18,
+    130,
+    19,
+    129,
+    20,
+    128,
+    21,
+    127,
+    22,
+    126,
+    23,
+    125,
+    24,
+    124,
+    25,
+    123,
+    26,
+    122,
+    27,
+    121,
+    28,
+    120,
+    29,
+    119,
+    30,
+    118,
+    31,
+    117,
+    32,
+    116,
+    33,
+    115,
+    34,
+    114,
+    35,
+    113,
+    36,
+    112,
+    37,
+    111,
+    38,
+    110,
+    39,
+    109,
+    40,
+    108,
+    41,
+    107,
+    42,
+    106,
+    43,
+    105,
+    44,
+    104,
+    45,
+    103,
+    46,
+    102,
+    47,
+    101,
+    48,
+    100,
+    49,
+    99,
+    50,
+    98,
+    51,
+    97,
+    52,
+    96,
+    53,
+    95,
+    54,
+    94,
+    55,
+    93,
+    56,
+    92,
+    57,
+    91,
+    58,
+    90,
+    59,
+    89,
+    60,
+    88,
+    61,
+    87,
+    62,
+    86,
+    63,
+    85,
+    64,
+    84,
+    65,
+    83,
+    66,
+    82,
+    67,
+    81,
+    68,
+    80,
+    69,
+    79,
+    70,
+    78,
+    71,
+    77
+  ],
+  "physical_to_logical_inputs": [
+    [
+      143,
+      142,
+      141,
+      140,
+      139,
+      138,
+      137,
+      136,
+      135,
+      134,
+      133,
+      132,
+      131,
+      130,
+      129,
+      128,
+      127,
+      126,
+      125,
+      124,
+      123,
+      122,
+      121,
+      120,
+      119,
+      118,
+      117,
+      116,
+      115,
+      114,
+      113,
+      112,
+      111,
+      110,
+      109,
+      108,
+      107,
+      106,
+      105,
+      104,
+      103,
+      102,
+      101,
+      100,
+      99,
+      98,
+      97,
+      96,
+      95,
+      94,
+      93,
+      92,
+      91,
+      90,
+      89,
+      88,
+      87,
+      86,
+      85,
+      84,
+      83,
+      82,
+      81,
+      80,
+      79,
+      78,
+      77,
+      76,
+      75,
+      74,
+      73,
+      72,
+      71,
+      70,
+      69,
+      68,
+      67,
+      66,
+      65,
+      64,
+      63,
+      62,
+      61,
+      60,
+      59,
+      58,
+      57,
+      56,
+      55,
+      54,
+      53,
+      52,
+      51,
+      50,
+      49,
+      48,
+      47,
+      46,
+      45,
+      44,
+      43,
+      42,
+      41,
+      40,
+      39,
+      38,
+      37,
+      36,
+      35,
+      34,
+      33,
+      32,
+      31,
+      30,
+      29,
+      28,
+      27,
+      26,
+      25,
+      24,
+      23,
+      22,
+      21,
+      20,
+      19,
+      18,
+      17,
+      16,
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    [
+      63,
+      127,
+      62,
+      126,
+      61,
+      125,
+      60,
+      124,
+      59,
+      123,
+      58,
+      122,
+      57,
+      121,
+      56,
+      120,
+      55,
+      119,
+      54,
+      118,
+      53,
+      117,
+      52,
+      116,
+      51,
+      115,
+      50,
+      114,
+      49,
+      113,
+      48,
+      112,
+      47,
+      111,
+      46,
+      110,
+      45,
+      109,
+      44,
+      108,
+      43,
+      107,
+      42,
+      106,
+      41,
+      105,
+      40,
+      104,
+      39,
+      103,
+      38,
+      102,
+      37,
+      101,
+      36,
+      100,
+      35,
+      99,
+      34,
+      98,
+      33,
+      97,
+      32,
+      96,
+      31,
+      95,
+      30,
+      94,
+      29,
+      93,
+      28,
+      92,
+      27,
+      91,
+      26,
+      90,
+      25,
+      89,
+      24,
+      88,
+      23,
+      87,
+      22,
+      86,
+      21,
+      85,
+      20,
+      84,
+      19,
+      83,
+      18,
+      82,
+      17,
+      81,
+      16,
+      80,
+      15,
+      79,
+      14,
+      78,
+      13,
+      77,
+      12,
+      76,
+      11,
+      75,
+      10,
+      74,
+      9,
+      73,
+      8,
+      72,
+      7,
+      71,
+      6,
+      70,
+      5,
+      69,
+      4,
+      68,
+      3,
+      67,
+      2,
+      66,
+      1,
+      65,
+      0,
+      64
+    ]
+  ],
+  "handoffs": [
+    {
+      "width": 128,
+      "frame_period_rt": 4,
+      "frame_start_rt": 100,
+      "lanes": [
+        {
+          "source": [
+            0,
+            63,
+            6
+          ],
+          "next_input": 0,
+          "terminal_bulb": [
+            1,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            1,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 0,
+          "tower_arrival_rt": 100
+        },
+        {
+          "source": [
+            0,
+            127,
+            6
+          ],
+          "next_input": 1,
+          "terminal_bulb": [
+            2,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            0,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 132,
+          "tower_arrival_rt": 232
+        },
+        {
+          "source": [
+            1,
+            62,
+            6
+          ],
+          "next_input": 2,
+          "terminal_bulb": [
+            3,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            3,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 1,
+          "tower_arrival_rt": 101
+        },
+        {
+          "source": [
+            1,
+            126,
+            6
+          ],
+          "next_input": 3,
+          "terminal_bulb": [
+            4,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            2,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 131,
+          "tower_arrival_rt": 231
+        },
+        {
+          "source": [
+            0,
+            61,
+            6
+          ],
+          "next_input": 4,
+          "terminal_bulb": [
+            5,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            5,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 2,
+          "tower_arrival_rt": 102
+        },
+        {
+          "source": [
+            0,
+            125,
+            6
+          ],
+          "next_input": 5,
+          "terminal_bulb": [
+            6,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            4,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 130,
+          "tower_arrival_rt": 230
+        },
+        {
+          "source": [
+            1,
+            60,
+            6
+          ],
+          "next_input": 6,
+          "terminal_bulb": [
+            7,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            7,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 3,
+          "tower_arrival_rt": 103
+        },
+        {
+          "source": [
+            1,
+            124,
+            6
+          ],
+          "next_input": 7,
+          "terminal_bulb": [
+            8,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            6,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 129,
+          "tower_arrival_rt": 229
+        },
+        {
+          "source": [
+            0,
+            59,
+            6
+          ],
+          "next_input": 8,
+          "terminal_bulb": [
+            9,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            9,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 4,
+          "tower_arrival_rt": 104
+        },
+        {
+          "source": [
+            0,
+            123,
+            6
+          ],
+          "next_input": 9,
+          "terminal_bulb": [
+            10,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            8,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 128,
+          "tower_arrival_rt": 228
+        },
+        {
+          "source": [
+            1,
+            58,
+            6
+          ],
+          "next_input": 10,
+          "terminal_bulb": [
+            11,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            11,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 5,
+          "tower_arrival_rt": 105
+        },
+        {
+          "source": [
+            1,
+            122,
+            6
+          ],
+          "next_input": 11,
+          "terminal_bulb": [
+            12,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            10,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 127,
+          "tower_arrival_rt": 227
+        },
+        {
+          "source": [
+            0,
+            57,
+            6
+          ],
+          "next_input": 12,
+          "terminal_bulb": [
+            13,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            13,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 6,
+          "tower_arrival_rt": 106
+        },
+        {
+          "source": [
+            0,
+            121,
+            6
+          ],
+          "next_input": 13,
+          "terminal_bulb": [
+            14,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            12,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 126,
+          "tower_arrival_rt": 226
+        },
+        {
+          "source": [
+            1,
+            56,
+            6
+          ],
+          "next_input": 14,
+          "terminal_bulb": [
+            15,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            15,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 7,
+          "tower_arrival_rt": 107
+        },
+        {
+          "source": [
+            1,
+            120,
+            6
+          ],
+          "next_input": 15,
+          "terminal_bulb": [
+            16,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            14,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 125,
+          "tower_arrival_rt": 225
+        },
+        {
+          "source": [
+            0,
+            55,
+            6
+          ],
+          "next_input": 16,
+          "terminal_bulb": [
+            17,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            17,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 8,
+          "tower_arrival_rt": 108
+        },
+        {
+          "source": [
+            0,
+            119,
+            6
+          ],
+          "next_input": 17,
+          "terminal_bulb": [
+            18,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            16,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 124,
+          "tower_arrival_rt": 224
+        },
+        {
+          "source": [
+            1,
+            54,
+            6
+          ],
+          "next_input": 18,
+          "terminal_bulb": [
+            19,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            19,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 9,
+          "tower_arrival_rt": 109
+        },
+        {
+          "source": [
+            1,
+            118,
+            6
+          ],
+          "next_input": 19,
+          "terminal_bulb": [
+            20,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            18,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 123,
+          "tower_arrival_rt": 223
+        },
+        {
+          "source": [
+            0,
+            53,
+            6
+          ],
+          "next_input": 20,
+          "terminal_bulb": [
+            21,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            21,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 10,
+          "tower_arrival_rt": 110
+        },
+        {
+          "source": [
+            0,
+            117,
+            6
+          ],
+          "next_input": 21,
+          "terminal_bulb": [
+            22,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            20,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 122,
+          "tower_arrival_rt": 222
+        },
+        {
+          "source": [
+            1,
+            52,
+            6
+          ],
+          "next_input": 22,
+          "terminal_bulb": [
+            23,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            23,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 11,
+          "tower_arrival_rt": 111
+        },
+        {
+          "source": [
+            1,
+            116,
+            6
+          ],
+          "next_input": 23,
+          "terminal_bulb": [
+            24,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            22,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 121,
+          "tower_arrival_rt": 221
+        },
+        {
+          "source": [
+            0,
+            51,
+            6
+          ],
+          "next_input": 24,
+          "terminal_bulb": [
+            25,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            25,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 12,
+          "tower_arrival_rt": 112
+        },
+        {
+          "source": [
+            0,
+            115,
+            6
+          ],
+          "next_input": 25,
+          "terminal_bulb": [
+            26,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            24,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 120,
+          "tower_arrival_rt": 220
+        },
+        {
+          "source": [
+            1,
+            50,
+            6
+          ],
+          "next_input": 26,
+          "terminal_bulb": [
+            27,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            27,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 13,
+          "tower_arrival_rt": 113
+        },
+        {
+          "source": [
+            1,
+            114,
+            6
+          ],
+          "next_input": 27,
+          "terminal_bulb": [
+            28,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            26,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 119,
+          "tower_arrival_rt": 219
+        },
+        {
+          "source": [
+            0,
+            49,
+            6
+          ],
+          "next_input": 28,
+          "terminal_bulb": [
+            29,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            29,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 14,
+          "tower_arrival_rt": 114
+        },
+        {
+          "source": [
+            0,
+            113,
+            6
+          ],
+          "next_input": 29,
+          "terminal_bulb": [
+            30,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            28,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 118,
+          "tower_arrival_rt": 218
+        },
+        {
+          "source": [
+            1,
+            48,
+            6
+          ],
+          "next_input": 30,
+          "terminal_bulb": [
+            31,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            31,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 15,
+          "tower_arrival_rt": 115
+        },
+        {
+          "source": [
+            1,
+            112,
+            6
+          ],
+          "next_input": 31,
+          "terminal_bulb": [
+            32,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            30,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 117,
+          "tower_arrival_rt": 217
+        },
+        {
+          "source": [
+            0,
+            47,
+            6
+          ],
+          "next_input": 32,
+          "terminal_bulb": [
+            33,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            33,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 16,
+          "tower_arrival_rt": 116
+        },
+        {
+          "source": [
+            0,
+            111,
+            6
+          ],
+          "next_input": 33,
+          "terminal_bulb": [
+            34,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            32,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 116,
+          "tower_arrival_rt": 216
+        },
+        {
+          "source": [
+            1,
+            46,
+            6
+          ],
+          "next_input": 34,
+          "terminal_bulb": [
+            35,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            35,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 17,
+          "tower_arrival_rt": 117
+        },
+        {
+          "source": [
+            1,
+            110,
+            6
+          ],
+          "next_input": 35,
+          "terminal_bulb": [
+            36,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            34,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 115,
+          "tower_arrival_rt": 215
+        },
+        {
+          "source": [
+            0,
+            45,
+            6
+          ],
+          "next_input": 36,
+          "terminal_bulb": [
+            37,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            37,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 18,
+          "tower_arrival_rt": 118
+        },
+        {
+          "source": [
+            0,
+            109,
+            6
+          ],
+          "next_input": 37,
+          "terminal_bulb": [
+            38,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            36,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 114,
+          "tower_arrival_rt": 214
+        },
+        {
+          "source": [
+            1,
+            44,
+            6
+          ],
+          "next_input": 38,
+          "terminal_bulb": [
+            39,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            39,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 19,
+          "tower_arrival_rt": 119
+        },
+        {
+          "source": [
+            1,
+            108,
+            6
+          ],
+          "next_input": 39,
+          "terminal_bulb": [
+            40,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            38,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 113,
+          "tower_arrival_rt": 213
+        },
+        {
+          "source": [
+            0,
+            43,
+            6
+          ],
+          "next_input": 40,
+          "terminal_bulb": [
+            41,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            41,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 20,
+          "tower_arrival_rt": 120
+        },
+        {
+          "source": [
+            0,
+            107,
+            6
+          ],
+          "next_input": 41,
+          "terminal_bulb": [
+            42,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            40,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 112,
+          "tower_arrival_rt": 212
+        },
+        {
+          "source": [
+            1,
+            42,
+            6
+          ],
+          "next_input": 42,
+          "terminal_bulb": [
+            43,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            43,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 21,
+          "tower_arrival_rt": 121
+        },
+        {
+          "source": [
+            1,
+            106,
+            6
+          ],
+          "next_input": 43,
+          "terminal_bulb": [
+            44,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            42,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 111,
+          "tower_arrival_rt": 211
+        },
+        {
+          "source": [
+            0,
+            41,
+            6
+          ],
+          "next_input": 44,
+          "terminal_bulb": [
+            45,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            45,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 22,
+          "tower_arrival_rt": 122
+        },
+        {
+          "source": [
+            0,
+            105,
+            6
+          ],
+          "next_input": 45,
+          "terminal_bulb": [
+            46,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            44,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 110,
+          "tower_arrival_rt": 210
+        },
+        {
+          "source": [
+            1,
+            40,
+            6
+          ],
+          "next_input": 46,
+          "terminal_bulb": [
+            47,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            47,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 23,
+          "tower_arrival_rt": 123
+        },
+        {
+          "source": [
+            1,
+            104,
+            6
+          ],
+          "next_input": 47,
+          "terminal_bulb": [
+            48,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            46,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 109,
+          "tower_arrival_rt": 209
+        },
+        {
+          "source": [
+            0,
+            39,
+            6
+          ],
+          "next_input": 48,
+          "terminal_bulb": [
+            49,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            49,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 24,
+          "tower_arrival_rt": 124
+        },
+        {
+          "source": [
+            0,
+            103,
+            6
+          ],
+          "next_input": 49,
+          "terminal_bulb": [
+            50,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            48,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 108,
+          "tower_arrival_rt": 208
+        },
+        {
+          "source": [
+            1,
+            38,
+            6
+          ],
+          "next_input": 50,
+          "terminal_bulb": [
+            51,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            51,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 25,
+          "tower_arrival_rt": 125
+        },
+        {
+          "source": [
+            1,
+            102,
+            6
+          ],
+          "next_input": 51,
+          "terminal_bulb": [
+            52,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            50,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 107,
+          "tower_arrival_rt": 207
+        },
+        {
+          "source": [
+            0,
+            37,
+            6
+          ],
+          "next_input": 52,
+          "terminal_bulb": [
+            53,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            53,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 26,
+          "tower_arrival_rt": 126
+        },
+        {
+          "source": [
+            0,
+            101,
+            6
+          ],
+          "next_input": 53,
+          "terminal_bulb": [
+            54,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            52,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 106,
+          "tower_arrival_rt": 206
+        },
+        {
+          "source": [
+            1,
+            36,
+            6
+          ],
+          "next_input": 54,
+          "terminal_bulb": [
+            55,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            55,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 27,
+          "tower_arrival_rt": 127
+        },
+        {
+          "source": [
+            1,
+            100,
+            6
+          ],
+          "next_input": 55,
+          "terminal_bulb": [
+            56,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            54,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 105,
+          "tower_arrival_rt": 205
+        },
+        {
+          "source": [
+            0,
+            35,
+            6
+          ],
+          "next_input": 56,
+          "terminal_bulb": [
+            57,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            57,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 28,
+          "tower_arrival_rt": 128
+        },
+        {
+          "source": [
+            0,
+            99,
+            6
+          ],
+          "next_input": 57,
+          "terminal_bulb": [
+            58,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            56,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 104,
+          "tower_arrival_rt": 204
+        },
+        {
+          "source": [
+            1,
+            34,
+            6
+          ],
+          "next_input": 58,
+          "terminal_bulb": [
+            59,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            59,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 29,
+          "tower_arrival_rt": 129
+        },
+        {
+          "source": [
+            1,
+            98,
+            6
+          ],
+          "next_input": 59,
+          "terminal_bulb": [
+            60,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            58,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 103,
+          "tower_arrival_rt": 203
+        },
+        {
+          "source": [
+            0,
+            33,
+            6
+          ],
+          "next_input": 60,
+          "terminal_bulb": [
+            61,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            61,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 30,
+          "tower_arrival_rt": 130
+        },
+        {
+          "source": [
+            0,
+            97,
+            6
+          ],
+          "next_input": 61,
+          "terminal_bulb": [
+            62,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            60,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 102,
+          "tower_arrival_rt": 202
+        },
+        {
+          "source": [
+            1,
+            32,
+            6
+          ],
+          "next_input": 62,
+          "terminal_bulb": [
+            63,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            63,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 31,
+          "tower_arrival_rt": 131
+        },
+        {
+          "source": [
+            1,
+            96,
+            6
+          ],
+          "next_input": 63,
+          "terminal_bulb": [
+            64,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            62,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 101,
+          "tower_arrival_rt": 201
+        },
+        {
+          "source": [
+            0,
+            31,
+            6
+          ],
+          "next_input": 64,
+          "terminal_bulb": [
+            65,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            65,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 32,
+          "tower_arrival_rt": 132
+        },
+        {
+          "source": [
+            0,
+            95,
+            6
+          ],
+          "next_input": 65,
+          "terminal_bulb": [
+            66,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            64,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 100,
+          "tower_arrival_rt": 200
+        },
+        {
+          "source": [
+            1,
+            30,
+            6
+          ],
+          "next_input": 66,
+          "terminal_bulb": [
+            67,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            67,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 33,
+          "tower_arrival_rt": 133
+        },
+        {
+          "source": [
+            1,
+            94,
+            6
+          ],
+          "next_input": 67,
+          "terminal_bulb": [
+            68,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            66,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 99,
+          "tower_arrival_rt": 199
+        },
+        {
+          "source": [
+            0,
+            29,
+            6
+          ],
+          "next_input": 68,
+          "terminal_bulb": [
+            69,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            69,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 34,
+          "tower_arrival_rt": 134
+        },
+        {
+          "source": [
+            0,
+            93,
+            6
+          ],
+          "next_input": 69,
+          "terminal_bulb": [
+            70,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            68,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 98,
+          "tower_arrival_rt": 198
+        },
+        {
+          "source": [
+            1,
+            28,
+            6
+          ],
+          "next_input": 70,
+          "terminal_bulb": [
+            71,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            71,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 35,
+          "tower_arrival_rt": 135
+        },
+        {
+          "source": [
+            1,
+            92,
+            6
+          ],
+          "next_input": 71,
+          "terminal_bulb": [
+            72,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            70,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 97,
+          "tower_arrival_rt": 197
+        },
+        {
+          "source": [
+            0,
+            27,
+            6
+          ],
+          "next_input": 72,
+          "terminal_bulb": [
+            73,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            73,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 36,
+          "tower_arrival_rt": 136
+        },
+        {
+          "source": [
+            0,
+            91,
+            6
+          ],
+          "next_input": 73,
+          "terminal_bulb": [
+            74,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            72,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 96,
+          "tower_arrival_rt": 196
+        },
+        {
+          "source": [
+            1,
+            26,
+            6
+          ],
+          "next_input": 74,
+          "terminal_bulb": [
+            75,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            75,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 37,
+          "tower_arrival_rt": 137
+        },
+        {
+          "source": [
+            1,
+            90,
+            6
+          ],
+          "next_input": 75,
+          "terminal_bulb": [
+            76,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            74,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 95,
+          "tower_arrival_rt": 195
+        },
+        {
+          "source": [
+            0,
+            25,
+            6
+          ],
+          "next_input": 76,
+          "terminal_bulb": [
+            77,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            77,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 38,
+          "tower_arrival_rt": 138
+        },
+        {
+          "source": [
+            0,
+            89,
+            6
+          ],
+          "next_input": 77,
+          "terminal_bulb": [
+            78,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            76,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 94,
+          "tower_arrival_rt": 194
+        },
+        {
+          "source": [
+            1,
+            24,
+            6
+          ],
+          "next_input": 78,
+          "terminal_bulb": [
+            79,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            79,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 39,
+          "tower_arrival_rt": 139
+        },
+        {
+          "source": [
+            1,
+            88,
+            6
+          ],
+          "next_input": 79,
+          "terminal_bulb": [
+            80,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            78,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 93,
+          "tower_arrival_rt": 193
+        },
+        {
+          "source": [
+            0,
+            23,
+            6
+          ],
+          "next_input": 80,
+          "terminal_bulb": [
+            81,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            81,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 40,
+          "tower_arrival_rt": 140
+        },
+        {
+          "source": [
+            0,
+            87,
+            6
+          ],
+          "next_input": 81,
+          "terminal_bulb": [
+            82,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            80,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 92,
+          "tower_arrival_rt": 192
+        },
+        {
+          "source": [
+            1,
+            22,
+            6
+          ],
+          "next_input": 82,
+          "terminal_bulb": [
+            83,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            83,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 41,
+          "tower_arrival_rt": 141
+        },
+        {
+          "source": [
+            1,
+            86,
+            6
+          ],
+          "next_input": 83,
+          "terminal_bulb": [
+            84,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            82,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 91,
+          "tower_arrival_rt": 191
+        },
+        {
+          "source": [
+            0,
+            21,
+            6
+          ],
+          "next_input": 84,
+          "terminal_bulb": [
+            85,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            85,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 42,
+          "tower_arrival_rt": 142
+        },
+        {
+          "source": [
+            0,
+            85,
+            6
+          ],
+          "next_input": 85,
+          "terminal_bulb": [
+            86,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            84,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 90,
+          "tower_arrival_rt": 190
+        },
+        {
+          "source": [
+            1,
+            20,
+            6
+          ],
+          "next_input": 86,
+          "terminal_bulb": [
+            87,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            87,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 43,
+          "tower_arrival_rt": 143
+        },
+        {
+          "source": [
+            1,
+            84,
+            6
+          ],
+          "next_input": 87,
+          "terminal_bulb": [
+            88,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            86,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 89,
+          "tower_arrival_rt": 189
+        },
+        {
+          "source": [
+            0,
+            19,
+            6
+          ],
+          "next_input": 88,
+          "terminal_bulb": [
+            89,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            89,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 44,
+          "tower_arrival_rt": 144
+        },
+        {
+          "source": [
+            0,
+            83,
+            6
+          ],
+          "next_input": 89,
+          "terminal_bulb": [
+            90,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            88,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 88,
+          "tower_arrival_rt": 188
+        },
+        {
+          "source": [
+            1,
+            18,
+            6
+          ],
+          "next_input": 90,
+          "terminal_bulb": [
+            91,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            91,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 45,
+          "tower_arrival_rt": 145
+        },
+        {
+          "source": [
+            1,
+            82,
+            6
+          ],
+          "next_input": 91,
+          "terminal_bulb": [
+            92,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            90,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 87,
+          "tower_arrival_rt": 187
+        },
+        {
+          "source": [
+            0,
+            17,
+            6
+          ],
+          "next_input": 92,
+          "terminal_bulb": [
+            93,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            93,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 46,
+          "tower_arrival_rt": 146
+        },
+        {
+          "source": [
+            0,
+            81,
+            6
+          ],
+          "next_input": 93,
+          "terminal_bulb": [
+            94,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            92,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 86,
+          "tower_arrival_rt": 186
+        },
+        {
+          "source": [
+            1,
+            16,
+            6
+          ],
+          "next_input": 94,
+          "terminal_bulb": [
+            95,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            95,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 47,
+          "tower_arrival_rt": 147
+        },
+        {
+          "source": [
+            1,
+            80,
+            6
+          ],
+          "next_input": 95,
+          "terminal_bulb": [
+            96,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            94,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 85,
+          "tower_arrival_rt": 185
+        },
+        {
+          "source": [
+            0,
+            15,
+            6
+          ],
+          "next_input": 96,
+          "terminal_bulb": [
+            97,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            97,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 48,
+          "tower_arrival_rt": 148
+        },
+        {
+          "source": [
+            0,
+            79,
+            6
+          ],
+          "next_input": 97,
+          "terminal_bulb": [
+            98,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            96,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 84,
+          "tower_arrival_rt": 184
+        },
+        {
+          "source": [
+            1,
+            14,
+            6
+          ],
+          "next_input": 98,
+          "terminal_bulb": [
+            99,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            99,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 49,
+          "tower_arrival_rt": 149
+        },
+        {
+          "source": [
+            1,
+            78,
+            6
+          ],
+          "next_input": 99,
+          "terminal_bulb": [
+            100,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            98,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 83,
+          "tower_arrival_rt": 183
+        },
+        {
+          "source": [
+            0,
+            13,
+            6
+          ],
+          "next_input": 100,
+          "terminal_bulb": [
+            101,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            101,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 50,
+          "tower_arrival_rt": 150
+        },
+        {
+          "source": [
+            0,
+            77,
+            6
+          ],
+          "next_input": 101,
+          "terminal_bulb": [
+            102,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            100,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 82,
+          "tower_arrival_rt": 182
+        },
+        {
+          "source": [
+            1,
+            12,
+            6
+          ],
+          "next_input": 102,
+          "terminal_bulb": [
+            103,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            103,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 51,
+          "tower_arrival_rt": 151
+        },
+        {
+          "source": [
+            1,
+            76,
+            6
+          ],
+          "next_input": 103,
+          "terminal_bulb": [
+            104,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            102,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 81,
+          "tower_arrival_rt": 181
+        },
+        {
+          "source": [
+            0,
+            11,
+            6
+          ],
+          "next_input": 104,
+          "terminal_bulb": [
+            105,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            105,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 52,
+          "tower_arrival_rt": 152
+        },
+        {
+          "source": [
+            0,
+            75,
+            6
+          ],
+          "next_input": 105,
+          "terminal_bulb": [
+            106,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            104,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 80,
+          "tower_arrival_rt": 180
+        },
+        {
+          "source": [
+            1,
+            10,
+            6
+          ],
+          "next_input": 106,
+          "terminal_bulb": [
+            107,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            107,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 53,
+          "tower_arrival_rt": 153
+        },
+        {
+          "source": [
+            1,
+            74,
+            6
+          ],
+          "next_input": 107,
+          "terminal_bulb": [
+            108,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            106,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 79,
+          "tower_arrival_rt": 179
+        },
+        {
+          "source": [
+            0,
+            9,
+            6
+          ],
+          "next_input": 108,
+          "terminal_bulb": [
+            109,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            109,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 54,
+          "tower_arrival_rt": 154
+        },
+        {
+          "source": [
+            0,
+            73,
+            6
+          ],
+          "next_input": 109,
+          "terminal_bulb": [
+            110,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            108,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 78,
+          "tower_arrival_rt": 178
+        },
+        {
+          "source": [
+            1,
+            8,
+            6
+          ],
+          "next_input": 110,
+          "terminal_bulb": [
+            111,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            111,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 55,
+          "tower_arrival_rt": 155
+        },
+        {
+          "source": [
+            1,
+            72,
+            6
+          ],
+          "next_input": 111,
+          "terminal_bulb": [
+            112,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            110,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 77,
+          "tower_arrival_rt": 177
+        },
+        {
+          "source": [
+            0,
+            7,
+            6
+          ],
+          "next_input": 112,
+          "terminal_bulb": [
+            113,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            113,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 56,
+          "tower_arrival_rt": 156
+        },
+        {
+          "source": [
+            0,
+            71,
+            6
+          ],
+          "next_input": 113,
+          "terminal_bulb": [
+            114,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            112,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 76,
+          "tower_arrival_rt": 176
+        },
+        {
+          "source": [
+            1,
+            6,
+            6
+          ],
+          "next_input": 114,
+          "terminal_bulb": [
+            115,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            115,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 57,
+          "tower_arrival_rt": 157
+        },
+        {
+          "source": [
+            1,
+            70,
+            6
+          ],
+          "next_input": 115,
+          "terminal_bulb": [
+            116,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            114,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 75,
+          "tower_arrival_rt": 175
+        },
+        {
+          "source": [
+            0,
+            5,
+            6
+          ],
+          "next_input": 116,
+          "terminal_bulb": [
+            117,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            117,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 58,
+          "tower_arrival_rt": 158
+        },
+        {
+          "source": [
+            0,
+            69,
+            6
+          ],
+          "next_input": 117,
+          "terminal_bulb": [
+            118,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            116,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 74,
+          "tower_arrival_rt": 174
+        },
+        {
+          "source": [
+            1,
+            4,
+            6
+          ],
+          "next_input": 118,
+          "terminal_bulb": [
+            119,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            119,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 59,
+          "tower_arrival_rt": 159
+        },
+        {
+          "source": [
+            1,
+            68,
+            6
+          ],
+          "next_input": 119,
+          "terminal_bulb": [
+            120,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            118,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 73,
+          "tower_arrival_rt": 173
+        },
+        {
+          "source": [
+            0,
+            3,
+            6
+          ],
+          "next_input": 120,
+          "terminal_bulb": [
+            121,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            121,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 60,
+          "tower_arrival_rt": 160
+        },
+        {
+          "source": [
+            0,
+            67,
+            6
+          ],
+          "next_input": 121,
+          "terminal_bulb": [
+            122,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            120,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 72,
+          "tower_arrival_rt": 172
+        },
+        {
+          "source": [
+            1,
+            2,
+            6
+          ],
+          "next_input": 122,
+          "terminal_bulb": [
+            123,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            123,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 61,
+          "tower_arrival_rt": 161
+        },
+        {
+          "source": [
+            1,
+            66,
+            6
+          ],
+          "next_input": 123,
+          "terminal_bulb": [
+            124,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            122,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 71,
+          "tower_arrival_rt": 171
+        },
+        {
+          "source": [
+            0,
+            1,
+            6
+          ],
+          "next_input": 124,
+          "terminal_bulb": [
+            125,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            125,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 62,
+          "tower_arrival_rt": 162
+        },
+        {
+          "source": [
+            0,
+            65,
+            6
+          ],
+          "next_input": 125,
+          "terminal_bulb": [
+            126,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            124,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 70,
+          "tower_arrival_rt": 170
+        },
+        {
+          "source": [
+            1,
+            0,
+            6
+          ],
+          "next_input": 126,
+          "terminal_bulb": [
+            127,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            127,
+            -2,
+            11
+          ],
+          "target_input_phase_rt": 63,
+          "tower_arrival_rt": 163
+        },
+        {
+          "source": [
+            1,
+            64,
+            6
+          ],
+          "next_input": 127,
+          "terminal_bulb": [
+            128,
+            -3,
+            8
+          ],
+          "tower_probe": [
+            126,
+            -2,
+            13
+          ],
+          "target_input_phase_rt": 69,
+          "tower_arrival_rt": 169
+        }
+      ]
+    }
+  ],
+  "initial_state": "Start with inputs low and the lever powered. After the clock has settled, reset the handoff bulbs to unlit.",
+  "input_protocol": "Turn the lever off to run continuously, and on to pause.",
+  "output_protocol": "Read one analog strength (0\u201315) per output comparator.",
+  "outputs": [
+    [
+      -6,
+      0,
+      -16
+    ],
+    [
+      -6,
+      1,
+      -17
+    ],
+    [
+      -6,
+      2,
+      -16
+    ],
+    [
+      -6,
+      3,
+      -17
+    ],
+    [
+      -6,
+      4,
+      -16
+    ],
+    [
+      -6,
+      5,
+      -17
+    ],
+    [
+      -6,
+      6,
+      -16
+    ],
+    [
+      -6,
+      7,
+      -17
+    ],
+    [
+      -6,
+      8,
+      -16
+    ],
+    [
+      -6,
+      9,
+      -17
+    ],
+    [
+      -6,
+      10,
+      -16
+    ],
+    [
+      -6,
+      11,
+      -17
+    ],
+    [
+      -6,
+      12,
+      -16
+    ],
+    [
+      -6,
+      13,
+      -17
+    ],
+    [
+      -6,
+      14,
+      -16
+    ],
+    [
+      -6,
+      15,
+      -17
+    ]
+  ],
+  "output_thresholds": [
+    [
+      0,
+      10,
+      21,
+      30,
+      36,
+      41,
+      46,
+      50,
+      56,
+      62,
+      70,
+      80,
+      92,
+      104,
+      113
+    ],
+    [
+      0,
+      11,
+      27,
+      35,
+      41,
+      44,
+      46,
+      49,
+      53,
+      60,
+      74,
+      97,
+      116,
+      130,
+      139
+    ],
+    [
+      0,
+      9,
+      19,
+      28,
+      34,
+      38,
+      42,
+      46,
+      50,
+      56,
+      64,
+      78,
+      96,
+      113,
+      129
+    ],
+    [
+      0,
+      11,
+      21,
+      29,
+      37,
+      43,
+      48,
+      52,
+      57,
+      62,
+      67,
+      76,
+      91,
+      113,
+      130
+    ],
+    [
+      0,
+      10,
+      21,
+      29,
+      35,
+      40,
+      44,
+      48,
+      53,
+      57,
+      63,
+      73,
+      90,
+      111,
+      128
+    ],
+    [
+      0,
+      9,
+      19,
+      27,
+      33,
+      38,
+      42,
+      46,
+      50,
+      55,
+      61,
+      70,
+      85,
+      103,
+      118
+    ],
+    [
+      0,
+      12,
+      24,
+      35,
+      41,
+      46,
+      50,
+      53,
+      58,
+      62,
+      69,
+      79,
+      95,
+      113,
+      128
+    ],
+    [
+      0,
+      12,
+      27,
+      38,
+      46,
+      51,
+      54,
+      58,
+      62,
+      68,
+      75,
+      87,
+      106,
+      127,
+      145
+    ],
+    [
+      0,
+      7,
+      17,
+      30,
+      39,
+      45,
+      50,
+      54,
+      58,
+      64,
+      71,
+      81,
+      94,
+      105,
+      115
+    ],
+    [
+      0,
+      10,
+      21,
+      31,
+      38,
+      44,
+      49,
+      53,
+      58,
+      63,
+      68,
+      76,
+      87,
+      99,
+      110
+    ],
+    [
+      0,
+      9,
+      22,
+      32,
+      38,
+      43,
+      47,
+      51,
+      55,
+      60,
+      67,
+      78,
+      96,
+      112,
+      125
+    ],
+    [
+      0,
+      8,
+      21,
+      35,
+      46,
+      54,
+      61,
+      68,
+      73,
+      80,
+      88,
+      97,
+      108,
+      119,
+      129
+    ],
+    [
+      0,
+      10,
+      19,
+      25,
+      30,
+      35,
+      38,
+      42,
+      46,
+      52,
+      60,
+      73,
+      92,
+      108,
+      122
+    ],
+    [
+      0,
+      10,
+      21,
+      29,
+      36,
+      42,
+      47,
+      52,
+      56,
+      61,
+      66,
+      74,
+      85,
+      99,
+      112
+    ],
+    [
+      0,
+      13,
+      22,
+      30,
+      37,
+      42,
+      48,
+      53,
+      58,
+      63,
+      70,
+      80,
+      98,
+      117,
+      133
+    ],
+    [
+      0,
+      8,
+      19,
+      28,
+      36,
+      42,
+      46,
+      50,
+      54,
+      60,
+      69,
+      84,
+      100,
+      113,
+      125
+    ]
+  ],
+  "output_taps": [
+    [
+      [
+        -4,
+        0,
+        14
+      ],
+      [
+        -4,
+        0,
+        12
+      ],
+      [
+        -4,
+        0,
+        10
+      ],
+      [
+        -4,
+        0,
+        8
+      ],
+      [
+        -4,
+        0,
+        6
+      ],
+      [
+        -4,
+        0,
+        4
+      ],
+      [
+        -4,
+        0,
+        2
+      ],
+      [
+        -4,
+        0,
+        0
+      ],
+      [
+        -4,
+        0,
+        -2
+      ],
+      [
+        -4,
+        0,
+        -4
+      ],
+      [
+        -4,
+        0,
+        -6
+      ],
+      [
+        -4,
+        0,
+        -8
+      ],
+      [
+        -4,
+        0,
+        -10
+      ],
+      [
+        -4,
+        0,
+        -12
+      ],
+      [
+        -4,
+        0,
+        -14
+      ]
+    ],
+    [
+      [
+        -4,
+        1,
+        13
+      ],
+      [
+        -4,
+        1,
+        11
+      ],
+      [
+        -4,
+        1,
+        9
+      ],
+      [
+        -4,
+        1,
+        7
+      ],
+      [
+        -4,
+        1,
+        5
+      ],
+      [
+        -4,
+        1,
+        3
+      ],
+      [
+        -4,
+        1,
+        1
+      ],
+      [
+        -4,
+        1,
+        -1
+      ],
+      [
+        -4,
+        1,
+        -3
+      ],
+      [
+        -4,
+        1,
+        -5
+      ],
+      [
+        -4,
+        1,
+        -7
+      ],
+      [
+        -4,
+        1,
+        -9
+      ],
+      [
+        -4,
+        1,
+        -11
+      ],
+      [
+        -4,
+        1,
+        -13
+      ],
+      [
+        -4,
+        1,
+        -15
+      ]
+    ],
+    [
+      [
+        -4,
+        2,
+        14
+      ],
+      [
+        -4,
+        2,
+        12
+      ],
+      [
+        -4,
+        2,
+        10
+      ],
+      [
+        -4,
+        2,
+        8
+      ],
+      [
+        -4,
+        2,
+        6
+      ],
+      [
+        -4,
+        2,
+        4
+      ],
+      [
+        -4,
+        2,
+        2
+      ],
+      [
+        -4,
+        2,
+        0
+      ],
+      [
+        -4,
+        2,
+        -2
+      ],
+      [
+        -4,
+        2,
+        -4
+      ],
+      [
+        -4,
+        2,
+        -6
+      ],
+      [
+        -4,
+        2,
+        -8
+      ],
+      [
+        -4,
+        2,
+        -10
+      ],
+      [
+        -4,
+        2,
+        -12
+      ],
+      [
+        -4,
+        2,
+        -14
+      ]
+    ],
+    [
+      [
+        -4,
+        3,
+        13
+      ],
+      [
+        -4,
+        3,
+        11
+      ],
+      [
+        -4,
+        3,
+        9
+      ],
+      [
+        -4,
+        3,
+        7
+      ],
+      [
+        -4,
+        3,
+        5
+      ],
+      [
+        -4,
+        3,
+        3
+      ],
+      [
+        -4,
+        3,
+        1
+      ],
+      [
+        -4,
+        3,
+        -1
+      ],
+      [
+        -4,
+        3,
+        -3
+      ],
+      [
+        -4,
+        3,
+        -5
+      ],
+      [
+        -4,
+        3,
+        -7
+      ],
+      [
+        -4,
+        3,
+        -9
+      ],
+      [
+        -4,
+        3,
+        -11
+      ],
+      [
+        -4,
+        3,
+        -13
+      ],
+      [
+        -4,
+        3,
+        -15
+      ]
+    ],
+    [
+      [
+        -4,
+        4,
+        14
+      ],
+      [
+        -4,
+        4,
+        12
+      ],
+      [
+        -4,
+        4,
+        10
+      ],
+      [
+        -4,
+        4,
+        8
+      ],
+      [
+        -4,
+        4,
+        6
+      ],
+      [
+        -4,
+        4,
+        4
+      ],
+      [
+        -4,
+        4,
+        2
+      ],
+      [
+        -4,
+        4,
+        0
+      ],
+      [
+        -4,
+        4,
+        -2
+      ],
+      [
+        -4,
+        4,
+        -4
+      ],
+      [
+        -4,
+        4,
+        -6
+      ],
+      [
+        -4,
+        4,
+        -8
+      ],
+      [
+        -4,
+        4,
+        -10
+      ],
+      [
+        -4,
+        4,
+        -12
+      ],
+      [
+        -4,
+        4,
+        -14
+      ]
+    ],
+    [
+      [
+        -4,
+        5,
+        13
+      ],
+      [
+        -4,
+        5,
+        11
+      ],
+      [
+        -4,
+        5,
+        9
+      ],
+      [
+        -4,
+        5,
+        7
+      ],
+      [
+        -4,
+        5,
+        5
+      ],
+      [
+        -4,
+        5,
+        3
+      ],
+      [
+        -4,
+        5,
+        1
+      ],
+      [
+        -4,
+        5,
+        -1
+      ],
+      [
+        -4,
+        5,
+        -3
+      ],
+      [
+        -4,
+        5,
+        -5
+      ],
+      [
+        -4,
+        5,
+        -7
+      ],
+      [
+        -4,
+        5,
+        -9
+      ],
+      [
+        -4,
+        5,
+        -11
+      ],
+      [
+        -4,
+        5,
+        -13
+      ],
+      [
+        -4,
+        5,
+        -15
+      ]
+    ],
+    [
+      [
+        -4,
+        6,
+        14
+      ],
+      [
+        -4,
+        6,
+        12
+      ],
+      [
+        -4,
+        6,
+        10
+      ],
+      [
+        -4,
+        6,
+        8
+      ],
+      [
+        -4,
+        6,
+        6
+      ],
+      [
+        -4,
+        6,
+        4
+      ],
+      [
+        -4,
+        6,
+        2
+      ],
+      [
+        -4,
+        6,
+        0
+      ],
+      [
+        -4,
+        6,
+        -2
+      ],
+      [
+        -4,
+        6,
+        -4
+      ],
+      [
+        -4,
+        6,
+        -6
+      ],
+      [
+        -4,
+        6,
+        -8
+      ],
+      [
+        -4,
+        6,
+        -10
+      ],
+      [
+        -4,
+        6,
+        -12
+      ],
+      [
+        -4,
+        6,
+        -14
+      ]
+    ],
+    [
+      [
+        -4,
+        7,
+        13
+      ],
+      [
+        -4,
+        7,
+        11
+      ],
+      [
+        -4,
+        7,
+        9
+      ],
+      [
+        -4,
+        7,
+        7
+      ],
+      [
+        -4,
+        7,
+        5
+      ],
+      [
+        -4,
+        7,
+        3
+      ],
+      [
+        -4,
+        7,
+        1
+      ],
+      [
+        -4,
+        7,
+        -1
+      ],
+      [
+        -4,
+        7,
+        -3
+      ],
+      [
+        -4,
+        7,
+        -5
+      ],
+      [
+        -4,
+        7,
+        -7
+      ],
+      [
+        -4,
+        7,
+        -9
+      ],
+      [
+        -4,
+        7,
+        -11
+      ],
+      [
+        -4,
+        7,
+        -13
+      ],
+      [
+        -4,
+        7,
+        -15
+      ]
+    ],
+    [
+      [
+        -4,
+        8,
+        14
+      ],
+      [
+        -4,
+        8,
+        12
+      ],
+      [
+        -4,
+        8,
+        10
+      ],
+      [
+        -4,
+        8,
+        8
+      ],
+      [
+        -4,
+        8,
+        6
+      ],
+      [
+        -4,
+        8,
+        4
+      ],
+      [
+        -4,
+        8,
+        2
+      ],
+      [
+        -4,
+        8,
+        0
+      ],
+      [
+        -4,
+        8,
+        -2
+      ],
+      [
+        -4,
+        8,
+        -4
+      ],
+      [
+        -4,
+        8,
+        -6
+      ],
+      [
+        -4,
+        8,
+        -8
+      ],
+      [
+        -4,
+        8,
+        -10
+      ],
+      [
+        -4,
+        8,
+        -12
+      ],
+      [
+        -4,
+        8,
+        -14
+      ]
+    ],
+    [
+      [
+        -4,
+        9,
+        13
+      ],
+      [
+        -4,
+        9,
+        11
+      ],
+      [
+        -4,
+        9,
+        9
+      ],
+      [
+        -4,
+        9,
+        7
+      ],
+      [
+        -4,
+        9,
+        5
+      ],
+      [
+        -4,
+        9,
+        3
+      ],
+      [
+        -4,
+        9,
+        1
+      ],
+      [
+        -4,
+        9,
+        -1
+      ],
+      [
+        -4,
+        9,
+        -3
+      ],
+      [
+        -4,
+        9,
+        -5
+      ],
+      [
+        -4,
+        9,
+        -7
+      ],
+      [
+        -4,
+        9,
+        -9
+      ],
+      [
+        -4,
+        9,
+        -11
+      ],
+      [
+        -4,
+        9,
+        -13
+      ],
+      [
+        -4,
+        9,
+        -15
+      ]
+    ],
+    [
+      [
+        -4,
+        10,
+        14
+      ],
+      [
+        -4,
+        10,
+        12
+      ],
+      [
+        -4,
+        10,
+        10
+      ],
+      [
+        -4,
+        10,
+        8
+      ],
+      [
+        -4,
+        10,
+        6
+      ],
+      [
+        -4,
+        10,
+        4
+      ],
+      [
+        -4,
+        10,
+        2
+      ],
+      [
+        -4,
+        10,
+        0
+      ],
+      [
+        -4,
+        10,
+        -2
+      ],
+      [
+        -4,
+        10,
+        -4
+      ],
+      [
+        -4,
+        10,
+        -6
+      ],
+      [
+        -4,
+        10,
+        -8
+      ],
+      [
+        -4,
+        10,
+        -10
+      ],
+      [
+        -4,
+        10,
+        -12
+      ],
+      [
+        -4,
+        10,
+        -14
+      ]
+    ],
+    [
+      [
+        -4,
+        11,
+        13
+      ],
+      [
+        -4,
+        11,
+        11
+      ],
+      [
+        -4,
+        11,
+        9
+      ],
+      [
+        -4,
+        11,
+        7
+      ],
+      [
+        -4,
+        11,
+        5
+      ],
+      [
+        -4,
+        11,
+        3
+      ],
+      [
+        -4,
+        11,
+        1
+      ],
+      [
+        -4,
+        11,
+        -1
+      ],
+      [
+        -4,
+        11,
+        -3
+      ],
+      [
+        -4,
+        11,
+        -5
+      ],
+      [
+        -4,
+        11,
+        -7
+      ],
+      [
+        -4,
+        11,
+        -9
+      ],
+      [
+        -4,
+        11,
+        -11
+      ],
+      [
+        -4,
+        11,
+        -13
+      ],
+      [
+        -4,
+        11,
+        -15
+      ]
+    ],
+    [
+      [
+        -4,
+        12,
+        14
+      ],
+      [
+        -4,
+        12,
+        12
+      ],
+      [
+        -4,
+        12,
+        10
+      ],
+      [
+        -4,
+        12,
+        8
+      ],
+      [
+        -4,
+        12,
+        6
+      ],
+      [
+        -4,
+        12,
+        4
+      ],
+      [
+        -4,
+        12,
+        2
+      ],
+      [
+        -4,
+        12,
+        0
+      ],
+      [
+        -4,
+        12,
+        -2
+      ],
+      [
+        -4,
+        12,
+        -4
+      ],
+      [
+        -4,
+        12,
+        -6
+      ],
+      [
+        -4,
+        12,
+        -8
+      ],
+      [
+        -4,
+        12,
+        -10
+      ],
+      [
+        -4,
+        12,
+        -12
+      ],
+      [
+        -4,
+        12,
+        -14
+      ]
+    ],
+    [
+      [
+        -4,
+        13,
+        13
+      ],
+      [
+        -4,
+        13,
+        11
+      ],
+      [
+        -4,
+        13,
+        9
+      ],
+      [
+        -4,
+        13,
+        7
+      ],
+      [
+        -4,
+        13,
+        5
+      ],
+      [
+        -4,
+        13,
+        3
+      ],
+      [
+        -4,
+        13,
+        1
+      ],
+      [
+        -4,
+        13,
+        -1
+      ],
+      [
+        -4,
+        13,
+        -3
+      ],
+      [
+        -4,
+        13,
+        -5
+      ],
+      [
+        -4,
+        13,
+        -7
+      ],
+      [
+        -4,
+        13,
+        -9
+      ],
+      [
+        -4,
+        13,
+        -11
+      ],
+      [
+        -4,
+        13,
+        -13
+      ],
+      [
+        -4,
+        13,
+        -15
+      ]
+    ],
+    [
+      [
+        -4,
+        14,
+        14
+      ],
+      [
+        -4,
+        14,
+        12
+      ],
+      [
+        -4,
+        14,
+        10
+      ],
+      [
+        -4,
+        14,
+        8
+      ],
+      [
+        -4,
+        14,
+        6
+      ],
+      [
+        -4,
+        14,
+        4
+      ],
+      [
+        -4,
+        14,
+        2
+      ],
+      [
+        -4,
+        14,
+        0
+      ],
+      [
+        -4,
+        14,
+        -2
+      ],
+      [
+        -4,
+        14,
+        -4
+      ],
+      [
+        -4,
+        14,
+        -6
+      ],
+      [
+        -4,
+        14,
+        -8
+      ],
+      [
+        -4,
+        14,
+        -10
+      ],
+      [
+        -4,
+        14,
+        -12
+      ],
+      [
+        -4,
+        14,
+        -14
+      ]
+    ],
+    [
+      [
+        -4,
+        15,
+        13
+      ],
+      [
+        -4,
+        15,
+        11
+      ],
+      [
+        -4,
+        15,
+        9
+      ],
+      [
+        -4,
+        15,
+        7
+      ],
+      [
+        -4,
+        15,
+        5
+      ],
+      [
+        -4,
+        15,
+        3
+      ],
+      [
+        -4,
+        15,
+        1
+      ],
+      [
+        -4,
+        15,
+        -1
+      ],
+      [
+        -4,
+        15,
+        -3
+      ],
+      [
+        -4,
+        15,
+        -5
+      ],
+      [
+        -4,
+        15,
+        -7
+      ],
+      [
+        -4,
+        15,
+        -9
+      ],
+      [
+        -4,
+        15,
+        -11
+      ],
+      [
+        -4,
+        15,
+        -13
+      ],
+      [
+        -4,
+        15,
+        -15
+      ]
+    ]
+  ]
+}

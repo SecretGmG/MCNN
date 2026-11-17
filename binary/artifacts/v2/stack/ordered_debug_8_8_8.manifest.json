@@ -1,4 +1,9 @@
 {
+  "paste_origin": [
+    -1,
+    -2,
+    0
+  ],
   "sizes": [
     8,
     8,
@@ -339,7 +344,7 @@
           11
         ],
         "target_input_phase_rt": 0,
-        "tower_arrival_rt": 11
+        "tower_arrival_rt": 10
       },
       {
         "source": [
@@ -359,7 +364,7 @@
           13
         ],
         "target_input_phase_rt": 12,
-        "tower_arrival_rt": 23
+        "tower_arrival_rt": 22
       },
       {
         "source": [
@@ -379,7 +384,7 @@
           11
         ],
         "target_input_phase_rt": 1,
-        "tower_arrival_rt": 12
+        "tower_arrival_rt": 11
       },
       {
         "source": [
@@ -399,7 +404,7 @@
           13
         ],
         "target_input_phase_rt": 11,
-        "tower_arrival_rt": 22
+        "tower_arrival_rt": 21
       },
       {
         "source": [
@@ -419,7 +424,7 @@
           11
         ],
         "target_input_phase_rt": 2,
-        "tower_arrival_rt": 13
+        "tower_arrival_rt": 12
       },
       {
         "source": [
@@ -439,7 +444,7 @@
           13
         ],
         "target_input_phase_rt": 10,
-        "tower_arrival_rt": 21
+        "tower_arrival_rt": 20
       },
       {
         "source": [
@@ -459,7 +464,7 @@
           11
         ],
         "target_input_phase_rt": 3,
-        "tower_arrival_rt": 14
+        "tower_arrival_rt": 13
       },
       {
         "source": [
@@ -479,7 +484,7 @@
           13
         ],
         "target_input_phase_rt": 9,
-        "tower_arrival_rt": 20
+        "tower_arrival_rt": 19
       }
     ]
   }

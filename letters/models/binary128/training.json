@@ -1,0 +1,319 @@
+{
+  "architecture": [
+    144,
+    128,
+    16
+  ],
+  "optimizer": "Adam",
+  "batch_size": 256,
+  "weight_bounds": [
+    -15,
+    15
+  ],
+  "learning_rate_schedule": "cosine to 12% of the starting rate",
+  "distillation_temperature": 2.0,
+  "label_smoothing": 0.01,
+  "selected_run": "capped-128-refined",
+  "selected_step": 1000,
+  "runs": [
+    {
+      "options": {
+        "name": "v2-128",
+        "width": 128,
+        "depth": 1,
+        "steps": 10000,
+        "lr": 0.023,
+        "seed": 88,
+        "teacher": 0.25,
+        "start": "letters/models/binary64/network.json (expanded to 128)",
+        "reg": 0.0
+      },
+      "architecture": [
+        144,
+        128,
+        16
+      ],
+      "history": [
+        {
+          "step": 0,
+          "scan": 5368,
+          "scan_accuracy": 0.9102933695099203,
+          "human": 9,
+          "elapsed": 0.1
+        },
+        {
+          "step": 500,
+          "scan": 5417,
+          "scan_accuracy": 0.9186026793284721,
+          "human": 8,
+          "elapsed": 4.3
+        },
+        {
+          "step": 1000,
+          "scan": 5448,
+          "scan_accuracy": 0.9238595896218416,
+          "human": 9,
+          "elapsed": 8.4
+        },
+        {
+          "step": 1500,
+          "scan": 5491,
+          "scan_accuracy": 0.9311514329319993,
+          "human": 7,
+          "elapsed": 12.3
+        },
+        {
+          "step": 2000,
+          "scan": 5470,
+          "scan_accuracy": 0.92759030015262,
+          "human": 8,
+          "elapsed": 16.2
+        },
+        {
+          "step": 2500,
+          "scan": 5514,
+          "scan_accuracy": 0.9350517212141767,
+          "human": 9,
+          "elapsed": 20.5
+        },
+        {
+          "step": 3000,
+          "scan": 5513,
+          "scan_accuracy": 0.9348821434627776,
+          "human": 8,
+          "elapsed": 25.4
+        },
+        {
+          "step": 3500,
+          "scan": 5512,
+          "scan_accuracy": 0.9347125657113786,
+          "human": 7,
+          "elapsed": 30.1
+        },
+        {
+          "step": 4000,
+          "scan": 5504,
+          "scan_accuracy": 0.9333559437001865,
+          "human": 9,
+          "elapsed": 36.1
+        },
+        {
+          "step": 4500,
+          "scan": 5536,
+          "scan_accuracy": 0.938782431744955,
+          "human": 9,
+          "elapsed": 41.7
+        },
+        {
+          "step": 5000,
+          "scan": 5501,
+          "scan_accuracy": 0.9328472104459895,
+          "human": 8,
+          "elapsed": 46.7
+        },
+        {
+          "step": 5500,
+          "scan": 5541,
+          "scan_accuracy": 0.9396303205019502,
+          "human": 10,
+          "elapsed": 51.7
+        },
+        {
+          "step": 6000,
+          "scan": 5556,
+          "scan_accuracy": 0.9421739867729354,
+          "human": 9,
+          "elapsed": 58.2
+        },
+        {
+          "step": 6500,
+          "scan": 5531,
+          "scan_accuracy": 0.93793454298796,
+          "human": 8,
+          "elapsed": 63.4
+        },
+        {
+          "step": 7000,
+          "scan": 5546,
+          "scan_accuracy": 0.9404782092589452,
+          "human": 11,
+          "elapsed": 70.4
+        },
+        {
+          "step": 7500,
+          "scan": 5559,
+          "scan_accuracy": 0.9426827200271325,
+          "human": 8,
+          "elapsed": 75.0
+        },
+        {
+          "step": 8000,
+          "scan": 5528,
+          "scan_accuracy": 0.9374258097337629,
+          "human": 11,
+          "elapsed": 79.7
+        },
+        {
+          "step": 8500,
+          "scan": 5541,
+          "scan_accuracy": 0.9396303205019502,
+          "human": 9,
+          "elapsed": 85.2
+        },
+        {
+          "step": 9000,
+          "scan": 5545,
+          "scan_accuracy": 0.9403086315075462,
+          "human": 10,
+          "elapsed": 91.4
+        },
+        {
+          "step": 9500,
+          "scan": 5582,
+          "scan_accuracy": 0.9465830083093099,
+          "human": 7,
+          "elapsed": 97.5
+        },
+        {
+          "step": 10000,
+          "scan": 5545,
+          "scan_accuracy": 0.9403086315075462,
+          "human": 9,
+          "elapsed": 103.5
+        }
+      ]
+    },
+    {
+      "options": {
+        "name": "capped-128-refined",
+        "width": 128,
+        "depth": 1,
+        "steps": 7500,
+        "lr": 0.007,
+        "seed": 217,
+        "teacher": 0.35,
+        "start": "best validation checkpoint from initial run, clipped to [-15, 15]",
+        "reg": 0.0
+      },
+      "architecture": [
+        144,
+        128,
+        16
+      ],
+      "history": [
+        {
+          "step": 0,
+          "scan": 5579,
+          "scan_accuracy": 0.9460742750551128,
+          "human": 7,
+          "elapsed": 0.1
+        },
+        {
+          "step": 500,
+          "scan": 5558,
+          "scan_accuracy": 0.9425131422757335,
+          "human": 9,
+          "elapsed": 5.0
+        },
+        {
+          "step": 1000,
+          "scan": 5593,
+          "scan_accuracy": 0.948448363574699,
+          "human": 10,
+          "elapsed": 9.2
+        },
+        {
+          "step": 1500,
+          "scan": 5590,
+          "scan_accuracy": 0.947939630320502,
+          "human": 10,
+          "elapsed": 13.1
+        },
+        {
+          "step": 2000,
+          "scan": 5572,
+          "scan_accuracy": 0.9448872307953197,
+          "human": 9,
+          "elapsed": 17.3
+        },
+        {
+          "step": 2500,
+          "scan": 5569,
+          "scan_accuracy": 0.9443784975411226,
+          "human": 10,
+          "elapsed": 21.9
+        },
+        {
+          "step": 3000,
+          "scan": 5549,
+          "scan_accuracy": 0.9409869425131423,
+          "human": 10,
+          "elapsed": 26.9
+        },
+        {
+          "step": 3500,
+          "scan": 5547,
+          "scan_accuracy": 0.9406477870103442,
+          "human": 8,
+          "elapsed": 31.6
+        },
+        {
+          "step": 4000,
+          "scan": 5529,
+          "scan_accuracy": 0.9375953874851619,
+          "human": 9,
+          "elapsed": 36.3
+        },
+        {
+          "step": 4500,
+          "scan": 5552,
+          "scan_accuracy": 0.9414956757673393,
+          "human": 10,
+          "elapsed": 41.1
+        },
+        {
+          "step": 5000,
+          "scan": 5526,
+          "scan_accuracy": 0.9370866542309649,
+          "human": 9,
+          "elapsed": 47.0
+        },
+        {
+          "step": 5500,
+          "scan": 5552,
+          "scan_accuracy": 0.9414956757673393,
+          "human": 10,
+          "elapsed": 52.1
+        },
+        {
+          "step": 6000,
+          "scan": 5571,
+          "scan_accuracy": 0.9447176530439206,
+          "human": 11,
+          "elapsed": 57.5
+        },
+        {
+          "step": 6500,
+          "scan": 5565,
+          "scan_accuracy": 0.9437001865355266,
+          "human": 10,
+          "elapsed": 63.1
+        },
+        {
+          "step": 7000,
+          "scan": 5543,
+          "scan_accuracy": 0.9399694760047482,
+          "human": 10,
+          "elapsed": 68.8
+        },
+        {
+          "step": 7500,
+          "scan": 5554,
+          "scan_accuracy": 0.9418348312701373,
+          "human": 9,
+          "elapsed": 74.1
+        }
+      ]
+    }
+  ]
+}

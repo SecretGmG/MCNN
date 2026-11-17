@@ -184,7 +184,7 @@ def test_collection_http_keeps_reviews_blind_and_persistent(app, tmp_path):
 
     try:
         assert b"12" in urlopen(base + "/collect").read()
-        state = post("/api/collection/start", {"plan": "review"})
+        state = post("/api/collection/start", {"mode": "review"})
         assert state["task"]["kind"] == "review" and "label" not in state["task"]
         result = post(
             "/api/collection/answer",
@@ -192,10 +192,10 @@ def test_collection_http_keeps_reviews_blind_and_persistent(app, tmp_path):
                 "session": state["session"],
                 "task": state["task"]["id"],
                 "action": "ambiguous",
-                "active_seconds": 2,
+                "mode": "review",
             },
         )
-        assert result["closed"]
+        assert result["task"] is None
         exported = json.load(urlopen(base + "/api/collection/export"))
         assert exported["answers"][0]["action"] == "ambiguous"
         assert exported["answers"][0]["label"] is None
@@ -233,6 +233,46 @@ def test_teacher_report_routes_are_read_only_and_allowlisted(
             with pytest.raises(HTTPError) as error:
                 urlopen(base + path)
             assert error.value.code == 404
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
+def test_open_schematic_folder_requires_registered_file_and_local_origin(app, monkeypatch):
+    import mcnn_letters.webapp as webapp
+
+    directory = app.registry_path.parent / "exported"
+    directory.mkdir()
+    (directory / "model.schem").touch()
+    registry = app.registry()
+    registry["models"][0]["schematic"] = "exported/model.schem"
+    app.registry_path.write_text(json.dumps(registry))
+    calls = []
+    monkeypatch.setattr(webapp.subprocess, "run", lambda args, **kwargs: calls.append(args))
+    server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(app))
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_port}"
+
+    def post(model, origin):
+        return urlopen(Request(
+            base + "/api/open-schematic-folder", data=json.dumps({"model": model}).encode(),
+            headers={"Content-Type": "application/json", "Origin": origin},
+        ))
+
+    try:
+        with urlopen(base + "/api/models") as response:
+            assert json.load(response)["models"][0]["has_schematic"]
+        with pytest.raises(HTTPError) as error:
+            post("toy", "http://unrelated.invalid")
+        assert error.value.code == 403 and not calls
+        with pytest.raises(HTTPError) as error:
+            post(str(directory), base)
+        assert error.value.code == 400 and not calls
+        with post("toy", base) as response:
+            assert json.load(response) == {"opened": True}
+        assert len(calls) == 1 and calls[0][1:] == [str(directory)]
     finally:
         server.shutdown()
         server.server_close()

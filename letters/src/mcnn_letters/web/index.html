@@ -1,32 +1,198 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel Letters · binary model lab</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel Letters</title>
 <style>
-:root{color-scheme:light;--ink:#172335;--muted:#677487;--line:#dce3ec;--blue:#215eea;--bg:#f4f6fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1100px;margin:0 auto;padding:35px 28px 55px}header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px}.brand{display:flex;gap:12px;align-items:center}.mark{width:36px;height:36px;background:var(--blue);border-radius:9px;display:grid;place-items:center;color:white;font:700 24px monospace}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}h1{font-size:27px;letter-spacing:-.8px;margin:0}h2{font-size:17px;margin:0 0 12px;letter-spacing:-.25px}p{margin:6px 0}button,select{font:inherit}button{cursor:pointer;background:white;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;transition:background .15s}button:hover{background:#edf2fd;border-color:#b6c6e2}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button.active{color:var(--blue);border-color:#a4bbf5;background:#edf2ff}button.small{padding:5px 10px;font-size:13px}select{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:white;max-width:360px;color:var(--ink)}.badge{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:20px;color:var(--muted);white-space:nowrap}.badge.ready{color:#267148;background:#eff8f1;border-color:#cce4d2}.layout{display:grid;grid-template-columns:1.06fr 1fr;gap:22px}.card{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #253c6205;padding:23px}.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.tools{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.canvas-wrap{background:#eaf0f8;border-radius:11px;padding:13px;max-width:430px;margin:auto}canvas{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none;cursor:crosshair;background:white;border:1px solid #b8c5d7;border-radius:3px;image-rendering:pixelated}.hint{font-size:12px;color:var(--muted);margin-top:11px}.samples{padding-top:19px;margin-top:19px;border-top:1px solid var(--line)}.alphabet{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin-top:10px}.alphabet button{padding:4px 0;border-radius:5px;font-size:12px}.prediction{display:flex;align-items:center;gap:24px;padding:8px 0 18px}.letter{font-size:108px;line-height:1.05;letter-spacing:-6px;font-weight:650;min-width:105px;color:var(--blue)}.pred-caption{font-size:14px}.top-matches{display:grid;gap:8px}.match{display:grid;grid-template-columns:24px 1fr 48px;gap:10px;align-items:center;font-size:13px}.track{height:7px;border-radius:5px;background:#edf1f8;overflow:hidden}.fill{height:100%;background:#9bb5f6;border-radius:5px}.match:first-child .fill{background:var(--blue)}.score{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.stat{border:1px solid var(--line);border-radius:9px;padding:11px}.stat .value{font-size:20px;font-weight:650;letter-spacing:-.4px}.stat .label{font-size:11px;color:var(--muted)}.architecture{margin-top:24px;padding-top:19px;border-top:1px solid var(--line)}.layer{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #edf0f5;font-size:12px}.layer:last-child{border-bottom:0}.layer-num{background:#edf2fc;border-radius:6px;text-align:center;color:var(--blue);padding:4px;font-weight:600}.layer strong{display:block;font-size:13px}.layer-time{color:var(--muted);font-variant-numeric:tabular-nums}.compare{margin-top:22px}table{border-collapse:collapse;width:100%;font-size:13px;margin-top:14px}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}td,th{padding:12px 10px;border-bottom:1px solid #edf0f5}td:first-child,th:first-child{padding-left:0}td:last-child,th:last-child{padding-right:0}td:not(:first-child){font-variant-numeric:tabular-nums;white-space:nowrap}.recommend{font-size:10px;background:#eaf5ee;color:#237044;border-radius:5px;padding:2px 5px;margin-left:7px}.error{color:#b42318}.correct{color:#267148}.foot{margin-top:15px;color:var(--muted);font-size:12px}details{font-size:12px;color:var(--muted);margin-top:13px}summary{cursor:pointer}code{font:12px monospace;background:#eff2f7;border-radius:4px;padding:2px 4px}.raw{font:12px/1.9 monospace;word-spacing:4px;margin-top:8px}.scroll{overflow:auto}#status{min-width:95px;text-align:center}@media(max-width:760px){main{padding:20px 14px}.layout{grid-template-columns:1fr}header{align-items:flex-start}.card{padding:18px}.mark{display:none}h1{font-size:23px}.row.model-row{display:block}select{width:100%;max-width:none;margin-top:7px}.prediction{padding-top:0}.letter{font-size:85px}.compare .row{align-items:flex-start}.alphabet{grid-template-columns:repeat(13,1fr)}}
+:root{color-scheme:light;--ink:#172335;--muted:#677487;--line:#dce3ec;--blue:#215eea;--bg:#f4f6fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1100px;margin:0 auto;padding:35px 28px 55px}header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px}.brand{display:flex;gap:12px;align-items:center}.mark{width:36px;height:36px;background:var(--blue);border-radius:9px;display:grid;place-items:center;color:white;font:700 24px monospace}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}h1{font-size:27px;letter-spacing:-.8px;margin:0}h2{font-size:17px;margin:0 0 12px;letter-spacing:-.25px}p{margin:6px 0}button,select{font:inherit}button{cursor:pointer;background:white;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;transition:background .15s}button:hover{background:#edf2fd;border-color:#b6c6e2}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button.active{color:var(--blue);border-color:#a4bbf5;background:#edf2ff}button.small{padding:5px 10px;font-size:13px}select{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:white;max-width:360px;color:var(--ink)}.badge{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:20px;color:var(--muted);white-space:nowrap}.badge.ready{color:#267148;background:#eff8f1;border-color:#cce4d2}.layout{display:grid;grid-template-columns:1.06fr 1fr;gap:22px}.card{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #253c6205;padding:23px}.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.tools{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.canvas-wrap{background:#eaf0f8;border-radius:11px;padding:13px;max-width:430px;margin:auto}canvas{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none;cursor:crosshair;background:white;border:1px solid #b8c5d7;border-radius:3px;image-rendering:pixelated}.hint{font-size:12px;color:var(--muted);margin-top:11px}.samples{padding-top:19px;margin-top:19px;border-top:1px solid var(--line)}.alphabet{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin-top:10px}.alphabet button{padding:4px 0;border-radius:5px;font-size:12px}.prediction{display:flex;align-items:center;gap:24px;padding:8px 0 18px}.letter{font-size:108px;line-height:1.05;letter-spacing:-6px;font-weight:650;min-width:105px;color:var(--blue)}.pred-caption{font-size:14px}.top-matches{display:grid;gap:8px}.match{display:grid;grid-template-columns:24px 1fr 48px;gap:10px;align-items:center;font-size:13px}.track{height:7px;border-radius:5px;background:#edf1f8;overflow:hidden}.fill{height:100%;background:#9bb5f6;border-radius:5px}.match:first-child .fill{background:var(--blue)}.score{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}.stat{border:1px solid var(--line);border-radius:9px;padding:11px}.stat .value{font-size:20px;font-weight:650;letter-spacing:-.4px}.stat .label{font-size:11px;color:var(--muted)}.architecture{margin-top:24px;padding-top:19px;border-top:1px solid var(--line)}.layer{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #edf0f5;font-size:12px}.layer:last-child{border-bottom:0}.layer-num{background:#edf2fc;border-radius:6px;text-align:center;color:var(--blue);padding:4px;font-weight:600}.layer strong{display:block;font-size:13px}.layer-time{color:var(--muted);font-variant-numeric:tabular-nums}.compare{margin-top:22px}table{border-collapse:collapse;width:100%;font-size:13px;margin-top:14px}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}td,th{padding:12px 10px;border-bottom:1px solid #edf0f5}td:first-child,th:first-child{padding-left:0}td:last-child,th:last-child{padding-right:0}td:not(:first-child){font-variant-numeric:tabular-nums;white-space:nowrap}.recommend{font-size:10px;background:#eaf5ee;color:#237044;border-radius:5px;padding:2px 5px;margin-left:7px}.error{color:#b42318}.correct{color:#267148}.foot{margin-top:15px;color:var(--muted);font-size:12px}details{font-size:12px;color:var(--muted);margin-top:13px}summary{cursor:pointer}code{font:12px monospace;background:#eff2f7;border-radius:4px;padding:2px 4px}.raw{font:12px/1.9 monospace;word-spacing:4px;margin-top:8px}.scroll{overflow:auto}#status{min-width:95px;text-align:center}@media(max-width:760px){main{padding:20px 14px}.layout{grid-template-columns:1fr}header{align-items:flex-start}.card{padding:18px}.mark{display:none}h1{font-size:23px}.row.model-row{display:block}select{width:100%;max-width:none;margin-top:7px}.prediction{padding-top:0}.letter{font-size:85px}.compare .row{align-items:flex-start}.alphabet{grid-template-columns:repeat(13,1fr)}}
+.workspace-nav{display:flex;gap:7px;margin-bottom:19px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.workspace-nav button{background:transparent;border-color:transparent;font-weight:600;padding:8px 15px}
+.workspace-nav button[aria-pressed=true]{background:#e8eeff;border-color:#d4dfff;color:#1745b2}
+[hidden]{display:none!important}
+.collection-header,.collection-footer,.prompt-line,.collect-controls{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.collection-header{margin:0 0 12px}
+.collection-header a{color:#215eea;font-size:13px;white-space:nowrap}
+.collection-footer{margin-top:10px;align-items:flex-start}
+.collection-footer p:empty{margin:0}
+.collection-footer button{margin-left:auto}
+.prompt-line{margin-bottom:16px;align-items:flex-start}
+.prompt-line h2{margin-bottom:2px;font-size:23px}
+.draw-label{display:inline-grid;place-items:center;min-width:40px;border-radius:8px;padding:2px 7px;background:#e8eeff;color:#1745b2;font:700 26px/1.2 monospace;vertical-align:middle}
+.segmented{display:flex;gap:4px;background:#eef2f8;border:1px solid #e4eaf3;border-radius:10px;padding:3px;white-space:nowrap}
+.segmented button{font-size:13px;padding:6px 10px;border-color:transparent;background:transparent}
+.segmented button[aria-pressed=true]{color:#1745b2;background:#fff;border-color:#c8d7f8;box-shadow:0 1px 3px #17233512}
+.draw-pair,.review-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.draw-pair{max-width:760px;margin:0 auto}
+#collection-view figure{margin:0;padding:10px;background:#eef2f8;border:1px solid #e4eaf3;border-radius:10px;min-width:0}
+.draw-pair figure.selected{border-color:#a6bcf5}
+.draw-pair figcaption{font-size:12px;font-weight:600;margin:0 0 6px;color:#45536b}
+#collection-view canvas{max-width:100%}
+.review-layout{max-width:700px;align-items:center}
+.review-layout canvas{cursor:default}
+.review-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.review-choices button{font:600 19px monospace;padding:10px 4px}
+.review-source select{display:block;width:100%;margin-top:4px;font-size:13px;padding:6px}
+.review-source{font-size:12px;color:var(--muted)}
+.collect-controls .tools{margin:10px 0 3px}
+.collect-controls button[aria-pressed=true]{color:#1745b2;background:#edf2ff;border-color:#a6bcf5}
+.collect-controls .tools:last-child{justify-content:flex-end}
+#collection-message{font-size:13px}
+@media(max-width:560px){
+  .prompt-line,.collect-controls{flex-wrap:wrap}
+  .collect-controls .tools:last-child{margin-left:auto}
+  .draw-pair{gap:7px}
+  #collection-view .draw-pair figure{padding:4px}
+  .review-layout{grid-template-columns:1fr}
+  .review-layout figure{max-width:260px;margin:auto!important;width:100%}
+}
 </style></head><body><main>
-<header><div class="brand"><div class="mark">P</div><div><div class="eyebrow">Binary model lab</div><h1>Pixel Letters</h1></div></div><span id="status" class="badge">Connecting…</span><a href="/teacher">Teacher results ↗</a><a href="/collect">Help improve the 12×12 dataset ↗</a></header>
+<header>
+  <div class="brand"><div class="mark" aria-hidden="true">P</div><h1>Pixel Letters</h1></div>
+  <span id="status" class="badge">Connecting…</span>
+</header>
+<nav class="workspace-nav" aria-label="Workspace">
+  <button type="button" data-workspace="test">Test model</button>
+  <button type="button" data-workspace="draw">Draw examples</button>
+  <button type="button" data-workspace="review">Classify examples</button>
+</nav>
+<div id="test-view">
 <div class="layout">
 <section class="card"><div class="row"><h2 id="grid-title">Draw a character</h2><span class="badge" id="grid-badge">14 × 14 pixels</span></div><p class="muted" id="dataset-description">One centered character.</p>
 <div class="tools"><button id="draw" class="small active" aria-pressed="true">Draw <span class="muted">D</span></button><button id="erase" class="small" aria-pressed="false">Erase <span class="muted">E</span></button><button id="undo" class="small" disabled>Undo</button><button id="clear" class="small">Clear</button><button id="copy" class="small">Copy pixels</button></div>
 <div class="canvas-wrap"><canvas id="canvas" width="588" height="588" aria-label="Editable binary letter drawing grid"></canvas></div><p class="hint">Drag to paint pixels. Right-click to erase. Predictions update as you draw.</p>
 <div class="samples"><div class="row"><strong style="font-size:13px">Examples</strong><span id="sample-info" class="muted">Click again for another example</span></div><select id="sample-source" aria-label="Example source" hidden><option value="validation">Teacher-agreed validation</option></select><div id="alphabet" class="alphabet"></div></div></section>
 <section class="card"><div class="row model-row"><div class="eyebrow">Active model</div><select id="model" aria-label="Choose classifier model"></select></div>
+<div class="tools"><button id="open-schematic-folder" class="small" type="button" hidden>Open schematic folder</button></div>
 <div class="prediction"><div id="letter" class="letter">—</div><div class="pred-caption"><strong id="result-title">Your drawing, decoded.</strong><p id="result-note" class="muted">Draw on the grid or try an example.</p><p id="local-time" class="muted"></p></div></div>
 <div id="matches" class="top-matches"></div>
-<div class="stats"><div class="stat"><div id="runtime" class="value">—</div><div class="label">Estimated Minecraft runtime</div></div><div class="stat"><div id="accuracy" class="value">—</div><div class="label" id="validation-kind">Checkpoint validation · single pass</div></div></div>
+<div class="stats">
+  <div class="stat"><div id="runtime" class="value">—</div><div class="label">Minecraft runtime</div></div>
+  <div class="stat"><div id="scan-accuracy" class="value">—</div><div class="label">Scanned validation</div></div>
+  <div class="stat"><div id="drawn-accuracy" class="value">—</div><div class="label">Your drawing validation</div></div>
+</div>
 <div class="tools"><label class="muted">Passes <select id="fusion" aria-label="Shifted view reduction"><option value="original">Original only</option><option value="sum">Five shifts · sum scores</option><option value="max">Five shifts · max scores</option></select></label><label class="muted">Input <select id="normalization" aria-label="Input normalization"><option value="none">As drawn</option><option value="centroid">Center ink</option><option value="fit10">Crop and fit 10 px</option><option value="fit12">Crop and fit 12 px</option></select></label></div><p class="hint" id="inference-note">Five views use the original plus one pixel left, right, up and down. Sum retains wider integer scores. Input normalization applies during inference; the canvas is unchanged. Timing excludes extra fusion and input-fitting circuitry.</p><div class="architecture"><div class="row"><h2 style="margin:0">Architecture</h2><span id="weight-bits" class="muted"></span></div><p class="hint">All layers use the bookshelf binary engine. Hidden features are passed as binary bit rails; the final integer score range is shown below. This is not a ternary-dense deployment.</p><div id="layers"></div><p id="decision-time" class="hint"></p></div>
 <details><summary>Raw integer outputs</summary><div id="raw" class="raw">Draw a letter to see the scores.</div></details>
 <details><summary>What the runtime includes</summary><p>Binary input scanning, serial convolution windows, layer handoffs and class selection. Output channels run in parallel. Arbitrary bit/nibble output activations are assumed to fit the existing pipeline tail. Five streamed views add 0.8s at a 2 RT initiation interval. Fusion circuit and input-normalization latency are not included. Summing views requires a wider score range. This is a planning estimate, not measured in-game timing; transport and reset are excluded.</p></details>
 </section></div>
-<section class="card compare"><div class="row"><div><h2 style="margin-bottom:4px">Model comparison</h2><p id="benchmark" class="muted">Compare accuracy, weights and runtime. Pruned models reuse the reference and receive extra fine-tuning.</p></div><button id="compare" title="Resizes the drawing to each model’s input grid" class="primary">Compare this drawing</button></div><div class="scroll"><table><thead><tr><th>Model</th><th>Validation</th><th>Logical weights</th><th>Single-pass MC</th><th>This drawing</th></tr></thead><tbody id="model-table"></tbody></table></div><p class="foot">Weight counts describe the network, not total Minecraft blocks. Expanded physical entries are shown when you hover over a weight count. All models use binary engines throughout, binary input rails and integer inference. Short-run accuracy is not a final trained accuracy ceiling.</p></section>
+<section class="card compare"><div class="row"><div><h2 style="margin-bottom:4px">Model comparison</h2><p id="benchmark" class="muted">Compare accuracy, weights and runtime. Pruned models reuse the reference and receive extra fine-tuning.</p></div><button id="compare" title="Resizes the drawing to each model’s input grid" class="primary">Compare this drawing</button></div><div class="scroll"><table><thead><tr><th>Model</th><th>Scanned validation</th><th>Your drawing validation</th><th>Logical weights</th><th>Single-pass MC</th><th>This drawing</th></tr></thead><tbody id="model-table"></tbody></table></div><p class="foot">Weight counts describe the network, not total Minecraft blocks. Expanded physical entries are shown when you hover over a weight count. All models use binary engines throughout, binary input rails and integer inference. Short-run accuracy is not a final trained accuracy ceiling.</p></section>
+</div>
+<section id="collection-view" hidden>
+  <div class="collection-header">
+    <p id="collection-summary" class="muted">Loading saved examples…</p>
+    <a href="/api/collection/export" download="pixel_letters_collection.json">Export data</a>
+  </div>
+  <section id="draw-view" class="card" hidden>
+    <div class="prompt-line">
+      <div>
+        <h2>Draw <span id="draw-label" class="draw-label">—</span></h2>
+        <p id="draw-role" class="muted"></p>
+      </div>
+      <div class="segmented" aria-label="Drawing widths to save">
+        <button type="button" data-width="1">1 pixel</button>
+        <button type="button" data-width="both">Both</button>
+        <button type="button" data-width="2">2 pixels</button>
+      </div>
+    </div>
+    <div class="draw-pair">
+      <figure id="figure-1"><figcaption>1-pixel stroke</figcaption><canvas id="ink-1" width="360" height="360" aria-label="12 by 12 drawing with a 1-pixel brush"></canvas></figure>
+      <figure id="figure-2"><figcaption>2-pixel stroke</figcaption><canvas id="ink-2" width="360" height="360" aria-label="12 by 12 drawing with a 2-pixel brush"></canvas></figure>
+    </div>
+    <div class="collect-controls">
+      <div class="tools">
+        <button id="collect-draw" type="button" aria-pressed="true">Draw</button>
+        <button id="collect-erase" type="button" aria-pressed="false">Erase</button>
+        <button id="collect-undo" type="button">Undo</button>
+        <button id="collect-clear" type="button">Clear</button>
+      </div>
+      <div class="tools">
+        <button id="skip-draw" type="button">Skip</button>
+        <button id="save-draw" type="button" class="primary" disabled>Save &amp; next</button>
+      </div>
+    </div>
+    <p class="muted drawing-hint">Draw on either grid. Both follow your stroke. The buttons above choose which versions to save.</p>
+  </section>
+  <section id="review-view" class="card" hidden>
+    <div class="prompt-line">
+      <div>
+        <h2>Classify this character</h2>
+        <p class="muted">Choose what you see. Use Ambiguous if two labels fit.</p>
+      </div>
+      <label class="review-source">Prioritize examples for
+        <select id="review-source">
+          <option value="model">Latest grid-trained model</option>
+          <option value="oracle">Teacher models</option>
+        </select>
+      </label>
+    </div>
+    <div id="review-task" class="review-layout" hidden>
+      <figure><canvas id="review-grid" width="360" height="360" aria-label="Unlabeled 12 by 12 glyph"></canvas></figure>
+      <div>
+        <div id="review-choices" class="review-choices" aria-label="Hexadecimal labels"></div>
+        <div class="tools">
+          <button type="button" data-review="ambiguous">Ambiguous</button>
+          <button type="button" data-review="unreadable">Unreadable</button>
+          <button type="button" data-review="skip">Skip</button>
+        </div>
+      </div>
+    </div>
+    <p id="review-empty" class="muted" hidden>No more unreviewed examples for this source.</p>
+  </section>
+  <div class="collection-footer">
+    <p id="collection-message" role="status"></p>
+    <button id="rebuild-model" type="button" class="small">Train a candidate</button>
+  </div>
+</section>
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id), state={models:[],id:null,h:14,w:14,pixels:[],undo:[],mode:1,painting:false,last:null,value:1,expected:null,sequence:0,timer:null,samples:{},comparisons:{}};
-const canvas=$('canvas'),ctx=canvas.getContext('2d');
+const canvas=$('canvas');
 function empty(){return Array.from({length:state.h},()=>Array(state.w).fill(0));}
 function snapshot(){state.undo.push(state.pixels.map(r=>r.slice()));if(state.undo.length>40)state.undo.shift();$('undo').disabled=!state.undo.length;}
-function render(){const cw=canvas.width/state.w,ch=canvas.height/state.h;ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#172335';for(let y=0;y<state.h;y++)for(let x=0;x<state.w;x++)if(state.pixels[y]?.[x])ctx.fillRect(x*cw,y*ch,cw,ch);ctx.strokeStyle='#d7e0ec';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<=state.w;x++){ctx.moveTo(x*cw,0);ctx.lineTo(x*cw,canvas.height);}for(let y=0;y<=state.h;y++){ctx.moveTo(0,y*ch);ctx.lineTo(canvas.width,y*ch);}ctx.stroke();}
-function cell(e){const r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*state.w/r.width),y=Math.floor((e.clientY-r.top)*state.h/r.height);return x>=0&&x<state.w&&y>=0&&y<state.h?[x,y]:null;}
-function line(a,b,value){let[x,y]=a;const[tx,ty]=b,dx=Math.abs(tx-x),dy=-Math.abs(ty-y),sx=x<tx?1:-1,sy=y<ty?1:-1;let error=dx+dy;while(true){state.pixels[y][x]=value;if(x===tx&&y===ty)break;const twice=2*error;if(twice>=dy){error+=dy;x+=sx;}if(twice<=dx){error+=dx;y+=sy;}}}
+function paintGrid(target, pixels, rows, columns) {
+    const ctx = target.getContext('2d');
+    const cw = target.width / columns, ch = target.height / rows;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, target.width, target.height);
+    ctx.fillStyle = '#172335';
+    for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < columns; x++) {
+            if (pixels[y]?.[x]) ctx.fillRect(x*cw, y*ch, cw, ch);
+        }
+    }
+    ctx.strokeStyle = '#d7e0ec';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 0; x <= columns; x++) {
+        ctx.moveTo(x*cw, 0);
+        ctx.lineTo(x*cw, target.height);
+    }
+    for (let y = 0; y <= rows; y++) {
+        ctx.moveTo(0, y*ch);
+        ctx.lineTo(target.width, y*ch);
+    }
+    ctx.stroke();
+}
+function gridCell(target, event, rows, columns) {
+    const rect = target.getBoundingClientRect();
+    const x = Math.floor((event.clientX - rect.left) * columns / rect.width);
+    const y = Math.floor((event.clientY - rect.top) * rows / rect.height);
+    return x >= 0 && x < columns && y >= 0 && y < rows ? [x, y] : null;
+}
+function strokeCells(from, to, stamp) {
+    let [x, y] = from;
+    const [tx, ty] = to, dx = Math.abs(tx-x), dy = -Math.abs(ty-y);
+    const sx = x < tx ? 1 : -1, sy = y < ty ? 1 : -1;
+    let error = dx + dy;
+    while (true) {
+        stamp(x, y);
+        if (x === tx && y === ty) break;
+        const twice = 2 * error;
+        if (twice >= dy) { error += dy; x += sx; }
+        if (twice <= dx) { error += dx; y += sy; }
+    }
+}
+function render() { paintGrid(canvas, state.pixels, state.h, state.w); }
+function cell(event) { return gridCell(canvas, event, state.h, state.w); }
+function line(from, to, value) {
+    strokeCells(from, to, (x, y) => { state.pixels[y][x] = value; });
+}
 function changed(){state.comparisons={};render();table();clearTimeout(state.timer);state.timer=setTimeout(predict,140);}
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();const p=cell(e);if(!p)return;snapshot();state.painting=true;state.value=e.button===2?0:state.mode;state.expected=null;state.last=p;line(p,p,state.value);canvas.setPointerCapture(e.pointerId);changed();});
@@ -35,16 +201,310 @@ function end(){state.painting=false;state.last=null;}canvas.addEventListener('po
 function mode(value){state.mode=value;for(const[id,v]of[['draw',1],['erase',0]]){$(id).classList.toggle('active',v===value);$(id).setAttribute('aria-pressed',String(v===value));}}
 $('draw').onclick=()=>mode(1);$('erase').onclick=()=>mode(0);$('clear').onclick=()=>{snapshot();state.pixels=empty();state.expected=null;changed();};$('undo').onclick=()=>{if(!state.undo.length)return;state.pixels=state.undo.pop();state.expected=null;$('undo').disabled=!state.undo.length;changed();};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(state.pixels.map(r=>r.join('')).join('\n'));$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy pixels',1200);}catch{setStatus('Clipboard unavailable',true);}};
-document.addEventListener('keydown',e=>{if(['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.metaKey)return;if(e.key.toLowerCase()==='e')mode(0);if(e.key.toLowerCase()==='d')mode(1);if(e.key.toLowerCase()==='c')$('clear').click();});
+document.addEventListener('keydown',e=>{if($('test-view').hidden||['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.metaKey)return;if(e.key.toLowerCase()==='e')mode(0);if(e.key.toLowerCase()==='d')mode(1);if(e.key.toLowerCase()==='c')$('clear').click();});
 function setStatus(text,error=false){$('status').textContent=text;$('status').className='badge '+(error?'error':'ready');}
 async function request(url,body){const response=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});const result=await response.json();if(!response.ok)throw new Error(result.error||'Request failed');return result;}
 function show(result){$('runtime').textContent=duration(result.runtime_seconds);$('runtime').title=result.runtime_note;$('letter').textContent=result.prediction||'—';$('result-title').textContent=result.blank?'Your drawing, decoded.':'Top match';$('result-note').className='muted';$('result-note').textContent=result.blank?'Draw on the grid or try an example.':`Runner-up: ${result.top[1]?.label||'—'} · score gap ${result.margin}`;if(state.expected&&!result.blank){$('result-note').textContent=`Example label: ${state.expected} · ${result.prediction===state.expected?'matched':'different prediction'}`;$('result-note').className=result.prediction===state.expected?'muted correct':'muted error';}$('local-time').textContent=result.blank?'':`Local integer inference: ${result.inference_ms.toFixed(1)} ms`;$('matches').replaceChildren();const best=result.top[0]?.score||1;for(const item of result.top){const row=document.createElement('div');row.className='match';const label=document.createElement('strong');label.textContent=item.label;const track=document.createElement('div');track.className='track';const fill=document.createElement('div');fill.className='fill';fill.style.width=`${Math.exp((item.score-best)/(Math.max(1,1/(result.score_display_scale||0.0625))*(result.display_score_divisor||1)))*100}%`;track.append(fill);const score=document.createElement('span');score.className='score';score.textContent=item.score;row.append(label,track,score);$('matches').append(row);}$('raw').textContent=result.scores.length?result.scores.map(x=>`${x.label}:0x${x.score.toString(16).toUpperCase().padStart(Math.max(1,Math.ceil(Math.log2((result.score_max||4095)+1)/4)),'0')}`).join('  '):'Draw a letter to see the scores.';}
 async function predict(){if(!state.id)return;const sequence=++state.sequence;setStatus('Recognizing…');try{const result=await request('/api/predict',{model:state.id,pixels:state.pixels,fusion:$('fusion').value,normalization:$('normalization').value});if(sequence!==state.sequence)return;show(result);setStatus('Ready · local');}catch(e){if(sequence===state.sequence)setStatus(e.message,true);}}
 function duration(seconds){const minutes=Math.floor(seconds/60),remaining=seconds-minutes*60;return `${minutes}m ${remaining.toFixed(1)}s`;}
-function active(){const m=state.models.find(x=>x.id===state.id);if(!m)return;if(state.h!==m.image[0]||state.w!==m.image[1]){state.h=m.image[0];state.w=m.image[1];state.pixels=empty();state.undo=[];state.expected=null;}state.sequence++;$('grid-badge').textContent=`${state.h} × ${state.w} pixels`;$('runtime').textContent=duration(m.runtime_seconds);$('accuracy').textContent=m.validation_label;$('validation-kind').textContent=m.validation_metric_label;$('weight-bits').textContent=m.weight_description||`${m.weight_bits}-bit weights`;$('layers').replaceChildren();m.architecture.forEach((layer,i)=>{const row=document.createElement('div');row.className='layer';const num=document.createElement('span');num.className='layer-num';num.textContent=i+1;const detail=document.createElement('div');const title=document.createElement('strong');title.textContent=layer.kind;const sub=document.createElement('span');sub.className='muted';sub.textContent=layer.detail;detail.append(title,sub);const time=document.createElement('span');time.className='layer-time';time.textContent=`${layer.seconds.toFixed(1)}s`;row.append(num,detail,time);$('layers').append(row);});$('decision-time').textContent=`Includes another ${m.decision_seconds.toFixed(1)}s for class selection. Hidden activations: ${m.activation_bits.map(b=>`${2**b} levels`).join(' → ')}. Final scores: 0–${m.score_max??(2**(m.score_bits||12)-1)}.`;$('alphabet').replaceChildren();for(const label of m.classes){const button=document.createElement('button');button.textContent=label;button.title=`Load a validation example of ${label}`;button.onclick=()=>sample(label);$('alphabet').append(button);}render();table();predict();}
+function validationText(score){
+    return score?.total ? `${(100 * score.correct / score.total).toFixed(2)}%` : '—';
+}
+function active(){const m=state.models.find(x=>x.id===state.id);if(!m)return;$('open-schematic-folder').hidden=!m.has_schematic;if(state.h!==m.image[0]||state.w!==m.image[1]){state.h=m.image[0];state.w=m.image[1];state.pixels=empty();state.undo=[];state.expected=null;}state.sequence++;$('grid-badge').textContent=`${state.h} × ${state.w} pixels`;$('runtime').textContent=duration(m.runtime_seconds);for(const [key,id] of [['scan','scan-accuracy'],['drawn','drawn-accuracy']]){
+    const score=m.validation_scores?.[key];
+    $(id).textContent=validationText(score);
+    $(id).title=score?.total?`${score.correct} of ${score.total} correct`:'';
+}$('weight-bits').textContent=m.weight_description||`${m.weight_bits}-bit weights`;$('layers').replaceChildren();m.architecture.forEach((layer,i)=>{const row=document.createElement('div');row.className='layer';const num=document.createElement('span');num.className='layer-num';num.textContent=i+1;const detail=document.createElement('div');const title=document.createElement('strong');title.textContent=layer.kind;const sub=document.createElement('span');sub.className='muted';sub.textContent=layer.detail;detail.append(title,sub);const time=document.createElement('span');time.className='layer-time';time.textContent=layer.seconds==null?'':`${layer.seconds.toFixed(1)}s`;row.append(num,detail,time);$('layers').append(row);});$('decision-time').textContent=`${m.decision_seconds?`Includes ${m.decision_seconds.toFixed(1)}s for class selection. `:''}Hidden activations: ${m.activation_bits.map(b=>`${2**b} levels`).join(' → ')}. Final scores: 0–${m.score_max??(2**(m.score_bits||12)-1)}.`;$('alphabet').replaceChildren();for(const label of m.classes){const button=document.createElement('button');button.textContent=label;button.title=`Load a validation example of ${label}`;button.onclick=()=>sample(label);$('alphabet').append(button);}render();table();predict();}
 async function sample(label){try{setStatus('Loading sample…');const key=$('sample-source').value+label;const index=state.samples[key]||0;const result=await request(`/api/sample?model=${encodeURIComponent(state.id)}&label=${encodeURIComponent(label)}&index=${index}&source=${encodeURIComponent($('sample-source').value)}`);state.samples[key]=index+1;$('sample-info').textContent=result.source;snapshot();state.pixels=result.pixels;state.expected=result.expected;state.comparisons={};render();table();await predict();}catch(e){setStatus(e.message,true);}}
-function table(){$('model-table').replaceChildren();for(const m of state.models){const row=document.createElement('tr'),name=document.createElement('td');const button=document.createElement('button');button.className='small'+(m.id===state.id?' active':'');button.textContent=m.name;button.onclick=()=>{$('model').value=m.id;state.id=m.id;active();};name.append(button);if(m.recommended){const badge=document.createElement('span');badge.className='recommend';badge.textContent='recommended';name.append(badge);}row.append(name);for(const text of[m.validation_label,m.logical_weights.toLocaleString(),`${m.runtime_seconds.toFixed(1)}s`,state.comparisons[m.id]||'—']){const td=document.createElement('td');td.textContent=text;if(text===m.logical_weights.toLocaleString())td.title=`${m.physical_weight_entries.toLocaleString()} nonzero expanded physical weight entries`;row.append(td);}$('model-table').append(row);}}
+function table(){$('model-table').replaceChildren();for(const m of state.models){const row=document.createElement('tr'),name=document.createElement('td');const button=document.createElement('button');button.className='small'+(m.id===state.id?' active':'');button.textContent=m.name;button.onclick=()=>{$('model').value=m.id;state.id=m.id;active();};name.append(button);if(m.recommended){const badge=document.createElement('span');badge.className='recommend';badge.textContent='recommended';name.append(badge);}row.append(name);for(const text of[validationText(m.validation_scores?.scan),validationText(m.validation_scores?.drawn),m.logical_weights.toLocaleString(),`${m.runtime_seconds.toFixed(1)}s`,state.comparisons[m.id]||'—']){const td=document.createElement('td');td.textContent=text;if(text===m.logical_weights.toLocaleString())td.title=`${m.physical_weight_entries.toLocaleString()} nonzero expanded physical weight entries`;row.append(td);}$('model-table').append(row);}}
 $('fusion').onchange=()=>{state.comparisons={};table();predict();};$('normalization').onchange=()=>{state.comparisons={};table();predict();};$('model').onchange=()=>{state.id=$('model').value;active();};$('compare').onclick=async()=>{try{$('compare').disabled=true;const result=await request('/api/compare',{pixels:state.pixels,fusion:$('fusion').value,normalization:$('normalization').value});state.comparisons=Object.fromEntries(result.results.map(r=>[r.model_id,r.prediction||'Blank']));table();}catch(e){setStatus(e.message,true);}finally{$('compare').disabled=false;}};
-async function refresh(){try{const result=await request('/api/models');const previous=state.models.map(x=>x.id).join(',');state.models=result.models;$('dataset-description').textContent=result.description;$('benchmark').textContent=result.benchmark;if(!state.id||!state.models.some(m=>m.id===state.id)){state.id=result.default;$('sample-source').value=result.example_source||'validation';$('fusion').value=result.inference_defaults.fusion;$('normalization').value=result.inference_defaults.normalization;if(!state.pixels.length)state.pixels=empty();}if(previous!==state.models.map(x=>x.id).join(',')){$('model').replaceChildren();for(const m of state.models){const option=document.createElement('option');option.value=m.id;option.textContent=m.name;$('model').append(option);}$('model').value=state.id;active();}else table();}catch(e){setStatus(e.message,true);}}
+$('open-schematic-folder').onclick = async () => {
+    const button = $('open-schematic-folder');
+    button.disabled = true;
+    try {
+        await request('/api/open-schematic-folder', {model: state.id});
+        setStatus('Schematic folder opened');
+    } catch (error) {
+        setStatus(error.message, true);
+    } finally {
+        button.disabled = false;
+    }
+};
+async function refresh(){try{const result=await request('/api/models');const previous=JSON.stringify(state.models);state.models=result.models;$('dataset-description').textContent=result.description;$('benchmark').textContent=result.benchmark;if(!state.id||!state.models.some(m=>m.id===state.id)){const requested=new URLSearchParams(location.search).get('model');state.id=state.models.some(m=>m.id===requested)?requested:result.default;$('sample-source').value=result.example_source||'validation';$('fusion').value=result.inference_defaults.fusion;$('normalization').value=result.inference_defaults.normalization;if(!state.pixels.length)state.pixels=empty();}if(previous!==JSON.stringify(state.models)){$('model').replaceChildren();for(const m of state.models){const option=document.createElement('option');option.value=m.id;option.textContent=m.name;$('model').append(option);}$('model').value=state.id;active();}else table();}catch(e){setStatus(e.message,true);}}
 state.pixels=empty();render();refresh();setInterval(refresh,12000);
+const collection = {
+    mode: 'test', session: null, task: null, ready: false, busy: false, requestId: 0,
+    grids: [], undo: [], selection: 'both', erase: false, pointer: null, last: null,
+};
+const widths = ['1', '2'];
+const storageKey = 'mcnn-hex12-session';
+const draftKey = 'mcnn-hex12-draft';
+
+function blankGrid() {
+    return Array.from({length: 12}, () => Array(12).fill(0));
+}
+
+function selectedWidths() {
+    return collection.selection === 'both' ? widths : [collection.selection];
+}
+
+function collectionStatus(message = '', error = false) {
+    $('collection-message').textContent = message;
+    $('collection-message').classList.toggle('error', error);
+}
+
+function renderPair() {
+    const selected = selectedWidths();
+    for (const [i, width] of widths.entries()) {
+        paintGrid($('ink-' + width), collection.grids[i], 12, 12);
+        $('figure-' + width).classList.toggle('selected', selected.includes(width));
+    }
+    document.querySelectorAll('[data-width]').forEach(button =>
+        button.setAttribute('aria-pressed', String(button.dataset.width === collection.selection))
+    );
+    $('collect-undo').disabled = !collection.undo.length;
+    $('save-draw').disabled = !collection.ready || collection.busy ||
+        !selected.every(width => collection.grids[Number(width) - 1].some(row => row.some(Boolean)));
+}
+
+function saveDraft() {
+    if (!collection.drawTask) return;
+    localStorage.setItem(draftKey, JSON.stringify({
+        session: collection.session, task: collection.drawTask, grids: collection.grids,
+    }));
+}
+
+function drawPrompt(task) {
+    if (task.id !== collection.drawTask) {
+        collection.undo = [];
+        let draft;
+        try { draft = JSON.parse(localStorage.getItem(draftKey)); } catch {}
+        collection.grids = draft?.session === collection.session && draft.task === task.id
+            ? draft.grids : [blankGrid(), blankGrid()];
+        collection.drawTask = task.id;
+    }
+    $('draw-label').textContent = task.label;
+    $('draw-role').textContent = task.role === 'validation' ? 'Saved for validation' : 'Saved for training';
+    renderPair();
+}
+
+function collectionState(data) {
+    collection.task = data.task;
+    collection.session = data.session;
+    localStorage.setItem(storageKey, data.session);
+    $('collection-summary').textContent = `${data.drawing_count} drawings · ${data.review_count} reviews saved`;
+    collection.ready = !!data.task;
+    if (data.mode === 'draw' && data.task) {
+        drawPrompt(data.task);
+    } else if (data.mode === 'review') {
+        $('review-task').hidden = !data.task;
+        $('review-empty').hidden = !!data.task;
+        if (data.task) paintGrid($('review-grid'), data.task.pixels, 12, 12);
+    }
+}
+
+async function loadCollection() {
+    const id = ++collection.requestId;
+    const mode = collection.mode;
+    if (mode === 'test') return;
+    const source = $('review-source').value;
+    collection.ready = false;
+    $('save-draw').disabled = true;
+    $('review-empty').hidden = true;
+    collectionStatus(mode === 'review' ? 'Loading review…' : 'Loading drawing prompt…');
+    const session = collection.session || localStorage.getItem(storageKey);
+    try {
+        const query = new URLSearchParams({session: session || '', mode, source});
+        const start = () => request('/api/collection/start', {mode, source});
+        const data = session
+            ? await request('/api/collection/state?' + query).catch(error => {
+                if (error.message !== 'Unknown collection session') throw error;
+                return start();
+            }) : await start();
+        if (id !== collection.requestId) return;
+        collectionState(data);
+        collectionStatus();
+    } catch (error) {
+        if (id === collection.requestId) collectionStatus(error.message, true);
+    }
+}
+
+function showWorkspace(mode, updateUrl = true) {
+    if (collection.busy) return;
+    collection.mode = mode;
+    collection.pointer = null;
+    $('test-view').hidden = mode !== 'test';
+    $('collection-view').hidden = mode === 'test';
+    $('draw-view').hidden = mode !== 'draw';
+    $('review-view').hidden = mode !== 'review';
+    $('status').hidden = mode !== 'test';
+    document.querySelectorAll('[data-workspace]').forEach(button =>
+        button.setAttribute('aria-pressed', String(button.dataset.workspace === mode))
+    );
+    if (updateUrl) {
+        const url = new URL(location.href);
+        url.pathname = mode === 'test' ? '/' : '/collect';
+        if (mode === 'review') url.searchParams.set('view', 'review');
+        else url.searchParams.delete('view');
+        if (url.href !== location.href) history.pushState(null, '', url);
+    }
+    loadCollection();
+}
+
+function workspaceFromUrl() {
+    return location.pathname === '/collect'
+        ? new URLSearchParams(location.search).get('view') === 'review' ? 'review' : 'draw'
+        : 'test';
+}
+
+async function saveAnswer(action, label) {
+    if (!collection.ready || collection.busy || collection.mode === 'test') return;
+    const mode = collection.mode;
+    const source = $('review-source').value;
+    const body = {session: collection.session, task: collection.task.id, mode, source, action, label};
+    if (mode === 'draw' && action === 'save') {
+        body.drawings = Object.fromEntries(
+            selectedWidths().map(width => [width, collection.grids[Number(width) - 1]])
+        );
+    }
+    collection.busy = true;
+    collection.pointer = null;
+    $('save-draw').disabled = true;
+    $('review-source').disabled = true;
+    collectionStatus('Saving…');
+    try {
+        const data = await request('/api/collection/answer', body);
+        if (mode === 'draw') localStorage.removeItem(draftKey);
+        collectionState(data);
+        collectionStatus(action === 'skip' ? 'Skipped.' : 'Saved.');
+    } catch (error) {
+        collectionStatus(error.message, true);
+    } finally {
+        collection.busy = false;
+        $('review-source').disabled = false;
+        if (mode === 'draw') renderPair();
+    }
+}
+
+function saveUndo() {
+    collection.undo.push(collection.grids.map(grid => grid.map(row => row.slice())));
+    if (collection.undo.length > 40) collection.undo.shift();
+}
+
+function drawStroke(from, to, value) {
+    strokeCells(from, to, (x, y) => {
+        for (const [i, grid] of collection.grids.entries()) {
+            const size = i + 1;
+            const left = Math.min(x, 12 - size), top = Math.min(y, 12 - size);
+            for (let dy = 0; dy < size; dy++) {
+                for (let dx = 0; dx < size; dx++) grid[top + dy][left + dx] = value;
+            }
+        }
+    });
+    renderPair();
+}
+
+for (const width of widths) {
+    const grid = $('ink-' + width);
+    grid.oncontextmenu = event => event.preventDefault();
+    grid.onpointerdown = event => {
+        if (!collection.ready || collection.busy || collection.pointer !== null) return;
+        const point = gridCell(grid, event, 12, 12);
+        if (!point) return;
+        event.preventDefault();
+        saveUndo();
+        collection.pointer = event.pointerId;
+        collection.value = event.button === 2 || collection.erase ? 0 : 1;
+        collection.last = point;
+        grid.setPointerCapture(event.pointerId);
+        drawStroke(point, point, collection.value);
+    };
+    grid.onpointermove = event => {
+        if (collection.pointer !== event.pointerId) return;
+        const point = gridCell(grid, event, 12, 12);
+        if (point) drawStroke(collection.last || point, point, collection.value);
+        collection.last = point;
+    };
+    grid.onpointerup = grid.onpointercancel = grid.onlostpointercapture = event => {
+        if (collection.pointer !== event.pointerId) return;
+        collection.pointer = null;
+        saveDraft();
+    };
+}
+for (const button of document.querySelectorAll('[data-workspace]')) {
+    button.onclick = () => showWorkspace(button.dataset.workspace);
+}
+for (const button of document.querySelectorAll('[data-width]')) {
+    button.onclick = () => {
+        collection.selection = button.dataset.width;
+        if (collection.ready) renderPair();
+    };
+}
+for (const [id, erase] of [['collect-draw', false], ['collect-erase', true]]) {
+    $(id).onclick = () => {
+        collection.erase = erase;
+        $('collect-draw').setAttribute('aria-pressed', String(!erase));
+        $('collect-erase').setAttribute('aria-pressed', String(erase));
+    };
+}
+$('collect-clear').onclick = () => {
+    if (!collection.ready || collection.busy) return;
+    saveUndo();
+    collection.grids = [blankGrid(), blankGrid()];
+    renderPair();
+    saveDraft();
+};
+$('collect-undo').onclick = () => {
+    if (!collection.ready || collection.busy || !collection.undo.length) return;
+    collection.grids = collection.undo.pop();
+    renderPair();
+    saveDraft();
+};
+$('save-draw').onclick = () => saveAnswer('save');
+$('skip-draw').onclick = () => saveAnswer('skip');
+$('review-source').onchange = loadCollection;
+for (const label of '0123456789ABCDEF') {
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.onclick = () => saveAnswer('label', label);
+    $('review-choices').append(button);
+}
+for (const button of document.querySelectorAll('[data-review]')) {
+    button.onclick = () => saveAnswer(button.dataset.review);
+}
+document.addEventListener('keydown', event => {
+    if (collection.mode !== 'review' || event.ctrlKey || event.metaKey || event.repeat ||
+        ['SELECT', 'INPUT', 'TEXTAREA'].includes(event.target.tagName)) return;
+    if (/^[0-9a-f]$/i.test(event.key)) saveAnswer('label', event.key.toUpperCase());
+});
+window.addEventListener('popstate', () => showWorkspace(workspaceFromUrl(), false));
+
+$('rebuild-model').onclick = async () => {
+    const button = $('rebuild-model');
+    button.disabled = true;
+    try {
+        await request('/api/collection/train', {});
+        collectionStatus('Training candidate…');
+        const poll = setInterval(async () => {
+            try {
+                const status = await request('/api/collection/job');
+                if (status.running) return;
+                clearInterval(poll);
+                button.disabled = false;
+                collectionStatus(
+                    status.exit_code === 0 ? 'Candidate saved.' : 'Training failed. See the local retrain log.',
+                    status.exit_code !== 0
+                );
+            } catch (error) {
+                clearInterval(poll);
+                button.disabled = false;
+                collectionStatus(error.message, true);
+            }
+        }, 1500);
+    } catch (error) {
+        button.disabled = false;
+        collectionStatus(error.message, true);
+    }
+};
+showWorkspace(workspaceFromUrl(), false);
 </script></body></html>

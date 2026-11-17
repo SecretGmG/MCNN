@@ -13,9 +13,11 @@ encoding. The layout determines which models can be exported.
 | **v1** · Unfolded comparator chains, layers stacked along x | `mcnn_binary.v1` | [v1 artifacts](artifacts/v1/) |
 | **v2** · Folded bookshelf walls, layers stacked along z | `mcnn_binary.v2` | [v2 layer](artifacts/v2/layer/), [v2 stack](artifacts/v2/stack/) |
 
-The package-root export functions and the typed network builder use v1.
+The package-root compatibility exports use v1. The default classifier workflow
+uses the [v2 planner, trainer and exporter](../letters/README.md).
 The v2 exporter builds one folded layer from integer weights and biases.
-The wired v2 stack is available through the 8 → 8 → 8 debug generator.
+The v2 stack planner supports dense stacks with widths divisible by four and
+binary hidden activations. The typed exporter supports binary and hex outputs.
 
 Each layer computes `s = inputs @ round(weights).T + round(bias)`:
 
@@ -283,7 +285,7 @@ An in-game check verified all 25 handoff bulbs were off after paste and
 reset. Holding each input bit until it changed gave 16 of 16 correct
 end-to-end output vectors at a 4 RT frame period. All 44 comparator
 edges produced one bulb toggle each. The phase-adjusted handoff delay
-was 11 RT. Using 2 RT input pulses instead caused the first observer to
+is 10 RT with a solid block directly above each terminal bulb. Using 2 RT input pulses instead caused the first observer to
 emit one pulse per comparator pulse, which made the bulbs accumulate XOR.
 
 ## Exact v1 and v2 comparison
@@ -298,14 +300,34 @@ circuitry.
 | Sum of bounding-box lengths, in blocks | 64 | 41 |
 | Bounding-box volume, in block positions | 5,600 | 2,448 |
 | Placed blocks | 1,316 | 1,356 |
-| First output latency, in redstone ticks | Unverified | 43.5 |
-| Last output latency, in redstone ticks | Unverified | 50.5 |
+| First output latency, in redstone ticks | Unverified | 42.5 |
+| Last output latency, in redstone ticks | Unverified | 49.5 |
 | Verified interval between input frames, in redstone ticks | Unverified | 4 |
 
 Latency is measured from the first scheduled input update of a frame.
 The v2 Minecraft Java 1.21.11 trace measured output transitions at game
-ticks 87, 89, 91, 93, 95, 97, 99, and 101 relative to that update. Two game
+ticks 85, 87, 89, 91, 93, 95, 97, and 99 relative to that update. Two game
 ticks equal one redstone tick. All 16 output vectors matched after the
 bulbs were reset, with inputs held until they changed. The v1 bookshelf
 export did not reproduce the reference outputs in the local Minecraft test,
 so that run provides no valid inference timing for v1.
+
+### Folded v2 input guard
+
+Add `--input-guard` to the debug stack exporter to put a clocked register
+under the first folded layer. It fits widths divisible by four and changes
+the first layer's bottom torch course. Data is driven into the 2-RT repeaters
+from the two outer faces. The manifest lists each data pin and its tower
+output.
+
+The built-in subtraction clock has a 4 RT period with a 2 RT low phase.
+Power the lever to hold its output high and pause sampling. After paste,
+leave it powered and hold the data low for at least input width + 8 RT,
+then reset the handoff bulbs. Unpower the lever to launch continuously.
+The first launch slot is 8 RT after each falling clock edge.
+
+```sh
+uv run python -m scripts.build_ordered_stack artifacts/v2/stack --input-guard
+```
+
+Run the debug command from the `binary` directory.

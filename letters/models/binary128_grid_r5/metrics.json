@@ -1,0 +1,17 @@
+{
+  "step": 900,
+  "scan_accuracy": 0.9435306087841275,
+  "scan_correct": 5564,
+  "scan_samples": 5897,
+  "human_correct": 63,
+  "human_samples": 71,
+  "objective": 0.9322892757596963,
+  "personal_check": {
+    "correct": 11,
+    "total": 18
+  },
+  "full_scan_test": {
+    "correct": 9437,
+    "total": 10368
+  }
+}

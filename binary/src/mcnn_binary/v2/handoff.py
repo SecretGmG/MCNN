@@ -43,8 +43,7 @@ class Lane:
 
     @property
     def receiver_delay(self) -> int:
-        # Delay budget in the scheduler's reference plane. Both towers
-        # arrive one tick later at the physical probe.
+        # Delay from the scheduled path to the receiving tower probe.
         return 4 if self.return_bank else 2
 
     @property
@@ -178,8 +177,7 @@ def receiver(lane: Lane, extra_delay: int) -> dict[Position, str]:
     """Build the receiver relative to the sending tap's z plane."""
     x = lane.column
     if not lane.return_bank:
-        # The lower observer adds the tick formerly supplied by the
-        # first tower block. The receiver drives its torch directly.
+        # The receiver drives the first tower torch directly.
         return {
             (x, -3, 3): GREEN,
             (x, -4, 4): GREEN,
@@ -223,11 +221,13 @@ def build_handoff(width: int, tap_z: int) -> tuple[dict[Position, str], dict]:
         nominal = timing.latest + lane.receiver_delay
         bulbs = timing.shortcuts[:max(0, nominal - start)]
         shortcuts.update(bulbs)
-        # Extend the downcoming chain by one observer and put its bulb
-        # at the shared receiver height.
+        # The last observer hard-powers a solid block above the bulb.
+        # This delivers the pulse without another observer tick.
         path = (*lane.path, (x, TERMINAL_Y + 1, 2))
         for prev, pos in zip((lane.tap, *path), path):
-            if pos == lane.bridge:
+            if pos[1] == TERMINAL_Y + 1:
+                block = GREEN
+            elif pos == lane.bridge:
                 block = GRAY
             elif pos == lane.crossing or pos in bulbs:
                 block = BULB
@@ -250,7 +250,7 @@ def build_handoff(width: int, tap_z: int) -> tuple[dict[Position, str], dict]:
             "terminal_bulb": absolute(terminal),
             "tower_probe": absolute((x - 2, -2, 7) if lane.return_bank else (x, -2, 5)),
             "target_input_phase_rt": timing.phase,
-            "tower_arrival_rt": start + timing.phase + 1,
+            "tower_arrival_rt": start + timing.phase,
         })
 
     if any(drives[pos] != 1 for pos in shortcuts):

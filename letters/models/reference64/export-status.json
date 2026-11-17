@@ -1,5 +1,0 @@
-{
-  "supported": false,
-  "reason": "need integer bias and 1..15 integer thresholds per output",
-  "scope": "full-precision software reference; retain for training/accuracy comparison"
-}

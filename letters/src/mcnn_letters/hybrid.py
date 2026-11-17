@@ -1,22 +1,9 @@
 """Exact inference for a binary feature layer followed by a native ternary head."""
 
-from dataclasses import dataclass
-
 import torch
 from mcnn_neural import BinaryAffine, MonotonicActivation, Network, Ternary
 
-from .packed import preprocess
-
-
-@dataclass(frozen=True)
-class HybridInput:
-    image: tuple[int, int]
-    input_threshold: float
-    input_resize: str
-    score_step: float = 1.0
-
-    def preprocess(self, images):
-        return preprocess(images, self.image, self.input_threshold, self.input_resize)
+from .input_processing import RasterInput
 
 
 class HybridClassifier:
@@ -34,7 +21,7 @@ class HybridClassifier:
             raise ValueError("expected binary hidden activations and one ternary layer")
         metadata = graph.metadata
         self.classes = metadata["classes"]
-        self.config = HybridInput(
+        self.config = RasterInput(
             tuple(metadata["image"]),
             metadata["input_threshold"],
             metadata.get("input_resize", "adaptive"),

@@ -15,6 +15,10 @@ YELLOW = "minecraft:yellow_concrete"
 ORANGE = "minecraft:orange_concrete"
 LIME = "minecraft:lime_concrete"
 SUPPORT_COLORS = (GRAY, YELLOW, ORANGE, LIME)
+FIRST_SOURCE_SHELF: Position = (-1, 0, 0)
+PASTE_ORIGIN: Position = (
+    FIRST_SOURCE_SHELF[0], FIRST_SOURCE_SHELF[1] - 2, FIRST_SOURCE_SHELF[2]
+)
 
 
 @dataclass(frozen=True)
@@ -23,6 +27,7 @@ class FoldedLayer:
     inputs: tuple[Position, ...]
     outputs: tuple[Position, ...]
     threshold_taps: tuple[tuple[Position, ...], ...] = ()
+    parameter_shelves: tuple[Position, ...] = ()
 
 
 def input_launch_phases(width: int) -> list[int]:
@@ -30,31 +35,37 @@ def input_launch_phases(width: int) -> list[int]:
     return [i // 2 if i % 2 == 0 else width + 4 - i // 2 for i in range(width)]
 
 
+def weight_slope(output: int, inputs: int) -> tuple[int, ...]:
+    """Shelf encoding is 15 - slope * weight in physical connection order."""
+    return tuple(1 if (output + column) % 2 == 0 else -1 for column in range(inputs))
+
+
+def rail_bias_interval(idle_difference, max_outbound_cost):
+    """Convert rail costs to bias bounds for scalars or batches of rows."""
+    return idle_difference - MAX, idle_difference + MAX - max_outbound_cost - 1
+
+
+def row_bias_limits(strengths: Sequence[int], output: int) -> tuple[int, int]:
+    """Bias interval that keeps both source strengths in range and the outbound rail live."""
+    idle = [15] * len(strengths) if output % 2 else strengths
+    difference = sum(idle[::2]) - sum(idle[1::2])
+    max_cost = sum(max(15, strength) for strength in strengths[::2])
+    if max_cost >= MAX:
+        raise ValueError(f"row {output}: accumulator would clip on the outbound rail")
+    return rail_bias_interval(difference, max_cost)
+
+
 def _plan(row: Sequence[int], bias: int, y: int) -> tuple[list[int], int, int]:
     """Calibrate the turn and source so the return rail yields max(0, score)."""
-    strengths = []
-    outbound_cost = return_cost = max_outbound_cost = 0
-    for i, weight in enumerate(row):
-        outbound = i % 2 == 0
-        slope = 1 if outbound else -1
-        if y % 2:
-            slope = -slope
-        strength = 15 - slope * weight
-        if not 0 <= strength <= MAX:
-            raise ValueError(f"row {y}, input {i}: weight exceeds its polarity range")
-        strengths.append(strength)
-        idle_cost = 15 if y % 2 else strength
-        if outbound:
-            outbound_cost += idle_cost
-            max_outbound_cost += max(strength, 15)
-        else:
-            return_cost += idle_cost
-
-    delta = outbound_cost - return_cost - bias
+    strengths = [15 - slope * w for w, slope in zip(row, weight_slope(y, len(row)), strict=True)]
+    if any(not 0 <= strength <= MAX for strength in strengths):
+        raise ValueError(f"row {y}: weight exceeds its polarity range")
+    low, high = row_bias_limits(strengths, y)
+    if not low <= bias <= high:
+        raise ValueError(f"row {y}: bias exceeds folded rail capacity [{low}, {high}]")
+    delta = low + MAX - bias
     turn = MAX - max(0, delta)
     source = turn + delta
-    if not 0 <= turn <= MAX or not max_outbound_cost < source <= MAX:
-        raise ValueError(f"row {y}: accumulator would clip on the outbound rail")
     return strengths, source, turn
 
 
@@ -91,6 +102,7 @@ def build_folded_layer(
     inputs: list[Position] = []
     outputs: list[Position] = []
     threshold_taps: list[tuple[Position, ...]] = []
+    parameter_shelves: list[Position] = []
 
     def place(pos: Position, block: str) -> None:
         old = blocks.setdefault(pos, block)
@@ -106,15 +118,18 @@ def build_folded_layer(
             place((x, y - 1, z), support)
         place(pos, comparator(facing, subtract=subtract, signal=signal))
 
-    def shelf(pos: Position, strength: int, facing: str):
+    def shelf(pos: Position, strength: int, facing: str, *, parameter: bool = True):
         place(pos, bookshelf_block(strength).replace("facing=north", f"facing={facing}"))
+        if parameter:
+            parameter_shelves.append(pos)
 
     for y, (row, bias) in enumerate(zip(weights, biases, strict=True)):
         strengths, acc, turn_strength = _plan(row, bias, y)
         parity = y % 2
         idle = [15 if parity else v for v in strengths]
         turn = width + (1 if parity == 0 else 0)
-        shelf((parity - 1, y, 0), acc, "south")
+        source_x, source_y, source_z = FIRST_SOURCE_SHELF
+        shelf((source_x + parity, source_y + y, source_z), acc, "south")
         for x in range(parity, turn, 2):
             used = x < width
             if used:
@@ -163,9 +178,9 @@ def build_folded_layer(
                 # Invert twice to step into the shared column without
                 # occupying the neighboring row's straight-through bend.
                 gate((x + 1, y, 5), "south", acc, support=ORANGE)
-                shelf((x + 2, y, z), MAX, "east")
+                shelf((x + 2, y, z), MAX, "east", parameter=False)
                 gate((x + 1, y, z), "east", MAX - acc, subtract=True, support=ORANGE)
-                shelf((x, y, 5), MAX, "west")
+                shelf((x, y, 5), MAX, "west", parameter=False)
                 gate((x, y, z), "south", acc, subtract=True, support=ORANGE)
             taps = [(x, y, z)]
             residuals = [acc]
@@ -194,7 +209,8 @@ def build_folded_layer(
                 last = index == len(taps) - 1
                 read_z = tap_z - 2
                 if not last:
-                    shelf((decoder_x - 2, y, read_z), 1, "west")
+                    pos = (decoder_x - 2, y, read_z)
+                    shelf(pos, 1, "west", parameter=False)
                     gate((decoder_x - 1, y, read_z), "west", 1, support=LIME)
                     strength = max(0, strength - 1)
                 gate((decoder_x, y, read_z), "south", strength,
@@ -236,4 +252,7 @@ def build_folded_layer(
     schematic = mcschematic.MCSchematic()
     for pos, block in blocks.items():
         schematic.setBlock(pos, block)
-    return FoldedLayer(schematic, tuple(inputs), tuple(outputs), tuple(threshold_taps))
+    return FoldedLayer(
+        schematic, tuple(inputs), tuple(outputs), tuple(threshold_taps),
+        tuple(parameter_shelves),
+    )

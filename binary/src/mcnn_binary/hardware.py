@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import mcschematic
+import nbtlib
 
 Position = tuple[int, int, int]
 GRAY = "minecraft:light_gray_concrete"
@@ -38,10 +39,24 @@ def write_schematic(
     schematic: mcschematic.MCSchematic,
     path: str | Path,
     version: mcschematic.Version = DEFAULT_VERSION,
+    *,
+    paste_origin: Position | None = None,
 ) -> Path:
     path = Path(path).with_suffix(".schem")
     path.parent.mkdir(parents=True, exist_ok=True)
     schematic.save(str(path.parent), path.stem, version)
+    if paste_origin is not None:
+        minimum, _ = schematic.getStructure().getBounds()
+        offset = tuple(a - b for a, b in zip(minimum, paste_origin, strict=True))
+        # Sponge v2 stores the region minimum and WorldEdit stores the
+        # difference from the clipboard origin. Use a clipboard origin at zero.
+        document = nbtlib.load(path)
+        document["Offset"] = nbtlib.IntArray(offset)
+        metadata = document["Metadata"]
+        for axis, value in zip("XYZ", offset, strict=True):
+            metadata[f"WEOffset{axis}"] = nbtlib.Int(value)
+        metadata["WorldEdit"] = nbtlib.Compound({"Offset": nbtlib.IntArray(offset)})
+        document.save(path)
     return path
 
 

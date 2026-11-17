@@ -4,10 +4,25 @@ These are input/output helpers, separate from the physical binary network. They
 never modify weights and never wrap pixels around an image boundary.
 """
 
+from dataclasses import dataclass
+
 import torch
 from torch.nn import functional as F
 
 CROSS_SHIFTS = ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0))  # dy, dx
+
+
+@dataclass(frozen=True)
+class RasterInput:
+    image: tuple[int, int]
+    input_threshold: float
+    input_resize: str
+    score_step: float = 1.0
+
+    def preprocess(self, images):
+        from .packed import preprocess
+
+        return preprocess(images, self.image, self.input_threshold, self.input_resize)
 
 
 def translate(images, dy, dx):

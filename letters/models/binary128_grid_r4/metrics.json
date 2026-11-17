@@ -1,0 +1,9 @@
+{
+  "step": 200,
+  "scan_accuracy": 0.9396303205019502,
+  "scan_correct": 5541,
+  "scan_samples": 5897,
+  "human_correct": 47,
+  "human_samples": 57,
+  "objective": 0.9166165371033146
+}

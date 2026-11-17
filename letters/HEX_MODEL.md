@@ -1,57 +1,71 @@
-# Recommended model: binary64
+# Folded 12×12 hex classifiers
 
-The 12×12 input recognizes digits 0–9 and uppercase A–F. Architecture:
+## Latest grid-trained model
 
-```text
-144 binary pixels → 64 binary step neurons (0/1) → 16 monotonic class scores (0..15)
-```
+The [current screen schematic](exports/binary128_grid_r5-v2/binary128_grid_r5_screen.schem)
+uses the 144 → 128 → 16 folded circuit. The checkpoint uses prompt-balanced
+sampling, capped hard-example weights on authored drawings, and small shape
+variants. Its exact [training recipe](models/binary128_grid_r5/training_source.json)
+includes the one-point output-bias adjustment applied after training.
 
-All hidden signals are single bits. Each hidden neuron has exactly one learned threshold. Each final class score has 15 ordered thresholds. There is no bit encoder between layers. Both dense layers and activation tails, including the hidden normalization and routing, are in `exports/binary64/part_00_binary.schem`. The user supplies the final survival-count readout.
+| Checkpoint | Scanned validation | Drawing validation | Separate personal check | Full scanned test |
+| --- | ---: | ---: | ---: | ---: |
+| Previous grid-trained | 5,541/5,897 | 57/71 | 11/18 | 9,400/10,368 |
+| Latest grid-trained | 5,564/5,897 | 63/71 | 11/18 | 9,437/10,368 |
 
-| Metric | Result |
-|---|---:|
-| Teacher-agreed scanned validation | 91.03% (5368/5897) |
-| Human validation | 9/13 |
-| Teacher-agreed test | 91.05% (9009/9895) |
-| Full test | 87.86% (9109/10368) |
-| Logical weights | 10,240 |
-| Conditional runtime | 26.0 s |
+The personal check and scanned test were evaluated after selecting the
+checkpoint on validation.
 
-Selection compared 48 and 64 strictly binary neurons, then refined the better 64-neuron checkpoint at a lower learning rate. Candidates had to reach 90% scanned validation, then selection used 80% scanned and 20% human validation accuracy. Only the selected checkpoint was evaluated on test images. Test/personal images did not train or select these weights. The 48-neuron run reached 89.44% scanned validation and 9/13 human validation.
+## Original folded baseline · binary128
 
-Training initialized the dense weights from previous models, changed the hidden quantizer to one bit, then retrained; it did not claim to preserve the old two-bit model's predictions. Exact final weights, trainable shadow, architecture, training recipe, metrics and typed network are in `models/binary64/`. The comparison report is `artifacts/hex12-clean/training/binary-hidden/report.json`.
+Use the [binary128 v2 schematic](exports/binary128-v2/binary128.schem) for the
+12×12 display. It has one **128-neuron binary hidden layer**, 16 direct hex
+outputs, and integer weights in **[-15, 15]**. It occupies **155 × 132 × 33
+blocks** and uses **167,884 placed blocks**. All 16 class scores matched
+the checkpoint on six Minecraft inputs after reset. The slowest tested
+frame settled by **423 RT (42.3 seconds at 20 TPS)**, measured from the
+first input update to the analog outputs.
 
-The benchmark is the fixed reused teacher-agreed test; filtering makes the task easier, and 13 human validation drawings are a small diagnostic. The runtime remains a planning estimate: activation/readout propagation, physical transport and reset have not been timed in Minecraft.
+| Hidden width | Scanned validation | Human validation |
+| --- | ---: | ---: |
+| 112 | 93.78% | 10/13 |
+| **128** | **94.84%** | **10/13** |
+| 144 | 94.51% | 10/13 |
 
-## Folded v2 export
+The selected 128-wide refinement scores **94.43%** (9,344/9,895) on the
+teacher-agreed test and **91.21%** (9,457/10,368) on the full test. The three
+initial runs used matched settings and selected by scanned validation.
+The table reports the best checkpoint per width, including follow-up
+refinement runs for 112 and 128.
 
-The [v2 schematic](exports/binary64-v2/binary64.schem) uses the same
-`binary64` checkpoint. Its bounding box is **155 × 68 × 33 blocks**, with
-**81,644 placed blocks**. Yellow marks the 180° fold. The orange end-cap
-turns the residual toward negative z. Adjacent rows share a column and
-interlace their subtraction stages.
-The lime threshold and decoder chains turn the active comparator count into
-one **0–15 signal strength per class**. The class selector is external.
+The [manifest](exports/binary128-v2/binary128.manifest.json) lists lever
+positions, launch phases, and analog output coordinates. The
+[typed checkpoint](models/binary128/network.json) and
+[layout plan](models/binary128/layout.json) reproduce the export.
 
-The [manifest](exports/binary64-v2/binary64.manifest.json) gives the input levers,
-launch phases, interlayer permutation, threshold taps, and final 16 analog output
-coordinates. Start with all inputs off and verify the handoff bulbs are unlit
-after paste and reset. Hold each input bit until it changes.
+The [guarded schematic](exports/binary128-v2/binary128_guarded.schem) uses
+the same checkpoint. Its [manifest](exports/binary128-v2/binary128_guarded.manifest.json)
+gives the data pins, clock terminal, and output launch phases. Regenerate
+it with `uv run --project letters mcnn-letters export --model binary128 --input-guard`.
+The guard launches the first input 8 RT after the clock falls. The 423 RT
+measurement above starts at the first input update. The guarded build has
+an estimated 431 RT latency from the clock edge, and its bounding box is
+155 × 134 × 33 blocks.
 
-Minecraft Java 1.21.11 produced all 16 possible strengths in a dedicated
-decoder test. In a separate classifier test, all 16 scores matched the
-checkpoint on five inputs, sampled at 405 RT. The local paste generated
-updates, and the test required a separate handoff reset before inference.
-
-Regenerate from the repository root:
+The [screen schematic](exports/binary128-v2/binary128_screen.schem) adds a
+12×12 block-placement input and the built-in clock. Its
+[port map](exports/binary128-v2/binary128_screen.manifest.json) shows where
+to place each block against the west-facing observer grid and how the
+diagonal drops map into the classifier. Isolated straight runs near the
+guard replace pairs of relays with a solid block and copper bulb. The longest
+12×12 pixel-to-guard data path is modeled at 76 RT. The powered clock lever
+pauses inference. Before the first run, start with an empty screen and reset
+the input and handoff bulbs
+to unlit. Wait for the guard to initialize while paused.
 
 ```sh
-uv run --project letters python letters/scripts/export_folded_classifier.py letters/models/binary64/network.json letters/exports/binary64-v2/binary64.schem
+uv run --project letters mcnn-letters export --model binary128 --with-input-screen
 ```
-
-## Older software references
-
-`balanced48`, `compact40`, `hex64`, `scores3` and `reference64` have **two-bit hidden features**, not binary hidden neurons. They remain available for comparison, explicitly labeled as requiring an encoder. Their previous higher scores do not describe a directly connected binary-hidden circuit. `reference64` also exceeds the final activation export limit. Earlier nonuniform-threshold fine-tuning of the two-bit model improved a small human validation set but slightly reduced scanned validation; it was not adopted.
 
 ## Smaller displays
 
@@ -61,7 +75,7 @@ uv run --project letters python letters/scripts/export_folded_classifier.py lett
 | 8×8 binary | 64 → 56 binary → 16 scores | 81.62% | 78.93% | 36,327 | 17.2 s |
 | 8×8 hybrid | 64 → 40 binary → 16 ternary class scores | 75.73% | 73.23% | 28,746* | 55.6 s |
 
-All class scores range from 0 to 15. The binary models each export as one connected schematic in `exports/binary10/` and `exports/binary8/`. The final survival-count readout uses the same interface as binary64. The model picker switches the drawing grid to the selected resolution.
+All class scores range from 0 to 15. The binary models each export as one connected schematic in `exports/binary10/` and `exports/binary8/`. The final activation tails expose the class scores as surviving stages.
 
 Selection compared 24, 40, 48 and 56 binary hidden neurons and 24 and 40 hybrid hidden neurons. Within each group, the selected model had the fewest exported non-air blocks among candidates within one percentage point of the best scanned validation. The 40-neuron binary models used 35,340 blocks at 10×10 and 25,808 blocks at 8×8, with scanned validation 1.45 and 2.44 percentage points below the respective selected models. Both selected binary models use exact pixel-area coverage when resizing source rasters. The selected hybrid uses the existing adaptive-area resize. Test labels and the teacher agreement filter come from the same 12×12 source benchmark.
 
@@ -73,4 +87,4 @@ The runtime figures are planning estimates. Selection details and measured schem
 
 `digits10` recognizes 0–9 using 100 binary pixels, 48 binary hidden neurons and ten class scores in 0–15. It scores 92.06% on the teacher-pruned digit test (5,754/6,250) and 90.42% on the full digit test (5,859/6,480). The pruned subset uses teacher agreement on the original 12×12 rasters.
 
-The connected schematic in `exports/digits10/part-00-binary.schem` contains 39,943 non-air blocks and has an estimated runtime of 20.0 seconds. The final survival-count readout uses the same interface as the hexadecimal model. The selected 48-neuron model had the smallest export within one percentage point of the best scanned digit validation result across widths 24, 32, 40, 48 and 56. Trial results are in `models/digits10/metrics.json`. Select **Digits 0–9** in the webapp.
+The connected schematic in `exports/digits10/part-00-binary.schem` contains 39,943 non-air blocks and has an estimated runtime of 20.0 seconds. The final survival-count readout uses the same interface as the hexadecimal model. The selected 48-neuron model had the smallest export within one percentage point of the best scanned digit validation result across widths 24, 32, 40, 48 and 56. Trial results are in `models/digits10/metrics.json`.

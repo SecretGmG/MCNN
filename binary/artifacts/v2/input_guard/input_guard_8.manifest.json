@@ -1,0 +1,124 @@
+{
+  "clock_output": [
+    -3,
+    -4,
+    3
+  ],
+  "run_switch": [
+    -4,
+    -4,
+    4
+  ],
+  "run_switch_powered_means": "paused",
+  "clock_period_rt": 4,
+  "clock_idle_strength": 15,
+  "clock_low_rt": 2,
+  "clock_initialization_rt": 16,
+  "minimum_launch_interval_rt": 4,
+  "ports": [
+    {
+      "data": [
+        0,
+        -3,
+        -1
+      ],
+      "output": [
+        0,
+        0,
+        2
+      ],
+      "launch_rt": 8
+    },
+    {
+      "data": [
+        0,
+        -5,
+        6
+      ],
+      "output": [
+        1,
+        0,
+        4
+      ],
+      "launch_rt": 20
+    },
+    {
+      "data": [
+        2,
+        -5,
+        -1
+      ],
+      "output": [
+        2,
+        0,
+        2
+      ],
+      "launch_rt": 9
+    },
+    {
+      "data": [
+        2,
+        -3,
+        6
+      ],
+      "output": [
+        3,
+        0,
+        4
+      ],
+      "launch_rt": 19
+    },
+    {
+      "data": [
+        4,
+        -3,
+        -1
+      ],
+      "output": [
+        4,
+        0,
+        2
+      ],
+      "launch_rt": 10
+    },
+    {
+      "data": [
+        4,
+        -5,
+        6
+      ],
+      "output": [
+        5,
+        0,
+        4
+      ],
+      "launch_rt": 18
+    },
+    {
+      "data": [
+        6,
+        -5,
+        -1
+      ],
+      "output": [
+        6,
+        0,
+        2
+      ],
+      "launch_rt": 11
+    },
+    {
+      "data": [
+        6,
+        -3,
+        6
+      ],
+      "output": [
+        7,
+        0,
+        4
+      ],
+      "launch_rt": 17
+    }
+  ]
+}

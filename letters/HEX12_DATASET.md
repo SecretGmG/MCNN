@@ -6,6 +6,43 @@ Teacher checkpoints and the source-held-out fold map are in `teachers/`. The tea
 
 Raw user drawings/reviews remain in **`artifacts/hex12-clean/collection/collection.sqlite3`**. The collection directory and active review queue were not removed during cleanup. Training, validation and personal-check roles are retained. Personal-check images are excluded from training/selection; their exact hashes and human validation hashes are protected when preparing new data.
 
-`dataset.prepare_current_data()` rebuilds the human suffix from saved answers. It screens actual raster variants, uses held-out teachers for reviewed source glyphs, excludes ambiguous/unreadable reviews and reserved bitmap hashes, and preserves the scan pool. Validation uses the fixed scan set and teacher-approved human validation. No inference-time shifting or fitting is enabled by default.
+[Pixel Letters](http://127.0.0.1:8766/collect) has drawing, blind review, and
+model testing in one interface. Drawing and review are open-ended and can
+be switched at any time. Each drawing prompt assigns its saved widths to
+the same split. Both grids follow each stroke, and the width selector sets
+which grids to save. Reviews prioritize disagreements with the source
+labels and small top-two score gaps within each batch of training
+candidates. You can choose the grid-trained model or teacher ensemble.
+Previously reviewed bitmaps and held-out examples are excluded.
+
+`dataset.prepare_current_data()` rebuilds from the frozen scan pool and
+saved labels. Human reviews supply labels for their exact bitmaps.
+Ambiguous and unreadable reviews quarantine their bitmaps. Grid training
+drawings keep their originals and every non-cropping translation within two
+pixels on each axis. Translation limits come from the ink bounds. Validation and personal-check bitmaps
+are excluded from training, including from shifted copies.
 
 Raw EMNIST downloads, unused A–Z/14×14 datasets, font/Alphadigits experiment files, huge candidate caches and failed-run checkpoints were removed. Current model weights, exact shadows, current data and data/teacher code remain. Historical sweep regeneration is intentionally retired; further fine-tuning is supported by the current recipe and retained inputs.
+
+## Grid-drawing fine-tune
+
+The optional `--grid-fraction` reserves part of each training batch for
+saved drawings made directly on the 12×12 grid. These use their authored
+labels and exhaustive two-pixel translations that preserve every ink pixel.
+Validation includes all saved human validation drawings. Personal-check
+drawings stay held out.
+
+Focused sampling gives each source prompt one base weight, split between its
+saved widths. Earlier model scores increase the sampling weight of difficult
+drawings up to threefold. Half of drawing samples use small changes in size or
+slant that preserve the number of stroke components and holes. Reviewed scans
+are sampled uniformly. Use `--grid-recipe flat` to sample the translation pool
+uniformly, or `--hard-example-reference` to rank difficulty with a specific
+checkpoint.
+
+```sh
+uv run --project letters mcnn-letters train --grid-fraction 0.125 --seed 6415 --steps 900 --validation-every 150 --learning-rate 0.006 --output /tmp/hex12_grid
+```
+
+The webapp’s recommended checkpoint and its reproducible recipe are linked
+from the [model catalog](HEX_MODEL.md).

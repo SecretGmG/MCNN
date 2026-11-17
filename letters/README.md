@@ -1,29 +1,70 @@
 # 12×12 hexadecimal recognizer
 
-Digits 0–9 and uppercase A–F. The current default uses **64 strictly binary hidden neurons (0/1)** and 16 final class scores in **0..15**. It scores **91.05% on the teacher-agreed test** (87.86% full test). Its 26-second runtime is a conditional planning estimate, not a measured circuit runtime. Both layers export as one connected schematic, with no intermediate encoder.
+Digits 0–9 and uppercase A–F. The folded v2 CLI defaults to **128 binary hidden neurons** and 16
+direct hex scores. The webapp and CLI default to the recommended 128-feature
+checkpoint. Its current validation scores are 94.35% on scans and 63/71 on
+held-out drawings.
 
 - [Current model catalog](HEX_MODEL.md)
 - [Dataset and user-record policy](HEX12_DATASET.md)
 - [Shared network-builder contract](../neural/README.md)
 
-## Commands
+## Folded v2 workflow
+
+Run these commands from the repository root.
 
 ```sh
-uv run --project letters mcnn-letters serve
-uv run --project letters mcnn-letters export --model binary64
-uv run --project letters mcnn-letters train --model binary64
+uv run --project letters mcnn-letters plan 144 128 16 --output /tmp/hex-layout.json
+uv run --project letters mcnn-letters train --layout /tmp/hex-layout.json --output /tmp/hex-run
+uv run --project letters mcnn-letters export --checkpoint /tmp/hex-run/network.json --output /tmp/hex.schem
 ```
 
-The app runs at http://127.0.0.1:8766/; `/collect` records drawings/reviews and `/teacher` shows the frozen teacher audit. Rebuild uses the same current training workflow. `--publish` publishes only a validation improvement with at least 90% scanned validation, keeping one previous model snapshot. It does not recompute personal/test scores or reuse old scores for new weights.
+A plan fixes the physical input order, handoff permutations and per-connection
+limits before training. New plans and training runs default to integer weights
+in `[-15, 15]`. Pass `--full-weight-range` to `plan` to request the folded
+hardware's full asymmetric bounds. Training with `--layout` uses that plan's
+range. For fine-tuning without a saved plan, pass `--full-weight-range` directly
+to `train`. Existing full-range exports use the saved layout beside the
+checkpoint.
 
-`configs/train.json` is the single fine-tuning recipe. Model architecture JSON and exact trainable shadows are in `models/<name>/`. The fixed successful training pool and frozen evaluation data are in `data/hex12/`; teachers are in `teachers/`. Historical searches and raw download caches are intentionally not retained. These files support further training; they do not reproduce every retired search from scratch.
+The trainer uses integer weights with a straight-through
+gradient, projects the outbound rail into its shared signal budget, and keeps
+physical hidden outputs low on a blank input. It writes the plan, best typed
+checkpoint, validation metrics, schematic and manifest. A later export checks
+the saved plan alongside the checkpoint.
 
-## Complete model export
+Use `train --grid-fraction 0.125` to fine-tune the recommended checkpoint
+on the latest collection, or choose a checkpoint with `--warm-start`.
+Run `export --with-input-screen` to regenerate the current screen schematic. Its 16 final comparators provide
+direct 0–15 scores. See the [model catalog](HEX_MODEL.md) for wiring and reset.
 
-`exports/<name>/network.json` is the canonical typed model. `export.json` lists schematic parts and required interfaces. Export contains **both affine layers and both activation tails**, not a special last-layer-only export. The current `binary64` model uses one binary threshold per hidden neuron; the exporter routes these binary outputs directly into the second layer in the same schematic. No intermediate conversion or external hidden-layer wiring is needed. The final 0..15 survival-count readout remains user supplied, as agreed.
+`uv run --project letters mcnn-letters serve` starts the webapp. The collection
+page trains a candidate from the current data without replacing its deployed
+checkpoint. Existing packed checkpoints remain available for software
+comparison. The frozen data and teachers are in `data/hex12/` and `teachers/`.
 
-The optional `reference64` model retains the old high-precision scores for software comparison and training. Its 4095-threshold final activation exceeds the current hardware tail exporter; export rejects it explicitly. The older two-bit-hidden models remain clearly labeled software references. They require an external bit encoder and are not the recommended hardware model.
+## Pasting and swapping weights
 
-Source code is divided into the quantization-aware training backend (`packed/`), data/teacher/collection utilities, current workflow and webapp. Hardware composition lives in the shared `mcnn_neural.builder`, not a second letter-specific architecture API.
+Folded binary schematics paste relative to your feet when you stand directly
+under the first subtraction-chain source bookshelf in the first layer. The
+bookshelf sits two blocks above the paste point, at head clearance, matching
+`offset(1).schem`. The anchor is `(-1, -2, 0)` in circuit coordinates. Each
+manifest lists its `paste_origin` and `paste_offset`.
 
-To fine-tune general monotonic activations, add `--monotonic` to the training command. This learns separate ordered thresholds for every hidden feature and final class score. Enabling it from a uniform checkpoint initializes zero offsets and preserves all integer predictions before training; output ranges and comparator counts stay fixed. Omit `--publish` for a comparison that keeps the deployed model unchanged.
+```sh
+uv run --project letters mcnn-letters export --model binary128_grid_r5 --with-input-screen --weights-only
+```
+
+On an existing circuit of the same layout, stand under that source bookshelf and use
+`//paste -a` with the weights-only file. It contains the bookshelf values
+for weights, biases, and activation thresholds. Match the original export's
+screen option because the screen changes the first layer's input permutation.
+Full screen exports end in `_screen.schem`. Patches end in
+`_weights_only_for_screen_inputs.schem` or
+`_weights_only_for_standard_inputs.schem`. The standard order is shared by
+lever and guard-only builds.
+If the server suppresses block updates during paste, refresh the shelf-reading
+comparators before running the classifier.
+
+Use **Open schematic folder** on the webapp's model panel to locate the full
+and weights-only files for the selected model.

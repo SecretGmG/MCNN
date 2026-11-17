@@ -1,0 +1,33 @@
+{
+  "collection_max_id": 881,
+  "authored_training_images": 262,
+  "training_drawing_prompts": 153,
+  "reviewed_training_images": 358,
+  "grid_recipe": "focused",
+  "seed": 6415,
+  "steps": 900,
+  "learning_rate": 0.006,
+  "batch_size": 128,
+  "grid_fraction": 0.125,
+  "validation_every": 150,
+  "warm_start": "warm_start.json",
+  "hard_example_reference": "../binary128_grid_r4/network.json",
+  "output_bias_adjustment": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0
+  ]
+}

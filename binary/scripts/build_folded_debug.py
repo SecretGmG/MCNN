@@ -8,6 +8,7 @@ from pathlib import Path
 
 from mcnn_binary.hardware import write_manifest, write_schematic
 from mcnn_binary.v2 import build_folded_layer, input_launch_phases
+from mcnn_binary.v2.folded import PASTE_ORIGIN
 from scripts.folded_fixture import WEIGHTS
 
 BIASES = (-2, 1, -4, 3, -1, 2, -3, 0)
@@ -31,9 +32,10 @@ def main() -> None:
     parser.add_argument("output", type=Path, help="directory for the schematic and manifest")
     args = parser.parse_args()
     layer = build_folded_layer(WEIGHTS, BIASES)
-    path = write_schematic(layer.schematic, args.output / "folded_debug.schem")
+    path = write_schematic(layer.schematic, args.output / "folded_debug.schem", paste_origin=PASTE_ORIGIN)
 
     manifest = {
+        "paste_origin": PASTE_ORIGIN,
         "weights": WEIGHTS,
         "biases": BIASES,
         "input_levers": layer.inputs,

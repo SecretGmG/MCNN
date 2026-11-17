@@ -10,6 +10,7 @@ import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from ipaddress import ip_address
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -17,10 +18,13 @@ import torch
 
 from .curation import CollectionStore
 from .data import load
+from .folded_classifier import FoldedClassifier
 from .hybrid import load_hybrid
 from .input_processing import center_ink, fit_ink, reduce_views, view_scores
 from .packed import load_model
 from .packed.certificate import certificate
+from .packed.training import load_teacher
+from .review_pool import ReviewPool
 
 LETTERS = Path(__file__).resolve().parents[2]
 
@@ -32,16 +36,32 @@ class LetterApp:
         self._models = {}
         self._data = None
         self._collection = None
+        self._review_pool = None
+        self._review_model = None
         self._collection_job = None
         self._lock = threading.RLock()
 
     def collection(self):
-        if self._collection is None:
-            location = self.registry().get(
-                "collection_root", str(LETTERS / "artifacts/hex12-clean/collection")
-            )
-            self._collection = CollectionStore(location)
-        return self._collection
+        with self._lock:
+            if self._collection is None:
+                root = LETTERS / "artifacts/hex12-clean/collection"
+                location = Path(self.registry().get("collection_root", root))
+                reviews = self.review_rows if location.resolve() == root.resolve() else None
+                self._collection = CollectionStore(location, reviews)
+            return self._collection
+
+    def review_rows(self, source):
+        with self._lock:
+            model, _ = self.model(self.registry().get("collection_model", "hex-binary128-grid"))
+            if self._review_model is not model:
+                teachers = [load_teacher(LETTERS / f"teachers/teacher-{i}.pt")[0] for i in (0, 1)]
+                self._review_pool = ReviewPool(
+                    LETTERS / "data/hex12", self.collection().saved_queue(source),
+                    model, teachers,
+                )
+                self._review_model = model
+            pool = self._review_pool
+        return pool(source)
 
     def collection_job(self, start=False):
         with self._lock:
@@ -54,23 +74,6 @@ class LetterApp:
                     if self._collection_job
                     else None,
                 }
-                entry = next(
-                    e
-                    for e in self.registry()["models"]
-                    if e["id"] == self.registry()["default"]
-                )
-                report = (
-                    self.registry_path.parent / entry["checkpoint"]
-                ).parent / "metrics.json"
-                if (
-                    self._collection_job
-                    and self._collection_job.returncode == 0
-                    and report.exists()
-                ):
-                    result["personal_check"] = json.loads(report.read_text()).get(
-                        "personal_diagnostic",
-                        json.loads(report.read_text()).get("personal_check"),
-                    )
                 status_file = self.collection().root / "last-retrain.json"
                 if (
                     self._collection_job
@@ -92,20 +95,29 @@ class LetterApp:
                 OMP_NUM_THREADS="1",
                 CUDA_VISIBLE_DEVICES="",
             )
-            selected = next(
-                e
-                for e in self.registry()["models"]
-                if e["id"] == self.registry()["default"]
-            )
-            model_name = Path(selected["checkpoint"]).parent.name
+            registry = self.registry()
+            model_id = registry.get("collection_model", "hex-binary128-grid")
+            entry = next(model for model in registry["models"] if model["id"] == model_id)
+            checkpoint = (self.registry_path.parent / entry["checkpoint"]).resolve()
             with (root / "collection/retrain.log").open("ab") as log:
                 self._collection_job = subprocess.Popen(
                     [
                         sys.executable,
-                        "letters/scripts/train_classifier.py",
-                        "--model",
-                        model_name,
-                        "--publish",
+                        "-m",
+                        "mcnn_letters.cli",
+                        "train",
+                        "--warm-start",
+                        str(checkpoint),
+                        "--grid-fraction",
+                        "0.125",
+                        "--steps",
+                        "900",
+                        "--validation-every",
+                        "150",
+                        "--learning-rate",
+                        "0.006",
+                        "--output",
+                        str(root / "training/folded-v2-web"),
                         "--result-file",
                         str(root / "collection/last-retrain.json"),
                     ],
@@ -120,6 +132,29 @@ class LetterApp:
     def registry(self):
         return json.loads(self.registry_path.read_text())
 
+    def schematic_path(self, entry):
+        if not entry.get("schematic"):
+            return None
+        path = (self.registry_path.parent / entry["schematic"]).resolve()
+        return path if path.suffix == ".schem" and path.is_file() else None
+
+    def open_schematic_folder(self, model_id):
+        entry = next((row for row in self.registry()["models"] if row["id"] == model_id), None)
+        if entry is None:
+            raise ValueError("Unknown model")
+        schematic = self.schematic_path(entry)
+        if schematic is None:
+            raise ValueError("This model has no exported schematic")
+        try:
+            command = "open" if sys.platform == "darwin" else "xdg-open"
+            subprocess.run(
+                [command, str(schematic.parent)],
+                check=True, timeout=8, capture_output=True,
+            )
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise ValueError("Could not open the schematic folder in the desktop file manager") from exc
+        return {"opened": True}
+
     def model(self, model_id):
         registry = self.registry()
         entry = next((e for e in registry["models"] if e["id"] == model_id), None)
@@ -129,7 +164,11 @@ class LetterApp:
         key = (str(path), path.stat().st_mtime_ns)
         with self._lock:
             if key not in self._models and path.suffix == ".json":
-                model = load_hybrid(path)
+                model = (
+                    FoldedClassifier(path, entry["runtime_seconds"])
+                    if entry.get("kind") == "folded"
+                    else load_hybrid(path)
+                )
                 self._models[key] = model, model.describe()
             if key not in self._models:
                 model, metadata = load_model(path)
@@ -205,7 +244,10 @@ class LetterApp:
         info = {
             **info,
             "id": model_id,
+            "revision": str(key[1]),
             "name": entry["name"],
+            "has_schematic": self.schematic_path(entry) is not None,
+            "validation_scores": entry.get("validation_scores", {}),
             "validation_accuracy": entry.get("validation_accuracy"),
             "validation_label": f"{entry['validation_accuracy']:.2%}"
             if entry.get("validation_accuracy") is not None
@@ -271,7 +313,10 @@ class LetterApp:
             "normalization": normalization,
             "view_count": views,
             "runtime_seconds": info["runtime_seconds"] + (views - 1) * 0.2,
-            "runtime_note": "Conditional pipeline estimate; input normalization and fusion circuit latency are not modeled.",
+            "runtime_note": info.get(
+                "runtime_note",
+                "Conditional pipeline estimate; input normalization and fusion circuit latency are not modeled.",
+            ),
             "display_score_divisor": views if fusion == "sum" else 1,
             "score_max": info["score_max"] * (views if fusion == "sum" else 1),
             "score_display_scale": model.config.score_step,
@@ -374,7 +419,7 @@ def make_handler(app):
         def do_GET(self):
             parsed = urlsplit(self.path)
             try:
-                if parsed.path == "/":
+                if parsed.path in {"/", "/collect"}:
                     self.send(
                         200,
                         Path(__file__)
@@ -409,18 +454,12 @@ def make_handler(app):
                         self.send(200, report.read_bytes(), "image/png")
                     else:
                         self.send(404, {"error": "Image not found"})
-                elif parsed.path == "/collect":
-                    self.send(
-                        200,
-                        Path(__file__)
-                        .with_name("web")
-                        .joinpath("collect.html")
-                        .read_bytes(),
-                        "text/html",
-                    )
                 elif parsed.path == "/api/collection/state":
                     q = parse_qs(parsed.query)
-                    self.send(200, app.collection().state(q.get("session", [""])[0]))
+                    self.send(200, app.collection().state(
+                        q.get("session", [""])[0], q.get("mode", ["draw"])[0],
+                        q.get("source", ["model"])[0],
+                    ))
                 elif parsed.path == "/api/collection/export":
                     self.send(200, app.collection().export())
                 elif parsed.path == "/api/collection/job":
@@ -452,18 +491,23 @@ def make_handler(app):
                     raise ValueError("Invalid request size")
                 body = json.loads(self.rfile.read(length))
                 if self.path == "/api/collection/start":
-                    self.send(200, app.collection().start(body.get("plan", "draw")))
+                    self.send(200, app.collection().start(body.get("mode", "draw"), body.get("source", "model")))
                 elif self.path == "/api/collection/answer":
                     self.send(200, app.collection().answer(body))
-                elif self.path == "/api/collection/finish":
-                    self.send(
-                        200,
-                        app.collection().finish(
-                            body["session"], body.get("active_seconds", 0)
-                        ),
-                    )
                 elif self.path == "/api/collection/train":
                     self.send(200, app.collection_job(start=True))
+                elif self.path == "/api/open-schematic-folder":
+                    host = self.headers.get("Host", "")
+                    origin = self.headers.get("Origin")
+                    if (
+                        not ip_address(self.client_address[0]).is_loopback
+                        or urlsplit(f"//{host}").hostname not in {"localhost", "127.0.0.1", "::1"}
+                        or (origin is not None and origin != f"http://{host}")
+                        or self.headers.get_content_type() != "application/json"
+                    ):
+                        self.send(403, {"error": "Open folder is available from the local app"})
+                        return
+                    self.send(200, app.open_schematic_folder(body["model"]))
                 elif self.path == "/api/predict":
                     self.send(
                         200,

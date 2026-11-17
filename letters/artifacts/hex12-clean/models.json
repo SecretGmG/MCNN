@@ -1,83 +1,74 @@
 {
-  "default": "hex-binary64",
-  "recommended": "hex-binary64",
+  "default": "hex-binary128-grid-latest",
+  "recommended": "hex-binary128-grid-latest",
   "example_source": "validation",
   "inference_defaults": {
     "fusion": "original",
     "normalization": "none"
   },
-  "description": "Choose a model for digits 0\u20139 or hexadecimal 0\u2013F. The model sets the drawing grid.",
-  "benchmark": "12\u00d712 remains the default. The smaller models trade accuracy for fewer blocks. The hybrid uses a separate native ternary engine.",
+  "description": "Draw a digit or uppercase A\u2013F on the 12\u00d712 grid.",
+  "benchmark": "All three checkpoints use the same scanned and held-out drawing validation sets.",
   "models": [
     {
-      "id": "hex-binary64",
-      "name": "Hex \u00b7 64 binary neurons \u00b7 scores 0\u201315 \u00b7 connected export",
-      "checkpoint": "../../models/binary64/model.pt",
-      "validation_accuracy": 0.9102933695099203,
-      "validation_metric_label": "Teacher-agreed scanned validation"
+      "id": "hex-binary128-grid-latest",
+      "kind": "folded",
+      "name": "Grid-trained \u00b7 Latest",
+      "checkpoint": "../../models/binary128_grid_r5/network.json",
+      "runtime_seconds": 42.3,
+      "validation_accuracy": 0.9435306087841275,
+      "validation_metric_label": "Scanned validation",
+      "validation_scores": {
+        "scan": {
+          "correct": 5564,
+          "total": 5897
+        },
+        "drawn": {
+          "correct": 63,
+          "total": 71
+        }
+      },
+      "schematic": "../../exports/binary128_grid_r5-v2/binary128_grid_r5_screen.schem"
     },
     {
-      "id": "hex64-optimized",
-      "name": "Reference \u00b7 64 two-bit features \u00b7 scores 0\u20134095 \u00b7 encoder required",
-      "checkpoint": "../../models/reference64/model.pt",
-      "validation_accuracy": 0.9399694760047482,
-      "validation_metric_label": "Teacher-agreed scanned validation"
+      "id": "hex-binary128-grid",
+      "kind": "folded",
+      "name": "Grid-trained \u00b7 Previous",
+      "checkpoint": "../../models/binary128_grid_r4/network.json",
+      "runtime_seconds": 42.3,
+      "validation_accuracy": 0.9396303205019502,
+      "validation_metric_label": "Scanned validation",
+      "validation_scores": {
+        "scan": {
+          "correct": 5541,
+          "total": 5897
+        },
+        "drawn": {
+          "correct": 57,
+          "total": 71
+        }
+      },
+      "schematic": "../../exports/binary128_grid_r4-v2/binary128_grid_r4_screen.schem"
     },
     {
-      "id": "compact-output-balanced",
-      "name": "Reference \u00b7 48 two-bit features \u00b7 scores 0\u201315 \u00b7 encoder required",
-      "checkpoint": "../../models/balanced48/model.pt",
-      "validation_accuracy": 0.928099033406817,
-      "validation_metric_label": "Teacher-agreed scanned validation"
-    },
-    {
-      "id": "compact-output-frontier-40-15",
-      "name": "Reference \u00b7 40 two-bit features \u00b7 scores 0\u201315 \u00b7 encoder required",
-      "checkpoint": "../../models/compact40/model.pt",
-      "validation_accuracy": 0.9108021027641173,
-      "validation_metric_label": "Teacher-agreed scanned validation"
-    },
-    {
-      "id": "compact-output-range",
-      "name": "Reference \u00b7 64 two-bit features \u00b7 scores 0\u20133 \u00b7 encoder required",
-      "checkpoint": "../../models/scores3/model.pt",
-      "validation_accuracy": 0.9023232151941665,
-      "validation_metric_label": "Teacher-agreed scanned validation"
-    },
-    {
-      "id": "compact-output-preserve",
-      "name": "Reference \u00b7 64 two-bit features \u00b7 scores 0\u201315 \u00b7 encoder required",
-      "checkpoint": "../../models/hex64/model.pt",
-      "validation_accuracy": 0.9331863659487876,
-      "validation_metric_label": "Teacher-agreed scanned validation"
-    },
-    {
-      "id": "hex10-binary56",
-      "name": "Hex \u00b7 10\u00d710 \u00b7 56 binary features \u00b7 connected binary export",
-      "checkpoint": "../../models/binary10/model.pt",
-      "validation_accuracy": 0.8519586230286587,
-      "validation_metric_label": "Scanned validation at display resolution"
-    },
-    {
-      "id": "hex8-binary56",
-      "name": "Hex \u00b7 8\u00d78 \u00b7 56 binary features \u00b7 connected binary export",
-      "checkpoint": "../../models/binary8/model.pt",
-      "validation_accuracy": 0.8097337629303035,
-      "validation_metric_label": "Scanned validation at display resolution"
-    },
-    {
-      "id": "hex8-hybrid40",
-      "name": "Hex \u00b7 8\u00d78 \u00b7 40 binary features \u00b7 ternary head",
-      "checkpoint": "../../models/hybrid8/network.json",
-      "validation_accuracy": 0.7478378836696625,
-      "validation_metric_label": "Scanned validation at display resolution"
-    },
-    {
-      "id": "digit10-binary48",
-      "name": "Digits 0\u20139 \u00b7 10\u00d710 \u00b7 48 binary neurons",
-      "checkpoint": "../../models/digits10/model.pt",
-      "validation_accuracy": 0.9235942964756524,
-      "validation_metric_label": "Digit-only scanned validation at 10\u00d710"
+      "id": "hex-binary128",
+      "kind": "folded",
+      "name": "Original \u00b7 Scanned baseline",
+      "checkpoint": "../../models/binary128/network.json",
+      "runtime_seconds": 42.3,
+      "validation_accuracy": 0.948448363574699,
+      "validation_metric_label": "Scanned validation",
+      "validation_scores": {
+        "scan": {
+          "correct": 5593,
+          "total": 5897
+        },
+        "drawn": {
+          "correct": 50,
+          "total": 71
+        }
+      },
+      "schematic": "../../exports/binary128-v2/binary128_screen.schem"
     }
-  ]
+  ],
+  "collection_model": "hex-binary128-grid-latest"
 }

@@ -9,11 +9,31 @@
 | `EncodeBits` | explicitly bounded integer values | binary rails, optional complements | declared external converter; creates an interface where needed |
 | `Ternary` | values fitting the native width/range | native bounded hex values | event ROM for the existing ternary compute engine |
 
-Thresholds are ordered absolute boundaries. The compiler subtracts the first threshold in accumulator coordinates, then threshold gaps. Equality is off. Zero gaps and always-on levels are preserved; any necessary bias normalization is recorded. Tail shelves sit one block closer to the chain than gated weight shelves. Final counts are exposed as positive-comparator prefixes; the user supplies their count readout.
+Thresholds are ordered absolute boundaries. The compiler subtracts the first threshold in accumulator coordinates, then threshold gaps. Equality is off. Zero gaps and always-on levels are preserved; any necessary bias normalization is recorded. Tail shelves sit one block closer to the chain than gated weight shelves. Folded v2 converts the final prefix to a direct 0–15 strength. The older section exporter exposes the prefix.
 
 A multilevel activation cannot feed binary arithmetic directly. `Network.add()` raises an error naming the binary module and the incompatible range. Add `EncodeBits` explicitly, or use a ternary engine. Declaring an encoder does not pretend its hardware exists.
 
-## Export rules
+## Folded v2 planning and export
+
+`mcnn_binary.v2.plan_stack()` returns a reusable hardware plan for dense
+binary stacks with widths divisible by four. `FoldedNetwork` in
+`mcnn_neural.folded_training` trains against that plan, and
+`mcnn_neural.folded.export_folded()` validates and emits the schematic.
+Weights default to `[-15, 15]`. Pass `full_weight_range=True` to
+`plan_stack()` for the full asymmetric bounds. The export command reads
+a saved `layout.json` beside the checkpoint when present and accepts
+`--full-weight-range` for standalone full-range checkpoints.
+Hidden activations are binary and idle low. The final layer supports one
+threshold for a binary output or 15 thresholds for a hex output.
+
+```sh
+uv run --project neural mcnn-network-export letters/models/binary128/network.json --output out/classifier.schem
+```
+
+## Mixed and ternary section export
+
+Use `--sections` for native ternary ROMs and older mixed networks. The
+binary sections in this mode use the unfolded v1 layout.
 
 - Adjacent binary affine/activation pairs stay in one schematic when the intermediate result is binary. The compiler adds the existing output normalization, routing and matched-delay handoff.
 - Arithmetic and activation remain separate logical modules even though they share one physical section.
@@ -26,21 +46,21 @@ A multilevel activation cannot feed binary arithmetic directly. `Network.add()` 
 `Network.save()` writes self-contained `mcnn.network.v1` JSON. `Network.load()` revalidates widths, ranges and modules. `Network.evaluate()` provides exact logical inference. `Network.add_binary()` adapts a native binary network; `Ternary(name, native_network)` adapts a native ternary network.
 
 ```sh
-uv run --project neural mcnn-network-export letters/models/balanced48/network.json --output out/classifier
+uv run --project neural mcnn-network-export letters/models/balanced48/network.json --sections --output out/sections
 ```
 
 Each export contains the portable network, maximal compatible schematic sections, per-section constants/coordinates and a global interface manifest. `internal_interfaces_complete` means no external *internal* interface remains; it does not claim that the user's terminal readout or the native ternary compute tower is supplied. Geometry and integer semantics are tested, not Minecraft physics or timing.
 
 ## Current classifier
 
-The recommended classifier has 64 binary hidden neurons:
+The recommended folded classifier has 128 binary hidden neurons:
 
 ```text
 144 binary pixels
   -> binary affine -> 1-threshold activation per hidden neuron
   -> internal normalization and routing
   -> binary affine -> 15-threshold activation per class
-  -> user count-to-hex readout
+  -> integrated v2 count-to-hex readout
 ```
 
 Both layers and activation tails form one schematic. There is no hidden encoder or external internal interface. Older two-bit-hidden checkpoints require an explicit bit encoder and remain software references; their section exports do not imply a fully connected circuit.
@@ -48,3 +68,16 @@ Both layers and activation tails form one schematic. There is no hidden encoder 
 The reusable training components `BinaryStack`, `WindowNetwork`, `LearnedWindowNetwork` and `TernaryHead` remain available. They share the native engines and do not define a competing export format.
 
 `MonotonicActivation` is the general activation: each output has its own ordered integer thresholds, and its value counts thresholds strictly exceeded. Uneven spacing, repeated thresholds, a binary step and a clipped ramp all use the same module. `BinaryAffine` names only the weighted sum before this activation; it does not constrain activation shape. Old `ThresholdActivation` Python imports and `threshold_activation` JSON remain readable.
+
+Add `--input-guard` to the folded-v2 export command to put a clocked input
+register under the first layer. Power the clock lever to pause and unpower
+it to sample continuously at a 4 RT cadence.
+
+Add `--with-input-screen` to include the guard and an editable screen. The
+checkpoint's `image` metadata supplies the row and column counts. Place an
+ordinary inert solid block against a west-facing observer to turn that pixel
+on, and remove it to turn that pixel off. The one-block lanes follow the
+screen template's observer, blue concrete, and copper bulb pattern. The
+first layer's weight columns are permuted to match the diagonal drops.
+The manifest lists the pixel coordinates in logical row-major order and
+the clock lever coordinate.

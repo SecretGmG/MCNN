@@ -52,6 +52,11 @@ def test_ordered_stack_return_torches_feed_the_same_tower():
             "minecraft:redstone_wall_torch[facing=east,"
         )
 
+    for lane in manifest["handoff"]["lanes"]:
+        x, y, z = lane["terminal_bulb"]
+        assert schematic.getBlockDataAt((x, y + 1, z)) == "minecraft:green_concrete"
+        assert lane["tower_arrival_rt"] == 10 + lane["target_input_phase_rt"]
+
     # No torch hangs off the right edge of the return bank.
     x, y, z = return_lanes[-1]["tower_probe"]
     assert schematic.getBlockDataAt((x + 2, y, z)) == "minecraft:air"
@@ -70,3 +75,21 @@ def test_folded_hex_readout_maps_all_unary_counts_to_signal_strength():
         assert output == (-6, y, taps[-1][2] - 2)
         assert [taps[0][2] - z for _, _, z in taps] == list(range(0, 30, 2))
         assert layer.schematic.getBlockDataAt(output).endswith(f"{{OutputSignal:{y}}}")
+
+
+def test_screen_shortcuts_keep_neighboring_circuits_isolated():
+    from mcnn_binary.v2.input_screen import AIR, BLUE, BULB, NORTH_OBSERVER, _compact_horizontal
+
+    path = tuple((0, 0, z) for z in range(4))
+    relays = dict.fromkeys(path, NORTH_OBSERVER)
+    assert _compact_horizontal(relays, path, lambda _: AIR) == 2
+    assert [relays[pos] for pos in path] == [NORTH_OBSERVER, BLUE, BULB, NORTH_OBSERVER]
+
+    for location, state in (
+        ((1, 0, 1), BULB),
+        ((0, -1, 2), "minecraft:redstone_wire[power=0]"),
+        ((1, 0, 2), "minecraft:observer[facing=east,powered=false]"),
+    ):
+        relays = dict.fromkeys(path, NORTH_OBSERVER)
+        assert _compact_horizontal(relays, path, lambda pos: state if pos == location else AIR) == 0
+        assert all(block == NORTH_OBSERVER for block in relays.values())

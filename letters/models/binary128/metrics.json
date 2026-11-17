@@ -1,0 +1,35 @@
+{
+  "test": {
+    "full": {
+      "correct": 9457,
+      "total": 10368
+    },
+    "teacher_agreed": {
+      "correct": 9344,
+      "total": 9895
+    }
+  },
+  "weights": {
+    "minimum": -15,
+    "maximum": 15,
+    "outside_signed_15": 0,
+    "weights": 20480,
+    "zero": 3436
+  },
+  "validation": {
+    "correct": 5593,
+    "total": 5897
+  },
+  "human_validation": {
+    "correct": 10,
+    "total": 13
+  },
+  "minecraft": {
+    "version": "Java 1.21.11",
+    "vectors_correct": 6,
+    "vectors_total": 6,
+    "max_observed_settle_rt": 423,
+    "seconds_at_20_tps": 42.3,
+    "interface": "first input update to 16 settled analog scores"
+  }
+}
