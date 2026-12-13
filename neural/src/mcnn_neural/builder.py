@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
+from hashlib import sha256
 from itertools import pairwise
 from pathlib import Path
 
@@ -241,10 +242,17 @@ class Network:
             "modules": [m.to_dict() for m in self.modules],
         }
 
+    def _json(self):
+        return json.dumps(self.to_dict(), indent=2) + "\n"
+
+    def fingerprint(self):
+        """Digest of the checkpoint as written by save(), before hardware lowering."""
+        return sha256(self._json().encode()).hexdigest()
+
     def save(self, path):
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(self.to_dict(), indent=2) + "\n")
+        path.write_text(self._json())
         return path
 
     @classmethod

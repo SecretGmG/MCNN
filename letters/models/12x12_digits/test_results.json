@@ -1,0 +1,124 @@
+{
+  "parent": {
+    "sha256": "71685c64a2c0bbb17fa19d3c06a46c0ece8ecc7c8e2585a0cc50e94d19f17f68",
+    "scan": {
+      "total": 10368,
+      "accepted": 10190,
+      "positive": 10368,
+      "correct": 9059,
+      "strict": 8894,
+      "accuracy": 0.8737461419753086,
+      "forced_accuracy": 0.8740354938271605,
+      "rejected_valid": 178,
+      "tied": 459
+    },
+    "stroke": {
+      "total": 16417,
+      "accepted": 16283,
+      "positive": 16417,
+      "correct": 13910,
+      "strict": 13382,
+      "accuracy": 0.8472924407626241,
+      "forced_accuracy": 0.8474142657001889,
+      "rejected_valid": 134,
+      "tied": 964
+    },
+    "grid": {
+      "total": 284,
+      "accepted": 284,
+      "positive": 284,
+      "correct": 271,
+      "strict": 269,
+      "accuracy": 0.954225352112676,
+      "forced_accuracy": 0.954225352112676,
+      "rejected_valid": 0,
+      "tied": 5
+    },
+    "personal": {
+      "total": 18,
+      "accepted": 18,
+      "positive": 18,
+      "correct": 15,
+      "strict": 15,
+      "accuracy": 0.8333333333333334,
+      "forced_accuracy": 0.8333333333333334,
+      "rejected_valid": 0,
+      "tied": 0
+    },
+    "noise": {
+      "total": 1024,
+      "accepted": 78,
+      "negative": 1024,
+      "false_accepts": 78,
+      "false_accept_rate": 0.076171875
+    },
+    "other": {
+      "total": 1440,
+      "accepted": 444,
+      "negative": 1440,
+      "false_accepts": 444,
+      "false_accept_rate": 0.30833333333333335
+    }
+  },
+  "candidate": {
+    "sha256": "39b0c749a1b5b46a8761b5e6141351c6070f08e6e972b81f55de94b6b8568003",
+    "scan": {
+      "total": 10368,
+      "accepted": 10213,
+      "positive": 10368,
+      "correct": 9061,
+      "strict": 8941,
+      "accuracy": 0.8739390432098766,
+      "forced_accuracy": 0.8742283950617284,
+      "rejected_valid": 155,
+      "tied": 370
+    },
+    "stroke": {
+      "total": 16417,
+      "accepted": 16300,
+      "positive": 16417,
+      "correct": 14055,
+      "strict": 13688,
+      "accuracy": 0.8561247487360663,
+      "forced_accuracy": 0.856246573673631,
+      "rejected_valid": 117,
+      "tied": 726
+    },
+    "grid": {
+      "total": 284,
+      "accepted": 284,
+      "positive": 284,
+      "correct": 268,
+      "strict": 267,
+      "accuracy": 0.9436619718309859,
+      "forced_accuracy": 0.9436619718309859,
+      "rejected_valid": 0,
+      "tied": 6
+    },
+    "personal": {
+      "total": 18,
+      "accepted": 18,
+      "positive": 18,
+      "correct": 15,
+      "strict": 15,
+      "accuracy": 0.8333333333333334,
+      "forced_accuracy": 0.8333333333333334,
+      "rejected_valid": 0,
+      "tied": 1
+    },
+    "noise": {
+      "total": 1024,
+      "accepted": 69,
+      "negative": 1024,
+      "false_accepts": 69,
+      "false_accept_rate": 0.0673828125
+    },
+    "other": {
+      "total": 1440,
+      "accepted": 436,
+      "negative": 1440,
+      "false_accepts": 436,
+      "false_accept_rate": 0.30277777777777776
+    }
+  }
+}

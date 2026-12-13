@@ -3,7 +3,7 @@
 Minecraft neural-network engines with one typed network builder and exporter.
 
 - [`neural/`](neural/README.md): the canonical `Network` model, explicit arithmetic/activation/encoding modules, and hardware-section compiler.
-- [`binary/`](binary/README.md): integer-weight binary-input model with unfolded x-stacked v1 and folded z-stacked v2 hardware layouts.
+- [`binary/`](binary/README.md): integer-weight binary model with parallel snake, folded v2 and unfolded v1 hardware.
 - [`ternary/`](ternary/README.md): native ternary-weight streamed engine and event-ROM compiler.
 - [`shared/`](shared/README.md): canonical barrel/bookshelf constants, named block/item encoding and hardware utilities.
 - [`letters/`](letters/README.md): the current 12×12 hexadecimal recognizer, curated data, training and webapp.
@@ -12,17 +12,22 @@ Minecraft neural-network engines with one typed network builder and exporter.
 
 The builder separates `BinaryAffine`, `MonotonicActivation`, `EncodeBits` and `Ternary`. Binary arithmetic accepts only binary logical inputs. Feeding a multilevel value directly into it is an error; conversion must be declared. Export merges compatible binary stages, including their activation tails, and compatible ternary stages. Engine changes, explicit bit encoders without placed hardware, and incompatible sparse schedules produce named interfaces rather than silent conversions or unnecessary splits.
 
-Dense binary stacks use the folded v2 layout by default. Build a layout plan
-before training to obtain handoff permutations and per-connection bounds. The
-native ternary ROM and older mixed-section exporters are available with
-`mcnn-network-export --sections`.
+Dense binary exports use the [fast parallel snake](binary/SNAKE.md) by default.
+Choose `--slow` for a compact nine-block turn. Each design has its own
+weight order. Paste the full machine when switching between them.
+The native ternary ROM and mixed-section exporters use `mcnn-network-export --sections`.
 
-Current classifier:
+The classifier's screen and 4 Hz clock lever share the south end with its
+analog outputs. Turn the lever on to run and off to stop.
+
+The default [12×12 classifier](letters/HEX_MODEL.md) matches the reference paste position. [Download Fast](letters/exports/12x12_digits/12x12_digits.schem) or [Slow](letters/exports/12x12_digits/12x12_digits_slow.schem). Look north to draw. For a previous east-facing installation use `--facing east`. See the [placement and patch guide](letters/README.md#pasting-and-swapping-weights).
+
+Run:
 
 ```sh
 uv run --project letters mcnn-letters serve
-uv run --project letters mcnn-letters export --with-input-screen
-uv run --project letters mcnn-letters train --grid-fraction 0.125 --steps 900 --validation-every 150 --learning-rate 0.006
+uv run --project letters mcnn-letters export
+uv run --project letters mcnn-letters train --steps 900 --validation-every 150
 ```
 
 The webapp defaults to http://127.0.0.1:8766/. Current exports are in `letters/exports/`. See [the builder contract](neural/README.md) for interfaces and [the model catalog](letters/HEX_MODEL.md) for measured accuracy and conditional timing.
@@ -33,6 +38,7 @@ Run engine suites separately to avoid the legacy `scripts` package names collidi
 uv run --project binary pytest binary/tests
 uv run --project ternary pytest ternary/tests
 uv run --project shared pytest shared/tests
+node ternary/tests/playground.test.mjs
 uv run --project letters pytest neural/tests letters/tests
 ```
 

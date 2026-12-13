@@ -13,7 +13,10 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 where = ["src"]
 [dependency-groups]
-dev = ["pytest"]
+dev = [
+    "pillow>=13.0.0",
+    "pytest",
+]
 [tool.pytest.ini_options]
 pythonpath = ["src", "../neural/src", "../binary/src", "../ternary/src", "../shared/src"]
 [tool.ruff.lint]
@@ -25,4 +28,4 @@ mcnn = { path = "../ternary", editable = true }
 mcnn-hardware = { path = "../shared", editable = true }
 
 [tool.setuptools.package-data]
-mcnn_letters = ["web/*.html"]
+mcnn_letters = ["web/*.html", "web/*.css", "web/*.js"]

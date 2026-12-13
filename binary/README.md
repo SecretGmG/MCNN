@@ -5,16 +5,17 @@ kept alongside `../ternary`. The name **binary** describes the activation, not
 the weights. This model has dense layers of arbitrary positive width; it does
 not impose the ternary model's cyclic connectivity or four-neuron slices.
 
-Both hardware layouts use the same binary model semantics and bookshelf
+All hardware layouts use the same binary model semantics and bookshelf
 encoding. The layout determines which models can be exported.
 
 | Layout | Source | Reference schematics |
 | --- | --- | --- |
+| **Fast and slow snakes** · Parallel arithmetic with 11- or 9-block turns | `mcnn_binary.snake` | [Design and timing](SNAKE.md) |
 | **v1** · Unfolded comparator chains, layers stacked along x | `mcnn_binary.v1` | [v1 artifacts](artifacts/v1/) |
 | **v2** · Folded bookshelf walls, layers stacked along z | `mcnn_binary.v2` | [v2 layer](artifacts/v2/layer/), [v2 stack](artifacts/v2/stack/) |
 
 The package-root compatibility exports use v1. The default classifier workflow
-uses the [v2 planner, trainer and exporter](../letters/README.md).
+uses the [fast snake exporter](SNAKE.md) with the [classifier training workflow](../letters/README.md).
 The v2 exporter builds one folded layer from integer weights and biases.
 The v2 stack planner supports dense stacks with widths divisible by four and
 binary hidden activations. The typed exporter supports binary and hex outputs.
@@ -314,20 +315,68 @@ so that run provides no valid inference timing for v1.
 
 ### Folded v2 input guard
 
-Add `--input-guard` to the debug stack exporter to put a clocked register
-under the first folded layer. It fits widths divisible by four and changes
-the first layer's bottom torch course. Data is driven into the 2-RT repeaters
-from the two outer faces. The manifest lists each data pin and its tower
-output.
+`--input-guard` and `--with-input-screen` use the controlled zero-tick sampler.
+The only guard template is `src/mcnn_binary/v2/templates/input_guard.schem`.
+A repeated two-column cell places the returning bank on the left and outgoing
+bank on the right. Its output torches replace the first layer's lower course;
+the existing upper wall torches remain. Widths must be positive multiples of four.
 
-The built-in subtraction clock has a 4 RT period with a 2 RT low phase.
-Power the lever to hold its output high and pause sampling. After paste,
-leave it powered and hold the data low for at least input width + 8 RT,
-then reset the handoff bulbs. Unpower the lever to launch continuously.
-The first launch slot is 8 RT after each falling clock edge.
+**Lever on runs; lever off stops.** The cadence is **5 GT / 4 Hz at 20 TPS**.
+Each lane has one controlled same-GT rail off/on transition as its sampling
+instant. A powered data block suppresses that event for logical zero; an
+unpowered block permits logical one. A per-GT rail snapshot normally reads
+powered even when a one is sampled. The output value is held between frames.
+
+Neuron `i` is driven from column `i ^ 1`. Every comparator faces north:
+its socket is `(i ^ 1, -10, 0)`, powering the existing block at
+`(i ^ 1, -10, 1)` beneath the front ascending rail. A screen's terminal bulb
+at z = -1 starts unlit, like every other bulb. Drawing lights it and powers
+its data block, giving physical input 0; blank gives physical input 1 while
+running. Screen exports complement the first affine inputs and compensate
+hidden polarities, preserving the checkpoint's logical pixels and scores.
+The stopped guard still forces physical zero and all hidden bulbs off.
+The screen's pixel order and the first-layer weight permutation are unchanged.
+
+The repeater clock bus advances 2 GT per input on each bank. The first tap is
+4 GT after the source comparator; six additional repeater stages provide the
+**12-GT turnaround**. Stopping leaves the clock bus high; allow the final zero
+sweep to propagate through the guard and network. The guard adds no trained
+parameters and does not change the network's bookshelf layout or paste anchor.
+
+Screen lanes preserve the west-facing one-block pixel face and the isolated
+observer/solid/bulb pattern. The footer ends at the new front comparator pins.
+The builder checks that each observer reads only its own lane and each bulb
+has exactly one pulse driver, including possible power through adjacent solids.
+The 12×12 screen has nominal pixel-to-data latency **15–72 RT**. Live pixel
+isolation tests verify this path timing on the sampled lanes.
+
+Live Minecraft 1.21.11 checks cover a complete **8 → 8 → 8** network, the
+smallest four-input guard, a connected 2×4 screen, and front/middle/end lanes
+of a **144-input guard with a 12×12 screen**. They check fixed input phases,
+minimum 5-GT transition spacing, exact source-to-terminal edge counts and delay,
+final bulb reset, sustained toggles, and repeated start/stop without reset.
+See [validation.json](artifacts/v2/input_guard/validation.json) for case summaries.
+
+Paste the **full schematic** to upgrade an older guard. A weights-only file
+updates learned shelves and cannot change the guard or screen wiring. After
+pasting with updates enabled, let the circuit settle with the clock off and
+reset disturbed handoff bulbs to unlit before starting. On a no-update paste,
+use the serialized initial states. Keep the same source-bookshelf paste anchor.
 
 ```sh
 uv run python -m scripts.build_ordered_stack artifacts/v2/stack --input-guard
+uv run python -m scripts.validate_input_guard --server-dir /path/to/disposable_server
+uv run python -m scripts.validate_input_guard --server-dir /path/to/disposable_server --screen 2 4 --cases idle ones isolation restarts
+uv run python -m scripts.validate_input_guard --server-dir /path/to/disposable_server --width 144 --guard-only --screen 12 12 --cases idle ones isolation
 ```
 
-Run the debug command from the `binary` directory.
+Run these from `binary/`. The validator requires an already running localhost
+Java 1.21.11 server with RCON, function permission level 4, and an accepted EULA.
+It clears its disposable test region and installs a temporary datapack; it
+never downloads/starts a server or accepts legal terms. `--stop-server` shuts
+the test server down afterward. Raw traces stay in the requested output folder.
+
+Retired attempts: earlier scaffold readers could prime their next update;
+observer-OR gates introduced an extra same-GT sampling phase; a repeater filter
+also swallowed the desired one-GT gap. Their implementations and artifacts
+were removed. The current design deliberately uses one controlled zero-tick event.

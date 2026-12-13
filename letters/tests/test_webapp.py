@@ -56,6 +56,11 @@ def test_prediction_is_exact_and_blank_is_not_a_letter(app):
     expected = model(torch.tensor(pixels)[None, None])[0]
     assert [r["score"] for r in result["scores"]] == expected.tolist()
     assert result["prediction"] == info["classes"][int(expected.argmax())]
+    assert result["leaders"] == [
+        letter
+        for letter, value in zip(info["classes"], expected)
+        if value == expected.max()
+    ]
     assert app.predict("toy", [[0] * 14 for _ in range(14)])["prediction"] is None
     with pytest.raises(ValueError):
         app.predict("toy", [[0]])
@@ -71,6 +76,13 @@ def test_http_app_samples_and_comparison(app):
     base = f"http://127.0.0.1:{server.server_port}"
     try:
         assert b"Pixel Letters" in urlopen(base).read()
+        for asset, mime in [("app.js", "text/javascript"), ("styles.css", "text/css")]:
+            with urlopen(base + "/" + asset) as response:
+                assert response.headers.get_content_type() == mime
+                assert len(response.read()) > 100
+        with pytest.raises(HTTPError) as error:
+            urlopen(base + "/webapp.py")
+        assert error.value.code == 404
         models = json.load(urlopen(base + "/api/models"))
         assert models["models"][0]["image"] == [14, 14]
         sample = json.load(urlopen(base + "/api/sample?model=toy&label=B"))
@@ -139,8 +151,9 @@ def test_shifted_api_fuses_exact_scores_without_narrowing(app):
         )
     with pytest.raises(ValueError):
         app.predict("toy", pixels, fusion="vote")
-    with pytest.raises(ValueError):
-        app.predict("toy", pixels, normalization="unknown")
+    result = app.predict("toy", pixels)
+    assert result["view_count"] == 1
+    assert [r["score"] for r in result["scores"]] == views[0, 0].tolist()
 
 
 def test_retired_example_sources_are_rejected(app):
@@ -239,7 +252,9 @@ def test_teacher_report_routes_are_read_only_and_allowlisted(
         thread.join()
 
 
-def test_open_schematic_folder_requires_registered_file_and_local_origin(app, monkeypatch):
+def test_open_schematic_folder_requires_registered_file_and_local_origin(
+    app, monkeypatch
+):
     import mcnn_letters.webapp as webapp
 
     directory = app.registry_path.parent / "exported"
@@ -249,17 +264,22 @@ def test_open_schematic_folder_requires_registered_file_and_local_origin(app, mo
     registry["models"][0]["schematic"] = "exported/model.schem"
     app.registry_path.write_text(json.dumps(registry))
     calls = []
-    monkeypatch.setattr(webapp.subprocess, "run", lambda args, **kwargs: calls.append(args))
+    monkeypatch.setattr(
+        webapp.subprocess, "run", lambda args, **kwargs: calls.append(args)
+    )
     server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(app))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     base = f"http://127.0.0.1:{server.server_port}"
 
     def post(model, origin):
-        return urlopen(Request(
-            base + "/api/open-schematic-folder", data=json.dumps({"model": model}).encode(),
-            headers={"Content-Type": "application/json", "Origin": origin},
-        ))
+        return urlopen(
+            Request(
+                base + "/api/open-schematic-folder",
+                data=json.dumps({"model": model}).encode(),
+                headers={"Content-Type": "application/json", "Origin": origin},
+            )
+        )
 
     try:
         with urlopen(base + "/api/models") as response:
@@ -277,3 +297,65 @@ def test_open_schematic_folder_requires_registered_file_and_local_origin(app, mo
         server.shutdown()
         server.server_close()
         thread.join()
+
+
+def test_confidence_outputs_reject_using_actual_network(tmp_path):
+    from mcnn_neural.builder import BinaryAffine, MonotonicActivation, Network, Signal
+
+    graph = Network(
+        Signal(4),
+        metadata={"image": [2, 2], "classes": ["A", "B"], "confidence_outputs": True},
+    )
+    graph.add(BinaryAffine("sums", ((1, 1, 1, 1), (-1, -1, -1, -1)), (-2, 0)))
+    graph.add(MonotonicActivation("confidence", (tuple(range(15)),) * 2))
+    graph.save(tmp_path / "network.json")
+    (tmp_path / "models.json").write_text(
+        json.dumps(
+            {
+                "default": "toy",
+                "models": [
+                    {
+                        "id": "toy",
+                        "name": "Confidence",
+                        "kind": "folded",
+                        "checkpoint": "network.json",
+                        "runtime_seconds": 1,
+                    }
+                ],
+            }
+        )
+    )
+    torch.save({"classes": ["A", "B"], "splits": {}}, tmp_path / "data.pt")
+    app = LetterApp(tmp_path / "models.json", tmp_path / "data.pt")
+    for pixels in ([[0, 0], [0, 0]], [[1, 0], [0, 0]]):
+        result = app.predict("toy", pixels)
+        assert result["rejected"] and result["prediction"] is None
+        assert [r["score"] for r in result["scores"]] == [0, 0]
+    assert app.predict("toy", [[1, 1], [1, 1]])["prediction"] == "A"
+    assert app.model("toy")[1]["confidence_outputs"]
+    with pytest.raises(ValueError, match="original drawing"):
+        app.predict("toy", [[1, 1], [1, 1]], fusion="max")
+
+
+def test_grid_challenge_examples_are_labelled_as_synthetic(app, tmp_path, monkeypatch):
+    import mcnn_letters.webapp as webapp
+
+    monkeypatch.setattr(webapp, "LETTERS", tmp_path)
+    folder = tmp_path / "data/hex12"
+    folder.mkdir(parents=True)
+    torch.save(
+        {
+            "classes": ["A", "B", "C"],
+            "splits": {
+                "validation": {
+                    "images": torch.ones(3, 1, 14, 14, dtype=torch.uint8),
+                    "labels": torch.arange(3),
+                }
+            },
+        },
+        folder / "grid_supplement.pt",
+    )
+    result = app.sample("toy", "B", source="grid")
+    assert result["expected"] == "B"
+    assert result["source"] == "Synthetic grid challenge (validation styles)"
+    assert len(result["pixels"]) == 14

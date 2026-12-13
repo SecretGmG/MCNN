@@ -1,1892 +1,2821 @@
 {
+  "design": "controlled_zero_tick",
   "clock_output": [
     -3,
-    -4,
+    -10,
     3
   ],
   "run_switch": [
-    -4,
-    -4,
-    4
+    -6,
+    -9,
+    6
   ],
-  "run_switch_powered_means": "paused",
-  "clock_period_rt": 4,
-  "clock_idle_strength": 15,
-  "clock_low_rt": 2,
-  "clock_initialization_rt": 152,
-  "minimum_launch_interval_rt": 4,
+  "run_switch_powered_means": "running",
+  "clock_period_gt": 5,
+  "clock_frequency_hz_at_20tps": 4,
+  "sampling": "One same-GT rail off/on event per frame; data power suppresses it for logical zero",
+  "input_encoding": {
+    "data_block_powered": 0,
+    "data_block_unpowered": 1
+  },
+  "rail_column_to_neuron": [
+    1,
+    0,
+    3,
+    2,
+    5,
+    4,
+    7,
+    6,
+    9,
+    8,
+    11,
+    10,
+    13,
+    12,
+    15,
+    14,
+    17,
+    16,
+    19,
+    18,
+    21,
+    20,
+    23,
+    22,
+    25,
+    24,
+    27,
+    26,
+    29,
+    28,
+    31,
+    30,
+    33,
+    32,
+    35,
+    34,
+    37,
+    36,
+    39,
+    38,
+    41,
+    40,
+    43,
+    42,
+    45,
+    44,
+    47,
+    46,
+    49,
+    48,
+    51,
+    50,
+    53,
+    52,
+    55,
+    54,
+    57,
+    56,
+    59,
+    58,
+    61,
+    60,
+    63,
+    62,
+    65,
+    64,
+    67,
+    66,
+    69,
+    68,
+    71,
+    70,
+    73,
+    72,
+    75,
+    74,
+    77,
+    76,
+    79,
+    78,
+    81,
+    80,
+    83,
+    82,
+    85,
+    84,
+    87,
+    86,
+    89,
+    88,
+    91,
+    90,
+    93,
+    92,
+    95,
+    94,
+    97,
+    96,
+    99,
+    98,
+    101,
+    100,
+    103,
+    102,
+    105,
+    104,
+    107,
+    106,
+    109,
+    108,
+    111,
+    110,
+    113,
+    112,
+    115,
+    114,
+    117,
+    116,
+    119,
+    118,
+    121,
+    120,
+    123,
+    122,
+    125,
+    124,
+    127,
+    126,
+    129,
+    128,
+    131,
+    130,
+    133,
+    132,
+    135,
+    134,
+    137,
+    136,
+    139,
+    138,
+    141,
+    140,
+    143,
+    142
+  ],
+  "data_comparator_facing": "north",
+  "clock_bus_stage_delay_gt": 2,
+  "turnaround_repeaters": [
+    [
+      144,
+      -10,
+      3
+    ],
+    [
+      146,
+      -10,
+      3
+    ],
+    [
+      148,
+      -10,
+      3
+    ],
+    [
+      147,
+      -10,
+      4
+    ],
+    [
+      145,
+      -10,
+      4
+    ],
+    [
+      143,
+      -10,
+      4
+    ]
+  ],
+  "turnaround_delay_gt": 12,
+  "turnaround_reference": {
+    "outbound_block": [
+      143,
+      -10,
+      3
+    ],
+    "returning_block": [
+      142,
+      -10,
+      4
+    ],
+    "repeater_arrivals_gt": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ]
+  },
+  "stopped_state": "Clock bus stays high and forces logical zero after the stop propagates",
+  "live_validation": {
+    "report": "binary/artifacts/v2/input_guard/validation.json",
+    "scope": "See report for tested widths, screens, restart and sustained-input cases"
+  },
   "ports": [
     {
       "data": [
-        0,
-        -3,
-        -1
+        1,
+        -10,
+        0
+      ],
+      "input_block": [
+        1,
+        -10,
+        1
       ],
       "output": [
         0,
         0,
         2
       ],
-      "launch_rt": 8
+      "clock_tap_gt": 4
     },
     {
       "data": [
         0,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        0,
+        -10,
+        1
       ],
       "output": [
         1,
         0,
         4
       ],
-      "launch_rt": 156
+      "clock_tap_gt": 300
     },
     {
       "data": [
-        2,
-        -5,
-        -1
+        3,
+        -10,
+        0
+      ],
+      "input_block": [
+        3,
+        -10,
+        1
       ],
       "output": [
         2,
         0,
         2
       ],
-      "launch_rt": 9
+      "clock_tap_gt": 6
     },
     {
       "data": [
         2,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        2,
+        -10,
+        1
       ],
       "output": [
         3,
         0,
         4
       ],
-      "launch_rt": 155
+      "clock_tap_gt": 298
     },
     {
       "data": [
-        4,
-        -3,
-        -1
+        5,
+        -10,
+        0
+      ],
+      "input_block": [
+        5,
+        -10,
+        1
       ],
       "output": [
         4,
         0,
         2
       ],
-      "launch_rt": 10
+      "clock_tap_gt": 8
     },
     {
       "data": [
         4,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        4,
+        -10,
+        1
       ],
       "output": [
         5,
         0,
         4
       ],
-      "launch_rt": 154
+      "clock_tap_gt": 296
     },
     {
       "data": [
-        6,
-        -5,
-        -1
+        7,
+        -10,
+        0
+      ],
+      "input_block": [
+        7,
+        -10,
+        1
       ],
       "output": [
         6,
         0,
         2
       ],
-      "launch_rt": 11
+      "clock_tap_gt": 10
     },
     {
       "data": [
         6,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        6,
+        -10,
+        1
       ],
       "output": [
         7,
         0,
         4
       ],
-      "launch_rt": 153
+      "clock_tap_gt": 294
     },
     {
       "data": [
-        8,
-        -3,
-        -1
+        9,
+        -10,
+        0
+      ],
+      "input_block": [
+        9,
+        -10,
+        1
       ],
       "output": [
         8,
         0,
         2
       ],
-      "launch_rt": 12
+      "clock_tap_gt": 12
     },
     {
       "data": [
         8,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        8,
+        -10,
+        1
       ],
       "output": [
         9,
         0,
         4
       ],
-      "launch_rt": 152
+      "clock_tap_gt": 292
     },
     {
       "data": [
-        10,
-        -5,
-        -1
+        11,
+        -10,
+        0
+      ],
+      "input_block": [
+        11,
+        -10,
+        1
       ],
       "output": [
         10,
         0,
         2
       ],
-      "launch_rt": 13
+      "clock_tap_gt": 14
     },
     {
       "data": [
         10,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        10,
+        -10,
+        1
       ],
       "output": [
         11,
         0,
         4
       ],
-      "launch_rt": 151
+      "clock_tap_gt": 290
     },
     {
       "data": [
-        12,
-        -3,
-        -1
+        13,
+        -10,
+        0
+      ],
+      "input_block": [
+        13,
+        -10,
+        1
       ],
       "output": [
         12,
         0,
         2
       ],
-      "launch_rt": 14
+      "clock_tap_gt": 16
     },
     {
       "data": [
         12,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        12,
+        -10,
+        1
       ],
       "output": [
         13,
         0,
         4
       ],
-      "launch_rt": 150
+      "clock_tap_gt": 288
     },
     {
       "data": [
-        14,
-        -5,
-        -1
+        15,
+        -10,
+        0
+      ],
+      "input_block": [
+        15,
+        -10,
+        1
       ],
       "output": [
         14,
         0,
         2
       ],
-      "launch_rt": 15
+      "clock_tap_gt": 18
     },
     {
       "data": [
         14,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        14,
+        -10,
+        1
       ],
       "output": [
         15,
         0,
         4
       ],
-      "launch_rt": 149
+      "clock_tap_gt": 286
     },
     {
       "data": [
-        16,
-        -3,
-        -1
+        17,
+        -10,
+        0
+      ],
+      "input_block": [
+        17,
+        -10,
+        1
       ],
       "output": [
         16,
         0,
         2
       ],
-      "launch_rt": 16
+      "clock_tap_gt": 20
     },
     {
       "data": [
         16,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        16,
+        -10,
+        1
       ],
       "output": [
         17,
         0,
         4
       ],
-      "launch_rt": 148
+      "clock_tap_gt": 284
     },
     {
       "data": [
-        18,
-        -5,
-        -1
+        19,
+        -10,
+        0
+      ],
+      "input_block": [
+        19,
+        -10,
+        1
       ],
       "output": [
         18,
         0,
         2
       ],
-      "launch_rt": 17
+      "clock_tap_gt": 22
     },
     {
       "data": [
         18,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        18,
+        -10,
+        1
       ],
       "output": [
         19,
         0,
         4
       ],
-      "launch_rt": 147
+      "clock_tap_gt": 282
     },
     {
       "data": [
-        20,
-        -3,
-        -1
+        21,
+        -10,
+        0
+      ],
+      "input_block": [
+        21,
+        -10,
+        1
       ],
       "output": [
         20,
         0,
         2
       ],
-      "launch_rt": 18
+      "clock_tap_gt": 24
     },
     {
       "data": [
         20,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        20,
+        -10,
+        1
       ],
       "output": [
         21,
         0,
         4
       ],
-      "launch_rt": 146
+      "clock_tap_gt": 280
     },
     {
       "data": [
-        22,
-        -5,
-        -1
+        23,
+        -10,
+        0
+      ],
+      "input_block": [
+        23,
+        -10,
+        1
       ],
       "output": [
         22,
         0,
         2
       ],
-      "launch_rt": 19
+      "clock_tap_gt": 26
     },
     {
       "data": [
         22,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        22,
+        -10,
+        1
       ],
       "output": [
         23,
         0,
         4
       ],
-      "launch_rt": 145
+      "clock_tap_gt": 278
     },
     {
       "data": [
-        24,
-        -3,
-        -1
+        25,
+        -10,
+        0
+      ],
+      "input_block": [
+        25,
+        -10,
+        1
       ],
       "output": [
         24,
         0,
         2
       ],
-      "launch_rt": 20
+      "clock_tap_gt": 28
     },
     {
       "data": [
         24,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        24,
+        -10,
+        1
       ],
       "output": [
         25,
         0,
         4
       ],
-      "launch_rt": 144
+      "clock_tap_gt": 276
     },
     {
       "data": [
-        26,
-        -5,
-        -1
+        27,
+        -10,
+        0
+      ],
+      "input_block": [
+        27,
+        -10,
+        1
       ],
       "output": [
         26,
         0,
         2
       ],
-      "launch_rt": 21
+      "clock_tap_gt": 30
     },
     {
       "data": [
         26,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        26,
+        -10,
+        1
       ],
       "output": [
         27,
         0,
         4
       ],
-      "launch_rt": 143
+      "clock_tap_gt": 274
     },
     {
       "data": [
-        28,
-        -3,
-        -1
+        29,
+        -10,
+        0
+      ],
+      "input_block": [
+        29,
+        -10,
+        1
       ],
       "output": [
         28,
         0,
         2
       ],
-      "launch_rt": 22
+      "clock_tap_gt": 32
     },
     {
       "data": [
         28,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        28,
+        -10,
+        1
       ],
       "output": [
         29,
         0,
         4
       ],
-      "launch_rt": 142
+      "clock_tap_gt": 272
     },
     {
       "data": [
-        30,
-        -5,
-        -1
+        31,
+        -10,
+        0
+      ],
+      "input_block": [
+        31,
+        -10,
+        1
       ],
       "output": [
         30,
         0,
         2
       ],
-      "launch_rt": 23
+      "clock_tap_gt": 34
     },
     {
       "data": [
         30,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        30,
+        -10,
+        1
       ],
       "output": [
         31,
         0,
         4
       ],
-      "launch_rt": 141
+      "clock_tap_gt": 270
     },
     {
       "data": [
-        32,
-        -3,
-        -1
+        33,
+        -10,
+        0
+      ],
+      "input_block": [
+        33,
+        -10,
+        1
       ],
       "output": [
         32,
         0,
         2
       ],
-      "launch_rt": 24
+      "clock_tap_gt": 36
     },
     {
       "data": [
         32,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        32,
+        -10,
+        1
       ],
       "output": [
         33,
         0,
         4
       ],
-      "launch_rt": 140
+      "clock_tap_gt": 268
     },
     {
       "data": [
-        34,
-        -5,
-        -1
+        35,
+        -10,
+        0
+      ],
+      "input_block": [
+        35,
+        -10,
+        1
       ],
       "output": [
         34,
         0,
         2
       ],
-      "launch_rt": 25
+      "clock_tap_gt": 38
     },
     {
       "data": [
         34,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        34,
+        -10,
+        1
       ],
       "output": [
         35,
         0,
         4
       ],
-      "launch_rt": 139
+      "clock_tap_gt": 266
     },
     {
       "data": [
-        36,
-        -3,
-        -1
+        37,
+        -10,
+        0
+      ],
+      "input_block": [
+        37,
+        -10,
+        1
       ],
       "output": [
         36,
         0,
         2
       ],
-      "launch_rt": 26
+      "clock_tap_gt": 40
     },
     {
       "data": [
         36,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        36,
+        -10,
+        1
       ],
       "output": [
         37,
         0,
         4
       ],
-      "launch_rt": 138
+      "clock_tap_gt": 264
     },
     {
       "data": [
-        38,
-        -5,
-        -1
+        39,
+        -10,
+        0
+      ],
+      "input_block": [
+        39,
+        -10,
+        1
       ],
       "output": [
         38,
         0,
         2
       ],
-      "launch_rt": 27
+      "clock_tap_gt": 42
     },
     {
       "data": [
         38,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        38,
+        -10,
+        1
       ],
       "output": [
         39,
         0,
         4
       ],
-      "launch_rt": 137
+      "clock_tap_gt": 262
     },
     {
       "data": [
-        40,
-        -3,
-        -1
+        41,
+        -10,
+        0
+      ],
+      "input_block": [
+        41,
+        -10,
+        1
       ],
       "output": [
         40,
         0,
         2
       ],
-      "launch_rt": 28
+      "clock_tap_gt": 44
     },
     {
       "data": [
         40,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        40,
+        -10,
+        1
       ],
       "output": [
         41,
         0,
         4
       ],
-      "launch_rt": 136
+      "clock_tap_gt": 260
     },
     {
       "data": [
-        42,
-        -5,
-        -1
+        43,
+        -10,
+        0
+      ],
+      "input_block": [
+        43,
+        -10,
+        1
       ],
       "output": [
         42,
         0,
         2
       ],
-      "launch_rt": 29
+      "clock_tap_gt": 46
     },
     {
       "data": [
         42,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        42,
+        -10,
+        1
       ],
       "output": [
         43,
         0,
         4
       ],
-      "launch_rt": 135
+      "clock_tap_gt": 258
     },
     {
       "data": [
-        44,
-        -3,
-        -1
+        45,
+        -10,
+        0
+      ],
+      "input_block": [
+        45,
+        -10,
+        1
       ],
       "output": [
         44,
         0,
         2
       ],
-      "launch_rt": 30
+      "clock_tap_gt": 48
     },
     {
       "data": [
         44,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        44,
+        -10,
+        1
       ],
       "output": [
         45,
         0,
         4
       ],
-      "launch_rt": 134
+      "clock_tap_gt": 256
     },
     {
       "data": [
-        46,
-        -5,
-        -1
+        47,
+        -10,
+        0
+      ],
+      "input_block": [
+        47,
+        -10,
+        1
       ],
       "output": [
         46,
         0,
         2
       ],
-      "launch_rt": 31
+      "clock_tap_gt": 50
     },
     {
       "data": [
         46,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        46,
+        -10,
+        1
       ],
       "output": [
         47,
         0,
         4
       ],
-      "launch_rt": 133
+      "clock_tap_gt": 254
     },
     {
       "data": [
-        48,
-        -3,
-        -1
+        49,
+        -10,
+        0
+      ],
+      "input_block": [
+        49,
+        -10,
+        1
       ],
       "output": [
         48,
         0,
         2
       ],
-      "launch_rt": 32
+      "clock_tap_gt": 52
     },
     {
       "data": [
         48,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        48,
+        -10,
+        1
       ],
       "output": [
         49,
         0,
         4
       ],
-      "launch_rt": 132
+      "clock_tap_gt": 252
     },
     {
       "data": [
-        50,
-        -5,
-        -1
+        51,
+        -10,
+        0
+      ],
+      "input_block": [
+        51,
+        -10,
+        1
       ],
       "output": [
         50,
         0,
         2
       ],
-      "launch_rt": 33
+      "clock_tap_gt": 54
     },
     {
       "data": [
         50,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        50,
+        -10,
+        1
       ],
       "output": [
         51,
         0,
         4
       ],
-      "launch_rt": 131
+      "clock_tap_gt": 250
     },
     {
       "data": [
-        52,
-        -3,
-        -1
+        53,
+        -10,
+        0
+      ],
+      "input_block": [
+        53,
+        -10,
+        1
       ],
       "output": [
         52,
         0,
         2
       ],
-      "launch_rt": 34
+      "clock_tap_gt": 56
     },
     {
       "data": [
         52,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        52,
+        -10,
+        1
       ],
       "output": [
         53,
         0,
         4
       ],
-      "launch_rt": 130
+      "clock_tap_gt": 248
     },
     {
       "data": [
-        54,
-        -5,
-        -1
+        55,
+        -10,
+        0
+      ],
+      "input_block": [
+        55,
+        -10,
+        1
       ],
       "output": [
         54,
         0,
         2
       ],
-      "launch_rt": 35
+      "clock_tap_gt": 58
     },
     {
       "data": [
         54,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        54,
+        -10,
+        1
       ],
       "output": [
         55,
         0,
         4
       ],
-      "launch_rt": 129
+      "clock_tap_gt": 246
     },
     {
       "data": [
-        56,
-        -3,
-        -1
+        57,
+        -10,
+        0
+      ],
+      "input_block": [
+        57,
+        -10,
+        1
       ],
       "output": [
         56,
         0,
         2
       ],
-      "launch_rt": 36
+      "clock_tap_gt": 60
     },
     {
       "data": [
         56,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        56,
+        -10,
+        1
       ],
       "output": [
         57,
         0,
         4
       ],
-      "launch_rt": 128
+      "clock_tap_gt": 244
     },
     {
       "data": [
-        58,
-        -5,
-        -1
+        59,
+        -10,
+        0
+      ],
+      "input_block": [
+        59,
+        -10,
+        1
       ],
       "output": [
         58,
         0,
         2
       ],
-      "launch_rt": 37
+      "clock_tap_gt": 62
     },
     {
       "data": [
         58,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        58,
+        -10,
+        1
       ],
       "output": [
         59,
         0,
         4
       ],
-      "launch_rt": 127
+      "clock_tap_gt": 242
     },
     {
       "data": [
-        60,
-        -3,
-        -1
+        61,
+        -10,
+        0
+      ],
+      "input_block": [
+        61,
+        -10,
+        1
       ],
       "output": [
         60,
         0,
         2
       ],
-      "launch_rt": 38
+      "clock_tap_gt": 64
     },
     {
       "data": [
         60,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        60,
+        -10,
+        1
       ],
       "output": [
         61,
         0,
         4
       ],
-      "launch_rt": 126
+      "clock_tap_gt": 240
     },
     {
       "data": [
-        62,
-        -5,
-        -1
+        63,
+        -10,
+        0
+      ],
+      "input_block": [
+        63,
+        -10,
+        1
       ],
       "output": [
         62,
         0,
         2
       ],
-      "launch_rt": 39
+      "clock_tap_gt": 66
     },
     {
       "data": [
         62,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        62,
+        -10,
+        1
       ],
       "output": [
         63,
         0,
         4
       ],
-      "launch_rt": 125
+      "clock_tap_gt": 238
     },
     {
       "data": [
-        64,
-        -3,
-        -1
+        65,
+        -10,
+        0
+      ],
+      "input_block": [
+        65,
+        -10,
+        1
       ],
       "output": [
         64,
         0,
         2
       ],
-      "launch_rt": 40
+      "clock_tap_gt": 68
     },
     {
       "data": [
         64,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        64,
+        -10,
+        1
       ],
       "output": [
         65,
         0,
         4
       ],
-      "launch_rt": 124
+      "clock_tap_gt": 236
     },
     {
       "data": [
-        66,
-        -5,
-        -1
+        67,
+        -10,
+        0
+      ],
+      "input_block": [
+        67,
+        -10,
+        1
       ],
       "output": [
         66,
         0,
         2
       ],
-      "launch_rt": 41
+      "clock_tap_gt": 70
     },
     {
       "data": [
         66,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        66,
+        -10,
+        1
       ],
       "output": [
         67,
         0,
         4
       ],
-      "launch_rt": 123
+      "clock_tap_gt": 234
     },
     {
       "data": [
-        68,
-        -3,
-        -1
+        69,
+        -10,
+        0
+      ],
+      "input_block": [
+        69,
+        -10,
+        1
       ],
       "output": [
         68,
         0,
         2
       ],
-      "launch_rt": 42
+      "clock_tap_gt": 72
     },
     {
       "data": [
         68,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        68,
+        -10,
+        1
       ],
       "output": [
         69,
         0,
         4
       ],
-      "launch_rt": 122
+      "clock_tap_gt": 232
     },
     {
       "data": [
-        70,
-        -5,
-        -1
+        71,
+        -10,
+        0
+      ],
+      "input_block": [
+        71,
+        -10,
+        1
       ],
       "output": [
         70,
         0,
         2
       ],
-      "launch_rt": 43
+      "clock_tap_gt": 74
     },
     {
       "data": [
         70,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        70,
+        -10,
+        1
       ],
       "output": [
         71,
         0,
         4
       ],
-      "launch_rt": 121
+      "clock_tap_gt": 230
     },
     {
       "data": [
-        72,
-        -3,
-        -1
+        73,
+        -10,
+        0
+      ],
+      "input_block": [
+        73,
+        -10,
+        1
       ],
       "output": [
         72,
         0,
         2
       ],
-      "launch_rt": 44
+      "clock_tap_gt": 76
     },
     {
       "data": [
         72,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        72,
+        -10,
+        1
       ],
       "output": [
         73,
         0,
         4
       ],
-      "launch_rt": 120
+      "clock_tap_gt": 228
     },
     {
       "data": [
-        74,
-        -5,
-        -1
+        75,
+        -10,
+        0
+      ],
+      "input_block": [
+        75,
+        -10,
+        1
       ],
       "output": [
         74,
         0,
         2
       ],
-      "launch_rt": 45
+      "clock_tap_gt": 78
     },
     {
       "data": [
         74,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        74,
+        -10,
+        1
       ],
       "output": [
         75,
         0,
         4
       ],
-      "launch_rt": 119
+      "clock_tap_gt": 226
     },
     {
       "data": [
-        76,
-        -3,
-        -1
+        77,
+        -10,
+        0
+      ],
+      "input_block": [
+        77,
+        -10,
+        1
       ],
       "output": [
         76,
         0,
         2
       ],
-      "launch_rt": 46
+      "clock_tap_gt": 80
     },
     {
       "data": [
         76,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        76,
+        -10,
+        1
       ],
       "output": [
         77,
         0,
         4
       ],
-      "launch_rt": 118
+      "clock_tap_gt": 224
     },
     {
       "data": [
-        78,
-        -5,
-        -1
+        79,
+        -10,
+        0
+      ],
+      "input_block": [
+        79,
+        -10,
+        1
       ],
       "output": [
         78,
         0,
         2
       ],
-      "launch_rt": 47
+      "clock_tap_gt": 82
     },
     {
       "data": [
         78,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        78,
+        -10,
+        1
       ],
       "output": [
         79,
         0,
         4
       ],
-      "launch_rt": 117
+      "clock_tap_gt": 222
     },
     {
       "data": [
-        80,
-        -3,
-        -1
+        81,
+        -10,
+        0
+      ],
+      "input_block": [
+        81,
+        -10,
+        1
       ],
       "output": [
         80,
         0,
         2
       ],
-      "launch_rt": 48
+      "clock_tap_gt": 84
     },
     {
       "data": [
         80,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        80,
+        -10,
+        1
       ],
       "output": [
         81,
         0,
         4
       ],
-      "launch_rt": 116
+      "clock_tap_gt": 220
     },
     {
       "data": [
-        82,
-        -5,
-        -1
+        83,
+        -10,
+        0
+      ],
+      "input_block": [
+        83,
+        -10,
+        1
       ],
       "output": [
         82,
         0,
         2
       ],
-      "launch_rt": 49
+      "clock_tap_gt": 86
     },
     {
       "data": [
         82,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        82,
+        -10,
+        1
       ],
       "output": [
         83,
         0,
         4
       ],
-      "launch_rt": 115
+      "clock_tap_gt": 218
     },
     {
       "data": [
-        84,
-        -3,
-        -1
+        85,
+        -10,
+        0
+      ],
+      "input_block": [
+        85,
+        -10,
+        1
       ],
       "output": [
         84,
         0,
         2
       ],
-      "launch_rt": 50
+      "clock_tap_gt": 88
     },
     {
       "data": [
         84,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        84,
+        -10,
+        1
       ],
       "output": [
         85,
         0,
         4
       ],
-      "launch_rt": 114
+      "clock_tap_gt": 216
     },
     {
       "data": [
-        86,
-        -5,
-        -1
+        87,
+        -10,
+        0
+      ],
+      "input_block": [
+        87,
+        -10,
+        1
       ],
       "output": [
         86,
         0,
         2
       ],
-      "launch_rt": 51
+      "clock_tap_gt": 90
     },
     {
       "data": [
         86,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        86,
+        -10,
+        1
       ],
       "output": [
         87,
         0,
         4
       ],
-      "launch_rt": 113
+      "clock_tap_gt": 214
     },
     {
       "data": [
-        88,
-        -3,
-        -1
+        89,
+        -10,
+        0
+      ],
+      "input_block": [
+        89,
+        -10,
+        1
       ],
       "output": [
         88,
         0,
         2
       ],
-      "launch_rt": 52
+      "clock_tap_gt": 92
     },
     {
       "data": [
         88,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        88,
+        -10,
+        1
       ],
       "output": [
         89,
         0,
         4
       ],
-      "launch_rt": 112
+      "clock_tap_gt": 212
     },
     {
       "data": [
-        90,
-        -5,
-        -1
+        91,
+        -10,
+        0
+      ],
+      "input_block": [
+        91,
+        -10,
+        1
       ],
       "output": [
         90,
         0,
         2
       ],
-      "launch_rt": 53
+      "clock_tap_gt": 94
     },
     {
       "data": [
         90,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        90,
+        -10,
+        1
       ],
       "output": [
         91,
         0,
         4
       ],
-      "launch_rt": 111
+      "clock_tap_gt": 210
     },
     {
       "data": [
-        92,
-        -3,
-        -1
+        93,
+        -10,
+        0
+      ],
+      "input_block": [
+        93,
+        -10,
+        1
       ],
       "output": [
         92,
         0,
         2
       ],
-      "launch_rt": 54
+      "clock_tap_gt": 96
     },
     {
       "data": [
         92,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        92,
+        -10,
+        1
       ],
       "output": [
         93,
         0,
         4
       ],
-      "launch_rt": 110
+      "clock_tap_gt": 208
     },
     {
       "data": [
-        94,
-        -5,
-        -1
+        95,
+        -10,
+        0
+      ],
+      "input_block": [
+        95,
+        -10,
+        1
       ],
       "output": [
         94,
         0,
         2
       ],
-      "launch_rt": 55
+      "clock_tap_gt": 98
     },
     {
       "data": [
         94,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        94,
+        -10,
+        1
       ],
       "output": [
         95,
         0,
         4
       ],
-      "launch_rt": 109
+      "clock_tap_gt": 206
     },
     {
       "data": [
-        96,
-        -3,
-        -1
+        97,
+        -10,
+        0
+      ],
+      "input_block": [
+        97,
+        -10,
+        1
       ],
       "output": [
         96,
         0,
         2
       ],
-      "launch_rt": 56
+      "clock_tap_gt": 100
     },
     {
       "data": [
         96,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        96,
+        -10,
+        1
       ],
       "output": [
         97,
         0,
         4
       ],
-      "launch_rt": 108
+      "clock_tap_gt": 204
     },
     {
       "data": [
-        98,
-        -5,
-        -1
+        99,
+        -10,
+        0
+      ],
+      "input_block": [
+        99,
+        -10,
+        1
       ],
       "output": [
         98,
         0,
         2
       ],
-      "launch_rt": 57
+      "clock_tap_gt": 102
     },
     {
       "data": [
         98,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        98,
+        -10,
+        1
       ],
       "output": [
         99,
         0,
         4
       ],
-      "launch_rt": 107
+      "clock_tap_gt": 202
     },
     {
       "data": [
-        100,
-        -3,
-        -1
+        101,
+        -10,
+        0
+      ],
+      "input_block": [
+        101,
+        -10,
+        1
       ],
       "output": [
         100,
         0,
         2
       ],
-      "launch_rt": 58
+      "clock_tap_gt": 104
     },
     {
       "data": [
         100,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        100,
+        -10,
+        1
       ],
       "output": [
         101,
         0,
         4
       ],
-      "launch_rt": 106
+      "clock_tap_gt": 200
     },
     {
       "data": [
-        102,
-        -5,
-        -1
+        103,
+        -10,
+        0
+      ],
+      "input_block": [
+        103,
+        -10,
+        1
       ],
       "output": [
         102,
         0,
         2
       ],
-      "launch_rt": 59
+      "clock_tap_gt": 106
     },
     {
       "data": [
         102,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        102,
+        -10,
+        1
       ],
       "output": [
         103,
         0,
         4
       ],
-      "launch_rt": 105
+      "clock_tap_gt": 198
     },
     {
       "data": [
-        104,
-        -3,
-        -1
+        105,
+        -10,
+        0
+      ],
+      "input_block": [
+        105,
+        -10,
+        1
       ],
       "output": [
         104,
         0,
         2
       ],
-      "launch_rt": 60
+      "clock_tap_gt": 108
     },
     {
       "data": [
         104,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        104,
+        -10,
+        1
       ],
       "output": [
         105,
         0,
         4
       ],
-      "launch_rt": 104
+      "clock_tap_gt": 196
     },
     {
       "data": [
-        106,
-        -5,
-        -1
+        107,
+        -10,
+        0
+      ],
+      "input_block": [
+        107,
+        -10,
+        1
       ],
       "output": [
         106,
         0,
         2
       ],
-      "launch_rt": 61
+      "clock_tap_gt": 110
     },
     {
       "data": [
         106,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        106,
+        -10,
+        1
       ],
       "output": [
         107,
         0,
         4
       ],
-      "launch_rt": 103
+      "clock_tap_gt": 194
     },
     {
       "data": [
-        108,
-        -3,
-        -1
+        109,
+        -10,
+        0
+      ],
+      "input_block": [
+        109,
+        -10,
+        1
       ],
       "output": [
         108,
         0,
         2
       ],
-      "launch_rt": 62
+      "clock_tap_gt": 112
     },
     {
       "data": [
         108,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        108,
+        -10,
+        1
       ],
       "output": [
         109,
         0,
         4
       ],
-      "launch_rt": 102
+      "clock_tap_gt": 192
     },
     {
       "data": [
-        110,
-        -5,
-        -1
+        111,
+        -10,
+        0
+      ],
+      "input_block": [
+        111,
+        -10,
+        1
       ],
       "output": [
         110,
         0,
         2
       ],
-      "launch_rt": 63
+      "clock_tap_gt": 114
     },
     {
       "data": [
         110,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        110,
+        -10,
+        1
       ],
       "output": [
         111,
         0,
         4
       ],
-      "launch_rt": 101
+      "clock_tap_gt": 190
     },
     {
       "data": [
-        112,
-        -3,
-        -1
+        113,
+        -10,
+        0
+      ],
+      "input_block": [
+        113,
+        -10,
+        1
       ],
       "output": [
         112,
         0,
         2
       ],
-      "launch_rt": 64
+      "clock_tap_gt": 116
     },
     {
       "data": [
         112,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        112,
+        -10,
+        1
       ],
       "output": [
         113,
         0,
         4
       ],
-      "launch_rt": 100
+      "clock_tap_gt": 188
     },
     {
       "data": [
-        114,
-        -5,
-        -1
+        115,
+        -10,
+        0
+      ],
+      "input_block": [
+        115,
+        -10,
+        1
       ],
       "output": [
         114,
         0,
         2
       ],
-      "launch_rt": 65
+      "clock_tap_gt": 118
     },
     {
       "data": [
         114,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        114,
+        -10,
+        1
       ],
       "output": [
         115,
         0,
         4
       ],
-      "launch_rt": 99
+      "clock_tap_gt": 186
     },
     {
       "data": [
-        116,
-        -3,
-        -1
+        117,
+        -10,
+        0
+      ],
+      "input_block": [
+        117,
+        -10,
+        1
       ],
       "output": [
         116,
         0,
         2
       ],
-      "launch_rt": 66
+      "clock_tap_gt": 120
     },
     {
       "data": [
         116,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        116,
+        -10,
+        1
       ],
       "output": [
         117,
         0,
         4
       ],
-      "launch_rt": 98
+      "clock_tap_gt": 184
     },
     {
       "data": [
-        118,
-        -5,
-        -1
+        119,
+        -10,
+        0
+      ],
+      "input_block": [
+        119,
+        -10,
+        1
       ],
       "output": [
         118,
         0,
         2
       ],
-      "launch_rt": 67
+      "clock_tap_gt": 122
     },
     {
       "data": [
         118,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        118,
+        -10,
+        1
       ],
       "output": [
         119,
         0,
         4
       ],
-      "launch_rt": 97
+      "clock_tap_gt": 182
     },
     {
       "data": [
-        120,
-        -3,
-        -1
+        121,
+        -10,
+        0
+      ],
+      "input_block": [
+        121,
+        -10,
+        1
       ],
       "output": [
         120,
         0,
         2
       ],
-      "launch_rt": 68
+      "clock_tap_gt": 124
     },
     {
       "data": [
         120,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        120,
+        -10,
+        1
       ],
       "output": [
         121,
         0,
         4
       ],
-      "launch_rt": 96
+      "clock_tap_gt": 180
     },
     {
       "data": [
-        122,
-        -5,
-        -1
+        123,
+        -10,
+        0
+      ],
+      "input_block": [
+        123,
+        -10,
+        1
       ],
       "output": [
         122,
         0,
         2
       ],
-      "launch_rt": 69
+      "clock_tap_gt": 126
     },
     {
       "data": [
         122,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        122,
+        -10,
+        1
       ],
       "output": [
         123,
         0,
         4
       ],
-      "launch_rt": 95
+      "clock_tap_gt": 178
     },
     {
       "data": [
-        124,
-        -3,
-        -1
+        125,
+        -10,
+        0
+      ],
+      "input_block": [
+        125,
+        -10,
+        1
       ],
       "output": [
         124,
         0,
         2
       ],
-      "launch_rt": 70
+      "clock_tap_gt": 128
     },
     {
       "data": [
         124,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        124,
+        -10,
+        1
       ],
       "output": [
         125,
         0,
         4
       ],
-      "launch_rt": 94
+      "clock_tap_gt": 176
     },
     {
       "data": [
-        126,
-        -5,
-        -1
+        127,
+        -10,
+        0
+      ],
+      "input_block": [
+        127,
+        -10,
+        1
       ],
       "output": [
         126,
         0,
         2
       ],
-      "launch_rt": 71
+      "clock_tap_gt": 130
     },
     {
       "data": [
         126,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        126,
+        -10,
+        1
       ],
       "output": [
         127,
         0,
         4
       ],
-      "launch_rt": 93
+      "clock_tap_gt": 174
     },
     {
       "data": [
-        128,
-        -3,
-        -1
+        129,
+        -10,
+        0
+      ],
+      "input_block": [
+        129,
+        -10,
+        1
       ],
       "output": [
         128,
         0,
         2
       ],
-      "launch_rt": 72
+      "clock_tap_gt": 132
     },
     {
       "data": [
         128,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        128,
+        -10,
+        1
       ],
       "output": [
         129,
         0,
         4
       ],
-      "launch_rt": 92
+      "clock_tap_gt": 172
     },
     {
       "data": [
-        130,
-        -5,
-        -1
+        131,
+        -10,
+        0
+      ],
+      "input_block": [
+        131,
+        -10,
+        1
       ],
       "output": [
         130,
         0,
         2
       ],
-      "launch_rt": 73
+      "clock_tap_gt": 134
     },
     {
       "data": [
         130,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        130,
+        -10,
+        1
       ],
       "output": [
         131,
         0,
         4
       ],
-      "launch_rt": 91
+      "clock_tap_gt": 170
     },
     {
       "data": [
-        132,
-        -3,
-        -1
+        133,
+        -10,
+        0
+      ],
+      "input_block": [
+        133,
+        -10,
+        1
       ],
       "output": [
         132,
         0,
         2
       ],
-      "launch_rt": 74
+      "clock_tap_gt": 136
     },
     {
       "data": [
         132,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        132,
+        -10,
+        1
       ],
       "output": [
         133,
         0,
         4
       ],
-      "launch_rt": 90
+      "clock_tap_gt": 168
     },
     {
       "data": [
-        134,
-        -5,
-        -1
+        135,
+        -10,
+        0
+      ],
+      "input_block": [
+        135,
+        -10,
+        1
       ],
       "output": [
         134,
         0,
         2
       ],
-      "launch_rt": 75
+      "clock_tap_gt": 138
     },
     {
       "data": [
         134,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        134,
+        -10,
+        1
       ],
       "output": [
         135,
         0,
         4
       ],
-      "launch_rt": 89
+      "clock_tap_gt": 166
     },
     {
       "data": [
-        136,
-        -3,
-        -1
+        137,
+        -10,
+        0
+      ],
+      "input_block": [
+        137,
+        -10,
+        1
       ],
       "output": [
         136,
         0,
         2
       ],
-      "launch_rt": 76
+      "clock_tap_gt": 140
     },
     {
       "data": [
         136,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        136,
+        -10,
+        1
       ],
       "output": [
         137,
         0,
         4
       ],
-      "launch_rt": 88
+      "clock_tap_gt": 164
     },
     {
       "data": [
-        138,
-        -5,
-        -1
+        139,
+        -10,
+        0
+      ],
+      "input_block": [
+        139,
+        -10,
+        1
       ],
       "output": [
         138,
         0,
         2
       ],
-      "launch_rt": 77
+      "clock_tap_gt": 142
     },
     {
       "data": [
         138,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        138,
+        -10,
+        1
       ],
       "output": [
         139,
         0,
         4
       ],
-      "launch_rt": 87
+      "clock_tap_gt": 162
     },
     {
       "data": [
-        140,
-        -3,
-        -1
+        141,
+        -10,
+        0
+      ],
+      "input_block": [
+        141,
+        -10,
+        1
       ],
       "output": [
         140,
         0,
         2
       ],
-      "launch_rt": 78
+      "clock_tap_gt": 144
     },
     {
       "data": [
         140,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        140,
+        -10,
+        1
       ],
       "output": [
         141,
         0,
         4
       ],
-      "launch_rt": 86
+      "clock_tap_gt": 160
     },
     {
       "data": [
-        142,
-        -5,
-        -1
+        143,
+        -10,
+        0
+      ],
+      "input_block": [
+        143,
+        -10,
+        1
       ],
       "output": [
         142,
         0,
         2
       ],
-      "launch_rt": 79
+      "clock_tap_gt": 146
     },
     {
       "data": [
         142,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        142,
+        -10,
+        1
       ],
       "output": [
         143,
         0,
         4
       ],
-      "launch_rt": 85
+      "clock_tap_gt": 158
     }
   ]
 }

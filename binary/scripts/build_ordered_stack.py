@@ -10,6 +10,7 @@ import mcschematic
 from mcnn_binary.hardware import write_manifest, write_schematic
 from mcnn_binary.v2 import build_folded_layer, build_input_guard, input_launch_phases
 from mcnn_binary.v2.folded import PASTE_ORIGIN
+from mcnn_binary.v2.input_guard import InputGuard
 from mcnn_binary.v2.stack import LAYER_PITCH, assemble_stack, plan_stack
 from scripts.folded_fixture import WEIGHTS
 
@@ -17,7 +18,9 @@ from scripts.folded_fixture import WEIGHTS
 BIASES = [-2, -1, -4, -3] * 2
 
 
-def build(*, input_guard: bool = False) -> tuple[mcschematic.MCSchematic, dict]:
+def build(
+    *, input_guard: bool = False, guard: InputGuard | None = None
+) -> tuple[mcschematic.MCSchematic, dict]:
     width = len(WEIGHTS)
     weights = [list(row) for row in WEIGHTS]
     first = build_folded_layer(weights, BIASES, observer_taps=True)
@@ -27,14 +30,17 @@ def build(*, input_guard: bool = False) -> tuple[mcschematic.MCSchematic, dict]:
     second_weights = [[row[source] for source in source_rows] for row in weights]
     second = build_folded_layer(second_weights, BIASES)
 
-    guard = build_input_guard(width) if input_guard else None
+    if input_guard:
+        if guard is not None:
+            raise ValueError("choose either the default guard or an explicit guard")
+        guard = build_input_guard(width)
     schematic = assemble_stack((first, second), (wiring,), guard=guard)
     return schematic, {
         "paste_origin": PASTE_ORIGIN,
         "sizes": [width] * 3,
         "weights": [weights, second_weights],
         "biases": BIASES,
-        "inputs": [port.data for port in guard.ports] if guard else first.inputs,
+        "inputs": [port.input_block for port in guard.ports] if guard else first.inputs,
         **({"input_guard": guard.manifest()} if guard else {}),
         "taps": first.outputs,
         "outputs": [(x, y, z + LAYER_PITCH) for x, y, z in second.outputs],
@@ -50,7 +56,9 @@ def main() -> None:
     args = parser.parse_args()
     schematic, manifest = build(input_guard=args.input_guard)
     stem = "ordered_debug_8_8_8_guarded" if args.input_guard else "ordered_debug_8_8_8"
-    path = write_schematic(schematic, args.output / f"{stem}.schem", paste_origin=PASTE_ORIGIN)
+    path = write_schematic(
+        schematic, args.output / f"{stem}.schem", paste_origin=PASTE_ORIGIN
+    )
     write_manifest(path, manifest)
 
 

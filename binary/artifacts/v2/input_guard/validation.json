@@ -1,0 +1,4746 @@
+{
+  "status": "passed_tested_cases",
+  "minecraft_version": "1.21.11",
+  "heap_limit_mb": 512,
+  "guard_design": "controlled_zero_tick",
+  "template_sha256": "664ea6a89f3e7adc4ac423bd8b610deeabd2dd78dc8e595f2a253fb249b5dd3a",
+  "matched_handoff_transitions": 8336,
+  "scope": "All eight neurons and all 25 handoff bulbs in debug networks; all four neurons in the smallest guard; eight selected front/middle/end neurons in the 144-input screen. Screen isolation checks verify individual pixel-to-comparator timing. Structural geometry tests cover widths through 256.",
+  "profiles": {
+    "network_8_8_8": {
+      "width": 8,
+      "complete_two_layer_network": true,
+      "screen": null,
+      "tracked_neurons": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "cases": {
+        "idle": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 119295,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 0,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 1,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 2,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 3,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 4,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 5,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 6,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 7,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            }
+          ]
+        },
+        "ones": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 120300,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 255,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 210
+            },
+            {
+              "neuron": 1,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 235
+            },
+            {
+              "neuron": 2,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 210
+            },
+            {
+              "neuron": 3,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 230
+            },
+            {
+              "neuron": 4,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 215
+            },
+            {
+              "neuron": 5,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 230
+            },
+            {
+              "neuron": 6,
+              "edges": 2,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 215
+            },
+            {
+              "neuron": 7,
+              "edges": 2,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 230
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            }
+          ]
+        },
+        "preloaded": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 121305,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 255,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 1,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 2,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 3,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 4,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 5,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 6,
+              "edges": 2,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 7,
+              "edges": 2,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 330
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            }
+          ]
+        },
+        "alternating": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 122310,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 255,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 20,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 1,
+              "edges": 20,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 2,
+              "edges": 20,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 3,
+              "edges": 20,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 4,
+              "edges": 20,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 5,
+              "edges": 20,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 6,
+              "edges": 20,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 7,
+              "edges": 20,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 18,
+              "terminal_edges": 18,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 18,
+              "terminal_edges": 18,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 18,
+              "terminal_edges": 18,
+              "delay_gt": [
+                22
+              ]
+            }
+          ]
+        },
+        "spam0": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 123315,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 147,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 22,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 22,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 22,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 12,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 20,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 20,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 18,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 20,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 16,
+              "terminal_edges": 16,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 22,
+              "terminal_edges": 22,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 24,
+              "terminal_edges": 24,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 24,
+              "terminal_edges": 24,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 22,
+              "terminal_edges": 22,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 28,
+              "terminal_edges": 28,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 26,
+              "terminal_edges": 26,
+              "delay_gt": [
+                22
+              ]
+            }
+          ]
+        },
+        "spam1": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 124320,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 119,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 26,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 22,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 22,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 16,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 22,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 24,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 20,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 14,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 24,
+              "terminal_edges": 24,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 26,
+              "terminal_edges": 26,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 24,
+              "terminal_edges": 24,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 22,
+              "terminal_edges": 22,
+              "delay_gt": [
+                22
+              ]
+            }
+          ]
+        },
+        "spam2": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 125325,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 195,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 18,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 16,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 18,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 22,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 14,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 18,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 22,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 14,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 14,
+              "terminal_edges": 14,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 18,
+              "terminal_edges": 18,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 14,
+              "terminal_edges": 14,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 12,
+              "terminal_edges": 12,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 22,
+              "terminal_edges": 22,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 14,
+              "terminal_edges": 14,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 16,
+              "terminal_edges": 16,
+              "delay_gt": [
+                22
+              ]
+            }
+          ]
+        },
+        "spam3": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 126330,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 93,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 20,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 16,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 16,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 20,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 20,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 16,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 20,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 20,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 16,
+              "terminal_edges": 16,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 18,
+              "terminal_edges": 18,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 22,
+              "terminal_edges": 22,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 18,
+              "terminal_edges": 18,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 18,
+              "terminal_edges": 18,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 26,
+              "terminal_edges": 26,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 28,
+              "terminal_edges": 28,
+              "delay_gt": [
+                22
+              ]
+            }
+          ]
+        },
+        "spam4": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 127335,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 84,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 22,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 18,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 22,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 16,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 24,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 14,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 22,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 18,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 18,
+              "terminal_edges": 18,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 16,
+              "terminal_edges": 16,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 14,
+              "terminal_edges": 14,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 14,
+              "terminal_edges": 14,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 18,
+              "terminal_edges": 18,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 16,
+              "terminal_edges": 16,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 16,
+              "terminal_edges": 16,
+              "delay_gt": [
+                22
+              ]
+            }
+          ]
+        },
+        "staggered": {
+          "status": "passed",
+          "errors": [],
+          "samples": 4216,
+          "start_game_time": 128340,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 255,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 4216,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 670,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 670,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 670,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 670,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 670,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 670,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 670,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 670,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 4,
+              "terminal_edges": 4,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 4,
+              "terminal_edges": 4,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 666,
+              "terminal_edges": 666,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 664,
+              "terminal_edges": 664,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 666,
+              "terminal_edges": 666,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 668,
+              "terminal_edges": 668,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            }
+          ]
+        },
+        "restarts": {
+          "status": "passed",
+          "errors": [],
+          "samples": 3616,
+          "start_game_time": 132761,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 204,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 3616,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 170,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 188,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 154,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 168,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 162,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 190,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 154,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 164,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 166,
+              "terminal_edges": 166,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 172,
+              "terminal_edges": 172,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 154,
+              "terminal_edges": 154,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 164,
+              "terminal_edges": 164,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 182,
+              "terminal_edges": 182,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 188,
+              "terminal_edges": 188,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 164,
+              "terminal_edges": 164,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 174,
+              "terminal_edges": 174,
+              "delay_gt": [
+                22
+              ]
+            }
+          ],
+          "late_off_windows_clear": true
+        }
+      }
+    },
+    "network_8_8_8_sustained": {
+      "width": 8,
+      "complete_two_layer_network": true,
+      "screen": null,
+      "tracked_neurons": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "cases": {
+        "sustained": {
+          "status": "passed",
+          "errors": [],
+          "samples": 4216,
+          "start_game_time": 154365,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 255,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 4216,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 670,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 670,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 670,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 670,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 670,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 670,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 670,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 2,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 3375
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 668,
+              "terminal_edges": 668,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 666,
+              "terminal_edges": 666,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 668,
+              "terminal_edges": 668,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            }
+          ]
+        }
+      }
+    },
+    "network_8_8_8_screen": {
+      "width": 8,
+      "complete_two_layer_network": true,
+      "screen": [
+        2,
+        4
+      ],
+      "tracked_neurons": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "cases": {
+        "idle": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 136582,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 0,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 1,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 2,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 3,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 4,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 5,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 6,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 7,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            }
+          ]
+        },
+        "ones": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 137587,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 255,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 175
+            },
+            {
+              "neuron": 1,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 205
+            },
+            {
+              "neuron": 2,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 175
+            },
+            {
+              "neuron": 3,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 200
+            },
+            {
+              "neuron": 4,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 180
+            },
+            {
+              "neuron": 5,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 195
+            },
+            {
+              "neuron": 6,
+              "edges": 2,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 175
+            },
+            {
+              "neuron": 7,
+              "edges": 2,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 195
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            }
+          ]
+        },
+        "isolation": {
+          "status": "passed",
+          "errors": [],
+          "samples": 916,
+          "start_game_time": 138592,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 0,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 916,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 1,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 2,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 3,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 4,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 5,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 6,
+              "edges": 2,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 7,
+              "edges": 2,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 10
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 6,
+              "terminal_edges": 6,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 6,
+              "terminal_edges": 6,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 6,
+              "terminal_edges": 6,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 4,
+              "terminal_edges": 4,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 8,
+              "terminal_edges": 8,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 6,
+              "terminal_edges": 6,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 6,
+              "terminal_edges": 6,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 6,
+              "terminal_edges": 6,
+              "delay_gt": [
+                22
+              ]
+            }
+          ]
+        },
+        "spam0": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 139713,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 85,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 12,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 16,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 18,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 18,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 16,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 22,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 18,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 24,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 22,
+              "terminal_edges": 22,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 18,
+              "terminal_edges": 18,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 18,
+              "terminal_edges": 18,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 16,
+              "terminal_edges": 16,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 14,
+              "terminal_edges": 14,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 18,
+              "terminal_edges": 18,
+              "delay_gt": [
+                22
+              ]
+            }
+          ]
+        },
+        "restarts": {
+          "status": "passed",
+          "errors": [],
+          "samples": 3616,
+          "start_game_time": 140718,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 144,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 3616,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 140,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 156,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 134,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 144,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 142,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 172,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 138,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 156,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 148,
+              "terminal_edges": 148,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 146,
+              "terminal_edges": 146,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 146,
+              "terminal_edges": 146,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 138,
+              "terminal_edges": 138,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 144,
+              "terminal_edges": 144,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 144,
+              "terminal_edges": 144,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 152,
+              "terminal_edges": 152,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 148,
+              "terminal_edges": 148,
+              "delay_gt": [
+                22
+              ]
+            }
+          ],
+          "late_off_windows_clear": true
+        }
+      }
+    },
+    "screen_144": {
+      "width": 144,
+      "complete_two_layer_network": false,
+      "screen": [
+        12,
+        12
+      ],
+      "tracked_neurons": [
+        0,
+        1,
+        2,
+        3,
+        72,
+        73,
+        142,
+        143
+      ],
+      "cases": {
+        "idle": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 144539,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 0,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 1,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 2,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 3,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 72,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 73,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 142,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 143,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            }
+          ],
+          "handoffs": []
+        },
+        "ones": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 145544,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 255,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 175
+            },
+            {
+              "neuron": 1,
+              "edges": 2,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 2,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 175
+            },
+            {
+              "neuron": 3,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 72,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 195
+            },
+            {
+              "neuron": 73,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 142,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 210
+            },
+            {
+              "neuron": 143,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 220
+            }
+          ],
+          "handoffs": []
+        },
+        "isolation": {
+          "status": "passed",
+          "errors": [],
+          "samples": 1188,
+          "start_game_time": 146549,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 0,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 1188,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 1,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 2,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 3,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 72,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 73,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 142,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 143,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 10
+            }
+          ],
+          "handoffs": []
+        }
+      }
+    },
+    "guard_4": {
+      "width": 4,
+      "complete_two_layer_network": false,
+      "screen": null,
+      "tracked_neurons": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cases": {
+        "idle": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 147942,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 0,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 1,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 2,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 3,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            }
+          ],
+          "handoffs": []
+        },
+        "preloaded": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 148947,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 15,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 1,
+              "edges": 2,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 2,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 3,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 330
+            }
+          ],
+          "handoffs": []
+        },
+        "staggered": {
+          "status": "passed",
+          "errors": [],
+          "samples": 4208,
+          "start_game_time": 149952,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 15,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 4208,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 670,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 670,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 670,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 670,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": []
+        }
+      }
+    }
+  },
+  "export_sha256": {
+    "binary/artifacts/v2/input_guard/input_guard_8.schem": "f8a1d9b4076f6c36df6ea5a8c4bc2d0be46d915f1b3921d6ee97333946079f46",
+    "binary/artifacts/v2/input_guard/input_guard_12.schem": "d8ac909850429e909f0b5f62b7e811fcc304cde2ffbe9f20fcc496617110bb0a",
+    "binary/artifacts/v2/input_guard/input_guard_144.schem": "51879d757dc3f704331ad0f8c4a037bc3d40b6e14af2fbabb90a4a31779cfa85",
+    "binary/artifacts/v2/stack/ordered_debug_8_8_8.schem": "634d06927a78f00b6c74b3c21a00eae7f746039cf16abf5ad29f3f1627b58760",
+    "binary/artifacts/v2/stack/ordered_debug_8_8_8_guarded.schem": "9a91cfa5acec9efcbd3b7a5a7865860cfe0733625622a234309b58e64566295f",
+    "letters/exports/12x12_digits/12x12_digits.schem": "e184b1bff4be4ceb1dbc72d60c3865db75ff725ac1cd9e1cad0f37e1a63b4782",
+    "letters/exports/12x12_digits/12x12_digits_weights_only.schem": "9c0ca83ba718aa6e5721a52eeb0eb7f4fcab64dc19d0ba01b5abb9dcde9c5154"
+  },
+  "failed_attempts": [
+    "Earlier scaffold readers could prime their next tick.",
+    "Observer OR gates produced an extra same-GT rail sampling phase.",
+    "Repeater smoothing swallowed the desired one-GT sampling gap."
+  ],
+  "reproduce": "python -m scripts.validate_input_guard --server-dir /path/to/disposable_server",
+  "prior_guard_upgrade_parameters_unchanged": {
+    "bookshelves_checked": 20992,
+    "paste_anchor_unchanged": true,
+    "pixel_coordinates_unchanged": true,
+    "input_permutation_unchanged": true,
+    "output_positions_unchanged": true,
+    "current_model": "12x12_digits",
+    "renamed_schematic_block_states_unchanged": true
+  },
+  "prior_profiles_initialization": "Before all-unlit clock/screen initialization; see unlit_initialization for the current-state regression checks.",
+  "unlit_initialization": {
+    "status": "passed_tested_cases",
+    "bulbs_in_default_export": 10937,
+    "lit_bulbs_in_default_export": 0,
+    "powered_flags_preserved": true,
+    "screen_physical_input_encoding": "1 - pixel",
+    "model_checkpoint_unchanged": true,
+    "exact_score_equivalence": "All 16 binary inputs in the small regression model; blank, filled and 128 seeded random 144-bit inputs in the production model.",
+    "upgrade": "Paste the full schematic. A weights-only patch does not change initial bulb states.",
+    "profiles": {
+      "network_8_8_8": {
+        "idle": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 159119,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 0,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 1,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 2,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 3,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 4,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 5,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 6,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 7,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            }
+          ]
+        },
+        "preloaded": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 160124,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 255,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 1,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 2,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 3,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 4,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 5,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 6,
+              "edges": 2,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 7,
+              "edges": 2,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 330
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            }
+          ]
+        },
+        "sustained": {
+          "status": "passed",
+          "errors": [],
+          "samples": 4216,
+          "start_game_time": 161129,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 255,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 4216,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 670,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 670,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 670,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 670,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 670,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 670,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 670,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 2,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 3375
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 668,
+              "terminal_edges": 668,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 666,
+              "terminal_edges": 666,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 668,
+              "terminal_edges": 668,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            }
+          ]
+        },
+        "restarts": {
+          "status": "passed",
+          "errors": [],
+          "samples": 3616,
+          "start_game_time": 165550,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 204,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 3616,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 170,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 188,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 154,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 168,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 162,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 190,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 154,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 164,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 166,
+              "terminal_edges": 166,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 172,
+              "terminal_edges": 172,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 154,
+              "terminal_edges": 154,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 164,
+              "terminal_edges": 164,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 182,
+              "terminal_edges": 182,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 188,
+              "terminal_edges": 188,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 164,
+              "terminal_edges": 164,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 174,
+              "terminal_edges": 174,
+              "delay_gt": [
+                22
+              ]
+            }
+          ]
+        }
+      },
+      "network_with_2_4_screen": {
+        "idle": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 169371,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 0,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 1,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 2,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 3,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 4,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 5,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 6,
+              "edges": 2,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 7,
+              "edges": 2,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 330
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            }
+          ]
+        },
+        "ones": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 170376,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 255,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 155
+            },
+            {
+              "neuron": 1,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 125
+            },
+            {
+              "neuron": 2,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 155
+            },
+            {
+              "neuron": 3,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 130
+            },
+            {
+              "neuron": 4,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 150
+            },
+            {
+              "neuron": 5,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 135
+            },
+            {
+              "neuron": 6,
+              "edges": 2,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 155
+            },
+            {
+              "neuron": 7,
+              "edges": 2,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 135
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 0,
+              "terminal_edges": 0,
+              "delay_gt": []
+            },
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 2,
+              "terminal_edges": 2,
+              "delay_gt": [
+                22
+              ]
+            }
+          ]
+        },
+        "isolation": {
+          "status": "passed",
+          "errors": [],
+          "samples": 916,
+          "start_game_time": 171381,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 0,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 916,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 4,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 1,
+              "edges": 4,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 2,
+              "edges": 4,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 3,
+              "edges": 4,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 4,
+              "edges": 4,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 5,
+              "edges": 4,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 6,
+              "edges": 4,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 7,
+              "edges": 4,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 10
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 6,
+              "terminal_edges": 6,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 6,
+              "terminal_edges": 6,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 6,
+              "terminal_edges": 6,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 4,
+              "terminal_edges": 4,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 6,
+              "terminal_edges": 6,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 8,
+              "terminal_edges": 8,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 8,
+              "terminal_edges": 8,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 8,
+              "terminal_edges": 8,
+              "delay_gt": [
+                22
+              ]
+            }
+          ]
+        },
+        "spam0": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 172502,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 85,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 14,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 18,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 20,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 20,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 16,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 22,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 18,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 26,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 16,
+              "terminal_edges": 16,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 20,
+              "terminal_edges": 20,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 22,
+              "terminal_edges": 22,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 10,
+              "terminal_edges": 10,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 16,
+              "terminal_edges": 16,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 14,
+              "terminal_edges": 14,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 18,
+              "terminal_edges": 18,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 16,
+              "terminal_edges": 16,
+              "delay_gt": [
+                22
+              ]
+            }
+          ]
+        },
+        "restarts": {
+          "status": "passed",
+          "errors": [],
+          "samples": 3616,
+          "start_game_time": 173507,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 144,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 3616,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 138,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 1,
+              "edges": 160,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 2,
+              "edges": 134,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 3,
+              "edges": 150,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 4,
+              "edges": 148,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 5,
+              "edges": 174,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 6,
+              "edges": 132,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 5
+            },
+            {
+              "neuron": 7,
+              "edges": 160,
+              "phases_mod5": [
+                2
+              ],
+              "minimum_interval_gt": 5
+            }
+          ],
+          "handoffs": [
+            {
+              "source_edges": 150,
+              "terminal_edges": 150,
+              "delay_gt": [
+                10
+              ]
+            },
+            {
+              "source_edges": 160,
+              "terminal_edges": 160,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 140,
+              "terminal_edges": 140,
+              "delay_gt": [
+                14
+              ]
+            },
+            {
+              "source_edges": 126,
+              "terminal_edges": 126,
+              "delay_gt": [
+                20
+              ]
+            },
+            {
+              "source_edges": 154,
+              "terminal_edges": 154,
+              "delay_gt": [
+                18
+              ]
+            },
+            {
+              "source_edges": 138,
+              "terminal_edges": 138,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 148,
+              "terminal_edges": 148,
+              "delay_gt": [
+                22
+              ]
+            },
+            {
+              "source_edges": 134,
+              "terminal_edges": 134,
+              "delay_gt": [
+                22
+              ]
+            }
+          ]
+        }
+      },
+      "guard_144_with_12_12_screen": {
+        "idle": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 177328,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 0,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 1,
+              "edges": 2,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 2,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 3,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 72,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 73,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 142,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 330
+            },
+            {
+              "neuron": 143,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 330
+            }
+          ],
+          "handoffs": []
+        },
+        "ones": {
+          "status": "passed",
+          "errors": [],
+          "samples": 800,
+          "start_game_time": 178333,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 255,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 800,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 2,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 155
+            },
+            {
+              "neuron": 1,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 2,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 155
+            },
+            {
+              "neuron": 3,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 72,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 135
+            },
+            {
+              "neuron": 73,
+              "edges": 0,
+              "phases_mod5": [],
+              "minimum_interval_gt": null
+            },
+            {
+              "neuron": 142,
+              "edges": 2,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 120
+            },
+            {
+              "neuron": 143,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 110
+            }
+          ],
+          "handoffs": []
+        },
+        "isolation": {
+          "status": "passed",
+          "errors": [],
+          "samples": 1188,
+          "start_game_time": 179338,
+          "final": {
+            "input": 0,
+            "bulbs": 0,
+            "data": 0,
+            "clock": 1,
+            "terminal": 0,
+            "tick": 1188,
+            "first": 0
+          },
+          "inputs": [
+            {
+              "neuron": 0,
+              "edges": 4,
+              "phases_mod5": [
+                4
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 1,
+              "edges": 2,
+              "phases_mod5": [
+                0
+              ],
+              "minimum_interval_gt": 480
+            },
+            {
+              "neuron": 2,
+              "edges": 4,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 3,
+              "edges": 2,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 480
+            },
+            {
+              "neuron": 72,
+              "edges": 4,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 73,
+              "edges": 4,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 142,
+              "edges": 4,
+              "phases_mod5": [
+                1
+              ],
+              "minimum_interval_gt": 10
+            },
+            {
+              "neuron": 143,
+              "edges": 4,
+              "phases_mod5": [
+                3
+              ],
+              "minimum_interval_gt": 10
+            }
+          ],
+          "handoffs": []
+        }
+      }
+    },
+    "automated_tests_passed": 201
+  },
+  "post_paste_initialization": {
+    "automatic_bulb_reset_removed_from_runner": true,
+    "full_classifier": {
+      "clock": "off throughout",
+      "paste": "strict / without neighbor updates",
+      "manual_reset": false,
+      "ticks_checked": [
+        0,
+        1,
+        5,
+        20,
+        100,
+        500,
+        1000
+      ],
+      "lit_handoff_bulbs_at_every_check": 0,
+      "active_first_layer_outputs_at_every_check": 0
+    },
+    "small_updating_paste": {
+      "size": [
+        8,
+        8,
+        8
+      ],
+      "screen": [
+        2,
+        4
+      ],
+      "clock": "off throughout",
+      "manual_reset": false,
+      "lit_handoff_bulbs_after_1000_gt": 5,
+      "interpretation": "Placement updates launch observer pulses; an unlit serialized state does not guarantee a settled unlit state after an updating paste."
+    },
+    "no_reset_screen_regression": {
+      "idle": {
+        "status": "passed",
+        "errors": [],
+        "samples": 800,
+        "start_game_time": 182213,
+        "final": {
+          "input": 0,
+          "bulbs": 0,
+          "data": 0,
+          "clock": 1,
+          "terminal": 0,
+          "tick": 800,
+          "first": 0
+        },
+        "inputs": [
+          {
+            "neuron": 0,
+            "edges": 2,
+            "phases_mod5": [
+              4
+            ],
+            "minimum_interval_gt": 330
+          },
+          {
+            "neuron": 1,
+            "edges": 2,
+            "phases_mod5": [
+              3
+            ],
+            "minimum_interval_gt": 330
+          },
+          {
+            "neuron": 2,
+            "edges": 2,
+            "phases_mod5": [
+              1
+            ],
+            "minimum_interval_gt": 330
+          },
+          {
+            "neuron": 3,
+            "edges": 2,
+            "phases_mod5": [
+              1
+            ],
+            "minimum_interval_gt": 330
+          },
+          {
+            "neuron": 4,
+            "edges": 2,
+            "phases_mod5": [
+              3
+            ],
+            "minimum_interval_gt": 330
+          },
+          {
+            "neuron": 5,
+            "edges": 2,
+            "phases_mod5": [
+              4
+            ],
+            "minimum_interval_gt": 330
+          },
+          {
+            "neuron": 6,
+            "edges": 2,
+            "phases_mod5": [
+              0
+            ],
+            "minimum_interval_gt": 330
+          },
+          {
+            "neuron": 7,
+            "edges": 2,
+            "phases_mod5": [
+              2
+            ],
+            "minimum_interval_gt": 330
+          }
+        ],
+        "handoffs": [
+          {
+            "source_edges": 0,
+            "terminal_edges": 0,
+            "delay_gt": []
+          },
+          {
+            "source_edges": 0,
+            "terminal_edges": 0,
+            "delay_gt": []
+          },
+          {
+            "source_edges": 0,
+            "terminal_edges": 0,
+            "delay_gt": []
+          },
+          {
+            "source_edges": 0,
+            "terminal_edges": 0,
+            "delay_gt": []
+          },
+          {
+            "source_edges": 0,
+            "terminal_edges": 0,
+            "delay_gt": []
+          },
+          {
+            "source_edges": 0,
+            "terminal_edges": 0,
+            "delay_gt": []
+          },
+          {
+            "source_edges": 0,
+            "terminal_edges": 0,
+            "delay_gt": []
+          },
+          {
+            "source_edges": 0,
+            "terminal_edges": 0,
+            "delay_gt": []
+          }
+        ]
+      },
+      "ones": {
+        "status": "passed",
+        "errors": [],
+        "samples": 800,
+        "start_game_time": 183218,
+        "final": {
+          "input": 0,
+          "bulbs": 0,
+          "data": 255,
+          "clock": 1,
+          "terminal": 0,
+          "tick": 800,
+          "first": 0
+        },
+        "inputs": [
+          {
+            "neuron": 0,
+            "edges": 2,
+            "phases_mod5": [
+              4
+            ],
+            "minimum_interval_gt": 155
+          },
+          {
+            "neuron": 1,
+            "edges": 2,
+            "phases_mod5": [
+              3
+            ],
+            "minimum_interval_gt": 125
+          },
+          {
+            "neuron": 2,
+            "edges": 2,
+            "phases_mod5": [
+              1
+            ],
+            "minimum_interval_gt": 155
+          },
+          {
+            "neuron": 3,
+            "edges": 2,
+            "phases_mod5": [
+              1
+            ],
+            "minimum_interval_gt": 130
+          },
+          {
+            "neuron": 4,
+            "edges": 2,
+            "phases_mod5": [
+              3
+            ],
+            "minimum_interval_gt": 150
+          },
+          {
+            "neuron": 5,
+            "edges": 2,
+            "phases_mod5": [
+              4
+            ],
+            "minimum_interval_gt": 135
+          },
+          {
+            "neuron": 6,
+            "edges": 2,
+            "phases_mod5": [
+              0
+            ],
+            "minimum_interval_gt": 155
+          },
+          {
+            "neuron": 7,
+            "edges": 2,
+            "phases_mod5": [
+              2
+            ],
+            "minimum_interval_gt": 135
+          }
+        ],
+        "handoffs": [
+          {
+            "source_edges": 0,
+            "terminal_edges": 0,
+            "delay_gt": []
+          },
+          {
+            "source_edges": 0,
+            "terminal_edges": 0,
+            "delay_gt": []
+          },
+          {
+            "source_edges": 2,
+            "terminal_edges": 2,
+            "delay_gt": [
+              14
+            ]
+          },
+          {
+            "source_edges": 2,
+            "terminal_edges": 2,
+            "delay_gt": [
+              20
+            ]
+          },
+          {
+            "source_edges": 0,
+            "terminal_edges": 0,
+            "delay_gt": []
+          },
+          {
+            "source_edges": 0,
+            "terminal_edges": 0,
+            "delay_gt": []
+          },
+          {
+            "source_edges": 2,
+            "terminal_edges": 2,
+            "delay_gt": [
+              22
+            ]
+          },
+          {
+            "source_edges": 2,
+            "terminal_edges": 2,
+            "delay_gt": [
+              22
+            ]
+          }
+        ]
+      },
+      "isolation": {
+        "status": "passed",
+        "errors": [],
+        "samples": 916,
+        "start_game_time": 184223,
+        "final": {
+          "input": 0,
+          "bulbs": 0,
+          "data": 0,
+          "clock": 1,
+          "terminal": 0,
+          "tick": 916,
+          "first": 0
+        },
+        "inputs": [
+          {
+            "neuron": 0,
+            "edges": 4,
+            "phases_mod5": [
+              4
+            ],
+            "minimum_interval_gt": 10
+          },
+          {
+            "neuron": 1,
+            "edges": 4,
+            "phases_mod5": [
+              3
+            ],
+            "minimum_interval_gt": 10
+          },
+          {
+            "neuron": 2,
+            "edges": 4,
+            "phases_mod5": [
+              1
+            ],
+            "minimum_interval_gt": 10
+          },
+          {
+            "neuron": 3,
+            "edges": 4,
+            "phases_mod5": [
+              1
+            ],
+            "minimum_interval_gt": 10
+          },
+          {
+            "neuron": 4,
+            "edges": 4,
+            "phases_mod5": [
+              3
+            ],
+            "minimum_interval_gt": 10
+          },
+          {
+            "neuron": 5,
+            "edges": 4,
+            "phases_mod5": [
+              4
+            ],
+            "minimum_interval_gt": 10
+          },
+          {
+            "neuron": 6,
+            "edges": 4,
+            "phases_mod5": [
+              0
+            ],
+            "minimum_interval_gt": 10
+          },
+          {
+            "neuron": 7,
+            "edges": 4,
+            "phases_mod5": [
+              2
+            ],
+            "minimum_interval_gt": 10
+          }
+        ],
+        "handoffs": [
+          {
+            "source_edges": 6,
+            "terminal_edges": 6,
+            "delay_gt": [
+              10
+            ]
+          },
+          {
+            "source_edges": 6,
+            "terminal_edges": 6,
+            "delay_gt": [
+              22
+            ]
+          },
+          {
+            "source_edges": 6,
+            "terminal_edges": 6,
+            "delay_gt": [
+              14
+            ]
+          },
+          {
+            "source_edges": 4,
+            "terminal_edges": 4,
+            "delay_gt": [
+              20
+            ]
+          },
+          {
+            "source_edges": 6,
+            "terminal_edges": 6,
+            "delay_gt": [
+              18
+            ]
+          },
+          {
+            "source_edges": 8,
+            "terminal_edges": 8,
+            "delay_gt": [
+              22
+            ]
+          },
+          {
+            "source_edges": 8,
+            "terminal_edges": 8,
+            "delay_gt": [
+              22
+            ]
+          },
+          {
+            "source_edges": 8,
+            "terminal_edges": 8,
+            "delay_gt": [
+              22
+            ]
+          }
+        ]
+      },
+      "restarts": {
+        "status": "passed",
+        "errors": [],
+        "samples": 3616,
+        "start_game_time": 185344,
+        "final": {
+          "input": 0,
+          "bulbs": 0,
+          "data": 144,
+          "clock": 1,
+          "terminal": 0,
+          "tick": 3616,
+          "first": 0
+        },
+        "inputs": [
+          {
+            "neuron": 0,
+            "edges": 138,
+            "phases_mod5": [
+              4
+            ],
+            "minimum_interval_gt": 5
+          },
+          {
+            "neuron": 1,
+            "edges": 160,
+            "phases_mod5": [
+              3
+            ],
+            "minimum_interval_gt": 5
+          },
+          {
+            "neuron": 2,
+            "edges": 134,
+            "phases_mod5": [
+              1
+            ],
+            "minimum_interval_gt": 5
+          },
+          {
+            "neuron": 3,
+            "edges": 150,
+            "phases_mod5": [
+              1
+            ],
+            "minimum_interval_gt": 5
+          },
+          {
+            "neuron": 4,
+            "edges": 148,
+            "phases_mod5": [
+              3
+            ],
+            "minimum_interval_gt": 5
+          },
+          {
+            "neuron": 5,
+            "edges": 174,
+            "phases_mod5": [
+              4
+            ],
+            "minimum_interval_gt": 5
+          },
+          {
+            "neuron": 6,
+            "edges": 132,
+            "phases_mod5": [
+              0
+            ],
+            "minimum_interval_gt": 5
+          },
+          {
+            "neuron": 7,
+            "edges": 160,
+            "phases_mod5": [
+              2
+            ],
+            "minimum_interval_gt": 5
+          }
+        ],
+        "handoffs": [
+          {
+            "source_edges": 150,
+            "terminal_edges": 150,
+            "delay_gt": [
+              10
+            ]
+          },
+          {
+            "source_edges": 160,
+            "terminal_edges": 160,
+            "delay_gt": [
+              22
+            ]
+          },
+          {
+            "source_edges": 140,
+            "terminal_edges": 140,
+            "delay_gt": [
+              14
+            ]
+          },
+          {
+            "source_edges": 126,
+            "terminal_edges": 126,
+            "delay_gt": [
+              20
+            ]
+          },
+          {
+            "source_edges": 154,
+            "terminal_edges": 154,
+            "delay_gt": [
+              18
+            ]
+          },
+          {
+            "source_edges": 138,
+            "terminal_edges": 138,
+            "delay_gt": [
+              22
+            ]
+          },
+          {
+            "source_edges": 148,
+            "terminal_edges": 148,
+            "delay_gt": [
+              22
+            ]
+          },
+          {
+            "source_edges": 134,
+            "terminal_edges": 134,
+            "delay_gt": [
+              22
+            ]
+          }
+        ]
+      }
+    },
+    "running_blank_hidden_features": 60,
+    "stopped_settled_hidden_features": 0
+  }
+}

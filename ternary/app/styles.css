@@ -4,13 +4,20 @@
   color: #171a1d;
   background: #f2f4f3;
   --line: #c8ceca;
-  --green: #176b4d;
+  --green: #096b57;
   --ink: #171a1d;
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
-button { font: inherit; }
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button {
+  font: inherit;
+}
 header {
   height: 64px;
   padding: 0 28px;
@@ -20,9 +27,20 @@ header {
   border-bottom: 1px solid var(--line);
   background: #fff;
 }
-header strong { font-size: 20px; margin-right: 12px; }
-header span { color: #66706a; font-size: 14px; }
-nav { display: flex; height: 100%; gap: 8px; align-items: end; }
+header strong {
+  font-size: 20px;
+  margin-right: 12px;
+}
+header span {
+  color: #66706a;
+  font-size: 14px;
+}
+nav {
+  display: flex;
+  height: 100%;
+  gap: 8px;
+  align-items: end;
+}
 .tab {
   height: 48px;
   padding: 0 16px;
@@ -31,20 +49,41 @@ nav { display: flex; height: 100%; gap: 8px; align-items: end; }
   background: transparent;
   cursor: pointer;
 }
-.tab.active { border-bottom-color: var(--green); color: var(--green); font-weight: 700; }
-.view { display: none; }
-.view.active { display: block; }
+.tab.active {
+  border-bottom-color: var(--green);
+  color: var(--green);
+  font-weight: 700;
+}
+.view {
+  display: none;
+}
+.view.active {
+  display: block;
+}
 .workspace {
-  width: min(980px, calc(100% - 36px));
+  width: min(896px, calc(100% - 36px));
   margin: 34px auto;
   display: grid;
   align-items: start;
-  gap: 52px;
+  gap: clamp(22px, 4vw, 52px);
 }
-.digits-layout { grid-template-columns: minmax(340px, 560px) 240px; }
-.go-layout { grid-template-columns: minmax(420px, 620px) 250px; }
-h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: 0; }
-.status { color: #66706a; min-height: 21px; margin: 0 0 18px; }
+.digits-layout {
+  grid-template-columns: minmax(340px, 560px) 240px;
+}
+.go-layout {
+  grid-template-columns: minmax(360px, 620px) 250px;
+}
+h1 {
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0 0 6px;
+  letter-spacing: 0;
+}
+.status {
+  color: #66706a;
+  min-height: 21px;
+  margin: 0 0 18px;
+}
 #digit-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -54,10 +93,23 @@ h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: 0; }
   background: #fff;
   touch-action: none;
 }
-.pixel { border: 1px solid #e0e4e1; background: #fff; cursor: crosshair; }
-.pixel.on { background: #161918; border-color: #161918; }
-.actions { display: flex; gap: 10px; margin-top: 16px; }
-.actions.vertical { flex-direction: column; }
+.pixel {
+  border: 1px solid #e0e4e1;
+  background: #fff;
+  cursor: crosshair;
+}
+.pixel.on {
+  background: #161918;
+  border-color: #161918;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.actions.vertical {
+  flex-direction: column;
+}
 .actions button {
   min-height: 42px;
   padding: 0 18px;
@@ -66,24 +118,141 @@ h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: 0; }
   border-radius: 5px;
   cursor: pointer;
 }
-.actions button.primary { color: #fff; background: var(--green); border-color: var(--green); }
-.results, .game-panel { padding-top: 76px; }
-.prediction { font-size: 88px; line-height: 1; font-weight: 800; margin-bottom: 24px; }
-.bar-row { display: grid; grid-template-columns: 18px 1fr 26px; gap: 8px; align-items: center; margin: 7px 0; }
-.bar-track { height: 8px; background: #dce1de; }
-.bar-fill { height: 100%; background: #66706a; }
-.bar-row.best .bar-fill { background: var(--green); }
-.bar-value { text-align: right; color: #66706a; font-variant-numeric: tabular-nums; }
-#go-board { display: block; width: min(100%, 560px); aspect-ratio: 1; touch-action: none; }
-.turn-row { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--line); }
-.turn-row span { color: #66706a; }
-.note { color: #66706a; font-size: 13px; line-height: 1.5; margin-top: 20px; }
+.actions button.primary {
+  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+}
+.results,
+.game-panel {
+  padding-top: 76px;
+}
+.prediction {
+  font-size: 88px;
+  line-height: 1;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: 18px 1fr 26px;
+  gap: 8px;
+  align-items: center;
+  margin: 7px 0;
+}
+.bar-track {
+  height: 8px;
+  background: #dce1de;
+}
+.bar-fill {
+  height: 100%;
+  background: #66706a;
+}
+.bar-row.best .bar-fill {
+  background: var(--green);
+}
+.bar-value {
+  text-align: right;
+  color: #66706a;
+  font-variant-numeric: tabular-nums;
+}
+#go-board {
+  display: block;
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+  touch-action: none;
+}
+.turn-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.turn-row span {
+  color: #66706a;
+}
+.note {
+  color: #66706a;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 20px;
+}
 
 @media (max-width: 760px) {
-  header { padding: 0 14px; }
-  header span { display: none; }
-  .workspace { margin-top: 22px; grid-template-columns: 1fr; gap: 20px; }
-  .results, .game-panel { padding-top: 0; }
-  .results { display: grid; grid-template-columns: 100px 1fr; gap: 16px; }
-  .prediction { font-size: 72px; }
+  header {
+    padding: 0 14px;
+  }
+  header span {
+    display: none;
+  }
+  .workspace {
+    margin-top: 22px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .results,
+  .game-panel {
+    padding-top: 0;
+  }
+  .results {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 16px;
+  }
+  .prediction {
+    font-size: 72px;
+  }
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+button:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+#digit-grid:focus-visible .cursor {
+  outline: 3px solid #e7852b;
+  outline-offset: -3px;
+}
+#digit-grid,
+#go-board {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px #1930270a;
+}
+.bar-track {
+  height: 10px;
+  mask: repeating-linear-gradient(
+    to right,
+    #000 0 calc(100% / 15 - 1px),
+    transparent 0 calc(100% / 15)
+  );
+}
+.prediction {
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+#digit-note {
+  grid-column: 1/-1;
+  margin-top: 8px;
+}
+.actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 480px) {
+  .actions {
+    gap: 6px;
+  }
+  .actions button {
+    flex: 1;
+    padding: 0 10px;
+  }
+  .workspace {
+    width: calc(100% - 28px);
+  }
+  .tab {
+    padding-inline: 10px;
+  }
 }

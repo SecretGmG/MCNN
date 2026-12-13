@@ -1,74 +1,70 @@
 {
-  "default": "hex-binary128-grid-latest",
-  "recommended": "hex-binary128-grid-latest",
+  "default": "12x12_digits",
+  "recommended": "12x12_digits",
   "example_source": "validation",
   "inference_defaults": {
-    "fusion": "original",
-    "normalization": "none"
+    "fusion": "original"
   },
   "description": "Draw a digit or uppercase A\u2013F on the 12\u00d712 grid.",
-  "benchmark": "All three checkpoints use the same scanned and held-out drawing validation sets.",
+  "benchmark": "Accuracy includes rejected valid drawings. Confidence outputs are integer evidence 0\u201315, not percentages.",
   "models": [
     {
-      "id": "hex-binary128-grid-latest",
+      "id": "12x12_digits_baseline",
       "kind": "folded",
-      "name": "Grid-trained \u00b7 Latest",
-      "checkpoint": "../../models/binary128_grid_r5/network.json",
+      "name": "12\u00d712 digits \u00b7 before grid correction",
+      "checkpoint": "../hex12_strokes/grid_targeted/baseline/network.json",
       "runtime_seconds": 42.3,
-      "validation_accuracy": 0.9435306087841275,
+      "validation_accuracy": 0.8962184161438019,
       "validation_metric_label": "Scanned validation",
       "validation_scores": {
         "scan": {
-          "correct": 5564,
+          "correct": 5285,
           "total": 5897
         },
         "drawn": {
-          "correct": 63,
-          "total": 71
+          "correct": 77,
+          "total": 81
         }
       },
-      "schematic": "../../exports/binary128_grid_r5-v2/binary128_grid_r5_screen.schem"
+      "schematic": "../hex12_strokes/grid_targeted/baseline/12x12_digits_baseline.schem"
     },
     {
-      "id": "hex-binary128-grid",
+      "id": "12x12_digits_previous",
       "kind": "folded",
-      "name": "Grid-trained \u00b7 Previous",
-      "checkpoint": "../../models/binary128_grid_r4/network.json",
-      "runtime_seconds": 42.3,
-      "validation_accuracy": 0.9396303205019502,
-      "validation_metric_label": "Scanned validation",
+      "name": "12\u00d712 \u00b7 grid correction",
+      "checkpoint": "../../experiments/hex12_margin/parent/network.json",
+      "runtime_seconds": 25.3,
+      "validation_accuracy": 0.896387993895201,
       "validation_scores": {
         "scan": {
-          "correct": 5541,
+          "correct": 5286,
           "total": 5897
         },
         "drawn": {
-          "correct": 57,
-          "total": 71
+          "correct": 77,
+          "total": 81
         }
-      },
-      "schematic": "../../exports/binary128_grid_r4-v2/binary128_grid_r4_screen.schem"
+      }
     },
     {
-      "id": "hex-binary128",
+      "id": "12x12_digits",
       "kind": "folded",
-      "name": "Original \u00b7 Scanned baseline",
-      "checkpoint": "../../models/binary128/network.json",
-      "runtime_seconds": 42.3,
-      "validation_accuracy": 0.948448363574699,
-      "validation_metric_label": "Scanned validation",
+      "name": "12\u00d712 \u00b7 calibrated outputs",
+      "checkpoint": "../../models/12x12_digits/network.json",
+      "runtime_seconds": 25.3,
+      "validation_accuracy": 0.8979141936577921,
       "validation_scores": {
         "scan": {
-          "correct": 5593,
+          "correct": 5295,
           "total": 5897
         },
         "drawn": {
-          "correct": 50,
-          "total": 71
+          "correct": 78,
+          "total": 81
         }
       },
-      "schematic": "../../exports/binary128-v2/binary128_screen.schem"
+      "schematic": "../../exports/12x12_digits/12x12_digits.schem"
     }
   ],
-  "collection_model": "hex-binary128-grid-latest"
+  "collection_model": "12x12_digits"
 }

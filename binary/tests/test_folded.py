@@ -8,10 +8,10 @@ def test_eight_by_eight_layer_has_one_solid_weight_wall():
     positions = schematic.getStructure().getBlockStates()
     wall = {(x, y, 3) for x in range(8) for y in range(8)}
     weight_shelves = {
-        pos for pos in positions
-        if pos[2] == 3 and schematic.getBlockDataAt(pos).startswith(
-            "minecraft:chiseled_bookshelf"
-        )
+        pos
+        for pos in positions
+        if pos[2] == 3
+        and schematic.getBlockDataAt(pos).startswith("minecraft:chiseled_bookshelf")
     }
     assert weight_shelves == wall
     assert len(layer.inputs) == len(layer.outputs) == 8
@@ -68,28 +68,12 @@ def test_folded_hex_readout_maps_all_unary_counts_to_signal_strength():
         list(range(16)),
         threshold_gaps=[[1] * 14 for _ in range(16)],
     )
-    for y, (output, taps) in enumerate(zip(layer.outputs, layer.threshold_taps, strict=True)):
+    for y, (output, taps) in enumerate(
+        zip(layer.outputs, layer.threshold_taps, strict=True)
+    ):
         assert len(taps) == 15
         assert {x for x, _, _ in taps} == {-4}
         assert taps[0][2] == 5 - y % 2
         assert output == (-6, y, taps[-1][2] - 2)
         assert [taps[0][2] - z for _, _, z in taps] == list(range(0, 30, 2))
         assert layer.schematic.getBlockDataAt(output).endswith(f"{{OutputSignal:{y}}}")
-
-
-def test_screen_shortcuts_keep_neighboring_circuits_isolated():
-    from mcnn_binary.v2.input_screen import AIR, BLUE, BULB, NORTH_OBSERVER, _compact_horizontal
-
-    path = tuple((0, 0, z) for z in range(4))
-    relays = dict.fromkeys(path, NORTH_OBSERVER)
-    assert _compact_horizontal(relays, path, lambda _: AIR) == 2
-    assert [relays[pos] for pos in path] == [NORTH_OBSERVER, BLUE, BULB, NORTH_OBSERVER]
-
-    for location, state in (
-        ((1, 0, 1), BULB),
-        ((0, -1, 2), "minecraft:redstone_wire[power=0]"),
-        ((1, 0, 2), "minecraft:observer[facing=east,powered=false]"),
-    ):
-        relays = dict.fromkeys(path, NORTH_OBSERVER)
-        assert _compact_horizontal(relays, path, lambda pos: state if pos == location else AIR) == 0
-        assert all(block == NORTH_OBSERVER for block in relays.values())

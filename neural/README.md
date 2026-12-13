@@ -13,22 +13,27 @@ Thresholds are ordered absolute boundaries. The compiler subtracts the first thr
 
 A multilevel activation cannot feed binary arithmetic directly. `Network.add()` raises an error naming the binary module and the incompatible range. Add `EncodeBits` explicitly, or use a ternary engine. Declaring an encoder does not pretend its hardware exists.
 
-## Folded v2 planning and export
+## Dense binary export
 
-`mcnn_binary.v2.plan_stack()` returns a reusable hardware plan for dense
-binary stacks with widths divisible by four. `FoldedNetwork` in
-`mcnn_neural.folded_training` trains against that plan, and
-`mcnn_neural.folded.export_folded()` validates and emits the schematic.
-Weights default to `[-15, 15]`. Pass `full_weight_range=True` to
-`plan_stack()` for the full asymmetric bounds. The export command reads
-a saved `layout.json` beside the checkpoint when present and accepts
-`--full-weight-range` for standalone full-range checkpoints.
-Hidden activations are binary and idle low. The final layer supports one
-threshold for a binary output or 15 thresholds for a hex output.
+`mcnn-network-export` and `mcnn_neural.binary_export.export_binary()` use the
+[fast parallel snake](../binary/SNAKE.md) by default. Every wall reverses
+direction. Hidden activations are binary. The output has one threshold
+for binary decisions or fifteen thresholds for analog scores.
 
 ```sh
-uv run --project neural mcnn-network-export letters/models/binary128/network.json --output out/classifier.schem
+uv run --project neural mcnn-network-export letters/models/12x12_digits/network.json --with-input-screen --output out/classifier.schem
 ```
+
+Use `--fast` (the default) for the 11-block rail turn or `--slow` for the
+compact 9-block observer turn. Both `export_binary()` and `export_snake()`
+accept `variant="fast"` or `variant="slow"`. Full and shelf-only exports must
+use the same variant and facing. A screen defaults to south with the reference run switch at (−13, −25, −6). The first weight matrix follows the player’s left-to-right order. Use `--facing east` for the previous screen and anchor. Without a screen, the original axes and first-tower origin remain the defaults. Changing layout requires a complete paste.
+
+`mcnn_binary.v2.plan_stack()` and `FoldedNetwork` define training bounds.
+The snake exporter checks a saved `layout.json` beside the checkpoint and
+remaps ordinary ±15 weights to the selected columns. Legacy asymmetric
+full-range plans depend on their original wiring. Use the separate
+`mcnn_neural.folded.export_folded()` API with the saved plan for those models.
 
 ## Mixed and ternary section export
 
@@ -60,7 +65,7 @@ The recommended folded classifier has 128 binary hidden neurons:
   -> binary affine -> 1-threshold activation per hidden neuron
   -> internal normalization and routing
   -> binary affine -> 15-threshold activation per class
-  -> integrated v2 count-to-hex readout
+  -> inline count-to-hex readout
 ```
 
 Both layers and activation tails form one schematic. There is no hidden encoder or external internal interface. Older two-bit-hidden checkpoints require an explicit bit encoder and remain software references; their section exports do not imply a fully connected circuit.
@@ -69,13 +74,14 @@ The reusable training components `BinaryStack`, `WindowNetwork`, `LearnedWindowN
 
 `MonotonicActivation` is the general activation: each output has its own ordered integer thresholds, and its value counts thresholds strictly exceeded. Uneven spacing, repeated thresholds, a binary step and a clipped ramp all use the same module. `BinaryAffine` names only the weighted sum before this activation; it does not constrain activation shape. Old `ThresholdActivation` Python imports and `threshold_activation` JSON remain readable.
 
-Add `--input-guard` to the folded-v2 export command to put a clocked input
-register under the first layer. Power the clock lever to pause and unpower
-it to sample continuously at a 4 RT cadence.
+The generic command has bare inputs by default. Add `--input-guard` to put a clocked input
+sampler under the first layer. Power the clock lever to run and unpower
+it to stop. The default controlled zero-tick guard samples every 5 GT (4 Hz
+at 20 TPS); its stopped clock bus forces logical zero after propagation.
 
 Add `--with-input-screen` to include the guard and an editable screen. The
 checkpoint's `image` metadata supplies the row and column counts. Place an
-ordinary inert solid block against a west-facing observer to turn that pixel
+ordinary inert solid block against a south-facing snake screen observer to turn that pixel
 on, and remove it to turn that pixel off. The one-block lanes follow the
 screen template's observer, blue concrete, and copper bulb pattern. The
 first layer's weight columns are permuted to match the diagonal drops.

@@ -20,7 +20,7 @@ from .curation import CollectionStore
 from .data import load
 from .folded_classifier import FoldedClassifier
 from .hybrid import load_hybrid
-from .input_processing import center_ink, fit_ink, reduce_views, view_scores
+from .input_processing import reduce_views, view_scores
 from .packed import load_model
 from .packed.certificate import certificate
 from .packed.training import load_teacher
@@ -35,6 +35,7 @@ class LetterApp:
         self.data_path = Path(data_path or LETTERS / "data/hex12/preview.pt")
         self._models = {}
         self._data = None
+        self._grid_data = None
         self._collection = None
         self._review_pool = None
         self._review_model = None
@@ -46,18 +47,26 @@ class LetterApp:
             if self._collection is None:
                 root = LETTERS / "artifacts/hex12-clean/collection"
                 location = Path(self.registry().get("collection_root", root))
-                reviews = self.review_rows if location.resolve() == root.resolve() else None
+                reviews = (
+                    self.review_rows if location.resolve() == root.resolve() else None
+                )
                 self._collection = CollectionStore(location, reviews)
             return self._collection
 
     def review_rows(self, source):
         with self._lock:
-            model, _ = self.model(self.registry().get("collection_model", "hex-binary128-grid"))
+            registry = self.registry()
+            model, _ = self.model(registry.get("collection_model", registry["default"]))
             if self._review_model is not model:
-                teachers = [load_teacher(LETTERS / f"teachers/teacher-{i}.pt")[0] for i in (0, 1)]
+                teachers = [
+                    load_teacher(LETTERS / f"teachers/teacher-{i}.pt")[0]
+                    for i in (0, 1)
+                ]
                 self._review_pool = ReviewPool(
-                    LETTERS / "data/hex12", self.collection().saved_queue(source),
-                    model, teachers,
+                    LETTERS / "data/hex12",
+                    self.collection().saved_queue(source),
+                    model,
+                    teachers,
                 )
                 self._review_model = model
             pool = self._review_pool
@@ -93,31 +102,36 @@ class LetterApp:
             env.update(
                 PYTHONPATH="letters/src:neural/src:binary/src:ternary/src:shared/src",
                 OMP_NUM_THREADS="1",
+                OPENBLAS_NUM_THREADS="1",
+                MKL_NUM_THREADS="1",
                 CUDA_VISIBLE_DEVICES="",
             )
             registry = self.registry()
-            model_id = registry.get("collection_model", "hex-binary128-grid")
-            entry = next(model for model in registry["models"] if model["id"] == model_id)
+            model_id = registry.get("collection_model", registry["default"])
+            entry = next(
+                model for model in registry["models"] if model["id"] == model_id
+            )
             checkpoint = (self.registry_path.parent / entry["checkpoint"]).resolve()
             with (root / "collection/retrain.log").open("ab") as log:
                 self._collection_job = subprocess.Popen(
                     [
+                        "/usr/bin/python3",
+                        str(LETTERS.parent / "neural/experiments/reversi/limited.py"),
+                        "--memory-gb",
+                        "6",
+                        "--",
                         sys.executable,
                         "-m",
                         "mcnn_letters.cli",
                         "train",
                         "--warm-start",
                         str(checkpoint),
-                        "--grid-fraction",
-                        "0.125",
                         "--steps",
                         "900",
                         "--validation-every",
                         "150",
-                        "--learning-rate",
-                        "0.006",
                         "--output",
-                        str(root / "training/folded-v2-web"),
+                        str(root / "training/12x12_digits_candidate"),
                         "--result-file",
                         str(root / "collection/last-retrain.json"),
                     ],
@@ -139,7 +153,9 @@ class LetterApp:
         return path if path.suffix == ".schem" and path.is_file() else None
 
     def open_schematic_folder(self, model_id):
-        entry = next((row for row in self.registry()["models"] if row["id"] == model_id), None)
+        entry = next(
+            (row for row in self.registry()["models"] if row["id"] == model_id), None
+        )
         if entry is None:
             raise ValueError("Unknown model")
         schematic = self.schematic_path(entry)
@@ -149,10 +165,14 @@ class LetterApp:
             command = "open" if sys.platform == "darwin" else "xdg-open"
             subprocess.run(
                 [command, str(schematic.parent)],
-                check=True, timeout=8, capture_output=True,
+                check=True,
+                timeout=8,
+                capture_output=True,
             )
         except (OSError, subprocess.SubprocessError) as exc:
-            raise ValueError("Could not open the schematic folder in the desktop file manager") from exc
+            raise ValueError(
+                "Could not open the schematic folder in the desktop file manager"
+            ) from exc
         return {"opened": True}
 
     def model(self, model_id):
@@ -161,15 +181,48 @@ class LetterApp:
         if entry is None:
             raise ValueError("Unknown model")
         path = (self.registry_path.parent / entry["checkpoint"]).resolve()
-        key = (str(path), path.stat().st_mtime_ns)
+        schematic = self.schematic_path(entry)
+        manifest = schematic.with_suffix(".manifest.json") if schematic else None
+        revision = (
+            manifest.stat().st_mtime_ns if manifest and manifest.exists() else None
+        )
+        key = (
+            str(path),
+            path.stat().st_mtime_ns,
+            manifest,
+            revision,
+            entry.get("runtime_seconds"),
+        )
         with self._lock:
+            for previous in list(self._models):
+                if previous[0] == str(path) and previous != key:
+                    del self._models[previous]
             if key not in self._models and path.suffix == ".json":
                 model = (
                     FoldedClassifier(path, entry["runtime_seconds"])
                     if entry.get("kind") == "folded"
                     else load_hybrid(path)
                 )
-                self._models[key] = model, model.describe()
+                description = model.describe()
+                if revision and isinstance(model, FoldedClassifier):
+                    hardware = json.loads(manifest.read_text())
+                    expected = hardware.get("network_sha256")
+                    if expected and expected != model.network.fingerprint():
+                        description["schematic_stale"] = True
+                    elif (
+                        hardware.get("last_result_rt_from_first_input_torch")
+                        is not None
+                    ):
+                        description.update(
+                            runtime_seconds=hardware[
+                                "last_result_rt_from_first_input_torch"
+                            ]
+                            / 10,
+                            facing=hardware.get("facing"),
+                            layout_id=hardware.get("layout_id"),
+                            variant=hardware.get("variant"),
+                        )
+                self._models[key] = model, description
             if key not in self._models:
                 model, metadata = load_model(path)
                 proof = certificate(model)
@@ -246,7 +299,8 @@ class LetterApp:
             "id": model_id,
             "revision": str(key[1]),
             "name": entry["name"],
-            "has_schematic": self.schematic_path(entry) is not None,
+            "has_schematic": schematic is not None
+            and not info.get("schematic_stale", False),
             "validation_scores": entry.get("validation_scores", {}),
             "validation_accuracy": entry.get("validation_accuracy"),
             "validation_label": f"{entry['validation_accuracy']:.2%}"
@@ -265,11 +319,11 @@ class LetterApp:
             "default": registry.get("default", registry["models"][0]["id"]),
             "example_source": registry.get("example_source", "validation"),
             "inference_defaults": registry.get(
-                "inference_defaults", {"fusion": "original", "normalization": "none"}
+                "inference_defaults", {"fusion": "original"}
             ),
             "description": registry.get(
                 "description",
-                "One centered letter. Uppercase and lowercase share the same A–Z labels.",
+                "Draw a character directly on the pixel grid.",
             ),
             "models": [self.model(e["id"])[1] for e in registry["models"]],
             "benchmark": registry.get(
@@ -292,37 +346,29 @@ class LetterApp:
         return torch.tensor(value, dtype=torch.uint8)[None, None]
 
     @torch.no_grad()
-    def predict(self, model_id, pixels, fusion="original", normalization="none"):
+    def predict(self, model_id, pixels, fusion="original"):
         model, info = self.model(model_id)
         image = self.pixels(pixels, info["image"])
         if fusion not in ("original", "sum", "max"):
             raise ValueError("Unknown view reduction")
-        if normalization == "centroid":
-            image = center_ink(image)
-        elif normalization in ("fit10", "fit12"):
-            image = fit_ink(
-                image,
-                shape=tuple(info["image"]),
-                box=min(int(normalization[3:]), min(info["image"])),
-            )
-        elif normalization != "none":
-            raise ValueError("Unknown input normalization")
+        confidence = info.get("confidence_outputs", False)
+        if confidence and fusion != "original":
+            raise ValueError("Confidence calibration requires the original drawing")
         views = 1 if fusion == "original" else 5
         options = {
             "fusion": fusion,
-            "normalization": normalization,
             "view_count": views,
             "runtime_seconds": info["runtime_seconds"] + (views - 1) * 0.2,
             "runtime_note": info.get(
                 "runtime_note",
-                "Conditional pipeline estimate; input normalization and fusion circuit latency are not modeled.",
+                "Conditional pipeline estimate. Fusion circuit latency is excluded.",
             ),
             "display_score_divisor": views if fusion == "sum" else 1,
             "score_max": info["score_max"] * (views if fusion == "sum" else 1),
             "score_display_scale": model.config.score_step,
         }
 
-        if not bool(image.any()):
+        if not bool(image.any()) and not confidence:
             return {
                 "model_id": model_id,
                 **options,
@@ -340,11 +386,17 @@ class LetterApp:
         )[0]
         elapsed = 1000 * (time.perf_counter() - start)
         order = torch.argsort(scores, descending=True, stable=True).tolist()
+        rejected = confidence and int(scores.max()) == 0
         return {
             "model_id": model_id,
             **options,
-            "blank": False,
-            "prediction": info["classes"][order[0]],
+            "blank": not bool(image.any()),
+            "rejected": rejected,
+            "confidence_outputs": confidence,
+            "prediction": None if rejected else info["classes"][order[0]],
+            "leaders": []
+            if rejected
+            else [info["classes"][i] for i in order if scores[i] == scores[order[0]]],
             "top": [
                 {"label": info["classes"][i], "score": int(scores[i])}
                 for i in order[:5]
@@ -357,7 +409,7 @@ class LetterApp:
             "inference_ms": elapsed,
         }
 
-    def compare(self, pixels, fusion="original", normalization="none"):
+    def compare(self, pixels, fusion="original"):
         if (
             not isinstance(pixels, list)
             or not pixels
@@ -370,30 +422,42 @@ class LetterApp:
         for entry in self.registry()["models"]:
             model, _ = self.model(entry["id"])
             resized = model.config.preprocess(image)[0, 0].int().tolist()
-            results.append(self.predict(entry["id"], resized, fusion, normalization))
+            results.append(self.predict(entry["id"], resized, fusion))
         return results
 
     @torch.no_grad()
     def sample(self, model_id, label, index=0, source="validation"):
-        if source != "validation":
+        if source not in ("validation", "grid"):
             raise ValueError("Unknown example source")
         model, info = self.model(model_id)
         with self._lock:
-            if self._data is None:
-                self._data = load(self.data_path, required_splits=("validation",))
+            if source == "grid":
+                if self._grid_data is None:
+                    self._grid_data = torch.load(
+                        LETTERS / "data/hex12/grid_supplement.pt", weights_only=True
+                    )
+                dataset = self._grid_data
+            else:
+                if self._data is None:
+                    self._data = load(self.data_path, required_splits=("validation",))
+                dataset = self._data
         if label is None:
             label = "A" if "A" in info["classes"] else info["classes"][0]
-        if label not in info["classes"] or label not in self._data["classes"]:
+        if label not in info["classes"] or label not in dataset["classes"]:
             raise ValueError("Unknown sample label")
-        split = self._data["splits"]["validation"]
-        ids = torch.where(split["labels"] == self._data["classes"].index(label))[0]
+        split = dataset["splits"]["validation"]
+        ids = torch.where(split["labels"] == dataset["classes"].index(label))[0]
+        if not len(ids):
+            raise ValueError("No examples for this class")
         i = int(ids[index % len(ids)])
         image = model.config.preprocess(split["images"][i : i + 1])[0, 0]
         return {
             "pixels": image.int().tolist(),
             "expected": label,
             "index": index,
-            "source": "Validation example from the selected dataset",
+            "source": "Synthetic grid challenge (validation styles)"
+            if source == "grid"
+            else "Validation example from the selected dataset",
         }
 
 
@@ -428,6 +492,10 @@ def make_handler(app):
                         .read_bytes(),
                         "text/html",
                     )
+                elif parsed.path in {"/app.js", "/styles.css"}:
+                    asset = Path(__file__).with_name("web") / parsed.path[1:]
+                    mime = "text/javascript" if asset.suffix == ".js" else "text/css"
+                    self.send(200, asset.read_bytes(), mime)
                 elif parsed.path == "/teacher":
                     report = LETTERS / "artifacts/hex12-clean/teacher/index.html"
                     if report.exists():
@@ -456,10 +524,14 @@ def make_handler(app):
                         self.send(404, {"error": "Image not found"})
                 elif parsed.path == "/api/collection/state":
                     q = parse_qs(parsed.query)
-                    self.send(200, app.collection().state(
-                        q.get("session", [""])[0], q.get("mode", ["draw"])[0],
-                        q.get("source", ["model"])[0],
-                    ))
+                    self.send(
+                        200,
+                        app.collection().state(
+                            q.get("session", [""])[0],
+                            q.get("mode", ["draw"])[0],
+                            q.get("source", ["model"])[0],
+                        ),
+                    )
                 elif parsed.path == "/api/collection/export":
                     self.send(200, app.collection().export())
                 elif parsed.path == "/api/collection/job":
@@ -491,7 +563,12 @@ def make_handler(app):
                     raise ValueError("Invalid request size")
                 body = json.loads(self.rfile.read(length))
                 if self.path == "/api/collection/start":
-                    self.send(200, app.collection().start(body.get("mode", "draw"), body.get("source", "model")))
+                    self.send(
+                        200,
+                        app.collection().start(
+                            body.get("mode", "draw"), body.get("source", "model")
+                        ),
+                    )
                 elif self.path == "/api/collection/answer":
                     self.send(200, app.collection().answer(body))
                 elif self.path == "/api/collection/train":
@@ -501,11 +578,15 @@ def make_handler(app):
                     origin = self.headers.get("Origin")
                     if (
                         not ip_address(self.client_address[0]).is_loopback
-                        or urlsplit(f"//{host}").hostname not in {"localhost", "127.0.0.1", "::1"}
+                        or urlsplit(f"//{host}").hostname
+                        not in {"localhost", "127.0.0.1", "::1"}
                         or (origin is not None and origin != f"http://{host}")
                         or self.headers.get_content_type() != "application/json"
                     ):
-                        self.send(403, {"error": "Open folder is available from the local app"})
+                        self.send(
+                            403,
+                            {"error": "Open folder is available from the local app"},
+                        )
                         return
                     self.send(200, app.open_schematic_folder(body["model"]))
                 elif self.path == "/api/predict":
@@ -515,7 +596,6 @@ def make_handler(app):
                             body["model"],
                             body["pixels"],
                             body.get("fusion", "original"),
-                            body.get("normalization", "none"),
                         ),
                     )
                 elif self.path == "/api/compare":
@@ -525,7 +605,6 @@ def make_handler(app):
                             "results": app.compare(
                                 body["pixels"],
                                 body.get("fusion", "original"),
-                                body.get("normalization", "none"),
                             )
                         },
                     )

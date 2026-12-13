@@ -1,90 +1,50 @@
-# Folded 12×12 hex classifiers
+# 12×12 hexadecimal recognizer
 
-## Latest grid-trained model
+[Fast schematic](exports/12x12_digits/12x12_digits.schem) · [Slow schematic](exports/12x12_digits/12x12_digits_slow.schem) · [Placement and patches](README.md#pasting-and-swapping-weights) · [Checkpoint](models/12x12_digits/network.json) · [Test counts](models/12x12_digits/test_results.json) · [Training record](models/12x12_digits/training_source.json)
 
-The [current screen schematic](exports/binary128_grid_r5-v2/binary128_grid_r5_screen.schem)
-uses the 144 → 128 → 16 folded circuit. The checkpoint uses prompt-balanced
-sampling, capped hard-example weights on authored drawings, and small shape
-variants. Its exact [training recipe](models/binary128_grid_r5/training_source.json)
-includes the one-point output-bias adjustment applied after training.
+The recommended model recognizes 0–9 and uppercase A–F on a binary grid. Its 144 inputs drive 128 binary hidden neurons and 16 analog outputs. There are **20,480 logical weights** in −15…15. Each build contains 21,216 programmed shelves including the arithmetic constants and activation gaps. Some shelf states require a schematic editor.
 
-| Checkpoint | Scanned validation | Drawing validation | Separate personal check | Full scanned test |
-| --- | ---: | ---: | ---: | ---: |
-| Previous grid-trained | 5,541/5,897 | 57/71 | 11/18 | 9,400/10,368 |
-| Latest grid-trained | 5,564/5,897 | 63/71 | 11/18 | 9,437/10,368 |
+## What changed
 
-The personal check and scanned test were evaluated after selecting the
-checkpoint on validation.
+The hidden layer is identical to the [previous checkpoint](experiments/hex12_margin/parent/network.json). The new head was trained with integer forward passes on scans, pen trajectories, grid drawings and negatives. A smooth L1 penalty limits how much the new logits can drift. The first threshold stays at −84. The next 14 gaps are three steps of 11, eight of 9 and three of 11. This gives more resolution where competing classes often tie and leaves the circuit size and latency unchanged.
 
-## Original folded baseline · binary128
+All 16 outputs are signal strengths from 0 to 15. A blank grid produces all zeros. The app rejects any all-zero result and otherwise uses the first strongest class in hexadecimal order. It marks every tied leader. A strict win requires a unique correct maximum.
 
-Use the [binary128 v2 schematic](exports/binary128-v2/binary128.schem) for the
-12×12 display. It has one **128-neuron binary hidden layer**, 16 direct hex
-outputs, and integer weights in **[-15, 15]**. It occupies **155 × 132 × 33
-blocks** and uses **167,884 placed blocks**. All 16 class scores matched
-the checkpoint on six Minecraft inputs after reset. The slowest tested
-frame settled by **423 RT (42.3 seconds at 20 TPS)**, measured from the
-first input update to the analog outputs.
+## Frozen tests
 
-| Hidden width | Scanned validation | Human validation |
+The same integer evaluator scored both checkpoints. The counts include valid inputs that were rejected. The last two rows record false accepts, where lower is better.
+
+| Set | Previous | Current |
 | --- | ---: | ---: |
-| 112 | 93.78% | 10/13 |
-| **128** | **94.84%** | **10/13** |
-| 144 | 94.51% | 10/13 |
+| Scans | 9,059 / 10,368 (87.37%) | 9,061 / 10,368 (87.39%) |
+| Scans, strict wins | 8,894 | 8,941 |
+| Pen strokes | 13,910 / 16,417 (84.73%) | 14,055 / 16,417 (85.61%) |
+| Pen strokes, strict wins | 13,382 | 13,688 |
+| Synthetic grid styles | 271 / 284 (95.42%) | 268 / 284 (94.37%) |
+| Personal check | 15 / 18 | 15 / 18 |
+| Synthetic noise accepted | 78 / 1,024 | 69 / 1,024 |
+| Other letters accepted | 444 / 1,440 | 436 / 1,440 |
 
-The selected 128-wide refinement scores **94.43%** (9,344/9,895) on the
-teacher-agreed test and **91.21%** (9,457/10,368) on the full test. The three
-initial runs used matched settings and selected by scanned validation.
-The table reports the best checkpoint per width, including follow-up
-refinement runs for 112 and 128.
+The main gain is stroke recognition. Scan performance is nearly unchanged. Three fewer synthetic grid drawings were correct. Acceptance of other letters remains high at 30.28%. These are the project's existing test sets. The previous scan count was recomputed from the actual parent, correcting an older one-example discrepancy.
 
-The [manifest](exports/binary128-v2/binary128.manifest.json) lists lever
-positions, launch phases, and analog output coordinates. The
-[typed checkpoint](models/binary128/network.json) and
-[layout plan](models/binary128/layout.json) reproduce the export.
+On [validation data](models/12x12_digits/metrics.json) the model reached 5,295/5,897 scans, 6,023/6,988 stroke rasters, 78/81 collected drawings and 68/71 frozen drawings. The previously reported 8 remains a unique win. That example was used in training and checked as a regression case. It contributes no independent test evidence.
 
-The [guarded schematic](exports/binary128-v2/binary128_guarded.schem) uses
-the same checkpoint. Its [manifest](exports/binary128-v2/binary128_guarded.manifest.json)
-gives the data pins, clock terminal, and output launch phases. Regenerate
-it with `uv run --project letters mcnn-letters export --model binary128 --input-guard`.
-The guard launches the first input 8 RT after the clock falls. The 423 RT
-measurement above starts at the first input update. The guarded build has
-an estimated 431 RT latency from the clock edge, and its bounding box is
-155 × 134 × 33 blocks.
+## Reproduction
 
-The [screen schematic](exports/binary128-v2/binary128_screen.schem) adds a
-12×12 block-placement input and the built-in clock. Its
-[port map](exports/binary128-v2/binary128_screen.manifest.json) shows where
-to place each block against the west-facing observer grid and how the
-diagonal drops map into the classifier. Isolated straight runs near the
-guard replace pairs of relays with a solid block and copper bulb. The longest
-12×12 pixel-to-guard data path is modeled at 76 RT. The powered clock lever
-pauses inference. Before the first run, start with an empty screen and reset
-the input and handoff bulbs
-to unlit. Wait for the guard to initialize while paused.
+Run from the repository root. The first step uses the saved local drawing collection. An exact rerun depends on the collection version and data hashes in the training record. The second step evaluates the parent and candidate. Evaluation and schematic verification work without a local collection. They cover 29,533 public test inputs plus 18 personal examples when the original private snapshot is present. The last step reads all four shipped Sponge files and checks the integer comparator chains and patch coordinates.
 
 ```sh
-uv run --project letters mcnn-letters export --model binary128 --with-input-screen
+uv run --project letters python letters/experiments/hex12_margin/refine.py /tmp/hex-refinement
+uv run --project letters python letters/experiments/hex12_margin/evaluate.py /tmp/hex-refinement/network.json /tmp/hex-results.json
+uv run --project letters python letters/experiments/hex12_margin/verify.py
 ```
 
-## Smaller displays
+The original drawing collection and `artifacts/hex12_strokes/frozen.pt` are local. To train with a different collection, first save training and validation drawings in Pixel Letters. Run `uv run --project letters python letters/experiments/stroke_confidence/baseline.py` once to create your local snapshot.
 
-| Display and model | Architecture | Teacher-pruned test | Full test | Exported blocks | Estimated runtime |
-|---|---|---:|---:|---:|---:|
-| 10×10 binary | 100 → 56 binary → 16 scores | 85.34% | 82.43% | 49,371 | 20.8 s |
-| 8×8 binary | 64 → 56 binary → 16 scores | 81.62% | 78.93% | 36,327 | 17.2 s |
-| 8×8 hybrid | 64 → 40 binary → 16 ternary class scores | 75.73% | 73.23% | 28,746* | 55.6 s |
+The refinement used seed 406, 4,200 steps and validation checks every 100 steps. Step 2,600 was selected, then the spacing was chosen on validation data. The retained recipe was chosen from several validation trials. The test sets were used for exact-raster exclusion and final reporting. Test predictions did not enter model selection. See the [data notes](HEX12_DATASET.md), [earlier grid correction](artifacts/hex12_strokes/grid_targeted/REPORT.md) and [stroke experiment](artifacts/hex12_strokes/REPORT.md).
 
-All class scores range from 0 to 15. The binary models each export as one connected schematic in `exports/binary10/` and `exports/binary8/`. The final activation tails expose the class scores as surviving stages.
+The app's **Train a candidate** action runs a shorter fine-tune using the saved confidence recipe. It writes a separate candidate and reports the validation gate. The published model stays in place.
 
-Selection compared 24, 40, 48 and 56 binary hidden neurons and 24 and 40 hybrid hidden neurons. Within each group, the selected model had the fewest exported non-air blocks among candidates within one percentage point of the best scanned validation. The 40-neuron binary models used 35,340 blocks at 10×10 and 25,808 blocks at 8×8, with scanned validation 1.45 and 2.44 percentage points below the respective selected models. Both selected binary models use exact pixel-area coverage when resizing source rasters. The selected hybrid uses the existing adaptive-area resize. Test labels and the teacher agreement filter come from the same 12×12 source benchmark.
+## Hardware
 
-*The hybrid block count includes the binary layer and ROM. The existing ternary compute engine and its input wiring add to that footprint. The hybrid export in `exports/hybrid8/` supplies 40 single-bit features in logical neuron order. Feed them to the 40-wide ternary engine as strengths 0 or 1, using the engine's logical-to-physical ordering. The ROM uses 41 weight cycles and 16 active class outputs, in 0–9 then A–F order. The export manifest marks the handoff as external.
-
-The runtime figures are planning estimates. Selection details and measured schematic dimensions are in `models/small-display-comparison.json`.
-
-## 10×10 digits only
-
-`digits10` recognizes 0–9 using 100 binary pixels, 48 binary hidden neurons and ten class scores in 0–15. It scores 92.06% on the teacher-pruned digit test (5,754/6,250) and 90.42% on the full digit test (5,859/6,480). The pruned subset uses teacher agreement on the original 12×12 rasters.
-
-The connected schematic in `exports/digits10/part-00-binary.schem` contains 39,943 non-air blocks and has an estimated runtime of 20.0 seconds. The final survival-count readout uses the same interface as the hexadecimal model. The selected 48-neuron model had the smallest export within one percentage point of the best scanned digit validation result across widths 24, 32, 40, 48 and 56. Trial results are in `models/digits10/metrics.json`.
+The south-facing screen, lever and readout share one end. The guard samples every 5 game ticks. At 20 TPS the first scheduled input torch to output F takes 25.3 s for Fast and 37.6 s for Slow, excluding screen travel and the wait for a sample. These are the existing timing plans. The new exports were checked for settled signals in vanilla Minecraft Java 1.21.8 with F, 1 and blank. See the [hardware test notes](../binary/SNAKE.md#checks-and-scope).

@@ -9,7 +9,13 @@ from pathlib import Path
 import mcschematic
 
 from ..hardware import GRAY, Position
-from .folded import MAX, FoldedLayer, build_folded_layer, input_launch_phases, weight_slope
+from .folded import (
+    MAX,
+    FoldedLayer,
+    build_folded_layer,
+    input_launch_phases,
+    weight_slope,
+)
 from .handoff import build_handoff
 from .input_guard import InputGuard
 
@@ -33,7 +39,10 @@ class LayerLayout:
     def weight_bounds(self) -> tuple[tuple[tuple[int, int], ...], ...]:
         shelf_max = self.max_weight_shelf
         return tuple(
-            tuple((15 - shelf_max, 15) if sign == 1 else (-15, shelf_max - 15) for sign in row)
+            tuple(
+                (15 - shelf_max, 15) if sign == 1 else (-15, shelf_max - 15)
+                for sign in row
+            )
             for row in self.slopes()
         )
 
@@ -57,7 +66,9 @@ class StackLayout:
             "widths": self.widths,
             "full_weight_range": self.layers[0].full_weight_range,
             "input_launch_phases_rt": input_launch_phases(self.widths[0]),
-            "handoff_frame_offsets_rt": [timing["frame_start_rt"] for _, timing in self.handoffs],
+            "handoff_frame_offsets_rt": [
+                timing["frame_start_rt"] for _, timing in self.handoffs
+            ],
             "layers": [
                 {
                     "physical_to_logical_inputs": layer.inputs,
@@ -83,7 +94,9 @@ def plan_stack(
     handoffs = []
     for i, width in enumerate(widths[1:]):
         last = i == len(widths) - 2
-        layers.append(LayerLayout(order, width, output_max if last else 1, full_weight_range))
+        layers.append(
+            LayerLayout(order, width, output_max if last else 1, full_weight_range)
+        )
         if not last:
             wiring, timing = build_handoff(width, 6)
             handoffs.append((wiring, timing))
@@ -103,7 +116,9 @@ def load_stack_layout(path: str | Path) -> StackLayout:
         full_weight_range=full_weight_range,
     )
     if saved != json.loads(json.dumps(layout.to_dict())):
-        raise ValueError("layout differs from the current folded builder; regenerate it")
+        raise ValueError(
+            "layout differs from the current folded builder; regenerate it"
+        )
     return layout
 
 
@@ -114,7 +129,9 @@ def validate_geometry(layout: StackLayout) -> None:
             [[0] * len(layer.inputs)] * layer.outputs,
             [0] * layer.outputs,
             observer_taps=i < len(layout.layers) - 1,
-            threshold_gaps=[[0] * 14] * layer.outputs if layer.output_max == 15 else None,
+            threshold_gaps=[[0] * 14] * layer.outputs
+            if layer.output_max == 15
+            else None,
         )
         for i, layer in enumerate(layout.layers)
     )
@@ -122,8 +139,10 @@ def validate_geometry(layout: StackLayout) -> None:
 
 
 def assemble_stack(
-    layers: tuple[FoldedLayer, ...], wirings: tuple[dict[Position, str], ...],
-    *, guard: InputGuard | None = None,
+    layers: tuple[FoldedLayer, ...],
+    wirings: tuple[dict[Position, str], ...],
+    *,
+    guard: InputGuard | None = None,
 ) -> mcschematic.MCSchematic:
     """Place sending and receiving layers at a fixed pitch along z."""
     blocks: dict[Position, str] = {}
@@ -143,9 +162,11 @@ def assemble_stack(
         if i == 0 and guard is not None:
             if len(guard.ports) != len(layer.inputs):
                 raise ValueError("input guard width differs from the first layer")
+            # Standing guard torches replace the lower course. Keep the
+            # upper wall torches and their supports, as in the supplied neuron.
             for x, y, lever_z in layer.inputs:
                 z = 2 if x % 2 == 0 else 4
-                for pos in ((x, y, lever_z), (x, y, z), (x ^ 1, y, z), (x, y + 1, z)):
+                for pos in ((x, y, lever_z), (x, y, z), (x ^ 1, y, z)):
                     del local[pos]
             for pos, state in guard.blocks.items():
                 if local.setdefault(pos, state) != state:

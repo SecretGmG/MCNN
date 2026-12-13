@@ -26,7 +26,7 @@ Raw EMNIST downloads, unused A–Z/14×14 datasets, font/Alphadigits experiment 
 
 ## Grid-drawing fine-tune
 
-The optional `--grid-fraction` reserves part of each training batch for
+When training from a layout, `--grid-fraction` reserves part of each training batch for
 saved drawings made directly on the 12×12 grid. These use their authored
 labels and exhaustive two-pixel translations that preserve every ink pixel.
 Validation includes all saved human validation drawings. Personal-check
@@ -41,8 +41,31 @@ uniformly, or `--hard-example-reference` to rank difficulty with a specific
 checkpoint.
 
 ```sh
-uv run --project letters mcnn-letters train --grid-fraction 0.125 --seed 6415 --steps 900 --validation-every 150 --learning-rate 0.006 --output /tmp/hex12_grid
+uv run --project letters mcnn-letters plan 144 128 16 --output /tmp/hex12-layout.json
+uv run --project letters mcnn-letters train --layout /tmp/hex12-layout.json --grid-fraction 0.125 --seed 6415 --steps 900 --validation-every 150 --learning-rate 0.006 --output /tmp/hex12_grid
 ```
 
 The webapp’s recommended checkpoint and its reproducible recipe are linked
 from the [model catalog](HEX_MODEL.md).
+
+Use `--shift-fraction 0.60 --shift-limit 4` to sample extra translations
+during training. Offsets are drawn from the legal range of each raster, so no
+ink is removed. With this option the trainer reserves translations of saved
+validation and personal-check drawings, and selects checkpoints using both
+the untouched validation rasters and translations within two pixels. Each
+glyph has equal weight in the shifted score regardless of how many legal
+positions it has. The webapp’s **Train a candidate** action uses the confidence checkpoint’s stored replay recipe. Explicit translation settings are available when training from a layout.
+
+[Authored training strokes](data/hex12/authored_grid_strokes.txt) records the
+59 prototypes drawn for the position-robust experiments. The trainer trials
+rendered these at different heights, widths, slants and stroke widths.
+[Reviewed 3/8/B rasters](data/hex12/reviewed_3_8_B.txt) records 26 clear glyphs
+from the frozen training pool, reviewed blind. These files are separate from
+the user's saved drawings and labels.
+
+The next round added [46 stroke prototypes](data/hex12/authored_grid_strokes_r7.txt)
+and a [blind review of additional scan failures](data/hex12/reviewed_r7.txt).
+For the targeted replay trials, direct drawing variants were retained only
+when the original stroke components and the number of enclosed regions
+survived rotation or rescaling. The frozen training pool and collection
+roles are still the source of truth for train and validation membership.

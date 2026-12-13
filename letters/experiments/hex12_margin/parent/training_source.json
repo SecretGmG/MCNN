@@ -1,0 +1,13 @@
+{
+  "recipe": "targeted_grid_pair_preservation",
+  "selected_sha256": "1ba8469842ef468c10eb462e988699b88df632a85ac8e5eb8c5e42790d22133e",
+  "parent_sha256": "6addf9f8715354a3604a8a98c8a0ddb1ca0b233328a34727b30fbf3ae47abde9",
+  "grid_supplement_sha256": "1830775c48e89ba3e751a3f78a2b0d3037084301e65fdcdbd458946bf530dbe8",
+  "grid_regressions_sha256": "d6c7562a7fa220d228dddd5950df93fc42583e117a5412433f7b0a7bef0b3bf1",
+  "selection_step": 4000,
+  "input_order_unchanged": true,
+  "hidden_layer_identical": true,
+  "only_8_B_output_functions_changed": true,
+  "reported_case_used_for_training": true,
+  "test_used_for_selection": false
+}

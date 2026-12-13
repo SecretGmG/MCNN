@@ -6,7 +6,6 @@ from itertools import pairwise
 from pathlib import Path
 
 import mcschematic
-
 from mcnn_binary.hardware import write_manifest, write_schematic
 from mcnn_binary.v2 import build_folded_layer, build_input_guard, input_launch_phases
 from mcnn_binary.v2.folded import PASTE_ORIGIN
@@ -23,11 +22,27 @@ def binary_stages(network: Network) -> list[tuple[BinaryAffine, MonotonicActivat
     stages = []
     for affine, activation in zip(modules[::2], modules[1::2], strict=True):
         if not isinstance(affine, BinaryAffine) or not isinstance(activation, MonotonicActivation):
-            raise ValueError("folded export requires affine/threshold module pairs")
+            # The modules are valid graph values, but this hardware cannot lower their sequence.
+            raise ValueError("folded export requires affine/threshold module pairs")  # noqa: TRY004
         stages.append((affine, activation))
     if any(len(step.thresholds[0]) != 1 for _, step in stages[:-1]):
         raise ValueError("folded handoffs require binary hidden layers")
     return stages
+
+
+def complement_inputs(network: Network) -> Network:
+    """Encode logical x as physical 1-x, preserving every output exactly."""
+    binary_stages(network)  # Validate the binary input and stage types.
+    first = network.modules[0]
+    converted = Network(network.input, name=network.name, metadata=network.metadata)
+    converted.add(BinaryAffine(
+        first.name,
+        tuple(tuple(-w for w in row) for row in first.weights),
+        tuple(b + sum(row) for row, b in zip(first.weights, first.bias, strict=True)),
+    ))
+    for module in network.modules[1:]:
+        converted.add(module)
+    return converted
 
 
 def idle_low_network(network: Network) -> Network:
@@ -66,6 +81,11 @@ def export_folded(
     with_input_screen: bool = False,
     weights_only: bool = False,
 ) -> tuple[Path, Path]:
+    if with_input_screen:
+        # Unlit screen bulbs drive physical ones while running. Complement
+        # input weights, then choose hidden polarities for the stopped guard's
+        # physical-zero state. Both transformations preserve scores exactly.
+        network = idle_low_network(complement_inputs(network))
     stages = binary_stages(network)
     widths = (network.input.width, *(len(affine.weights) for affine, _ in stages))
     output_max = len(stages[-1][1].thresholds[0])
@@ -135,9 +155,9 @@ def export_folded(
 
     handoffs = []
     for i, (_, timing) in enumerate(layout.handoffs):
-        def position(pos):
+        def position(pos, offset=i * LAYER_PITCH):
             x, y, z = pos
-            return x, y, z + i * LAYER_PITCH
+            return x, y, z + offset
 
         handoffs.append({
             **timing,
@@ -161,19 +181,22 @@ def export_folded(
         "placed_blocks": len(structure.getBlockStates()),
         "inputs": (
             [p.position for p in screen.pixels] if screen
-            else [port.data for port in guard.ports] if guard else layers[0].inputs
+            else [port.input_block for port in guard.ports] if guard else layers[0].inputs
         ),
         **({"input_screen": screen.manifest()} if screen else {}),
         **({"input_guard": guard.manifest()} if guard else {}),
         "input_launch_phases_rt": input_launch_phases(widths[0]),
         "physical_to_logical_inputs": physical_inputs,
+        "physical_input_encoding": "1 - pixel" if screen else "binary input",
+        "all_bulbs_initially_unlit": True,
         "handoffs": handoffs,
         "initial_state": (
-            "Start with inputs low and the lever powered. After the clock has settled, reset the handoff bulbs to unlit."
+            (("Start with blank pixels and all bulbs unlit" if screen else "Drive the rail input blocks high for logical zero")
+             + " and the lever off. Turn the lever on to start; the controlled sampling clock starts propagating along the inputs. Allow all layers to settle, then reset handoff bulbs to unlit if paste updates disturbed them.")
             if guard else "All input levers off. Reset every handoff bulb to unlit after paste."
         ),
         "input_protocol": (
-            "Turn the lever off to run continuously, and on to pause."
+            "Turn the lever on to run, and off to stop. The stopped clock bus holds physical zero; allow the final zero sweep to propagate after stopping."
             if guard else "Launch inputs at the listed phases and hold each bit until it changes."
         ),
         "output_protocol": (

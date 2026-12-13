@@ -3,7 +3,7 @@ name = "mcnn-neural"
 version = "0.1.0"
 description = "Typed binary/ternary network builder, shared training blocks and schematic export."
 requires-python = ">=3.11"
-dependencies = ["torch", "mcnn-binary", "mcnn"]
+dependencies = ["torch", "numpy", "mcnn-binary", "mcnn"]
 [project.scripts]
 mcnn-network-export = "mcnn_neural.cli:main"
 

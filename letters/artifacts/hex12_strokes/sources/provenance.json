@@ -1,0 +1,12 @@
+{
+  "pendigits": {
+    "url": "https://archive.ics.uci.edu/static/public/81/pen+based+recognition+of+handwritten+digits.zip",
+    "sha256": "1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64",
+    "license": "CC BY 4.0, per UCI dataset page"
+  },
+  "uji": {
+    "url": "https://archive.ics.uci.edu/static/public/177/uji+pen+characters+version+2.zip",
+    "sha256": "0881b522911b99d9922820289441b50fd3d307f71cd7f9cc70e86872424a5f90",
+    "license": "CC BY 4.0, per UCI dataset page"
+  }
+}

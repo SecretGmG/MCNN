@@ -98,3 +98,7 @@ uv run mcnn-barrel-library --output artifacts/hardware_debug/high_signal_barrels
 ```
 
 See [`../shared/README.md`](../shared/README.md) for the shared API and tests.
+
+## Local playground
+
+From the repository root, run `python -m http.server --bind 127.0.0.1 --directory ternary/app 8000` and open http://127.0.0.1:8000/. The two portable models load independently. Drag to paint or erase digits, or use the arrow keys and Space. In Go you play Black and Undo returns to the position before your move. Run `node ternary/tests/playground.test.mjs` with Node 22 to check the inference and rules code.

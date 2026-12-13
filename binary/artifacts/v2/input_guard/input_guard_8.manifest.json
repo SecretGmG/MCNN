@@ -1,124 +1,237 @@
 {
+  "design": "controlled_zero_tick",
   "clock_output": [
     -3,
-    -4,
+    -10,
     3
   ],
   "run_switch": [
-    -4,
-    -4,
-    4
+    -6,
+    -9,
+    6
   ],
-  "run_switch_powered_means": "paused",
-  "clock_period_rt": 4,
-  "clock_idle_strength": 15,
-  "clock_low_rt": 2,
-  "clock_initialization_rt": 16,
-  "minimum_launch_interval_rt": 4,
+  "run_switch_powered_means": "running",
+  "clock_period_gt": 5,
+  "clock_frequency_hz_at_20tps": 4,
+  "sampling": "One same-GT rail off/on event per frame; data power suppresses it for logical zero",
+  "input_encoding": {
+    "data_block_powered": 0,
+    "data_block_unpowered": 1
+  },
+  "rail_column_to_neuron": [
+    1,
+    0,
+    3,
+    2,
+    5,
+    4,
+    7,
+    6
+  ],
+  "data_comparator_facing": "north",
+  "clock_bus_stage_delay_gt": 2,
+  "turnaround_repeaters": [
+    [
+      8,
+      -10,
+      3
+    ],
+    [
+      10,
+      -10,
+      3
+    ],
+    [
+      12,
+      -10,
+      3
+    ],
+    [
+      11,
+      -10,
+      4
+    ],
+    [
+      9,
+      -10,
+      4
+    ],
+    [
+      7,
+      -10,
+      4
+    ]
+  ],
+  "turnaround_delay_gt": 12,
+  "turnaround_reference": {
+    "outbound_block": [
+      7,
+      -10,
+      3
+    ],
+    "returning_block": [
+      6,
+      -10,
+      4
+    ],
+    "repeater_arrivals_gt": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ]
+  },
+  "stopped_state": "Clock bus stays high and forces logical zero after the stop propagates",
+  "live_validation": {
+    "report": "binary/artifacts/v2/input_guard/validation.json",
+    "scope": "See report for tested widths, screens, restart and sustained-input cases"
+  },
   "ports": [
     {
       "data": [
-        0,
-        -3,
-        -1
+        1,
+        -10,
+        0
+      ],
+      "input_block": [
+        1,
+        -10,
+        1
       ],
       "output": [
         0,
         0,
         2
       ],
-      "launch_rt": 8
+      "clock_tap_gt": 4
     },
     {
       "data": [
         0,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        0,
+        -10,
+        1
       ],
       "output": [
         1,
         0,
         4
       ],
-      "launch_rt": 20
+      "clock_tap_gt": 28
     },
     {
       "data": [
-        2,
-        -5,
-        -1
+        3,
+        -10,
+        0
+      ],
+      "input_block": [
+        3,
+        -10,
+        1
       ],
       "output": [
         2,
         0,
         2
       ],
-      "launch_rt": 9
+      "clock_tap_gt": 6
     },
     {
       "data": [
         2,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        2,
+        -10,
+        1
       ],
       "output": [
         3,
         0,
         4
       ],
-      "launch_rt": 19
+      "clock_tap_gt": 26
     },
     {
       "data": [
-        4,
-        -3,
-        -1
+        5,
+        -10,
+        0
+      ],
+      "input_block": [
+        5,
+        -10,
+        1
       ],
       "output": [
         4,
         0,
         2
       ],
-      "launch_rt": 10
+      "clock_tap_gt": 8
     },
     {
       "data": [
         4,
-        -5,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        4,
+        -10,
+        1
       ],
       "output": [
         5,
         0,
         4
       ],
-      "launch_rt": 18
+      "clock_tap_gt": 24
     },
     {
       "data": [
-        6,
-        -5,
-        -1
+        7,
+        -10,
+        0
+      ],
+      "input_block": [
+        7,
+        -10,
+        1
       ],
       "output": [
         6,
         0,
         2
       ],
-      "launch_rt": 11
+      "clock_tap_gt": 10
     },
     {
       "data": [
         6,
-        -3,
-        6
+        -10,
+        0
+      ],
+      "input_block": [
+        6,
+        -10,
+        1
       ],
       "output": [
         7,
         0,
         4
       ],
-      "launch_rt": 17
+      "clock_tap_gt": 22
     }
   ]
 }

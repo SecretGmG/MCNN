@@ -1,0 +1,10 @@
+# Local Python environments and tool caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local snapshots include private drawings and held-out examples.
+/letters/artifacts/hex12_strokes/frozen.pt
+/letters/artifacts/hex12_strokes/baseline/

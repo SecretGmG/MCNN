@@ -9,6 +9,7 @@ import torch
 from .curation import CollectionStore
 from .grid_views import prepare_grid_views
 from .pixel_data import deduplicate, hashes, human_pixels
+from .position import translated_views
 
 LETTERS = Path(__file__).resolve().parents[2]
 
@@ -17,7 +18,7 @@ def prepare_grid_drawings(answers, reserved):
     return prepare_grid_views(answers, reserved)[0]
 
 
-def prepare_current_data(*, include_grid_drawings=False, focused_grid=False):
+def prepare_current_data(*, include_grid_drawings=False, focused_grid=False, reserve_positions=False):
     data_root = LETTERS / "data/hex12"
     snapshot = torch.load(data_root / "training.pt", weights_only=True)
     provenance = json.loads((data_root / "provenance.json").read_text())
@@ -30,10 +31,14 @@ def prepare_current_data(*, include_grid_drawings=False, focused_grid=False):
     test = torch.load(data_root / "test.pt", weights_only=True)
     answers = CollectionStore(LETTERS / "artifacts/hex12-clean/collection").export()["answers"]
     vx, vy = human_pixels(answers, "validation")
+    personal, _ = human_pixels(answers, "personal_check")
     held_out = (
         set(hashes(validation["images"])) | set(hashes(test["images"]))
-        | set(hashes(vx)) | set(hashes(human_pixels(answers, "personal_check")[0]))
+        | set(hashes(vx)) | set(hashes(personal))
     )
+    if reserve_positions:
+        for views, _ in translated_views(torch.cat((vx, personal)), limit=11):
+            held_out.update(hashes(views))
     reviewed = [answer for answer in answers if answer["kind"] == "review" and answer["action"] != "skip"]
     quarantined = {
         answer["pixel_hash"] for answer in reviewed if answer["action"] in ("ambiguous", "unreadable")
@@ -71,6 +76,8 @@ def prepare_current_data(*, include_grid_drawings=False, focused_grid=False):
             "human_labels": "saved drawings and blind review labels",
         },
     }
+    if reserve_positions:
+        result["reserved_pixels"] = reserved
     if include_grid_drawings:
         result["splits"]["grid"] = grid
     if grid_sources is not None:
@@ -83,6 +90,7 @@ def prepare_current_data(*, include_grid_drawings=False, focused_grid=False):
         + provenance["training_sha256"].encode()
         + (b"continuous-v2-grid" if include_grid_drawings else b"continuous-v2")
         + (b"-prompt-balanced-shape-views" if focused_grid else b"")
+        + (b"-reserve-human-positions" if reserve_positions else b"")
         + (data_root / "validation.pt").read_bytes()
         + (data_root / "test.pt").read_bytes()
     ).hexdigest()
