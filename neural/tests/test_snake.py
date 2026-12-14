@@ -7,6 +7,7 @@ import pytest
 from mcnn_binary.snake import _row_plan, assemble, guard, phase, route
 from mcnn_binary.v2.folded import _plan
 from mcnn_binary.v2.stack import plan_stack
+
 from mcnn_neural.binary_export import export_binary
 from mcnn_neural.builder import BinaryAffine, MonotonicActivation, Network, Signal
 from mcnn_neural.cli import main as export_main

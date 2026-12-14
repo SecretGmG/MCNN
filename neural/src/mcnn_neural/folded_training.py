@@ -3,11 +3,10 @@
 from __future__ import annotations
 
 import torch
-from torch import nn
-from torch.nn import functional as F
-
 from mcnn_binary.v2.folded import MAX, rail_bias_interval
 from mcnn_binary.v2.stack import LayerLayout, StackLayout
+from torch import nn
+from torch.nn import functional as F
 
 from .builder import BinaryAffine, MonotonicActivation, Network, Signal
 from .folded import binary_stages, idle_low_network

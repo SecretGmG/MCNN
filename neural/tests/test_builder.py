@@ -9,6 +9,7 @@ from mcnn.minecraft_network import (
     MinecraftNetwork,
     MinecraftNetworkConfig,
 )
+
 from mcnn_neural.builder import (
     BinaryAffine,
     EncodeBits,

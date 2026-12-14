@@ -9,14 +9,13 @@ from pathlib import Path
 import numpy as np
 import torch
 import torch.nn.functional as F
-
+from features import augment_features
 from mcnn.tasks.go import AREA, BOARD_SIZE, PHYSICAL_WIDTH, POLICY_OUTPUTS
 from mcnn_binary.v2.stack import plan_stack, validate_geometry
+
 from mcnn_neural.builder import BinaryAffine, MonotonicActivation, Network
 from mcnn_neural.folded import export_folded
 from mcnn_neural.folded_training import FoldedNetwork
-
-from features import augment_features
 
 REPO = Path(__file__).resolve().parents[3]
 BASE = REPO / "ternary/data/go_7x7.npz"

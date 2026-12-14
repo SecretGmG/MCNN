@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 import mcschematic
 
 from .ram import StackedRamProgram, build_stacked_ram_schematic
-
 
 CONTROL_OUTPUT_REPEATER = (3, 4, 1)
 PRECEDING_CONTROL_REPEATER = (2, 4, 1)

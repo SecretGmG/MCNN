@@ -10,14 +10,18 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-
-from mcnn.tasks.go import POLICY_OUTPUTS, GoBoard
-
 from games import portable_policy, tactical_policy
+from mcnn.tasks.go import POLICY_OUTPUTS, GoBoard
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "ternary/scripts"))
-from generate_go_data import Game, katago_coordinate, local_coordinate, query, sample_move
+from generate_go_data import (
+    Game,
+    katago_coordinate,
+    local_coordinate,
+    query,
+    sample_move,
+)
 
 
 @dataclass

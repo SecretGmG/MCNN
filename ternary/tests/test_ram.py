@@ -3,9 +3,15 @@ from __future__ import annotations
 import pytest
 import torch
 
+from mcnn.minecraft_network import (
+    MinecraftLayerConfig,
+    MinecraftNetwork,
+    MinecraftNetworkConfig,
+)
 from mcnn.ram import (
     ACTIVATION_BARREL_OFFSET,
     BARREL_SIGNAL_OFFSET,
+    WEIGHT_BARREL_OFFSET,
     RamOpcode,
     RamSegment,
     build_ram_schematic,
@@ -17,12 +23,6 @@ from mcnn.ram import (
     layer_segments,
     pack_weight_byte,
     threshold_subtractions,
-    WEIGHT_BARREL_OFFSET,
-)
-from mcnn.minecraft_network import (
-    MinecraftLayerConfig,
-    MinecraftNetwork,
-    MinecraftNetworkConfig,
 )
 
 

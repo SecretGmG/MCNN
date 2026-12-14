@@ -6,6 +6,7 @@ import argparse
 from pathlib import Path
 
 import mcschematic
+from mcnn_hardware.library import build_barrel_library
 
 from mcnn.hardware_debug import (
     single_slice_binary_activation_manifest,
@@ -29,8 +30,10 @@ from mcnn.hardware_debug import (
     validation_manifest,
     validation_program,
 )
-from mcnn_hardware.library import build_barrel_library
-from mcnn.rom_schematic import build_paste_ready_schematic, save_rom
+from mcnn.rom_schematic import (  # noqa: F401  (re-exported for tests)
+    build_paste_ready_schematic,
+    save_rom,
+)
 
 
 def save_validation_rom(output_dir: Path) -> tuple[Path, Path]:

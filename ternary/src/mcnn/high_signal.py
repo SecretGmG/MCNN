@@ -3,12 +3,12 @@
 from mcnn_hardware.high_signal import (
     BARREL_SLOTS,
     MAX_SIGNAL_STRENGTH,
-    STACK_LIMIT as GLITCHED_STACK_LIMIT,
     barrel_block,
     barrel_item,
     item_count_for_signal,
     item_stacks,
 )
+from mcnn_hardware.high_signal import STACK_LIMIT as GLITCHED_STACK_LIMIT
 
 
 def glitched_item_stacks(signal: int) -> list[tuple[int, int]]:
@@ -16,5 +16,12 @@ def glitched_item_stacks(signal: int) -> list[tuple[int, int]]:
     return list(enumerate(item_stacks(signal)))
 
 
-__all__ = ["BARREL_SLOTS", "GLITCHED_STACK_LIMIT", "MAX_SIGNAL_STRENGTH",
-           "item_count_for_signal", "glitched_item_stacks", "barrel_block", "barrel_item"]
+__all__ = [
+    "BARREL_SLOTS",
+    "GLITCHED_STACK_LIMIT",
+    "MAX_SIGNAL_STRENGTH",
+    "barrel_block",
+    "barrel_item",
+    "glitched_item_stacks",
+    "item_count_for_signal",
+]

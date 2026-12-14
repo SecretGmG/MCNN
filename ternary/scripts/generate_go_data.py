@@ -13,7 +13,6 @@ import numpy as np
 
 from mcnn.tasks.go import AREA, BOARD_SIZE, KOMI, PASS_MOVE, GoBoard
 
-
 LETTERS = "ABCDEFGHJKLMNOPQRSTUVWXYZ"
 
 

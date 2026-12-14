@@ -10,7 +10,6 @@ from ..minecraft_network import (
     MinecraftNetworkConfig,
 )
 
-
 GRID_SIZE = 12
 INPUT_SIZE = GRID_SIZE * GRID_SIZE
 CLASS_COUNT = 10

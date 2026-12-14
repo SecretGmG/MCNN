@@ -7,7 +7,6 @@ import html
 import json
 from pathlib import Path
 
-
 COLORS = ("#176b4d", "#b14d32", "#3569a8", "#7863a6")
 
 
@@ -42,7 +41,7 @@ def render(metrics_path: Path, output: Path) -> None:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<rect width="100%" height="100%" fill="#f7f8f7"/>',
         f'<text x="70" y="42" font-family="sans-serif" font-size="24" font-weight="700">{html.escape(metrics["task"])}</text>',
-        f'<text x="70" y="66" font-family="sans-serif" font-size="13" fill="#66706a">Exact Minecraft model history; each series independently scaled</text>',
+        '<text x="70" y="66" font-family="sans-serif" font-size="13" fill="#66706a">Exact Minecraft model history; each series independently scaled</text>',
         f'<path d="M{left} {top}V{top + chart_height}H{left + chart_width}" fill="none" stroke="#aeb6b1"/>',
     ]
     for index, (_, label, values) in enumerate(series):

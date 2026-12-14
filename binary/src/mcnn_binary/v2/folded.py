@@ -8,7 +8,15 @@ from dataclasses import dataclass
 import mcschematic
 from mcnn_hardware.bookshelf import MAX_BOOKSHELF_SIGNAL, bookshelf_block
 
-from ..hardware import GRAY, GREEN, LIGHT_BLUE, Position, comparator, repeater, wall_torch
+from ..hardware import (
+    GRAY,
+    GREEN,
+    LIGHT_BLUE,
+    Position,
+    comparator,
+    repeater,
+    wall_torch,
+)
 
 MAX = MAX_BOOKSHELF_SIGNAL
 YELLOW = "minecraft:yellow_concrete"

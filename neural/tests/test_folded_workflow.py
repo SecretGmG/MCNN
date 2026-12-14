@@ -4,6 +4,7 @@ import pytest
 import torch
 from mcnn_binary.v2.folded import MAX, _plan
 from mcnn_binary.v2.stack import load_stack_layout, plan_stack, validate_geometry
+
 from mcnn_neural.folded import export_folded
 from mcnn_neural.folded_training import FoldedNetwork
 
@@ -112,6 +113,7 @@ def test_guarded_export_connects_first_layer_only(tmp_path):
 def test_screen_maps_placed_pixels_to_first_layer_weights(tmp_path):
     import mcschematic
     import nbtlib
+
     from mcnn_neural.builder import BinaryAffine, MonotonicActivation, Network, Signal
 
     weights = tuple(range(-8, 8))
@@ -165,6 +167,7 @@ def test_screen_maps_placed_pixels_to_first_layer_weights(tmp_path):
 def test_hex_weights_paste_matches_full_export_at_reference_shelf(tmp_path):
     import mcschematic
     import nbtlib
+
     from mcnn_neural.builder import BinaryAffine, MonotonicActivation, Network, Signal
 
     def model(weight, bias, gap):
@@ -223,9 +226,10 @@ def test_hex_weights_paste_matches_full_export_at_reference_shelf(tmp_path):
 def test_screen_polarity_preserves_scores_and_all_bulbs_start_off(tmp_path):
     import itertools
 
+    from mcschematic import MCSchematic
+
     from mcnn_neural.builder import BinaryAffine, MonotonicActivation, Network, Signal
     from mcnn_neural.folded import complement_inputs, idle_low_network
-    from mcschematic import MCSchematic
 
     graph = Network(Signal(4), metadata={"image": [2, 2]})
     graph.add(BinaryAffine("hidden", ((2, -3, 4, 1), (-2, 1, -4, 3), (1,) * 4, (-1,) * 4),

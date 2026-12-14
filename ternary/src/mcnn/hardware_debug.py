@@ -22,7 +22,6 @@ from .ram import (
     physical_weight_stream,
 )
 
-
 WEIGHT_CYCLES = (8, 6, 7)
 THRESHOLDS_BY_LAYER = (
     ((1,), (2,), (3,)),

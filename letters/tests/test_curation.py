@@ -90,6 +90,7 @@ def test_skip_moves_forward_without_counting_as_saved(tmp_path):
 
 def test_review_pool_ranks_disagreements_then_margin_and_reserves_holdout(tmp_path):
     import torch
+
     from mcnn_letters.review_pool import ReviewPool
 
     images = torch.tensor([glyph(w) for w in (1, 2, 3, 4)], dtype=torch.uint8)[:, None]

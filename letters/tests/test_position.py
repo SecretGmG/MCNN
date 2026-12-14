@@ -1,7 +1,11 @@
 import torch
 
 from mcnn_letters.pixel_data import hashes
-from mcnn_letters.position import mean_source_accuracy, sample_translations, shifted_split
+from mcnn_letters.position import (
+    mean_source_accuracy,
+    sample_translations,
+    shifted_split,
+)
 
 
 def test_sampled_translations_preserve_ink_and_respect_reserved_pixels():

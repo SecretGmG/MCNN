@@ -16,7 +16,6 @@ from mcnn.tasks.go import (
     AREA,
     BOARD_SIZE,
     KOMI,
-    PHYSICAL_WIDTH,
     POLICY_OUTPUTS,
     build_go_network,
 )

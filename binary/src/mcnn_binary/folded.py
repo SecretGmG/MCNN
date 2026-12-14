@@ -2,11 +2,8 @@
 
 from .hardware import GRAY as GRAY
 from .hardware import GREEN as GREEN
-from .hardware import LIGHT_BLUE as BLUE
 from .hardware import Position as Position
-from .v2.folded import (
-    MAX as MAX,
-    FoldedLayer as FoldedLayer,
-    build_folded_layer as build_folded_layer,
-    input_launch_phases as input_launch_phases,
-)
+from .v2.folded import MAX as MAX
+from .v2.folded import FoldedLayer as FoldedLayer
+from .v2.folded import build_folded_layer as build_folded_layer
+from .v2.folded import input_launch_phases as input_launch_phases

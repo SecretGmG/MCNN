@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Sequence
 from dataclasses import asdict, dataclass
 from enum import IntEnum
 from pathlib import Path
-from typing import Iterable, Sequence
 
 import mcschematic
 import torch
@@ -19,7 +19,6 @@ from .minecraft_network import (
     barrel_shifter_schedule,
     physical_order_logical_indices,
 )
-
 
 BARREL_SIGNAL_OFFSET = 15
 WEIGHT_BARREL_OFFSET = 2 * BARREL_SIGNAL_OFFSET

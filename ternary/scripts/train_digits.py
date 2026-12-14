@@ -5,8 +5,8 @@ from __future__ import annotations
 import argparse
 import copy
 import json
-from pathlib import Path
 import urllib.request
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -15,7 +15,6 @@ import torch.nn.functional as F
 from mcnn.portable import portable_model, save_portable_model
 from mcnn.tasks.digits import CLASS_COUNT, GRID_SIZE, build_digit_network
 from mcnn.training import clamp_network_, set_quantization_schedule
-
 
 MNIST_URL = "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz"
 

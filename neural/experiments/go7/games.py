@@ -8,10 +8,16 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-
-from mcnn.tasks.go import AREA, BOARD_SIZE, NEIGHBORS, PASS_MOVE, PHYSICAL_WIDTH, POLICY_OUTPUTS, GoBoard
-
 from features import features_with_atari
+from mcnn.tasks.go import (
+    AREA,
+    BOARD_SIZE,
+    NEIGHBORS,
+    PASS_MOVE,
+    PHYSICAL_WIDTH,
+    POLICY_OUTPUTS,
+    GoBoard,
+)
 
 REPO = Path(__file__).resolve().parents[3]
 
