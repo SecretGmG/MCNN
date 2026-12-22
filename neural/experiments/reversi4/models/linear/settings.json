@@ -1,0 +1,11 @@
+{
+  "data": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi4/data.npz",
+  "hidden": [],
+  "carry": false,
+  "steps": 6000,
+  "batch": 256,
+  "every": 500,
+  "lr": 0.003,
+  "seed": 20261120,
+  "output": "neural/experiments/reversi4/models/linear"
+}

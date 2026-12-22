@@ -1,0 +1,542 @@
+{
+  "test_groups": 198,
+  "symmetry_views": 8,
+  "decisions": 1584,
+  "timing": "Conditional model-core schedule estimates at 20 TPS / 5 GT initiation; controller, move selection, state transport and rule-application hardware are excluded.",
+  "selection": "Best-quality settings were frozen using validation disc regret before test evaluation. The all-symmetry test is a robustness audit with those choices unchanged.",
+  "fast_experimental": {
+    "model": "linear",
+    "search": "b4_2_2_r4",
+    "limitation": "Loses the White initial-position game against the exact solver; not a solved bot."
+  },
+  "recommended_neural": {
+    "model": "binary64",
+    "search": "b8_3_3_r4",
+    "shorter_underfilled_variant": "b4_2_2_r2"
+  },
+  "early_opening_suite": {
+    "canonical_positions": 46,
+    "scope": "Deployment smoke test of initial and 2-4 ply openings; mixes data splits, not held-out generalization. No training or search settings changed."
+  },
+  "models": [
+    {
+      "model": "binary32",
+      "sizes": [
+        32,
+        32,
+        20
+      ],
+      "weight_shelves": 1664,
+      "one_shot_optimal": 0.6527777777777778,
+      "one_shot_seconds": 12.35,
+      "search_setting": "b4_3_2_2_r2",
+      "search_optimal": 0.9545454545454546,
+      "search_preserves_wdl": 0.9974747474747475,
+      "search_seconds": 120.0,
+      "vs_oracle": {
+        "games": 128,
+        "wins": 60,
+        "draws": 7,
+        "losses": 61,
+        "score": 0.49609375,
+        "perfect_score": 0.5,
+        "winning_starts": 61,
+        "converts_winning_starts": 0.9836065573770492,
+        "mean_disc_margin": -0.140625
+      },
+      "initial_vs_oracle": {
+        "one_shot": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 0.0,
+          "mean_disc_margin": -6.0
+        },
+        "b4_2_2_2_r2": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "score": 0.5,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 1.0,
+          "mean_disc_margin": 0.0
+        },
+        "b4_3_2_2_r2": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "score": 0.5,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 1.0,
+          "mean_disc_margin": 0.0
+        }
+      },
+      "early_opening_vs_oracle": {
+        "one_shot": {
+          "games": 92,
+          "wins": 35,
+          "draws": 1,
+          "losses": 56,
+          "score": 0.3858695652173913,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.7608695652173914,
+          "mean_disc_margin": -2.8369565217391304
+        },
+        "b4_2_2_2_r2": {
+          "games": 92,
+          "wins": 42,
+          "draws": 1,
+          "losses": 49,
+          "score": 0.46195652173913043,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.9130434782608695,
+          "mean_disc_margin": -0.6739130434782609
+        },
+        "b4_3_2_2_r2": {
+          "games": 92,
+          "wins": 43,
+          "draws": 1,
+          "losses": 48,
+          "score": 0.47282608695652173,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.9347826086956522,
+          "mean_disc_margin": -0.5217391304347826
+        }
+      }
+    },
+    {
+      "model": "binary64",
+      "sizes": [
+        32,
+        64,
+        20
+      ],
+      "weight_shelves": 3328,
+      "one_shot_optimal": 0.6578282828282829,
+      "one_shot_seconds": 17.95,
+      "search_setting": "b8_3_3_r4",
+      "search_optimal": 0.9867424242424242,
+      "search_preserves_wdl": 0.9974747474747475,
+      "search_seconds": 188.2,
+      "vs_oracle": {
+        "games": 128,
+        "wins": 60,
+        "draws": 7,
+        "losses": 61,
+        "score": 0.49609375,
+        "perfect_score": 0.5,
+        "winning_starts": 61,
+        "converts_winning_starts": 0.9836065573770492,
+        "mean_disc_margin": -0.046875
+      },
+      "initial_vs_oracle": {
+        "one_shot": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 0.0,
+          "mean_disc_margin": -6.0
+        },
+        "b4_2_2_r2": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "score": 0.5,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 1.0,
+          "mean_disc_margin": -0.5
+        },
+        "b8_3_3_r4": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "score": 0.5,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 1.0,
+          "mean_disc_margin": -0.5
+        }
+      },
+      "early_opening_vs_oracle": {
+        "one_shot": {
+          "games": 92,
+          "wins": 37,
+          "draws": 1,
+          "losses": 54,
+          "score": 0.4076086956521739,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.8043478260869565,
+          "mean_disc_margin": -2.630434782608696
+        },
+        "b4_2_2_r2": {
+          "games": 92,
+          "wins": 44,
+          "draws": 0,
+          "losses": 48,
+          "score": 0.4782608695652174,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.9565217391304348,
+          "mean_disc_margin": -0.75
+        },
+        "b8_3_3_r4": {
+          "games": 92,
+          "wins": 41,
+          "draws": 2,
+          "losses": 49,
+          "score": 0.45652173913043476,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.8913043478260869,
+          "mean_disc_margin": -0.8478260869565217
+        }
+      }
+    },
+    {
+      "model": "binary96",
+      "sizes": [
+        32,
+        96,
+        20
+      ],
+      "weight_shelves": 4992,
+      "one_shot_optimal": 0.6672979797979798,
+      "one_shot_seconds": 23.55,
+      "search_setting": "b4_3_2_2_r2",
+      "search_optimal": 0.976010101010101,
+      "search_preserves_wdl": 1.0,
+      "search_seconds": 198.5,
+      "vs_oracle": {
+        "games": 128,
+        "wins": 61,
+        "draws": 6,
+        "losses": 61,
+        "score": 0.5,
+        "perfect_score": 0.5,
+        "winning_starts": 61,
+        "converts_winning_starts": 1.0,
+        "mean_disc_margin": -0.0390625
+      },
+      "initial_vs_oracle": {
+        "one_shot": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 0.0,
+          "mean_disc_margin": -5.0
+        },
+        "b4_2_2_2_r0": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "score": 0.5,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 1.0,
+          "mean_disc_margin": -2.0
+        },
+        "b4_3_2_2_r2": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 0.0,
+          "mean_disc_margin": -8.0
+        }
+      },
+      "early_opening_vs_oracle": {
+        "one_shot": {
+          "games": 92,
+          "wins": 40,
+          "draws": 0,
+          "losses": 52,
+          "score": 0.43478260869565216,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.8695652173913043,
+          "mean_disc_margin": -2.130434782608696
+        },
+        "b4_2_2_2_r0": {
+          "games": 92,
+          "wins": 41,
+          "draws": 0,
+          "losses": 51,
+          "score": 0.44565217391304346,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.8913043478260869,
+          "mean_disc_margin": -1.3043478260869565
+        },
+        "b4_3_2_2_r2": {
+          "games": 92,
+          "wins": 42,
+          "draws": 0,
+          "losses": 50,
+          "score": 0.45652173913043476,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.9130434782608695,
+          "mean_disc_margin": -1.065217391304348
+        }
+      }
+    },
+    {
+      "model": "deep96",
+      "sizes": [
+        32,
+        96,
+        96,
+        20
+      ],
+      "weight_shelves": 14208,
+      "one_shot_optimal": 0.6761363636363636,
+      "one_shot_seconds": 41.45,
+      "search_setting": "b4_4_4_2_r4",
+      "search_optimal": 0.990530303030303,
+      "search_preserves_wdl": 1.0,
+      "search_seconds": 458.5,
+      "vs_oracle": {
+        "games": 128,
+        "wins": 61,
+        "draws": 6,
+        "losses": 61,
+        "score": 0.5,
+        "perfect_score": 0.5,
+        "winning_starts": 61,
+        "converts_winning_starts": 1.0,
+        "mean_disc_margin": -0.0234375
+      },
+      "initial_vs_oracle": {
+        "one_shot": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "score": 0.5,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 1.0,
+          "mean_disc_margin": -3.5
+        },
+        "b4_2_2_2_r2": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "score": 0.5,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 1.0,
+          "mean_disc_margin": -0.5
+        },
+        "b4_4_4_2_r4": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "score": 0.5,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 1.0,
+          "mean_disc_margin": 0.0
+        }
+      },
+      "early_opening_vs_oracle": {
+        "one_shot": {
+          "games": 92,
+          "wins": 40,
+          "draws": 2,
+          "losses": 50,
+          "score": 0.44565217391304346,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.8695652173913043,
+          "mean_disc_margin": -1.923913043478261
+        },
+        "b4_2_2_2_r2": {
+          "games": 92,
+          "wins": 44,
+          "draws": 0,
+          "losses": 48,
+          "score": 0.4782608695652174,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.9565217391304348,
+          "mean_disc_margin": -0.5652173913043478
+        },
+        "b4_4_4_2_r4": {
+          "games": 92,
+          "wins": 44,
+          "draws": 1,
+          "losses": 47,
+          "score": 0.483695652173913,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.9565217391304348,
+          "mean_disc_margin": -0.29347826086956524
+        }
+      }
+    },
+    {
+      "model": "linear",
+      "sizes": [
+        32,
+        20
+      ],
+      "weight_shelves": 640,
+      "one_shot_optimal": 0.6445707070707071,
+      "one_shot_seconds": 5.65,
+      "search_setting": "b4_2_2_r4",
+      "search_optimal": 0.9747474747474747,
+      "search_preserves_wdl": 0.9968434343434344,
+      "search_seconds": 56.0,
+      "vs_oracle": {
+        "games": 128,
+        "wins": 60,
+        "draws": 7,
+        "losses": 61,
+        "score": 0.49609375,
+        "perfect_score": 0.5,
+        "winning_starts": 61,
+        "converts_winning_starts": 0.9836065573770492,
+        "mean_disc_margin": -0.109375
+      },
+      "initial_vs_oracle": {
+        "one_shot": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "score": 0.5,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 1.0,
+          "mean_disc_margin": -3.5
+        },
+        "b4_2_2_r4": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "perfect_score": 0.5,
+          "winning_starts": 1,
+          "converts_winning_starts": 0.0,
+          "mean_disc_margin": -6.5
+        }
+      },
+      "early_opening_vs_oracle": {
+        "one_shot": {
+          "games": 92,
+          "wins": 38,
+          "draws": 3,
+          "losses": 51,
+          "score": 0.42934782608695654,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.8260869565217391,
+          "mean_disc_margin": -2.597826086956522
+        },
+        "b4_2_2_r4": {
+          "games": 92,
+          "wins": 40,
+          "draws": 2,
+          "losses": 50,
+          "score": 0.44565217391304346,
+          "perfect_score": 0.5,
+          "winning_starts": 46,
+          "converts_winning_starts": 0.8695652173913043,
+          "mean_disc_margin": -1.184782608695652
+        }
+      }
+    }
+  ],
+  "baselines": {
+    "uniform_random_expected": {
+      "optimal_move": 0.4351851851851851,
+      "mean_disc_regret": 3.688131313131313
+    },
+    "handwritten_one_shot": {
+      "positions": 1584,
+      "optimal_move": 0.6559343434343434,
+      "preserves_wdl": 0.9292929292929293,
+      "mean_disc_regret": 1.3516414141414141,
+      "root_optimum_in_shortlist": 0.6559343434343434,
+      "error_examples": [
+        {
+          "own": 8224,
+          "other": 3904,
+          "move": 15,
+          "best": -2,
+          "actual": -4
+        },
+        {
+          "own": 80,
+          "other": 9762,
+          "move": 12,
+          "best": -2,
+          "actual": -4
+        },
+        {
+          "own": 1028,
+          "other": 752,
+          "move": 0,
+          "best": -2,
+          "actual": -4
+        },
+        {
+          "own": 2560,
+          "other": 17508,
+          "move": 3,
+          "best": -2,
+          "actual": -4
+        },
+        {
+          "own": 16448,
+          "other": 3872,
+          "move": 12,
+          "best": -2,
+          "actual": -4
+        }
+      ]
+    },
+    "handwritten_games": {
+      "games": 128,
+      "wins": 53,
+      "draws": 7,
+      "losses": 68,
+      "score": 0.44140625,
+      "perfect_score": 0.5,
+      "winning_starts": 61,
+      "converts_winning_starts": 0.8688524590163934,
+      "mean_disc_margin": -1.5859375
+    }
+  }
+}

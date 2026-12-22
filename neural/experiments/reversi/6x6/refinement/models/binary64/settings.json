@@ -1,0 +1,20 @@
+{
+  "size": 6,
+  "data": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/data.npz",
+  "output": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/binary64",
+  "hidden": [
+    64
+  ],
+  "carry": false,
+  "equivariant": false,
+  "steps": 8000,
+  "every": 500,
+  "batch": 256,
+  "lr": 0.003,
+  "seed": 20261121,
+  "temperature": 0.06,
+  "q_weight": 12.0,
+  "value_weight": 4,
+  "select_readout": "qmax",
+  "data_sha256": "253493ae5d45caf642121ec66cfb18126806c4f3f70f8ea5df1744098d5d1288"
+}

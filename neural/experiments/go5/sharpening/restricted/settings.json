@@ -1,0 +1,11 @@
+{
+  "data": "neural/experiments/go5/data/go5_100000.npz",
+  "extra": "neural/experiments/go5/data/go5_student_12000.npz",
+  "output": "/tmp/mcnn_sharpen/restricted",
+  "quantization": "restricted",
+  "steps": 24000,
+  "every": 1500,
+  "batch": 256,
+  "seed": 7143,
+  "lr": 0.002
+}

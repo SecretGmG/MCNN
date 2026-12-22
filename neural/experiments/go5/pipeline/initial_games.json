@@ -1,0 +1,206 @@
+{
+  "teacher_visits": 32,
+  "initial_position": "Empty board, komi 0, both agent colors; deployment smoke, not held-out generalization.",
+  "models": {
+    "binary128": {
+      "one_shot": {
+        "games": 2,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2,
+        "unfinished": 0,
+        "score_lower_bound": 0.0,
+        "score_upper_bound": 0.0,
+        "mean_margin_completed": -25.0,
+        "mean_agent_decisions": 12.5,
+        "outcomes": [
+          0,
+          0
+        ],
+        "max_additional_moves": 120
+      },
+      "b4_4_2_r4": {
+        "games": 2,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2,
+        "unfinished": 0,
+        "score_lower_bound": 0.0,
+        "score_upper_bound": 0.0,
+        "mean_margin_completed": -10.0,
+        "mean_agent_decisions": 13.5,
+        "outcomes": [
+          0,
+          0
+        ],
+        "max_additional_moves": 120
+      }
+    },
+    "binary64": {
+      "one_shot": {
+        "games": 2,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2,
+        "unfinished": 0,
+        "score_lower_bound": 0.0,
+        "score_upper_bound": 0.0,
+        "mean_margin_completed": -20.5,
+        "mean_agent_decisions": 17.0,
+        "outcomes": [
+          0,
+          0
+        ],
+        "max_additional_moves": 120
+      },
+      "b4_4_2_r2": {
+        "games": 2,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2,
+        "unfinished": 0,
+        "score_lower_bound": 0.0,
+        "score_upper_bound": 0.0,
+        "mean_margin_completed": -13.0,
+        "mean_agent_decisions": 18.5,
+        "outcomes": [
+          0,
+          0
+        ],
+        "max_additional_moves": 120
+      }
+    },
+    "binary96": {
+      "one_shot": {
+        "games": 2,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2,
+        "unfinished": 0,
+        "score_lower_bound": 0.0,
+        "score_upper_bound": 0.0,
+        "mean_margin_completed": -25.0,
+        "mean_agent_decisions": 12.0,
+        "outcomes": [
+          0,
+          0
+        ],
+        "max_additional_moves": 120
+      },
+      "b8_4_2_r2": {
+        "games": 2,
+        "wins": 1,
+        "draws": 0,
+        "losses": 1,
+        "unfinished": 0,
+        "score_lower_bound": 0.5,
+        "score_upper_bound": 0.5,
+        "mean_margin_completed": -6.5,
+        "mean_agent_decisions": 13.5,
+        "outcomes": [
+          1,
+          0
+        ],
+        "max_additional_moves": 120
+      }
+    },
+    "deep128": {
+      "one_shot": {
+        "games": 2,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2,
+        "unfinished": 0,
+        "score_lower_bound": 0.0,
+        "score_upper_bound": 0.0,
+        "mean_margin_completed": -25.0,
+        "mean_agent_decisions": 14.0,
+        "outcomes": [
+          0,
+          0
+        ],
+        "max_additional_moves": 120
+      },
+      "b4_2_r2": {
+        "games": 2,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2,
+        "unfinished": 0,
+        "score_lower_bound": 0.0,
+        "score_upper_bound": 0.0,
+        "mean_margin_completed": -17.5,
+        "mean_agent_decisions": 16.5,
+        "outcomes": [
+          0,
+          0
+        ],
+        "max_additional_moves": 120
+      }
+    },
+    "linear": {
+      "one_shot": {
+        "games": 2,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2,
+        "unfinished": 0,
+        "score_lower_bound": 0.0,
+        "score_upper_bound": 0.0,
+        "mean_margin_completed": -23.0,
+        "mean_agent_decisions": 16.0,
+        "outcomes": [
+          0,
+          0
+        ],
+        "max_additional_moves": 120
+      },
+      "b4_4_2_r2": {
+        "games": 2,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2,
+        "unfinished": 0,
+        "score_lower_bound": 0.0,
+        "score_upper_bound": 0.0,
+        "mean_margin_completed": -17.0,
+        "mean_agent_decisions": 16.0,
+        "outcomes": [
+          0,
+          0
+        ],
+        "max_additional_moves": 120
+      }
+    }
+  },
+  "heuristic_baseline": {
+    "games": 16,
+    "wins": 5,
+    "draws": 0,
+    "losses": 11,
+    "unfinished": 0,
+    "score_lower_bound": 0.3125,
+    "score_upper_bound": 0.3125,
+    "mean_margin_completed": -6.6875,
+    "mean_agent_decisions": 13.25,
+    "outcomes": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "max_additional_moves": 120
+  }
+}

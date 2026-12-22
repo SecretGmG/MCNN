@@ -1,0 +1,69 @@
+{
+  "training_rows": 115998,
+  "training_root_overlap": 0,
+  "validation_test_root_overlap": 0,
+  "checkpoint_validation_test_overlap": 0,
+  "teacher_sha256": "3d8a24697ba25fe4da39af4c2b6bd405907b0ad8295322f5a550fa2d8fe4a2f4",
+  "models": {
+    "binary128": {
+      "max_policy_error": 3.552713678800501e-15,
+      "max_value_error": 8.881784197001252e-16,
+      "checked_inputs": 1024,
+      "folded_bounds": "passed",
+      "weight_range": [
+        -15,
+        15
+      ],
+      "dense_weight_shelves": 10240,
+      "checkpoint_sha256": "9a670344828237c01519ef9339bb77d42b2cc2a99003d0f2205a43774253540b"
+    },
+    "binary64": {
+      "max_policy_error": 3.552713678800501e-15,
+      "max_value_error": 4.440892098500626e-16,
+      "checked_inputs": 1024,
+      "folded_bounds": "passed",
+      "weight_range": [
+        -15,
+        15
+      ],
+      "dense_weight_shelves": 5120,
+      "checkpoint_sha256": "a52281f46986cfdb1b92f37dc77f3f8e29cb835abdf7fa427a727d20a65e5a96"
+    },
+    "binary96": {
+      "max_policy_error": 3.552713678800501e-15,
+      "max_value_error": 8.881784197001252e-16,
+      "checked_inputs": 1024,
+      "folded_bounds": "passed",
+      "weight_range": [
+        -15,
+        15
+      ],
+      "dense_weight_shelves": 7680,
+      "checkpoint_sha256": "934b24c0fee90892caae5a27f26a498e73a1aa40354c520ad495a80f01bbbe50"
+    },
+    "deep128": {
+      "max_policy_error": 7.105427357601002e-15,
+      "max_value_error": 8.881784197001252e-16,
+      "checked_inputs": 1024,
+      "folded_bounds": "passed",
+      "weight_range": [
+        -15,
+        15
+      ],
+      "dense_weight_shelves": 26624,
+      "checkpoint_sha256": "6e1c8a5f4e27c5d0053582c55f6a82db180a37ce8bcaa2e91789ec809ea0a2b5"
+    },
+    "linear": {
+      "max_policy_error": 3.552713678800501e-15,
+      "max_value_error": 8.881784197001252e-16,
+      "checked_inputs": 1024,
+      "folded_bounds": "passed",
+      "weight_range": [
+        -15,
+        15
+      ],
+      "dense_weight_shelves": 1456,
+      "checkpoint_sha256": "05bd37c3357416473b0835fc60832bd28522bf31f2afc05e9d7dea3945b5ea0a"
+    }
+  }
+}

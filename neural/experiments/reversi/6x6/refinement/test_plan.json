@@ -1,0 +1,27 @@
+{
+  "selection_sha256": "9b14e87f4708a8789979731cc5252e722fde6dc0844792098746024ff188f818",
+  "data_sha256": "253493ae5d45caf642121ec66cfb18126806c4f3f70f8ea5df1744098d5d1288",
+  "midgame_positions": 192,
+  "endgame_positions": 96,
+  "opening_pairs": 32,
+  "opponents": [
+    4,
+    6
+  ],
+  "settings": {
+    "binary64": [
+      "one_shot"
+    ],
+    "linear": [
+      "qmax_b4_2_r0"
+    ],
+    "equivariant64": [
+      "qmax_b4_2_2_r2"
+    ],
+    "previous128": [
+      "one_shot",
+      "qmax_b4_2_2_r2"
+    ]
+  },
+  "selection_basis": "Validation game score among latency-bounded, decision-screened candidates; test never selects settings."
+}

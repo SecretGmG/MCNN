@@ -1,0 +1,13 @@
+{
+  "canonical_reachable_states": 12351,
+  "labeled_nonterminal_states": 11494,
+  "initial_black_margin": -8,
+  "split_counts": {
+    "0": 9177,
+    "1": 1148,
+    "2": 1169
+  },
+  "split": "Canonical D4/current-player position hash, 80/10/10. No symmetry orbit crosses a split.",
+  "limitation": "Game trajectories and search descendants may cross split boundaries; this is position-generalization, not disjoint subtrees.",
+  "objective": "Final occupied-disc margin; empty cells are not awarded to the winner."
+}

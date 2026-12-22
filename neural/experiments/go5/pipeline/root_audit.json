@@ -1,0 +1,25 @@
+{
+  "counts": [
+    64,
+    96
+  ],
+  "seed": 77513,
+  "source_games": 74,
+  "corpus_observable_overlap": 0,
+  "validation_test_feature_overlap": 0,
+  "validation_test_game_overlap": 0,
+  "teacher_visits_during_generation": 8,
+  "rules": "positional superko, no suicide, raw area, komi 0",
+  "history": "complete actions retained only for real-game replay and teacher requests; search uses seen positions, not speculative move lists",
+  "mover_counts": {
+    "validation": {
+      "black": 32,
+      "white": 32
+    },
+    "test": {
+      "black": 48,
+      "white": 48
+    }
+  },
+  "mover_balance": "One deterministic legal heuristic-ranked move appended to alternate roots; no candidate scores or teacher evaluations used; all new input orbits excluded from training/validation data."
+}

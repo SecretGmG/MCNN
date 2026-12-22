@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 
 import torch
 
@@ -45,28 +46,34 @@ def build_go_network() -> MinecraftNetwork:
     )
 
 
-def _neighbors(position: int) -> tuple[int, ...]:
-    row, column = divmod(position, BOARD_SIZE)
+def _neighbors(position: int, size: int) -> tuple[int, ...]:
+    row, column = divmod(position, size)
     result = []
     if row:
-        result.append(position - BOARD_SIZE)
-    if row + 1 < BOARD_SIZE:
-        result.append(position + BOARD_SIZE)
+        result.append(position - size)
+    if row + 1 < size:
+        result.append(position + size)
     if column:
         result.append(position - 1)
-    if column + 1 < BOARD_SIZE:
+    if column + 1 < size:
         result.append(position + 1)
     return tuple(result)
 
 
-NEIGHBORS = tuple(_neighbors(position) for position in range(AREA))
+@lru_cache(maxsize=None)
+def _adjacency(size: int) -> tuple[tuple[int, ...], ...]:
+    return tuple(_neighbors(position, size) for position in range(size * size))
+
+
+NEIGHBORS = _adjacency(BOARD_SIZE)
 
 
 @dataclass
 class GoBoard:
-    """No-suicide positional-superko Go with territory and prisoner scoring."""
+    """Square no-suicide positional-superko Go with area and territory scoring."""
 
     cells: list[int]
+    size: int = BOARD_SIZE
     turn: int = 1
     consecutive_passes: int = 0
     black_prisoners: int = 0
@@ -74,8 +81,12 @@ class GoBoard:
     history: list[tuple[int, int]] | None = None
     seen: set[tuple[int, ...]] | None = None
 
-    def __init__(self) -> None:
-        self.cells = [0] * AREA
+    def __init__(self, size: int = BOARD_SIZE) -> None:
+        if type(size) is not int or size < 2:
+            raise ValueError("board size must be an integer of at least two")
+        self.size = size
+        self.neighbors = _adjacency(size)
+        self.cells = [0] * (size * size)
         self.turn = 1
         self.consecutive_passes = 0
         self.black_prisoners = 0
@@ -83,8 +94,12 @@ class GoBoard:
         self.history = []
         self.seen = {tuple(self.cells)}
 
+    @property
+    def pass_move(self) -> int:
+        return len(self.cells)
+
     def clone(self) -> GoBoard:
-        board = GoBoard()
+        board = GoBoard(self.size)
         board.cells = self.cells.copy()
         board.turn = self.turn
         board.consecutive_passes = self.consecutive_passes
@@ -101,7 +116,7 @@ class GoBoard:
         liberties: set[int] = set()
         stack = [position]
         while stack:
-            for neighbor in NEIGHBORS[stack.pop()]:
+            for neighbor in self.neighbors[stack.pop()]:
                 if state[neighbor] == 0:
                     liberties.add(neighbor)
                 elif state[neighbor] == color and neighbor not in stones:
@@ -110,14 +125,14 @@ class GoBoard:
         return stones, liberties
 
     def candidate(self, move: int) -> tuple[list[int], int] | None:
-        if move == PASS_MOVE:
+        if move == self.pass_move:
             return self.cells.copy(), 0
-        if not 0 <= move < AREA or self.cells[move]:
+        if not 0 <= move < self.pass_move or self.cells[move]:
             return None
         state = self.cells.copy()
         state[move] = self.turn
         captured = 0
-        for neighbor in NEIGHBORS[move]:
+        for neighbor in self.neighbors[move]:
             if state[neighbor] != -self.turn:
                 continue
             stones, liberties = self.group(neighbor, state)
@@ -132,7 +147,7 @@ class GoBoard:
     def legal_moves(self) -> list[int]:
         if self.consecutive_passes >= 2:
             return []
-        return [move for move in range(POLICY_OUTPUTS) if self.candidate(move)]
+        return [move for move in range(self.pass_move + 1) if self.candidate(move)]
 
     def play(self, move: int) -> None:
         result = self.candidate(move)
@@ -147,7 +162,7 @@ class GoBoard:
         self.history = [*(self.history or ()), (self.turn, move)]
         self.seen = {*self.seen, tuple(state)} if self.seen is not None else {tuple(state)}
         self.consecutive_passes = (
-            self.consecutive_passes + 1 if move == PASS_MOVE else 0
+            self.consecutive_passes + 1 if move == self.pass_move else 0
         )
         self.turn = -self.turn
 
@@ -168,9 +183,9 @@ class GoBoard:
             int(lead <= -3),
         ]
 
-    def territory_score(self) -> float:
-        black = float(self.black_prisoners)
-        white = float(self.white_prisoners) + KOMI
+    def ownership(self) -> list[int]:
+        """Return stone and single-color region ownership, with neutral points at zero."""
+        owners = self.cells.copy()
         visited: set[int] = set()
         for position, cell in enumerate(self.cells):
             if cell or position in visited:
@@ -180,7 +195,7 @@ class GoBoard:
             stack = [position]
             visited.add(position)
             while stack:
-                for neighbor in NEIGHBORS[stack.pop()]:
+                for neighbor in self.neighbors[stack.pop()]:
                     color = self.cells[neighbor]
                     if color:
                         borders.add(color)
@@ -188,11 +203,23 @@ class GoBoard:
                         visited.add(neighbor)
                         region.add(neighbor)
                         stack.append(neighbor)
-            if borders == {1}:
-                black += len(region)
-            elif borders == {-1}:
-                white += len(region)
-        return black - white
+            if len(borders) == 1:
+                owner = next(iter(borders))
+                for point in region:
+                    owners[point] = owner
+        return owners
+
+    def raw_area_margin(self) -> int:
+        """Black minus White area, with live stones counted as placed."""
+        return sum(self.ownership())
+
+    def territory_score(self) -> float:
+        territory = sum(
+            owner
+            for owner, color in zip(self.ownership(), self.cells, strict=True)
+            if not color
+        )
+        return self.black_prisoners - self.white_prisoners - KOMI + territory
 
 
 @torch.no_grad()

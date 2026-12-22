@@ -1,0 +1,36 @@
+{
+  "mode": "rejection",
+  "steps": 10000,
+  "seed": 19217,
+  "name": "refined_clean",
+  "warm_start": "letters/artifacts/hex12_strokes/stroke_clean/network.json",
+  "distill": 0.75,
+  "teacher_checkpoint": "letters/artifacts/hex12_strokes/baseline/network.json",
+  "hidden_lr": 0.0015,
+  "head_lr": 0.015,
+  "negative_weight": 1.2,
+  "refresh_collection": false,
+  "output": null,
+  "result_file": null,
+  "cross_source_rasters_removed": {
+    "scan_train": 37,
+    "grid_train": 1,
+    "synthetic_train": 2623,
+    "stroke_train": 22,
+    "other_train": 0
+  },
+  "architecture": [
+    144,
+    128,
+    16
+  ],
+  "weight_range": [
+    -15,
+    15
+  ],
+  "memory_limit_gb": 12,
+  "selection": "validation only; 3*human + scan + strokes - rejection penalties; quality penalties below scan .88, human .93",
+  "heldout_tests_used_for_training_or_selection": false,
+  "frozen_sha256": "54f0755ebfb950466ecf1576f40eb2364e65ccda01f38616aaa24d2be7768f60",
+  "strokes_sha256": "3f23438be7cfbbacb05b605a43a2c75230b0597c4f73d09e1ad40887e0b1261d"
+}

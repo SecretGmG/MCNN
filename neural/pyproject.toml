@@ -6,6 +6,7 @@ requires-python = ">=3.11"
 dependencies = ["torch", "numpy", "mcnn-binary", "mcnn"]
 [project.scripts]
 mcnn-network-export = "mcnn_neural.cli:main"
+mcnn-search = "mcnn_neural.search.cli:main"
 
 [build-system]
 requires = ["setuptools"]
@@ -22,3 +23,6 @@ dev = ["pytest"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "../binary/src", "../ternary/src", "../shared/src"]
+
+[tool.setuptools.package-data]
+mcnn_neural = ["search/native/*.cpp"]

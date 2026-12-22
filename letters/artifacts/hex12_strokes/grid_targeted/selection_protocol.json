@@ -1,0 +1,90 @@
+{
+  "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/letters/artifacts/hex12_strokes/grid_targeted/pair_preservation/network.json",
+  "sha256": "1ba8469842ef468c10eb462e988699b88df632a85ac8e5eb8c5e42790d22133e",
+  "selection": {
+    "step": 4000,
+    "objective": 5.470625039456645,
+    "validation_gate_passed": true,
+    "cutoff": -84,
+    "spacing": 12,
+    "validation": {
+      "scan_validation": {
+        "total": 5897,
+        "accepted": 5810,
+        "positive": 5897,
+        "correct": 5286,
+        "strict": 5198,
+        "accuracy": 0.896387993895201,
+        "forced_accuracy": 0.896727149397999,
+        "rejected_valid": 87
+      },
+      "human_validation": {
+        "total": 71,
+        "accepted": 71,
+        "positive": 71,
+        "correct": 68,
+        "strict": 66,
+        "accuracy": 0.9577464788732394,
+        "forced_accuracy": 0.9577464788732394,
+        "rejected_valid": 0
+      },
+      "stroke_validation": {
+        "total": 6988,
+        "accepted": 6899,
+        "positive": 6988,
+        "correct": 5961,
+        "strict": 5681,
+        "accuracy": 0.8530337721808815,
+        "forced_accuracy": 0.8538923869490556,
+        "rejected_valid": 89
+      },
+      "negative_validation": {
+        "total": 1024,
+        "accepted": 66,
+        "negative": 1024,
+        "false_accepts": 66,
+        "false_accept_rate": 0.064453125
+      },
+      "other_validation": {
+        "total": 575,
+        "accepted": 131,
+        "negative": 575,
+        "false_accepts": 131,
+        "false_accept_rate": 0.22782608695652173
+      },
+      "grid_challenge_validation": {
+        "total": 287,
+        "accepted": 287,
+        "positive": 287,
+        "correct": 272,
+        "strict": 269,
+        "accuracy": 0.9477351916376306,
+        "forced_accuracy": 0.9477351916376306,
+        "rejected_valid": 0
+      },
+      "grid_8B_validation": {
+        "total": 24,
+        "accepted": 24,
+        "positive": 24,
+        "correct": 22,
+        "strict": 21,
+        "accuracy": 0.9166666666666666,
+        "forced_accuracy": 0.9166666666666666,
+        "rejected_valid": 0
+      }
+    },
+    "reported_training_case": {
+      "total": 1,
+      "accepted": 1,
+      "positive": 1,
+      "correct": 1,
+      "strict": 1,
+      "accuracy": 1.0,
+      "forced_accuracy": 1.0,
+      "rejected_valid": 0
+    },
+    "reported_case_unique_correct": true
+  },
+  "test_used_for_selection": false,
+  "reported_case_is_training_not_validation": true
+}

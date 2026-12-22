@@ -1,0 +1,13 @@
+{
+  "positions": 4000,
+  "games": 149,
+  "mover_counts": {
+    "-1": 1966,
+    "1": 2034
+  },
+  "teacher_visits": 8,
+  "fresh_validation_positions": 64,
+  "fresh_validation_visits": 64,
+  "forbidden_feature_overlap": 0,
+  "seed": 199621
+}

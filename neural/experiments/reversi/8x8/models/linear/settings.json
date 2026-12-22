@@ -1,0 +1,12 @@
+{
+  "size": 8,
+  "data": "neural/experiments/reversi/8x8/data.npz",
+  "output": "neural/experiments/reversi/8x8/models/linear",
+  "hidden": [],
+  "carry": false,
+  "steps": 4000,
+  "every": 500,
+  "batch": 256,
+  "lr": 0.003,
+  "seed": 20261121
+}

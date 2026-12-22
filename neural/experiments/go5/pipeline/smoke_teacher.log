@@ -1,0 +1,29 @@
+2026-11-20 23:13:11+0100: Running with following config:
+dynamicScoreUtilityFactor = 0
+homeDataDir = /tmp/mcnn_go5_teacher
+logToStderr = true
+maxBoardXSizeForNNBuffer = 5
+maxBoardYSizeForNNBuffer = 5
+nnCacheSizePowerOfTwo = 16
+nnMaxBatchSize = 4
+nnMutexPoolSizePowerOfTwo = 10
+numAnalysisThreads = 4
+numEigenThreadsPerModel = 1
+numSearchThreads = 1
+reportAnalysisWinratesAs = SIDETOMOVE
+requireMaxBoardSize = true
+staticScoreUtilityFactor = 1
+winLossUtilityFactor = 0
+
+2026-11-20 23:13:11+0100: Analysis Engine starting...
+2026-11-20 23:13:11+0100: KataGo v1.18.1
+2026-11-20 23:13:11+0100: nnRandSeed0 = 8115665864325177671
+2026-11-20 23:13:11+0100: After dedups: nnModelFile0 = /home/cedricsigrist/Workspace/archives/mcnn-retirement-2026-11-13/mcnn-retired/tools/teacher.txt.gz useFP16 auto
+2026-11-20 23:13:11+0100: Initializing neural net buffer to be size 5 * 5 exactly
+2026-11-20 23:13:12+0100: Eigen (CPU) backend thread 0: Model version 8
+2026-11-20 23:13:12+0100: Eigen (CPU) backend thread 0: Model name: b10c128-s1141046784-d204142634 (convnet, 2994503 params)
+2026-11-20 23:13:12+0100: Loaded config /home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/go5/pipeline/katago.cfg and/or command-line and query overrides
+2026-11-20 23:13:12+0100: Loaded model /home/cedricsigrist/Workspace/archives/mcnn-retirement-2026-11-13/mcnn-retired/tools/teacher.txt.gz
+2026-11-20 23:13:12+0100: Config override: homeDataDir = /tmp/mcnn_go5_teacher
+2026-11-20 23:13:12+0100: Analyzing up to 4 positions at a time in parallel
+2026-11-20 23:13:12+0100: Started, ready to begin handling requests

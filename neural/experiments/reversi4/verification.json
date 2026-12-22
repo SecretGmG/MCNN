@@ -1,0 +1,92 @@
+{
+  "binary32": {
+    "sizes": [
+      32,
+      32,
+      20
+    ],
+    "max_policy_error": 8.881784197001252e-16,
+    "max_value_error": 4.440892098500626e-16,
+    "validation_inputs_checked": 1148,
+    "folded_parameter_bounds": "passed",
+    "weight_range": [
+      -15,
+      15
+    ],
+    "dense_weight_shelves": 1664,
+    "provable_raw_head_lower_bound": 0,
+    "checkpoint_sha256": "babf44276cbb9cc3f7051e4f9c07e441ffd1820c81fe7aca29ef8571491ec9f6"
+  },
+  "binary64": {
+    "sizes": [
+      32,
+      64,
+      20
+    ],
+    "max_policy_error": 1.3322676295501878e-15,
+    "max_value_error": 8.881784197001252e-16,
+    "validation_inputs_checked": 1148,
+    "folded_parameter_bounds": "passed",
+    "weight_range": [
+      -15,
+      15
+    ],
+    "dense_weight_shelves": 3328,
+    "provable_raw_head_lower_bound": 0,
+    "checkpoint_sha256": "4e7411e23adfbd1979748d2c1fabee5c7c5d01a05bc1ee0db7652c71e4fa900c"
+  },
+  "binary96": {
+    "sizes": [
+      32,
+      96,
+      20
+    ],
+    "max_policy_error": 8.881784197001252e-16,
+    "max_value_error": 8.881784197001252e-16,
+    "validation_inputs_checked": 1148,
+    "folded_parameter_bounds": "passed",
+    "weight_range": [
+      -15,
+      15
+    ],
+    "dense_weight_shelves": 4992,
+    "provable_raw_head_lower_bound": 0,
+    "checkpoint_sha256": "a0f863d2422b759c2f1733de3fbabc566db83802535506178b5a9239cb7d75e6"
+  },
+  "deep96": {
+    "sizes": [
+      32,
+      96,
+      96,
+      20
+    ],
+    "max_policy_error": 1.7763568394002505e-15,
+    "max_value_error": 8.881784197001252e-16,
+    "validation_inputs_checked": 1148,
+    "folded_parameter_bounds": "passed",
+    "weight_range": [
+      -15,
+      15
+    ],
+    "dense_weight_shelves": 14208,
+    "provable_raw_head_lower_bound": 0,
+    "checkpoint_sha256": "39693bd58862344cb3715809e3d2af90e9bd88f717d97ec160d35829a26de3c1"
+  },
+  "linear": {
+    "sizes": [
+      32,
+      20
+    ],
+    "max_policy_error": 8.881784197001252e-16,
+    "max_value_error": 8.881784197001252e-16,
+    "validation_inputs_checked": 1148,
+    "folded_parameter_bounds": "passed",
+    "weight_range": [
+      -12,
+      15
+    ],
+    "dense_weight_shelves": 640,
+    "provable_raw_head_lower_bound": 0,
+    "checkpoint_sha256": "d845e016a5db3e3c4e8a3d38b296497eba2fb5a9221f816e5afe53220b18d041"
+  }
+}

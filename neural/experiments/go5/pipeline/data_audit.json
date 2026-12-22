@@ -1,0 +1,20 @@
+{
+  "base_split_rows": [
+    99999,
+    1600,
+    1800
+  ],
+  "removed_train_observable_overlap": 1,
+  "game_disjoint": true,
+  "symmetry_grouped_observable_filter": true,
+  "extra_training_rows": 11999,
+  "two_sided_training_rows": 4000,
+  "two_sided_removed_overlap": 0,
+  "fresh_validation_rows": 64,
+  "source_sha256": {
+    "go5_100000.npz": "1483e5d5cf8898592268d2b56bb665a897da577f53101a69883e7c0f3af62211",
+    "go5_student_12000.npz": "00c7bf44bb9840a7a22051ebe473770113c45005abfe1312c752206ecec533ce",
+    "two_sided.npz": "1e951434bc854986794030c5adabfa80c30a704231325c1806ee5385fd304fb8",
+    "fresh_validation.npz": "ab8a1988171efb884091ecd19abe4a2d6d7df8e50f47b8c5e4a6354b37df1ccc"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "binary128": {
+    "best": "b4_4_2_r4",
+    "best_search": "b4_4_2_r4",
+    "efficient": "one_shot",
+    "near_full": "b8_4_4_r4",
+    "game_settings": [
+      "one_shot",
+      "b4_4_2_r4",
+      "b8_4_4_r4"
+    ]
+  },
+  "binary64": {
+    "best": "b4_4_2_r2",
+    "best_search": "b4_4_2_r2",
+    "efficient": "one_shot",
+    "near_full": "b8_5_2_r4",
+    "game_settings": [
+      "one_shot",
+      "b4_4_2_r2",
+      "b8_5_2_r4"
+    ]
+  },
+  "binary96": {
+    "best": "b8_4_2_r2",
+    "best_search": "b8_4_2_r2",
+    "efficient": "b4_2_r0",
+    "near_full": "b8_4_3_r4",
+    "game_settings": [
+      "one_shot",
+      "b8_4_2_r2",
+      "b8_4_3_r4"
+    ]
+  },
+  "deep128": {
+    "best": "b4_2_r2",
+    "best_search": "b4_2_r2",
+    "efficient": "b4_2_r2",
+    "near_full": "b12_6_3_r4",
+    "game_settings": [
+      "one_shot",
+      "b4_2_r2",
+      "b12_6_3_r4"
+    ]
+  },
+  "linear": {
+    "best": "b4_4_2_r2",
+    "best_search": "b4_4_2_r2",
+    "efficient": "one_shot",
+    "near_full": "b4_4_2_r2",
+    "game_settings": [
+      "one_shot",
+      "b4_4_2_r2"
+    ]
+  }
+}

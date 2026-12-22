@@ -1,0 +1,607 @@
+{
+  "conclusion": "No consistent benefit from fixed-frontier search; models are not strong Go bots.",
+  "timing_scope": "Conditional model-core seconds at 20 TPS; excludes rules, history, ranking, controller and feedback transport.",
+  "training_rows": 115998,
+  "test_positions": 96,
+  "teacher": "KataGo approximate analysis, not exact optimal play",
+  "models": {
+    "binary128": {
+      "sizes": [
+        52,
+        128,
+        28
+      ],
+      "capacity": 129,
+      "value_rmse_points": 7.772228892637808,
+      "checkpoint_sha256": "9a670344828237c01519ef9339bb77d42b2cc2a99003d0f2205a43774253540b",
+      "modes": {
+        "one_shot": {
+          "mean_estimated_point_loss": 1.6818070252499997,
+          "within_2_points_of_teacher": 0.84375,
+          "point_gain_vs_one_shot": 0.0,
+          "gain_bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "seconds": 32.05,
+          "heuristic": {
+            "games": 32,
+            "wins": 16,
+            "draws": 1,
+            "losses": 15,
+            "unfinished": 0,
+            "score_lower_bound": 0.515625
+          },
+          "katago": {
+            "games": 16,
+            "wins": 5,
+            "draws": 0,
+            "losses": 11,
+            "unfinished": 0,
+            "score_lower_bound": 0.3125
+          }
+        },
+        "b4_4_2_r4": {
+          "mean_estimated_point_loss": 2.909766875385417,
+          "within_2_points_of_teacher": 0.7916666666666666,
+          "point_gain_vs_one_shot": -1.2279598501354168,
+          "gain_bootstrap95": [
+            -2.6758467440577154,
+            -0.038692651761192104
+          ],
+          "seconds": 277.6,
+          "heuristic": {
+            "games": 32,
+            "wins": 16,
+            "draws": 0,
+            "losses": 16,
+            "unfinished": 0,
+            "score_lower_bound": 0.5
+          },
+          "katago": {
+            "games": 16,
+            "wins": 5,
+            "draws": 0,
+            "losses": 11,
+            "unfinished": 0,
+            "score_lower_bound": 0.3125
+          }
+        },
+        "b8_4_4_r4": {
+          "mean_estimated_point_loss": 2.6837903855,
+          "within_2_points_of_teacher": 0.8125,
+          "point_gain_vs_one_shot": -1.0019833602500001,
+          "gain_bootstrap95": [
+            -2.161590550684847,
+            -0.05962435232892886
+          ],
+          "seconds": 330.6,
+          "heuristic": {
+            "games": 32,
+            "wins": 18,
+            "draws": 0,
+            "losses": 14,
+            "unfinished": 0,
+            "score_lower_bound": 0.5625
+          }
+        }
+      }
+    },
+    "binary64": {
+      "sizes": [
+        52,
+        64,
+        28
+      ],
+      "capacity": 84,
+      "value_rmse_points": 7.68209968070218,
+      "checkpoint_sha256": "a52281f46986cfdb1b92f37dc77f3f8e29cb835abdf7fa427a727d20a65e5a96",
+      "modes": {
+        "one_shot": {
+          "mean_estimated_point_loss": 2.4015652598000004,
+          "within_2_points_of_teacher": 0.8229166666666666,
+          "point_gain_vs_one_shot": 0.0,
+          "gain_bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "seconds": 20.85,
+          "heuristic": {
+            "games": 32,
+            "wins": 13,
+            "draws": 0,
+            "losses": 19,
+            "unfinished": 0,
+            "score_lower_bound": 0.40625
+          },
+          "katago": {
+            "games": 16,
+            "wins": 6,
+            "draws": 0,
+            "losses": 10,
+            "unfinished": 0,
+            "score_lower_bound": 0.375
+          }
+        },
+        "b4_4_2_r2": {
+          "mean_estimated_point_loss": 2.8502691653854164,
+          "within_2_points_of_teacher": 0.7395833333333334,
+          "point_gain_vs_one_shot": -0.4487039055854167,
+          "gain_bootstrap95": [
+            -1.607891458203936,
+            0.791202620063958
+          ],
+          "seconds": 145.8,
+          "heuristic": {
+            "games": 32,
+            "wins": 20,
+            "draws": 0,
+            "losses": 12,
+            "unfinished": 0,
+            "score_lower_bound": 0.625
+          },
+          "katago": {
+            "games": 16,
+            "wins": 4,
+            "draws": 0,
+            "losses": 12,
+            "unfinished": 0,
+            "score_lower_bound": 0.25
+          }
+        },
+        "b8_5_2_r4": {
+          "mean_estimated_point_loss": 3.7897895252666665,
+          "within_2_points_of_teacher": 0.7083333333333334,
+          "point_gain_vs_one_shot": -1.3882242654666666,
+          "gain_bootstrap95": [
+            -3.0080772677585683,
+            0.0702533316844693
+          ],
+          "seconds": 218.8,
+          "heuristic": {
+            "games": 32,
+            "wins": 14,
+            "draws": 1,
+            "losses": 17,
+            "unfinished": 0,
+            "score_lower_bound": 0.453125
+          }
+        }
+      }
+    },
+    "binary96": {
+      "sizes": [
+        52,
+        96,
+        28
+      ],
+      "capacity": 107,
+      "value_rmse_points": 7.735104921338812,
+      "checkpoint_sha256": "934b24c0fee90892caae5a27f26a498e73a1aa40354c520ad495a80f01bbbe50",
+      "modes": {
+        "one_shot": {
+          "mean_estimated_point_loss": 2.809432137625,
+          "within_2_points_of_teacher": 0.8020833333333334,
+          "point_gain_vs_one_shot": 0.0,
+          "gain_bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "seconds": 26.45,
+          "heuristic": {
+            "games": 32,
+            "wins": 11,
+            "draws": 2,
+            "losses": 19,
+            "unfinished": 0,
+            "score_lower_bound": 0.375
+          },
+          "katago": {
+            "games": 16,
+            "wins": 6,
+            "draws": 0,
+            "losses": 10,
+            "unfinished": 0,
+            "score_lower_bound": 0.375
+          }
+        },
+        "b8_4_2_r2": {
+          "mean_estimated_point_loss": 3.1448852684749995,
+          "within_2_points_of_teacher": 0.7395833333333334,
+          "point_gain_vs_one_shot": -0.3354531308500001,
+          "gain_bootstrap95": [
+            -1.4472850344987753,
+            0.7448362257119112
+          ],
+          "seconds": 200.7,
+          "heuristic": {
+            "games": 32,
+            "wins": 20,
+            "draws": 0,
+            "losses": 12,
+            "unfinished": 0,
+            "score_lower_bound": 0.625
+          },
+          "katago": {
+            "games": 16,
+            "wins": 4,
+            "draws": 0,
+            "losses": 12,
+            "unfinished": 0,
+            "score_lower_bound": 0.25
+          }
+        },
+        "b8_4_3_r4": {
+          "mean_estimated_point_loss": 2.7345022976562503,
+          "within_2_points_of_teacher": 0.75,
+          "point_gain_vs_one_shot": 0.07492983996875002,
+          "gain_bootstrap95": [
+            -1.045135964616195,
+            1.1705803134026846
+          ],
+          "seconds": 270.2,
+          "heuristic": {
+            "games": 32,
+            "wins": 17,
+            "draws": 0,
+            "losses": 15,
+            "unfinished": 0,
+            "score_lower_bound": 0.53125
+          }
+        }
+      }
+    },
+    "deep128": {
+      "sizes": [
+        52,
+        128,
+        128,
+        28
+      ],
+      "capacity": 223,
+      "value_rmse_points": 7.708200459308455,
+      "checkpoint_sha256": "6e1c8a5f4e27c5d0053582c55f6a82db180a37ce8bcaa2e91789ec809ea0a2b5",
+      "modes": {
+        "one_shot": {
+          "mean_estimated_point_loss": 1.7787891685208335,
+          "within_2_points_of_teacher": 0.84375,
+          "point_gain_vs_one_shot": 0.0,
+          "gain_bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "seconds": 55.55,
+          "heuristic": {
+            "games": 32,
+            "wins": 17,
+            "draws": 1,
+            "losses": 14,
+            "unfinished": 0,
+            "score_lower_bound": 0.546875
+          },
+          "katago": {
+            "games": 16,
+            "wins": 5,
+            "draws": 1,
+            "losses": 10,
+            "unfinished": 0,
+            "score_lower_bound": 0.34375
+          }
+        },
+        "b4_2_r2": {
+          "mean_estimated_point_loss": 2.6462594920416667,
+          "within_2_points_of_teacher": 0.7708333333333334,
+          "point_gain_vs_one_shot": -0.8674703235208333,
+          "gain_bootstrap95": [
+            -2.639564406198197,
+            0.6869032257963447
+          ],
+          "seconds": 282.7,
+          "heuristic": {
+            "games": 32,
+            "wins": 15,
+            "draws": 0,
+            "losses": 17,
+            "unfinished": 0,
+            "score_lower_bound": 0.46875
+          },
+          "katago": {
+            "games": 16,
+            "wins": 3,
+            "draws": 0,
+            "losses": 13,
+            "unfinished": 0,
+            "score_lower_bound": 0.1875
+          }
+        },
+        "b12_6_3_r4": {
+          "mean_estimated_point_loss": 2.9522203396145827,
+          "within_2_points_of_teacher": 0.7604166666666666,
+          "point_gain_vs_one_shot": -1.17343117109375,
+          "gain_bootstrap95": [
+            -2.3599992065578292,
+            -0.013660424507368079
+          ],
+          "seconds": 573.6,
+          "heuristic": {
+            "games": 32,
+            "wins": 10,
+            "draws": 1,
+            "losses": 21,
+            "unfinished": 0,
+            "score_lower_bound": 0.328125
+          }
+        }
+      }
+    },
+    "linear": {
+      "sizes": [
+        52,
+        28
+      ],
+      "capacity": 35,
+      "value_rmse_points": 12.931307393573867,
+      "checkpoint_sha256": "05bd37c3357416473b0835fc60832bd28522bf31f2afc05e9d7dea3945b5ea0a",
+      "modes": {
+        "one_shot": {
+          "mean_estimated_point_loss": 4.556159146291667,
+          "within_2_points_of_teacher": 0.625,
+          "point_gain_vs_one_shot": 0.0,
+          "gain_bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "seconds": 8.55,
+          "heuristic": {
+            "games": 32,
+            "wins": 15,
+            "draws": 1,
+            "losses": 16,
+            "unfinished": 0,
+            "score_lower_bound": 0.484375
+          },
+          "katago": {
+            "games": 16,
+            "wins": 4,
+            "draws": 0,
+            "losses": 12,
+            "unfinished": 0,
+            "score_lower_bound": 0.25
+          }
+        },
+        "b4_4_2_r2": {
+          "mean_estimated_point_loss": 4.11576618633125,
+          "within_2_points_of_teacher": 0.6979166666666666,
+          "point_gain_vs_one_shot": 0.44039295996041666,
+          "gain_bootstrap95": [
+            -0.7204158039293451,
+            1.5933911734941535
+          ],
+          "seconds": 72.1,
+          "heuristic": {
+            "games": 32,
+            "wins": 10,
+            "draws": 0,
+            "losses": 22,
+            "unfinished": 0,
+            "score_lower_bound": 0.3125
+          },
+          "katago": {
+            "games": 16,
+            "wins": 3,
+            "draws": 0,
+            "losses": 13,
+            "unfinished": 0,
+            "score_lower_bound": 0.1875
+          }
+        }
+      }
+    }
+  },
+  "initial_position_smoke": {
+    "teacher_visits": 32,
+    "initial_position": "Empty board, komi 0, both agent colors; deployment smoke, not held-out generalization.",
+    "models": {
+      "binary128": {
+        "one_shot": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "unfinished": 0,
+          "score_lower_bound": 0.0,
+          "score_upper_bound": 0.0,
+          "mean_margin_completed": -25.0,
+          "mean_agent_decisions": 12.5,
+          "outcomes": [
+            0,
+            0
+          ],
+          "max_additional_moves": 120
+        },
+        "b4_4_2_r4": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "unfinished": 0,
+          "score_lower_bound": 0.0,
+          "score_upper_bound": 0.0,
+          "mean_margin_completed": -10.0,
+          "mean_agent_decisions": 13.5,
+          "outcomes": [
+            0,
+            0
+          ],
+          "max_additional_moves": 120
+        }
+      },
+      "binary64": {
+        "one_shot": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "unfinished": 0,
+          "score_lower_bound": 0.0,
+          "score_upper_bound": 0.0,
+          "mean_margin_completed": -20.5,
+          "mean_agent_decisions": 17.0,
+          "outcomes": [
+            0,
+            0
+          ],
+          "max_additional_moves": 120
+        },
+        "b4_4_2_r2": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "unfinished": 0,
+          "score_lower_bound": 0.0,
+          "score_upper_bound": 0.0,
+          "mean_margin_completed": -13.0,
+          "mean_agent_decisions": 18.5,
+          "outcomes": [
+            0,
+            0
+          ],
+          "max_additional_moves": 120
+        }
+      },
+      "binary96": {
+        "one_shot": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "unfinished": 0,
+          "score_lower_bound": 0.0,
+          "score_upper_bound": 0.0,
+          "mean_margin_completed": -25.0,
+          "mean_agent_decisions": 12.0,
+          "outcomes": [
+            0,
+            0
+          ],
+          "max_additional_moves": 120
+        },
+        "b8_4_2_r2": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "unfinished": 0,
+          "score_lower_bound": 0.5,
+          "score_upper_bound": 0.5,
+          "mean_margin_completed": -6.5,
+          "mean_agent_decisions": 13.5,
+          "outcomes": [
+            1,
+            0
+          ],
+          "max_additional_moves": 120
+        }
+      },
+      "deep128": {
+        "one_shot": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "unfinished": 0,
+          "score_lower_bound": 0.0,
+          "score_upper_bound": 0.0,
+          "mean_margin_completed": -25.0,
+          "mean_agent_decisions": 14.0,
+          "outcomes": [
+            0,
+            0
+          ],
+          "max_additional_moves": 120
+        },
+        "b4_2_r2": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "unfinished": 0,
+          "score_lower_bound": 0.0,
+          "score_upper_bound": 0.0,
+          "mean_margin_completed": -17.5,
+          "mean_agent_decisions": 16.5,
+          "outcomes": [
+            0,
+            0
+          ],
+          "max_additional_moves": 120
+        }
+      },
+      "linear": {
+        "one_shot": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "unfinished": 0,
+          "score_lower_bound": 0.0,
+          "score_upper_bound": 0.0,
+          "mean_margin_completed": -23.0,
+          "mean_agent_decisions": 16.0,
+          "outcomes": [
+            0,
+            0
+          ],
+          "max_additional_moves": 120
+        },
+        "b4_4_2_r2": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "unfinished": 0,
+          "score_lower_bound": 0.0,
+          "score_upper_bound": 0.0,
+          "mean_margin_completed": -17.0,
+          "mean_agent_decisions": 16.0,
+          "outcomes": [
+            0,
+            0
+          ],
+          "max_additional_moves": 120
+        }
+      }
+    },
+    "heuristic_baseline": {
+      "games": 16,
+      "wins": 5,
+      "draws": 0,
+      "losses": 11,
+      "unfinished": 0,
+      "score_lower_bound": 0.3125,
+      "score_upper_bound": 0.3125,
+      "mean_margin_completed": -6.6875,
+      "mean_agent_decisions": 13.25,
+      "outcomes": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "max_additional_moves": 120
+    }
+  }
+}

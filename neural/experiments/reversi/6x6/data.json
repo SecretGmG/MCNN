@@ -1,0 +1,17 @@
+{
+  "size": 6,
+  "games": 1200,
+  "positions": 31923,
+  "depth": 4,
+  "exact_empty": 8,
+  "seed": 20261121,
+  "split_counts": {
+    "0": 25393,
+    "1": 3239,
+    "2": 3291
+  },
+  "split": "Canonical mover-relative position hash; no symmetry orbit crosses splits. Trajectories and search descendants may cross splits.",
+  "teacher": "Bounded alpha-beta with handcrafted evaluation; exact only when within endgame threshold.",
+  "teacher_source_sha256": "915fccdd130848c7ee6b48de9ba6207ab148da1353373715ad981fdd25f7be77",
+  "seconds": 85.62094401200011
+}

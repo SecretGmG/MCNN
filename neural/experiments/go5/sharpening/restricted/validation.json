@@ -1,0 +1,17 @@
+{
+  "step": 22500,
+  "elapsed": 223.6177659899986,
+  "progress": 0.9375,
+  "layers": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "quantization": 1.0,
+  "conversion_mean_error": 0.0,
+  "loss": 2.028336186891043,
+  "top1": 0.578125,
+  "tie_rate": 0.3575
+}

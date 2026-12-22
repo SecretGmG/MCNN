@@ -1,0 +1,12 @@
+{
+  "data": "neural/experiments/go5/data/go5_100000.npz",
+  "extra": "neural/experiments/go5/data/go5_student_12000.npz",
+  "output": "/tmp/go5_raw_five_bit",
+  "quantization": "five_bit",
+  "raw_output": true,
+  "steps": 24000,
+  "every": 1000,
+  "batch": 256,
+  "seed": 7143,
+  "lr": 0.002
+}

@@ -87,3 +87,22 @@ screen template's observer, blue concrete, and copper bulb pattern. The
 first layer's weight columns are permuted to match the diagonal drops.
 The manifest lists the pixel coordinates in logical row-major order and
 the clock lever coordinate.
+
+## Pipeline search
+
+[Algorithm, storage constraints and timing model](SEARCH.md).
+`mcnn_neural.search` provides a game-independent fixed-frontier search,
+replaceable batched policy/value evaluator, and a runtime budget in GT, RT and
+seconds. The executable example uses exact 4×4/6×6 Reversi rules and an
+explicitly untrained heuristic. It creates no schematic or trained model.
+
+```sh
+uv run --project neural mcnn-search --size 4 --branching 4 2 --rollout-depth 2 --latency-rt 400
+uv run --project neural mcnn-search --estimate-only --branching 4 4 10 --rollout-depth 4 --queue-capacity 160 --latency-rt 400
+```
+
+The [6×6/8×8 Reversi pilots](experiments/reversi/README.md) compare calibrated
+move-value and position-value search with shared rules, teaching and timing code.
+
+The [6×6 refinement](experiments/reversi/6x6/refinement/README.md) documents
+the compact search candidate, frozen evaluation and mandatory memory guard.

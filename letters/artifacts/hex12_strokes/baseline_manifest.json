@@ -1,0 +1,40 @@
+{
+  "model_sha256": "95072364d52c896abdffc29af5c3063b6b315c5b8f719b969a11913d32525d67",
+  "frozen_sha256": "54f0755ebfb950466ecf1576f40eb2364e65ccda01f38616aaa24d2be7768f60",
+  "data_version": "0c081ab9b98cedf3a14ee6b617bee79763933c2e2dfdd02e683ed9d35af184e5",
+  "collection_answers": 881,
+  "split_sizes": {
+    "train": 227994,
+    "grid": 3793,
+    "scan_validation": 5897,
+    "human_validation": 71,
+    "scan_test": 10368,
+    "personal_check": 18,
+    "negative_train": 4096,
+    "negative_validation": 1024,
+    "negative_test": 1024
+  },
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "architecture": [
+    144,
+    128,
+    16
+  ]
+}

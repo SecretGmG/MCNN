@@ -1,0 +1,9 @@
+{
+  "step": 2000,
+  "seconds": 13.2450270479967,
+  "positions": 1024,
+  "teacher_best_agreement": 0.6083984375,
+  "mean_teacher_disc_regret": 1.807414979889927,
+  "value_rmse_discs": 8.212855664673432,
+  "qmax_rmse_discs": 7.818244790018995
+}

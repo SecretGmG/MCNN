@@ -1,0 +1,21 @@
+{
+  "teacher_depth": 6,
+  "exact_empty": 8,
+  "games": 400,
+  "seed": 20261122,
+  "positions": 35469,
+  "split_counts": [
+    33408,
+    1031,
+    1030
+  ],
+  "teacher_sha256": "fbf4747ff892f9e4b7e2f976925136d356ce75f18150f6f9389af19b4cb78f47",
+  "old_data_sha256": "ad81acc9721bd698db235f2af0241035c6d483ae57d0c93a8239d9869dc1861a",
+  "student_sha256": "8208b49752eb34c179e1b14f38c9efa1f192118f2130b47260ef15ac942eda5c",
+  "fresh_holdouts": "New source games, disjoint symmetry orbits, all old observed inputs excluded.",
+  "training_excludes_old_holdouts": true,
+  "fresh_source_game_overlap": 0,
+  "orbit_overlap": 0,
+  "game_openings": "Fresh eight-ply random openings; root orbits excluded from all retained data and old corpus.",
+  "seconds": 1217.5654141740006
+}

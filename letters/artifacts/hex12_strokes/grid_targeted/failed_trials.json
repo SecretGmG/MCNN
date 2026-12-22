@@ -1,0 +1,44 @@
+[
+  {
+    "name": "candidate",
+    "reason": "Uniform font replay hurt scan validation.",
+    "settings": {
+      "steps": 6000,
+      "seed": 19217,
+      "head_lr": 0.015,
+      "hidden_lr": 0.0015,
+      "freeze_hidden": null,
+      "residual": null,
+      "distill": 0.75,
+      "anchor_strength": null
+    }
+  },
+  {
+    "name": "head_refinement",
+    "reason": "Generic output retraining drifted scan and rejection scores.",
+    "settings": {
+      "steps": 5000,
+      "seed": 19217,
+      "head_lr": 0.003,
+      "hidden_lr": 0.006,
+      "freeze_hidden": true,
+      "residual": null,
+      "distill": 2.0,
+      "anchor_strength": null
+    }
+  },
+  {
+    "name": "residual_head",
+    "reason": "Corrected the example but biased scanned B toward 8.",
+    "settings": {
+      "steps": 5000,
+      "seed": 19217,
+      "head_lr": 0.003,
+      "hidden_lr": 0.006,
+      "freeze_hidden": true,
+      "residual": true,
+      "distill": 0,
+      "anchor_strength": 8.0
+    }
+  }
+]

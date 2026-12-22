@@ -1,0 +1,7 @@
+{
+  "recipe": "stroke_confidence_v1",
+  "collection_version": "frozen_baseline",
+  "warm_start": "letters/artifacts/hex12_strokes/grid_targeted/baseline/network.json",
+  "stroke_sha256": "3f23438be7cfbbacb05b605a43a2c75230b0597c4f73d09e1ad40887e0b1261d",
+  "test_used_for_selection": false
+}

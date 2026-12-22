@@ -1,0 +1,46 @@
+{
+  "binary128": {
+    "value": "value_b4_2_2_r0",
+    "qmax": "qmax_b4_2_2_r0"
+  },
+  "binary48": {
+    "value": "value_b4_2_2_r2",
+    "qmax": "qmax_b4_2_r0"
+  },
+  "binary64": {
+    "value": "value_b4_2_r0",
+    "qmax": "qmax_b8_8_r0"
+  },
+  "binary96": {
+    "value": "value_b4_4_r0",
+    "qmax": "qmax_b4_2_2_r0"
+  },
+  "carry128": {
+    "value": "value_b8_8_r0",
+    "qmax": "qmax_b4_2_r1"
+  },
+  "control128": {
+    "value": "value_b4_2_r0",
+    "qmax": "qmax_b4_2_2_r0"
+  },
+  "deep64": {
+    "value": "value_b8_4_r0",
+    "qmax": "qmax_b4_4_r0"
+  },
+  "equivariant64": {
+    "value": "value_b4_2_r2",
+    "qmax": "qmax_b4_2_2_r2"
+  },
+  "linear": {
+    "value": "value_b4_4_r0",
+    "qmax": "qmax_b4_2_r0"
+  },
+  "previous128": {
+    "value": "value_b8_8_r0",
+    "qmax": "qmax_b4_2_2_r0"
+  },
+  "wdl64": {
+    "value": "value_b2_r0",
+    "qmax": "qmax_b2_r0"
+  }
+}

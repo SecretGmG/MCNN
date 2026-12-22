@@ -3,10 +3,13 @@
 Minecraft neural-network engines with one typed network builder and exporter.
 
 - [`neural/`](neural/README.md): the canonical `Network` model, explicit arithmetic/activation/encoding modules, and hardware-section compiler.
+- [Pipeline search](neural/SEARCH.md): fixed-branching minimax, greedy frontier rollouts, and an explicit runtime estimator.
 - [`binary/`](binary/README.md): integer-weight binary model with parallel snake, folded v2 and unfolded v1 hardware.
 - [`ternary/`](ternary/README.md): native ternary-weight streamed engine and event-ROM compiler.
 - [`shared/`](shared/README.md): canonical barrel/bookshelf constants, named block/item encoding and hardware utilities.
 - [`letters/`](letters/README.md): the current 12×12 hexadecimal recognizer, curated data, training and webapp.
+- [4×4 Reversi models and search](neural/experiments/reversi4/README.md): exact-oracle training, one-shot/search comparisons and conditional pipeline runtime budgets.
+- [`neural/experiments/go5/`](neural/experiments/go5/README.md): fixed-White 5×5 Go, depth experiments, and the folded policy export.
 - [`neural/experiments/go7/`](neural/experiments/go7/README.md): 7×7 Go training, evaluation, and folded policy export.
 - [`queuennect4/`](queuennect4/README.md): reusable game rules, search opponents and evaluation tools; generated NN experiment data was retired.
 

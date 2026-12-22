@@ -1,0 +1,22 @@
+{
+  "before": {
+    "total": 81,
+    "accepted": 81,
+    "positive": 81,
+    "correct": 77,
+    "strict": 76,
+    "accuracy": 0.9506172839506173,
+    "forced_accuracy": 0.9506172839506173,
+    "rejected_valid": 0
+  },
+  "after": {
+    "total": 81,
+    "accepted": 81,
+    "positive": 81,
+    "correct": 77,
+    "strict": 75,
+    "accuracy": 0.9506172839506173,
+    "forced_accuracy": 0.9506172839506173,
+    "rejected_valid": 0
+  }
+}

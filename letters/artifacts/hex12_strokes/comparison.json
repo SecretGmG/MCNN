@@ -1,0 +1,621 @@
+{
+  "baseline": {
+    "scan_validation": {
+      "total": 5897,
+      "accepted": 5896,
+      "positive": 5897,
+      "correct": 5356,
+      "strict": 5262,
+      "accuracy": 0.9082584364931321,
+      "forced_accuracy": 0.9082584364931321,
+      "rejected_valid": 1
+    },
+    "human_validation": {
+      "total": 71,
+      "accepted": 71,
+      "positive": 71,
+      "correct": 68,
+      "strict": 65,
+      "accuracy": 0.9577464788732394,
+      "forced_accuracy": 0.9577464788732394,
+      "rejected_valid": 0
+    },
+    "stroke_validation": {
+      "total": 6988,
+      "accepted": 6987,
+      "positive": 6988,
+      "correct": 5058,
+      "strict": 4666,
+      "accuracy": 0.7238122495706926,
+      "forced_accuracy": 0.7238122495706926,
+      "rejected_valid": 1
+    },
+    "negative_validation": {
+      "total": 1024,
+      "accepted": 1017,
+      "negative": 1024,
+      "false_accepts": 1017,
+      "false_accept_rate": 0.9931640625
+    },
+    "other_validation": {
+      "total": 575,
+      "accepted": 575,
+      "negative": 575,
+      "false_accepts": 575,
+      "false_accept_rate": 1.0
+    },
+    "scan_test": {
+      "total": 10368,
+      "accepted": 10362,
+      "positive": 10368,
+      "correct": 9149,
+      "strict": 9000,
+      "accuracy": 0.8824266975308642,
+      "forced_accuracy": 0.8824266975308642,
+      "rejected_valid": 6
+    },
+    "stroke_test": {
+      "total": 16417,
+      "accepted": 16410,
+      "positive": 16417,
+      "correct": 11810,
+      "strict": 11034,
+      "accuracy": 0.7193762563196686,
+      "forced_accuracy": 0.7193762563196686,
+      "rejected_valid": 7
+    },
+    "negative_test": {
+      "total": 1024,
+      "accepted": 1021,
+      "negative": 1024,
+      "false_accepts": 1021,
+      "false_accept_rate": 0.9970703125,
+      "families": {
+        "blank": {
+          "total": 171,
+          "accepted": 171,
+          "negative": 171,
+          "false_accepts": 171,
+          "false_accept_rate": 1.0
+        },
+        "checkerboard": {
+          "total": 170,
+          "accepted": 170,
+          "negative": 170,
+          "false_accepts": 170,
+          "false_accept_rate": 1.0
+        },
+        "dense_noise": {
+          "total": 170,
+          "accepted": 170,
+          "negative": 170,
+          "false_accepts": 170,
+          "false_accept_rate": 1.0
+        },
+        "scattered": {
+          "total": 171,
+          "accepted": 170,
+          "negative": 171,
+          "false_accepts": 170,
+          "false_accept_rate": 0.9941520467836257
+        },
+        "solid": {
+          "total": 171,
+          "accepted": 169,
+          "negative": 171,
+          "false_accepts": 169,
+          "false_accept_rate": 0.9883040935672515
+        },
+        "speck": {
+          "total": 171,
+          "accepted": 171,
+          "negative": 171,
+          "false_accepts": 171,
+          "false_accept_rate": 1.0
+        }
+      }
+    },
+    "other_test": {
+      "total": 1440,
+      "accepted": 1440,
+      "negative": 1440,
+      "false_accepts": 1440,
+      "false_accept_rate": 1.0
+    },
+    "personal_check": {
+      "total": 18,
+      "accepted": 18,
+      "positive": 18,
+      "correct": 15,
+      "strict": 13,
+      "accuracy": 0.8333333333333334,
+      "forced_accuracy": 0.8333333333333334,
+      "rejected_valid": 0
+    },
+    "blank_scores": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "stroke_only": {
+    "scan_validation": {
+      "total": 5897,
+      "accepted": 5897,
+      "positive": 5897,
+      "correct": 5311,
+      "strict": 5217,
+      "accuracy": 0.9006274376801764,
+      "forced_accuracy": 0.9006274376801764,
+      "rejected_valid": 0
+    },
+    "human_validation": {
+      "total": 71,
+      "accepted": 71,
+      "positive": 71,
+      "correct": 67,
+      "strict": 64,
+      "accuracy": 0.9436619718309859,
+      "forced_accuracy": 0.9436619718309859,
+      "rejected_valid": 0
+    },
+    "stroke_validation": {
+      "total": 6988,
+      "accepted": 6988,
+      "positive": 6988,
+      "correct": 5890,
+      "strict": 5657,
+      "accuracy": 0.8428734974241557,
+      "forced_accuracy": 0.8428734974241557,
+      "rejected_valid": 0
+    },
+    "negative_validation": {
+      "total": 1024,
+      "accepted": 851,
+      "negative": 1024,
+      "false_accepts": 851,
+      "false_accept_rate": 0.8310546875
+    },
+    "other_validation": {
+      "total": 575,
+      "accepted": 575,
+      "negative": 575,
+      "false_accepts": 575,
+      "false_accept_rate": 1.0
+    },
+    "scan_test": {
+      "total": 10368,
+      "accepted": 10365,
+      "positive": 10368,
+      "correct": 9016,
+      "strict": 8874,
+      "accuracy": 0.8695987654320988,
+      "forced_accuracy": 0.8695987654320988,
+      "rejected_valid": 3
+    },
+    "stroke_test": {
+      "total": 16417,
+      "accepted": 16417,
+      "positive": 16417,
+      "correct": 13899,
+      "strict": 13475,
+      "accuracy": 0.8466224036060181,
+      "forced_accuracy": 0.8466224036060181,
+      "rejected_valid": 0
+    },
+    "negative_test": {
+      "total": 1024,
+      "accepted": 852,
+      "negative": 1024,
+      "false_accepts": 852,
+      "false_accept_rate": 0.83203125,
+      "families": {
+        "blank": {
+          "total": 171,
+          "accepted": 0,
+          "negative": 171,
+          "false_accepts": 0,
+          "false_accept_rate": 0.0
+        },
+        "checkerboard": {
+          "total": 170,
+          "accepted": 170,
+          "negative": 170,
+          "false_accepts": 170,
+          "false_accept_rate": 1.0
+        },
+        "dense_noise": {
+          "total": 170,
+          "accepted": 170,
+          "negative": 170,
+          "false_accepts": 170,
+          "false_accept_rate": 1.0
+        },
+        "scattered": {
+          "total": 171,
+          "accepted": 170,
+          "negative": 171,
+          "false_accepts": 170,
+          "false_accept_rate": 0.9941520467836257
+        },
+        "solid": {
+          "total": 171,
+          "accepted": 171,
+          "negative": 171,
+          "false_accepts": 171,
+          "false_accept_rate": 1.0
+        },
+        "speck": {
+          "total": 171,
+          "accepted": 171,
+          "negative": 171,
+          "false_accepts": 171,
+          "false_accept_rate": 1.0
+        }
+      }
+    },
+    "other_test": {
+      "total": 1440,
+      "accepted": 1440,
+      "negative": 1440,
+      "false_accepts": 1440,
+      "false_accept_rate": 1.0
+    },
+    "personal_check": {
+      "total": 18,
+      "accepted": 18,
+      "positive": 18,
+      "correct": 15,
+      "strict": 15,
+      "accuracy": 0.8333333333333334,
+      "forced_accuracy": 0.8333333333333334,
+      "rejected_valid": 0
+    },
+    "blank_scores": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "stroke_rejection": {
+    "scan_validation": {
+      "total": 5897,
+      "accepted": 5813,
+      "positive": 5897,
+      "correct": 5285,
+      "strict": 5197,
+      "accuracy": 0.8962184161438019,
+      "forced_accuracy": 0.8965575716466,
+      "rejected_valid": 84
+    },
+    "human_validation": {
+      "total": 71,
+      "accepted": 71,
+      "positive": 71,
+      "correct": 68,
+      "strict": 67,
+      "accuracy": 0.9577464788732394,
+      "forced_accuracy": 0.9577464788732394,
+      "rejected_valid": 0
+    },
+    "stroke_validation": {
+      "total": 6988,
+      "accepted": 6897,
+      "positive": 6988,
+      "correct": 5970,
+      "strict": 5686,
+      "accuracy": 0.8543216943331425,
+      "forced_accuracy": 0.8553234115626789,
+      "rejected_valid": 91
+    },
+    "negative_validation": {
+      "total": 1024,
+      "accepted": 56,
+      "negative": 1024,
+      "false_accepts": 56,
+      "false_accept_rate": 0.0546875
+    },
+    "other_validation": {
+      "total": 575,
+      "accepted": 130,
+      "negative": 575,
+      "false_accepts": 130,
+      "false_accept_rate": 0.22608695652173913
+    },
+    "scan_test": {
+      "total": 10368,
+      "accepted": 10191,
+      "positive": 10368,
+      "correct": 9064,
+      "strict": 8898,
+      "accuracy": 0.8742283950617284,
+      "forced_accuracy": 0.8745177469135802,
+      "rejected_valid": 177
+    },
+    "stroke_test": {
+      "total": 16417,
+      "accepted": 16282,
+      "positive": 16417,
+      "correct": 13934,
+      "strict": 13409,
+      "accuracy": 0.8487543400134008,
+      "forced_accuracy": 0.8488761649509655,
+      "rejected_valid": 135,
+      "by_class": {
+        "0": {
+          "total": 1611,
+          "accepted": 1609,
+          "positive": 1611,
+          "correct": 1522,
+          "strict": 1476,
+          "accuracy": 0.9447548106765984,
+          "forced_accuracy": 0.9459962756052142,
+          "rejected_valid": 2
+        },
+        "1": {
+          "total": 1505,
+          "accepted": 1490,
+          "positive": 1505,
+          "correct": 1302,
+          "strict": 1236,
+          "accuracy": 0.8651162790697674,
+          "forced_accuracy": 0.8651162790697674,
+          "rejected_valid": 15
+        },
+        "2": {
+          "total": 1615,
+          "accepted": 1599,
+          "positive": 1615,
+          "correct": 1460,
+          "strict": 1410,
+          "accuracy": 0.9040247678018576,
+          "forced_accuracy": 0.9040247678018576,
+          "rejected_valid": 16
+        },
+        "3": {
+          "total": 1501,
+          "accepted": 1491,
+          "positive": 1501,
+          "correct": 1236,
+          "strict": 1145,
+          "accuracy": 0.8234510326449034,
+          "forced_accuracy": 0.8234510326449034,
+          "rejected_valid": 10
+        },
+        "4": {
+          "total": 1611,
+          "accepted": 1593,
+          "positive": 1611,
+          "correct": 1275,
+          "strict": 1183,
+          "accuracy": 0.7914338919925512,
+          "forced_accuracy": 0.7914338919925512,
+          "rejected_valid": 18
+        },
+        "5": {
+          "total": 1500,
+          "accepted": 1490,
+          "positive": 1500,
+          "correct": 1288,
+          "strict": 1245,
+          "accuracy": 0.8586666666666667,
+          "forced_accuracy": 0.8586666666666667,
+          "rejected_valid": 10
+        },
+        "6": {
+          "total": 1495,
+          "accepted": 1490,
+          "positive": 1495,
+          "correct": 1348,
+          "strict": 1300,
+          "accuracy": 0.9016722408026756,
+          "forced_accuracy": 0.9016722408026756,
+          "rejected_valid": 5
+        },
+        "7": {
+          "total": 1615,
+          "accepted": 1593,
+          "positive": 1615,
+          "correct": 1355,
+          "strict": 1316,
+          "accuracy": 0.8390092879256966,
+          "forced_accuracy": 0.8390092879256966,
+          "rejected_valid": 22
+        },
+        "8": {
+          "total": 1502,
+          "accepted": 1493,
+          "positive": 1502,
+          "correct": 1279,
+          "strict": 1238,
+          "accuracy": 0.8515312916111851,
+          "forced_accuracy": 0.8515312916111851,
+          "rejected_valid": 9
+        },
+        "9": {
+          "total": 1502,
+          "accepted": 1496,
+          "positive": 1502,
+          "correct": 1095,
+          "strict": 1093,
+          "accuracy": 0.7290279627163782,
+          "forced_accuracy": 0.7290279627163782,
+          "rejected_valid": 6
+        },
+        "A": {
+          "total": 160,
+          "accepted": 155,
+          "positive": 160,
+          "correct": 128,
+          "strict": 126,
+          "accuracy": 0.8,
+          "forced_accuracy": 0.8,
+          "rejected_valid": 5
+        },
+        "B": {
+          "total": 160,
+          "accepted": 159,
+          "positive": 160,
+          "correct": 105,
+          "strict": 100,
+          "accuracy": 0.65625,
+          "forced_accuracy": 0.65625,
+          "rejected_valid": 1
+        },
+        "C": {
+          "total": 160,
+          "accepted": 160,
+          "positive": 160,
+          "correct": 154,
+          "strict": 154,
+          "accuracy": 0.9625,
+          "forced_accuracy": 0.9625,
+          "rejected_valid": 0
+        },
+        "D": {
+          "total": 160,
+          "accepted": 160,
+          "positive": 160,
+          "correct": 133,
+          "strict": 133,
+          "accuracy": 0.83125,
+          "forced_accuracy": 0.83125,
+          "rejected_valid": 0
+        },
+        "E": {
+          "total": 160,
+          "accepted": 153,
+          "positive": 160,
+          "correct": 122,
+          "strict": 122,
+          "accuracy": 0.7625,
+          "forced_accuracy": 0.7625,
+          "rejected_valid": 7
+        },
+        "F": {
+          "total": 160,
+          "accepted": 151,
+          "positive": 160,
+          "correct": 132,
+          "strict": 132,
+          "accuracy": 0.825,
+          "forced_accuracy": 0.825,
+          "rejected_valid": 9
+        }
+      }
+    },
+    "negative_test": {
+      "total": 1024,
+      "accepted": 72,
+      "negative": 1024,
+      "false_accepts": 72,
+      "false_accept_rate": 0.0703125,
+      "families": {
+        "blank": {
+          "total": 171,
+          "accepted": 0,
+          "negative": 171,
+          "false_accepts": 0,
+          "false_accept_rate": 0.0
+        },
+        "checkerboard": {
+          "total": 170,
+          "accepted": 0,
+          "negative": 170,
+          "false_accepts": 0,
+          "false_accept_rate": 0.0
+        },
+        "dense_noise": {
+          "total": 170,
+          "accepted": 0,
+          "negative": 170,
+          "false_accepts": 0,
+          "false_accept_rate": 0.0
+        },
+        "scattered": {
+          "total": 171,
+          "accepted": 10,
+          "negative": 171,
+          "false_accepts": 10,
+          "false_accept_rate": 0.05847953216374269
+        },
+        "solid": {
+          "total": 171,
+          "accepted": 61,
+          "negative": 171,
+          "false_accepts": 61,
+          "false_accept_rate": 0.3567251461988304
+        },
+        "speck": {
+          "total": 171,
+          "accepted": 1,
+          "negative": 171,
+          "false_accepts": 1,
+          "false_accept_rate": 0.005847953216374269
+        }
+      }
+    },
+    "other_test": {
+      "total": 1440,
+      "accepted": 435,
+      "negative": 1440,
+      "false_accepts": 435,
+      "false_accept_rate": 0.3020833333333333,
+      "by_class": {}
+    },
+    "personal_check": {
+      "total": 18,
+      "accepted": 18,
+      "positive": 18,
+      "correct": 15,
+      "strict": 15,
+      "accuracy": 0.8333333333333334,
+      "forced_accuracy": 0.8333333333333334,
+      "rejected_valid": 0
+    },
+    "blank_scores": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

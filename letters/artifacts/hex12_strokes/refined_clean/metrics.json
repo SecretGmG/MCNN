@@ -1,0 +1,54 @@
+{
+  "step": 7500,
+  "scan_correct": 5285,
+  "scan_samples": 5897,
+  "scan_accuracy": 0.8962184161438019,
+  "human_correct": 68,
+  "human_samples": 71,
+  "validation": {
+    "scan_validation": {
+      "total": 5897,
+      "accepted": 5813,
+      "positive": 5897,
+      "correct": 5285,
+      "strict": 5197,
+      "accuracy": 0.8962184161438019,
+      "forced_accuracy": 0.8965575716466,
+      "rejected_valid": 84
+    },
+    "human_validation": {
+      "total": 71,
+      "accepted": 71,
+      "positive": 71,
+      "correct": 68,
+      "strict": 67,
+      "accuracy": 0.9577464788732394,
+      "forced_accuracy": 0.9577464788732394,
+      "rejected_valid": 0
+    },
+    "stroke_validation": {
+      "total": 6988,
+      "accepted": 6897,
+      "positive": 6988,
+      "correct": 5970,
+      "strict": 5686,
+      "accuracy": 0.8543216943331425,
+      "forced_accuracy": 0.8553234115626789,
+      "rejected_valid": 91
+    },
+    "negative_validation": {
+      "total": 1024,
+      "accepted": 56,
+      "negative": 1024,
+      "false_accepts": 56,
+      "false_accept_rate": 0.0546875
+    },
+    "other_validation": {
+      "total": 575,
+      "accepted": 130,
+      "negative": 575,
+      "false_accepts": 130,
+      "false_accept_rate": 0.22608695652173913
+    }
+  }
+}

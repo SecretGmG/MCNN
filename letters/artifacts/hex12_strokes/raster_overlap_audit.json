@@ -1,0 +1,62 @@
+{
+  "before": {
+    "stroke_validation": {
+      "total": 6988,
+      "training_matches": 3
+    },
+    "stroke_test": {
+      "total": 16417,
+      "training_matches": 16
+    },
+    "scan_validation": {
+      "total": 5897,
+      "training_matches": 7
+    },
+    "scan_test": {
+      "total": 10368,
+      "training_matches": 26
+    },
+    "human_validation": {
+      "total": 71,
+      "training_matches": 0
+    },
+    "personal_check": {
+      "total": 18,
+      "training_matches": 0
+    }
+  },
+  "after": {
+    "stroke_validation": {
+      "total": 6988,
+      "training_matches": 0
+    },
+    "stroke_test": {
+      "total": 16417,
+      "training_matches": 0
+    },
+    "scan_validation": {
+      "total": 5897,
+      "training_matches": 0
+    },
+    "scan_test": {
+      "total": 10368,
+      "training_matches": 0
+    },
+    "human_validation": {
+      "total": 71,
+      "training_matches": 0
+    },
+    "personal_check": {
+      "total": 18,
+      "training_matches": 0
+    }
+  },
+  "removed": {
+    "scan_train": 37,
+    "grid_train": 1,
+    "synthetic_train": 2623,
+    "stroke_train": 22,
+    "other_train": 0
+  },
+  "historical_warm_start_note": "Deleting training rows does not erase previous warm-start exposure to identical rasters; report writer-separated tests with this limitation."
+}

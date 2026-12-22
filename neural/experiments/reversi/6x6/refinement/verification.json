@@ -1,0 +1,130 @@
+{
+  "6": {
+    "positions": 35469,
+    "split_overlap": 0,
+    "q_value_target_consistency": true,
+    "data_sha256": "253493ae5d45caf642121ec66cfb18126806c4f3f70f8ea5df1744098d5d1288",
+    "models": {
+      "binary128": {
+        "inputs_checked": 512,
+        "max_policy_error": 3.552713678800501e-15,
+        "max_value_error": 4.440892098500626e-16,
+        "folded_bounds": "passed",
+        "weights": [
+          -15,
+          15
+        ],
+        "weight_shelves": 14336,
+        "checkpoint_sha256": "0ca42e42c5ae7c0fe10b24922f6a7c75c2bc43a7d907dd0257c10ab55b965cbc"
+      },
+      "binary48": {
+        "inputs_checked": 512,
+        "max_policy_error": 2.6645352591003757e-15,
+        "max_value_error": 4.440892098500626e-16,
+        "folded_bounds": "passed",
+        "weights": [
+          -15,
+          15
+        ],
+        "weight_shelves": 5376,
+        "checkpoint_sha256": "a9b5c8896c8dffe9fba786037cb46483375e2018a7819e2605a80d5a75df4932"
+      },
+      "binary64": {
+        "inputs_checked": 512,
+        "max_policy_error": 2.6645352591003757e-15,
+        "max_value_error": 4.440892098500626e-16,
+        "folded_bounds": "passed",
+        "weights": [
+          -15,
+          15
+        ],
+        "weight_shelves": 7168,
+        "checkpoint_sha256": "42e66aeb16bd5c7bf21a1d8cd7ac9765ca303145c962037b74d401b79fe61a8b"
+      },
+      "binary96": {
+        "inputs_checked": 512,
+        "max_policy_error": 3.552713678800501e-15,
+        "max_value_error": 6.661338147750939e-16,
+        "folded_bounds": "passed",
+        "weights": [
+          -15,
+          15
+        ],
+        "weight_shelves": 10752,
+        "checkpoint_sha256": "e02af00917bec7f9f884bd128ea5c6ebecc1bdb5aca2b6ec8cf11c51166b998d"
+      },
+      "carry128": {
+        "inputs_checked": 512,
+        "max_policy_error": 3.552713678800501e-15,
+        "max_value_error": 4.440892098500626e-16,
+        "folded_bounds": "passed",
+        "weights": [
+          -15,
+          15
+        ],
+        "weight_shelves": 14336,
+        "checkpoint_sha256": "44387b4a85f52a6a48e855e5dd52ff295e94876f7c85d3e04c87751480eaf36c"
+      },
+      "control128": {
+        "inputs_checked": 512,
+        "max_policy_error": 3.552713678800501e-15,
+        "max_value_error": 4.440892098500626e-16,
+        "folded_bounds": "passed",
+        "weights": [
+          -15,
+          15
+        ],
+        "weight_shelves": 14336,
+        "checkpoint_sha256": "4550a634a8eea38a2bc83b59cde403dfc72a198063215bab32e916cfb7f35d59"
+      },
+      "deep64": {
+        "inputs_checked": 512,
+        "max_policy_error": 1.7763568394002505e-15,
+        "max_value_error": 4.440892098500626e-16,
+        "folded_bounds": "passed",
+        "weights": [
+          -15,
+          15
+        ],
+        "weight_shelves": 11264,
+        "checkpoint_sha256": "5356183a5057acebf089e0b4cbc0c497f5cb7a5b8c25cca3e840913ad7364c1a"
+      },
+      "equivariant64": {
+        "inputs_checked": 512,
+        "max_policy_error": 3.552713678800501e-15,
+        "max_value_error": 8.881784197001252e-16,
+        "folded_bounds": "passed",
+        "weights": [
+          -15,
+          15
+        ],
+        "weight_shelves": 7168,
+        "checkpoint_sha256": "0a9bb462c6ffe8adfd51a8da677988b3c3760961d227cda06e299f8b03cf34c6"
+      },
+      "linear": {
+        "inputs_checked": 512,
+        "max_policy_error": 2.6645352591003757e-15,
+        "max_value_error": 4.440892098500626e-16,
+        "folded_bounds": "passed",
+        "weights": [
+          -15,
+          15
+        ],
+        "weight_shelves": 2880,
+        "checkpoint_sha256": "ef33f58b4e6ab33adc4c804ee7f98aa4c075e7c11ce587201fabe57a9ef989de"
+      },
+      "wdl64": {
+        "inputs_checked": 512,
+        "max_policy_error": 5.329070518200751e-15,
+        "max_value_error": 8.881784197001252e-16,
+        "folded_bounds": "passed",
+        "weights": [
+          -15,
+          15
+        ],
+        "weight_shelves": 7168,
+        "checkpoint_sha256": "7c7117fedfca473fc0a47714b2c79ef5196243661082cd4be667589b2692253c"
+      }
+    }
+  }
+}

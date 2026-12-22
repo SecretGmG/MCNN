@@ -1,0 +1,15 @@
+{
+  "size": 6,
+  "data": "neural/experiments/reversi/6x6/data.npz",
+  "output": "neural/experiments/reversi/6x6/models/deep",
+  "hidden": [
+    128,
+    128
+  ],
+  "carry": true,
+  "steps": 4000,
+  "every": 500,
+  "batch": 256,
+  "lr": 0.003,
+  "seed": 20261121
+}

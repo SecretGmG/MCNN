@@ -1,0 +1,62 @@
+{
+  "mode": "restricted",
+  "integer_output_agreement": 1.0,
+  "agreement_positions": 3400,
+  "precision": [
+    {
+      "layer": 0,
+      "input_width": 52,
+      "output_width": 100,
+      "fixed_rows": 52,
+      "maximum_integer_weight": 746787706,
+      "maximum_magnitude_bits": 30,
+      "minimum_row_scale": 269100353.05170435,
+      "median_row_scale": 519960527.6802588,
+      "maximum_row_scale": 1114385041.5413826
+    },
+    {
+      "layer": 1,
+      "input_width": 100,
+      "output_width": 100,
+      "fixed_rows": 52,
+      "maximum_integer_weight": 290582576,
+      "maximum_magnitude_bits": 29,
+      "minimum_row_scale": 162359610.993804,
+      "median_row_scale": 236381905.42194876,
+      "maximum_row_scale": 323712264.6395854
+    },
+    {
+      "layer": 2,
+      "input_width": 100,
+      "output_width": 100,
+      "fixed_rows": 52,
+      "maximum_integer_weight": 412103681,
+      "maximum_magnitude_bits": 29,
+      "minimum_row_scale": 171971945.9817637,
+      "median_row_scale": 310594823.50074965,
+      "maximum_row_scale": 455713729.66412383
+    },
+    {
+      "layer": 3,
+      "input_width": 100,
+      "output_width": 100,
+      "fixed_rows": 52,
+      "maximum_integer_weight": 511870749,
+      "maximum_magnitude_bits": 29,
+      "minimum_row_scale": 185506668.2503997,
+      "median_row_scale": 313050731.16111267,
+      "maximum_row_scale": 562329970.5273237
+    },
+    {
+      "layer": 4,
+      "input_width": 100,
+      "output_width": 28,
+      "fixed_rows": 0,
+      "maximum_integer_weight": 412857658,
+      "maximum_magnitude_bits": 29,
+      "minimum_row_scale": 245046988.13731542,
+      "median_row_scale": 370381395.7252529,
+      "maximum_row_scale": 964069995.8062963
+    }
+  ]
+}

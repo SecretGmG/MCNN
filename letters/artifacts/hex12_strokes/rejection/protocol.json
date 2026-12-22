@@ -1,0 +1,19 @@
+{
+  "mode": "rejection",
+  "seed": 19217,
+  "steps": 3500,
+  "architecture": [
+    144,
+    128,
+    16
+  ],
+  "weight_range": [
+    -15,
+    15
+  ],
+  "memory_limit_gb": 12,
+  "selection": "validation only; 3*human + scan + strokes - rejection penalties; quality floor scan .88, human .90",
+  "heldout_tests_used_for_training_or_selection": false,
+  "frozen_sha256": "54f0755ebfb950466ecf1576f40eb2364e65ccda01f38616aaa24d2be7768f60",
+  "strokes_sha256": "3f23438be7cfbbacb05b605a43a2c75230b0597c4f73d09e1ad40887e0b1261d"
+}

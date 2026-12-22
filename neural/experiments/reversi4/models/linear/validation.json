@@ -1,0 +1,12 @@
+{
+  "step": 2500,
+  "seconds": 3.7912389720004285,
+  "optimal_move": 0.9160496515679443,
+  "mean_disc_regret": 0.3584494773519164,
+  "value_rmse": 0.31456165421832694,
+  "hard_count": 32,
+  "symmetry_views": 8,
+  "position_groups": 1148,
+  "hard_optimal_move": 0.8125,
+  "hard_disc_regret": 0.828125
+}

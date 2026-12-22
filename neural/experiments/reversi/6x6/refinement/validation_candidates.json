@@ -1,0 +1,126 @@
+{
+  "direct": {
+    "model": "binary64",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/binary64/network.json",
+    "checkpoint_sha256": "42e66aeb16bd5c7bf21a1d8cd7ac9765ca303145c962037b74d401b79fe61a8b",
+    "setting": "one_shot",
+    "seconds": 24.05,
+    "capacity": 97,
+    "validation_objective": 3.5576406973379626
+  },
+  "direct_alt1": {
+    "model": "binary96",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/binary96/network.json",
+    "checkpoint_sha256": "e02af00917bec7f9f884bd128ea5c6ebecc1bdb5aca2b6ec8cf11c51166b998d",
+    "setting": "one_shot",
+    "seconds": 29.65,
+    "capacity": 119,
+    "validation_objective": 3.804688705632716
+  },
+  "direct_alt2": {
+    "model": "wdl64",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/wdl64/network.json",
+    "checkpoint_sha256": "7c7117fedfca473fc0a47714b2c79ef5196243661082cd4be667589b2692253c",
+    "setting": "one_shot",
+    "seconds": 24.05,
+    "capacity": 97,
+    "validation_objective": 5.114093846450617
+  },
+  "fast": {
+    "model": "binary64",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/binary64/network.json",
+    "checkpoint_sha256": "42e66aeb16bd5c7bf21a1d8cd7ac9765ca303145c962037b74d401b79fe61a8b",
+    "setting": "qmax_b8_4_r0",
+    "seconds": 89.4,
+    "capacity": 97,
+    "validation_objective": 3.080342158564815
+  },
+  "fast_alt1": {
+    "model": "linear",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/linear/network.json",
+    "checkpoint_sha256": "ef33f58b4e6ab33adc4c804ee7f98aa4c075e7c11ce587201fabe57a9ef989de",
+    "setting": "qmax_b4_2_r0",
+    "seconds": 39.5,
+    "capacity": 47,
+    "validation_objective": 3.2316345968364195
+  },
+  "fast_alt2": {
+    "model": "binary48",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/binary48/network.json",
+    "checkpoint_sha256": "a9b5c8896c8dffe9fba786037cb46483375e2018a7819e2605a80d5a75df4932",
+    "setting": "value_b4_4_r0",
+    "seconds": 72.0,
+    "capacity": 85,
+    "validation_objective": 3.2749433352623454
+  },
+  "fast_alt3": {
+    "model": "wdl64",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/wdl64/network.json",
+    "checkpoint_sha256": "7c7117fedfca473fc0a47714b2c79ef5196243661082cd4be667589b2692253c",
+    "setting": "value_b2_r0",
+    "seconds": 48.6,
+    "capacity": 97,
+    "validation_objective": 4.565060763888889
+  },
+  "quality": {
+    "model": "binary96",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/binary96/network.json",
+    "checkpoint_sha256": "e02af00917bec7f9f884bd128ea5c6ebecc1bdb5aca2b6ec8cf11c51166b998d",
+    "setting": "value_b4_4_r0",
+    "seconds": 97.2,
+    "capacity": 119,
+    "validation_objective": 2.70010067033179
+  },
+  "quality_alt1": {
+    "model": "equivariant64",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/equivariant64/network.json",
+    "checkpoint_sha256": "0a9bb462c6ffe8adfd51a8da677988b3c3760961d227cda06e299f8b03cf34c6",
+    "setting": "qmax_b4_2_2_r2",
+    "seconds": 154.7,
+    "capacity": 97,
+    "validation_objective": 2.944555965470679
+  },
+  "quality_alt2": {
+    "model": "binary64",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/binary64/network.json",
+    "checkpoint_sha256": "42e66aeb16bd5c7bf21a1d8cd7ac9765ca303145c962037b74d401b79fe61a8b",
+    "setting": "qmax_b8_8_r0",
+    "seconds": 105.4,
+    "capacity": 97,
+    "validation_objective": 2.99667667341821
+  },
+  "quality_alt3": {
+    "model": "linear",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/linear/network.json",
+    "checkpoint_sha256": "ef33f58b4e6ab33adc4c804ee7f98aa4c075e7c11ce587201fabe57a9ef989de",
+    "setting": "qmax_b4_2_r0",
+    "seconds": 39.5,
+    "capacity": 47,
+    "validation_objective": 3.2316345968364195
+  },
+  "quality_alt4": {
+    "model": "wdl64",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/wdl64/network.json",
+    "checkpoint_sha256": "7c7117fedfca473fc0a47714b2c79ef5196243661082cd4be667589b2692253c",
+    "setting": "value_b2_r0",
+    "seconds": 48.6,
+    "capacity": 97,
+    "validation_objective": 4.565060763888889
+  },
+  "previous_direct": {
+    "model": "previous128",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/models/binary/network.json",
+    "checkpoint_sha256": "8208b49752eb34c179e1b14f38c9efa1f192118f2130b47260ef15ac942eda5c",
+    "setting": "one_shot",
+    "seconds": 35.25,
+    "capacity": 141
+  },
+  "previous_search": {
+    "model": "previous128",
+    "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/models/binary/network.json",
+    "checkpoint_sha256": "8208b49752eb34c179e1b14f38c9efa1f192118f2130b47260ef15ac942eda5c",
+    "setting": "qmax_b4_2_2_r2",
+    "seconds": 221.5,
+    "capacity": 141
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "integer_output_agreement": 1.0,
+  "agreement_positions": 3400,
+  "common_output_scale": 15.0,
+  "output_nonnegative_for_all_binary_hidden_inputs": true,
+  "maximum_head_weight": 15,
+  "schematic": "go5_raw_five_bit.schem"
+}

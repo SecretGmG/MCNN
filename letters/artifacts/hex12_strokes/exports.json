@@ -1,0 +1,10 @@
+{
+  "12x12_digits": {
+    "schematic": "/home/cedricsigrist/Workspace/repos/MCNN/letters/exports/12x12_digits/12x12_digits.schem",
+    "manifest": "/home/cedricsigrist/Workspace/repos/MCNN/letters/exports/12x12_digits/12x12_digits.manifest.json"
+  },
+  "12x12_digits_weights_only": {
+    "schematic": "/home/cedricsigrist/Workspace/repos/MCNN/letters/exports/12x12_digits/12x12_digits_weights_only.schem",
+    "manifest": "/home/cedricsigrist/Workspace/repos/MCNN/letters/exports/12x12_digits/12x12_digits_weights_only.manifest.json"
+  }
+}

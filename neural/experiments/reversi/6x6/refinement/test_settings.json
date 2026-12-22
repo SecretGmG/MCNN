@@ -1,0 +1,15 @@
+{
+  "binary64": [
+    "one_shot"
+  ],
+  "linear": [
+    "qmax_b4_2_r0"
+  ],
+  "equivariant64": [
+    "qmax_b4_2_2_r2"
+  ],
+  "previous128": [
+    "one_shot",
+    "qmax_b4_2_2_r2"
+  ]
+}

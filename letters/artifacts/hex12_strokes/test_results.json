@@ -1,0 +1,17 @@
+{
+  "passed": 82,
+  "suites": [
+    "letters/tests",
+    "neural/tests/test_builder.py",
+    "neural/tests/test_folded_workflow.py"
+  ],
+  "browser": {
+    "blank_rejected": true,
+    "score_outputs": 16,
+    "example_3_recognized": true,
+    "javascript_errors": []
+  },
+  "hard_memory_cap_bytes": 12000000000,
+  "final_check_peak_bytes_approx": 468000000,
+  "swap_used_bytes": 0
+}

@@ -1,0 +1,53 @@
+{
+  "structural_wiring_unchanged": true,
+  "comparison_excludes_cached_comparator_outputs_and_repeater_power": true,
+  "wiring_sha256": "9d95f3750f2f63a6cb32e395186d473868d543eddde928b995644d4e53eb8dd0",
+  "patch_shelves_checked": 20992,
+  "all_bulbs_initially_unlit": true,
+  "logical_physical_cases_checked": 66,
+  "blank_scores": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "full_screen_scores": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "minecraft_simulation_rerun": false,
+  "regression_tests_passed": 85,
+  "browser_reported_case": {
+    "prediction": "8",
+    "score_8": 9,
+    "score_B": 8
+  },
+  "synthetic_examples_available": true,
+  "retraining_smoke_passed": true
+}

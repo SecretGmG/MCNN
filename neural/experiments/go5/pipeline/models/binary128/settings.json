@@ -1,0 +1,12 @@
+{
+  "hidden": [
+    128
+  ],
+  "carry": true,
+  "steps": 12000,
+  "batch": 512,
+  "every": 1000,
+  "lr": 0.003,
+  "seed": 20261121,
+  "output": "neural/experiments/go5/pipeline/models/binary128"
+}

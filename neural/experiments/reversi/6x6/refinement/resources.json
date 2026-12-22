@@ -1,0 +1,16 @@
+{
+  "user_ceiling_bytes": 16000000000,
+  "aggregate_hard_cap_bytes": 12000000000,
+  "swap_max_bytes": 0,
+  "execution": "One named user-systemd unit; serial stages; child processes share the limit.",
+  "reported_peaks": {
+    "memory_smoke": "1.2 GiB",
+    "data": "363.7 MiB",
+    "serial_training": "676.9 MiB",
+    "validation": "494.9 MiB",
+    "outcome_ablation": "435.6 MiB",
+    "final_test": "335.9 MiB",
+    "final_checks": "464.1 MiB"
+  },
+  "all_jobs_finished": true
+}

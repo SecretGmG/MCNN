@@ -1,0 +1,723 @@
+{
+  "conclusion": "Same observed pooled game score with 30% lower core search time and half the weight shelves; no demonstrated strength increase.",
+  "timing_scope": "Conditional model-core service estimate at 20 TPS and 5 GT initiation; excludes game rules, ranking, board transport and feedback circuitry.",
+  "opening_pairs": 32,
+  "opponents": [
+    4,
+    6
+  ],
+  "data": {
+    "teacher_depth": 6,
+    "exact_empty": 8,
+    "games": 400,
+    "seed": 20261122,
+    "positions": 35469,
+    "split_counts": [
+      33408,
+      1031,
+      1030
+    ],
+    "teacher_sha256": "fbf4747ff892f9e4b7e2f976925136d356ce75f18150f6f9389af19b4cb78f47",
+    "old_data_sha256": "ad81acc9721bd698db235f2af0241035c6d483ae57d0c93a8239d9869dc1861a",
+    "student_sha256": "8208b49752eb34c179e1b14f38c9efa1f192118f2130b47260ef15ac942eda5c",
+    "fresh_holdouts": "New source games, disjoint symmetry orbits, all old observed inputs excluded.",
+    "training_excludes_old_holdouts": true,
+    "fresh_source_game_overlap": 0,
+    "orbit_overlap": 0,
+    "game_openings": "Fresh eight-ply random openings; root orbits excluded from all retained data and old corpus.",
+    "seconds": 1217.5654141740006
+  },
+  "agents": {
+    "direct": {
+      "model": "binary64",
+      "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/binary64/network.json",
+      "checkpoint_sha256": "42e66aeb16bd5c7bf21a1d8cd7ac9765ca303145c962037b74d401b79fe61a8b",
+      "setting": "one_shot",
+      "seconds": 24.05,
+      "sizes": [
+        72,
+        64,
+        40
+      ],
+      "weight_shelves": 7168,
+      "pooled_score": 0.0546875,
+      "mean_disc_margin": -24.3125,
+      "matches": {
+        "4": {
+          "games": 64,
+          "wins": 3,
+          "draws": 0,
+          "losses": 61,
+          "score": 0.046875,
+          "mean_disc_margin": -23.703125
+        },
+        "6": {
+          "games": 64,
+          "wins": 3,
+          "draws": 2,
+          "losses": 59,
+          "score": 0.0625,
+          "mean_disc_margin": -24.921875
+        }
+      },
+      "midgame": {
+        "positions": 192,
+        "best_move_agreement": 0.421875,
+        "mean_disc_regret": 3.5472734616126544,
+        "preserves_estimated_wdl": 0.9375,
+        "value_rmse_discs": 9.804476019866028
+      },
+      "endgame": {
+        "positions": 96,
+        "best_move_agreement": 0.6145833333333334,
+        "mean_disc_regret": 2.4791666666666665,
+        "preserves_estimated_wdl": 0.9479166666666666,
+        "value_rmse_discs": 9.5100170305594
+      },
+      "paired_score_gain": -0.02734375,
+      "paired_gain_bootstrap95": [
+        -0.07421875,
+        0.015625
+      ],
+      "runtime_reduction": 0.3177304964539007
+    },
+    "fast": {
+      "model": "linear",
+      "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/linear/network.json",
+      "checkpoint_sha256": "ef33f58b4e6ab33adc4c804ee7f98aa4c075e7c11ce587201fabe57a9ef989de",
+      "setting": "qmax_b4_2_r0",
+      "seconds": 39.5,
+      "sizes": [
+        72,
+        40
+      ],
+      "weight_shelves": 2880,
+      "pooled_score": 0.09765625,
+      "mean_disc_margin": -22.5,
+      "matches": {
+        "4": {
+          "games": 64,
+          "wins": 8,
+          "draws": 0,
+          "losses": 56,
+          "score": 0.125,
+          "mean_disc_margin": -19.5625
+        },
+        "6": {
+          "games": 64,
+          "wins": 4,
+          "draws": 1,
+          "losses": 59,
+          "score": 0.0703125,
+          "mean_disc_margin": -25.4375
+        }
+      },
+      "midgame": {
+        "positions": 192,
+        "best_move_agreement": 0.4895833333333333,
+        "mean_disc_regret": 2.718925620498972,
+        "preserves_estimated_wdl": 0.9270833333333334,
+        "value_rmse_discs": 11.749970482622834
+      },
+      "endgame": {
+        "positions": 96,
+        "best_move_agreement": 0.5520833333333334,
+        "mean_disc_regret": 3.5416666666666665,
+        "preserves_estimated_wdl": 0.90625,
+        "value_rmse_discs": 12.689045563385326
+      },
+      "paired_score_gain": -0.11328125,
+      "paired_gain_bootstrap95": [
+        -0.1796875,
+        -0.0390625
+      ],
+      "runtime_reduction": 0.8216704288939052
+    },
+    "quality": {
+      "model": "equivariant64",
+      "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/refinement/models/equivariant64/network.json",
+      "checkpoint_sha256": "0a9bb462c6ffe8adfd51a8da677988b3c3760961d227cda06e299f8b03cf34c6",
+      "setting": "qmax_b4_2_2_r2",
+      "seconds": 154.7,
+      "sizes": [
+        72,
+        64,
+        40
+      ],
+      "weight_shelves": 7168,
+      "pooled_score": 0.2109375,
+      "mean_disc_margin": -15.7109375,
+      "matches": {
+        "4": {
+          "games": 64,
+          "wins": 15,
+          "draws": 0,
+          "losses": 49,
+          "score": 0.234375,
+          "mean_disc_margin": -12.8125
+        },
+        "6": {
+          "games": 64,
+          "wins": 11,
+          "draws": 2,
+          "losses": 51,
+          "score": 0.1875,
+          "mean_disc_margin": -18.609375
+        }
+      },
+      "midgame": {
+        "positions": 192,
+        "best_move_agreement": 0.46875,
+        "mean_disc_regret": 3.158574057998972,
+        "preserves_estimated_wdl": 0.9375,
+        "value_rmse_discs": 10.586149941435416
+      },
+      "endgame": {
+        "positions": 96,
+        "best_move_agreement": 0.71875,
+        "mean_disc_regret": 2.09375,
+        "preserves_estimated_wdl": 0.96875,
+        "value_rmse_discs": 8.890416377962282
+      },
+      "paired_score_gain": 0.0,
+      "paired_gain_bootstrap95": [
+        -0.09375,
+        0.09765625
+      ],
+      "runtime_reduction": 0.3015801354401806
+    },
+    "previous_direct": {
+      "model": "previous128",
+      "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/models/binary/network.json",
+      "checkpoint_sha256": "8208b49752eb34c179e1b14f38c9efa1f192118f2130b47260ef15ac942eda5c",
+      "setting": "one_shot",
+      "seconds": 35.25,
+      "sizes": [
+        72,
+        128,
+        40
+      ],
+      "weight_shelves": 14336,
+      "pooled_score": 0.08203125,
+      "mean_disc_margin": -23.2265625,
+      "matches": {
+        "4": {
+          "games": 64,
+          "wins": 5,
+          "draws": 1,
+          "losses": 58,
+          "score": 0.0859375,
+          "mean_disc_margin": -22.203125
+        },
+        "6": {
+          "games": 64,
+          "wins": 5,
+          "draws": 0,
+          "losses": 59,
+          "score": 0.078125,
+          "mean_disc_margin": -24.25
+        }
+      },
+      "midgame": {
+        "positions": 192,
+        "best_move_agreement": 0.46875,
+        "mean_disc_regret": 3.4890247235082312,
+        "preserves_estimated_wdl": 0.9270833333333334,
+        "value_rmse_discs": 10.447850248126208
+      },
+      "endgame": {
+        "positions": 96,
+        "best_move_agreement": 0.5104166666666666,
+        "mean_disc_regret": 3.3958333333333335,
+        "preserves_estimated_wdl": 0.9375,
+        "value_rmse_discs": 9.161144376163357
+      }
+    },
+    "previous_search": {
+      "model": "previous128",
+      "checkpoint": "/home/cedricsigrist/Workspace/repos/MCNN/neural/experiments/reversi/6x6/models/binary/network.json",
+      "checkpoint_sha256": "8208b49752eb34c179e1b14f38c9efa1f192118f2130b47260ef15ac942eda5c",
+      "setting": "qmax_b4_2_2_r2",
+      "seconds": 221.5,
+      "sizes": [
+        72,
+        128,
+        40
+      ],
+      "weight_shelves": 14336,
+      "pooled_score": 0.2109375,
+      "mean_disc_margin": -16.84375,
+      "matches": {
+        "4": {
+          "games": 64,
+          "wins": 16,
+          "draws": 1,
+          "losses": 47,
+          "score": 0.2578125,
+          "mean_disc_margin": -14.828125
+        },
+        "6": {
+          "games": 64,
+          "wins": 10,
+          "draws": 1,
+          "losses": 53,
+          "score": 0.1640625,
+          "mean_disc_margin": -18.859375
+        }
+      },
+      "midgame": {
+        "positions": 192,
+        "best_move_agreement": 0.4895833333333333,
+        "mean_disc_regret": 2.637810852301955,
+        "preserves_estimated_wdl": 0.953125,
+        "value_rmse_discs": 10.406643751910048
+      },
+      "endgame": {
+        "positions": 96,
+        "best_move_agreement": 0.7395833333333334,
+        "mean_disc_regret": 1.6875,
+        "preserves_estimated_wdl": 0.96875,
+        "value_rmse_discs": 9.814869397754576
+      }
+    }
+  },
+  "controls": {
+    "4": {
+      "4": {
+        "games": 64,
+        "wins": 30,
+        "draws": 4,
+        "losses": 30,
+        "score": 0.5,
+        "mean_disc_margin": 0.0,
+        "outcomes": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0.5,
+          0.5,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0.5,
+          0.5,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "6": {
+        "games": 64,
+        "wins": 20,
+        "draws": 2,
+        "losses": 42,
+        "score": 0.328125,
+        "mean_disc_margin": -7.625,
+        "outcomes": [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0.5,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "6": {
+      "4": {
+        "games": 64,
+        "wins": 42,
+        "draws": 2,
+        "losses": 20,
+        "score": 0.671875,
+        "mean_disc_margin": 7.625,
+        "outcomes": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0.5,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0.5,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "6": {
+        "games": 64,
+        "wins": 32,
+        "draws": 0,
+        "losses": 32,
+        "score": 0.5,
+        "mean_disc_margin": 0.0,
+        "outcomes": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "bootstrap_unit": "One initial opening, keeping both colors and both opponents together.",
+  "initial_position_diagnostic": {
+    "scope": "Post-primary-test deployment diagnostic from the ordinary initial board. No agent selection or tuning follows these results.",
+    "agents": {
+      "direct": {
+        "4": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "mean_disc_margin": -31.0,
+          "outcomes": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "mean_disc_margin": -36.0,
+          "outcomes": [
+            0,
+            0
+          ]
+        }
+      },
+      "fast": {
+        "4": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "mean_disc_margin": -15.0,
+          "outcomes": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "mean_disc_margin": -31.0,
+          "outcomes": [
+            0,
+            0
+          ]
+        }
+      },
+      "quality": {
+        "4": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "mean_disc_margin": -18.0,
+          "outcomes": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "mean_disc_margin": -13.5,
+          "outcomes": [
+            0,
+            0
+          ]
+        }
+      },
+      "previous_direct": {
+        "4": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "mean_disc_margin": -34.0,
+          "outcomes": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "mean_disc_margin": -35.5,
+          "outcomes": [
+            0,
+            0
+          ]
+        }
+      },
+      "previous_search": {
+        "4": {
+          "games": 2,
+          "wins": 0,
+          "draws": 1,
+          "losses": 1,
+          "score": 0.25,
+          "mean_disc_margin": -6.0,
+          "outcomes": [
+            0,
+            0.5
+          ]
+        },
+        "6": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "mean_disc_margin": -29.0,
+          "outcomes": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "deployment_status": "Research efficiency candidate; the compact search lost both colors to both tested opponents from the standard initial position."
+}

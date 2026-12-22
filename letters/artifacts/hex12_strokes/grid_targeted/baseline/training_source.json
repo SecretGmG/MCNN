@@ -1,0 +1,16 @@
+{
+  "recipe": "stroke_confidence_v1",
+  "selected_model_sha256": "7ff0f68eb0141bbbd174df2cdc75f68cd0b6035995ab5151fdc4f2f4456584ee",
+  "baseline_sha256": "95072364d52c896abdffc29af5c3063b6b315c5b8f719b969a11913d32525d67",
+  "data_sha256": "54f0755ebfb950466ecf1576f40eb2364e65ccda01f38616aaa24d2be7768f60",
+  "stroke_data_sha256": "3f23438be7cfbbacb05b605a43a2c75230b0597c4f73d09e1ad40887e0b1261d",
+  "step": 7500,
+  "test_used_for_selection": false,
+  "cross_source_rasters_removed": {
+    "scan_train": 37,
+    "grid_train": 1,
+    "synthetic_train": 2623,
+    "stroke_train": 22,
+    "other_train": 0
+  }
+}
