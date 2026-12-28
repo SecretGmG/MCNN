@@ -15,15 +15,13 @@ Minecraft neural-network engines with one typed network builder and exporter.
 
 The builder separates `BinaryAffine`, `MonotonicActivation`, `EncodeBits` and `Ternary`. Binary arithmetic accepts only binary logical inputs. Feeding a multilevel value directly into it is an error; conversion must be declared. Export merges compatible binary stages, including their activation tails, and compatible ternary stages. Engine changes, explicit bit encoders without placed hardware, and incompatible sparse schedules produce named interfaces rather than silent conversions or unnecessary splits.
 
-Dense binary exports use the [fast parallel snake](binary/SNAKE.md) by default.
-Choose `--slow` for a compact nine-block turn. Each design has its own
-weight order. Paste the full machine when switching between them.
+Dense binary exports use the [parallel snake](binary/SNAKE.md).
 The native ternary ROM and mixed-section exporters use `mcnn-network-export --sections`.
 
 The classifier's screen and 4 Hz clock lever share the south end with its
 analog outputs. Turn the lever on to run and off to stop.
 
-The default [12×12 classifier](letters/HEX_MODEL.md) matches the reference paste position. [Download Fast](letters/exports/12x12_digits/12x12_digits.schem) or [Slow](letters/exports/12x12_digits/12x12_digits_slow.schem). Look north to draw. For a previous east-facing installation use `--facing east`. See the [placement and patch guide](letters/README.md#pasting-and-swapping-weights).
+The default [12×12 classifier](letters/HEX_MODEL.md) matches the reference paste position. [Download it](letters/exports/12x12_digits/12x12_digits.schem), or [with a digit display](letters/exports/12x12_digits/12x12_digits_display.schem). Look north to draw. For a previous east-facing installation use `--facing east`. See the [placement and patch guide](letters/README.md#pasting-and-swapping-weights).
 
 Run:
 

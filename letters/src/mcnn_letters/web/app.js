@@ -333,12 +333,7 @@ function active() {
     $("inference-note").textContent +=
       " Export this model again to update its schematic.";
   if (m.facing)
-    $("inference-note").textContent +=
-      " " +
-      (m.variant === "slow" ? "Slow" : "Fast") +
-      " · screen faces " +
-      m.facing +
-      ".";
+    $("inference-note").textContent += " Screen faces " + m.facing + ".";
   if (state.h !== m.image[0] || state.w !== m.image[1]) {
     state.h = m.image[0];
     state.w = m.image[1];

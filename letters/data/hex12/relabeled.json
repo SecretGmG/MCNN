@@ -1,0 +1,9 @@
+{
+  "reason": "Boxy zeros which read as D. Confirmed by the author.",
+  "labels": {
+    "3a36d1353fa08f96efb3368945c4be92fc0a8fba27d86faf18b3f38ca2e9a052": "D",
+    "dded152d8222e511d21121f19971840df42086ced158003d83319c677368678e": "D",
+    "501b69a2dff482ba354cd37243ff583488b17c9f3d683a1517df8446a0619d02": "D",
+    "7b16857fc46040b66a1e9d1fb6e81d01f1adf38247b60286e46658176c9a001a": "D"
+  }
+}

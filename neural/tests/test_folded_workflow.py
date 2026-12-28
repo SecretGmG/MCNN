@@ -148,9 +148,13 @@ def test_screen_maps_placed_pixels_to_first_layer_weights(tmp_path):
         x, y, z = pixel["position"]
         assert at((x, y, z)) == "minecraft:air"
         assert at((x + 1, y, z)).startswith("minecraft:observer[facing=west")
-        assert at((x + 2, y, z)) == "minecraft:blue_concrete"
-        assert at((x + 3, y, z)).startswith("minecraft:waxed_copper_bulb")
         px, py, pz = clock["ports"][lane]["data"]
+        # The shortest rows turn down after one or two observers.
+        if px == x + 2:
+            assert at((x + 2, y, z)).startswith("minecraft:observer[facing=west")
+        elif px > x + 2:
+            assert at((x + 2, y, z)) == "minecraft:blue_concrete"
+            assert at((x + 3, y, z)).startswith("minecraft:waxed_copper_bulb")
         assert py == -10
         assert at((px, py, pz)).startswith("minecraft:comparator[facing=north")
         assert pixel["terminal_bulb"] == [px, py, pz - 1]

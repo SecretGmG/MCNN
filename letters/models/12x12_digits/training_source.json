@@ -1,12 +1,34 @@
 {
-  "recipe": "margin_replay_v1",
-  "recipe_sha256": "9368c64a2b15035b19324a4d88983468dd8723a74ba6877bdeecc3ebb774fc3a",
-  "torch_version": "2.13.0+cu130",
-  "selection_step": 2600,
-  "parent_sha256": "71685c64a2c0bbb17fa19d3c06a46c0ece8ecc7c8e2585a0cc50e94d19f17f68",
-  "selected_sha256": "39b0c749a1b5b46a8761b5e6141351c6070f08e6e972b81f55de94b6b8568003",
-  "seed": 406,
-  "steps": 4200,
+  "recipe": "hand_drawings_v1",
+  "recipe_sha256": "dfafa1af4cfd25b59f6c4617fd7ebfa844e8df7e8f5e02c57b6de9ef6e162f2c",
+  "torch_version": "2.15.0+cu132",
+  "parent_sha256": "39b0c749a1b5b46a8761b5e6141351c6070f08e6e972b81f55de94b6b8568003",
+  "selected_sha256": "e3a77c71f695ab97626685d28bb638310e21cc98f1eb4a8cf69d0d2eeb71f28f",
+  "selection_step": 27000,
+  "hyperparameters": {
+    "seed": 409,
+    "steps": 40000,
+    "lr": 0.04,
+    "tau": 3.0,
+    "mix": [
+      320,
+      256,
+      192,
+      96,
+      4,
+      80,
+      64,
+      160,
+      224
+    ],
+    "distill": 0.7,
+    "trust": 0.1
+  },
+  "drawings_sha256": {
+    "train_a.txt": "da75bea90945a0f4db24e381622d9a673fe6caedd14b7c5e06a5b22e2f719b45",
+    "train_b.txt": "b4b8d73cb6f74cc7fec66d22990aa5a116101bc05453fbf4c631566fbcc0238b",
+    "strokes.txt": "b3976108aa16b66acd8ef0df34e37739783eca2333ac0a7d8250531515a9d2e5"
+  },
   "removed_training_overlaps": {
     "scan_train": 37,
     "grid_train": 1,
@@ -16,8 +38,7 @@
     "grid_supplement_train": 3,
     "grid_regression_train": 0
   },
-  "collection_version": "38960f610c57d1e9b7fbdf7a4786f7afc218d424b43923ae616914f5dd1e00b7",
-  "hidden_layer_identical": true,
+  "collection_version": "4e42511b3ed5dbdc0018cbc3bec3054a684fd3f7a806c0780c60f6d33971c7f1",
   "thresholds": [
     -84,
     -73,
@@ -35,19 +56,5 @@
     43,
     54
   ],
-  "reported_training_example": {
-    "total": 1,
-    "accepted": 1,
-    "positive": 1,
-    "correct": 1,
-    "strict": 1,
-    "accuracy": 1.0,
-    "forced_accuracy": 1.0,
-    "rejected_valid": 0
-  },
-  "test_used_for_selection": false,
-  "stroke_sha256": "3f23438be7cfbbacb05b605a43a2c75230b0597c4f73d09e1ad40887e0b1261d",
-  "frozen_sha256": "54f0755ebfb950466ecf1576f40eb2364e65ccda01f38616aaa24d2be7768f60",
-  "grid_supplement_sha256": "1830775c48e89ba3e751a3f78a2b0d3037084301e65fdcdbd458946bf530dbe8",
-  "grid_regressions_sha256": "d6c7562a7fa220d228dddd5950df93fc42583e117a5412433f7b0a7bef0b3bf1"
+  "test_used_for_selection": false
 }

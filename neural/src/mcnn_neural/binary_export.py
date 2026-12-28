@@ -16,13 +16,14 @@ def export_binary(
     output: str | Path,
     *,
     layout: StackLayout | None = None,
-    variant: str | None = None,
     facing: str | None = None,
     input_guard: bool = False,
     with_input_screen: bool = False,
     weights_only: bool = False,
+    argmax: bool = False,
+    display: bool = False,
 ):
-    """Export a fast snake by default, retaining the chosen input interface."""
+    """Export a snake, retaining the chosen input interface."""
     if layout and layout.layers[0].full_weight_range:
         raise ValueError(
             "Full-range plans require their original column order. "
@@ -39,15 +40,16 @@ def export_binary(
             )
     if any(abs(w) > 15 for affine, _ in stages for row in affine.weights for w in row):
         raise ValueError(
-            "Fast and slow support weights within ±15. Use export_folded for full-range weights."
+            "The snake supports weights within ±15. Use export_folded for full-range weights."
         )
     return export_snake(
         network,
         output,
-        variant="fast" if variant is None else variant,
         screen=with_input_screen,
         facing=facing,
         bare=not (input_guard or with_input_screen),
         controls=False,
         weights_only=weights_only,
+        argmax=argmax,
+        display=display,
     )

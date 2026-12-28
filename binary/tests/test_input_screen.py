@@ -101,8 +101,21 @@ def test_every_edit_reaches_only_its_own_footer_once(rows, columns):
     for pixel in screen.pixels:
         pin = guard.ports[pixel.lane].data
         x, y, z = pin
-        assert observer(screen.blocks[(x, y, z - 2)])
+        # The column next to the guard drops straight onto that block instead.
+        if pixel.position[2] != z - 2:
+            assert observer(screen.blocks[(x, y, z - 2)])
         assert "lit=false" in screen.blocks[pixel.bulb]
+
+
+def test_one_air_block_separates_the_screen_from_the_guard():
+    guard = build_input_guard(12)
+    screen = build_input_screen(3, 4, guard)
+    assert max(p.position[2] for p in screen.pixels) == -2
+    front = {
+        p for p, state in guard.blocks.items() if p[2] < 0 and state != "minecraft:air"
+    }
+    assert not front
+    assert {p for p in screen.blocks if p[2] == -1} == {p.bulb for p in screen.pixels}
 
 
 @pytest.mark.parametrize("length", range(6, 50))

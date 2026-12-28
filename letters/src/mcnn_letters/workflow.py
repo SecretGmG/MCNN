@@ -408,9 +408,7 @@ def train_main(argv=None):
 
 
 def export_main(argv=None):
-    parser = argparse.ArgumentParser(
-        description="Export a fast or compact binary snake classifier"
-    )
+    parser = argparse.ArgumentParser(description="Export a binary snake classifier")
     add_layout_options(parser)
     parser.add_argument(
         "--model", help="checkpoint name; defaults to the recommended model"
@@ -461,7 +459,6 @@ def export_main(argv=None):
     with_guard = args.hardware == "guarded"
     layout_file = checkpoint.with_name("layout.json")
     layout = load_stack_layout(layout_file) if layout_file.is_file() else None
-    variant = args.variant or "fast"
     output = args.output or LETTERS / "exports" / model_name
     if output.suffix != ".schem":
         if args.weights_only:
@@ -470,19 +467,23 @@ def export_main(argv=None):
             )
         else:
             suffix = "" if with_screen else "_guarded" if with_guard else "_bare"
-        tag = "" if variant == "fast" else f"_{variant}"
-        if args.facing and args.facing != ("south" if with_screen else "east"):
-            tag += "_" + args.facing
+        turned = args.facing and args.facing != ("south" if with_screen else "east")
+        tag = "_" + args.facing if turned else ""
+        if args.display:
+            tag += "_display"
+        elif args.argmax:
+            tag += "_argmax"
         output /= f"{model_name}{tag}{suffix}.schem"
     print(
         export_binary(
             graph,
             output,
             layout=layout,
-            variant=variant,
             facing=args.facing,
             input_guard=with_guard,
             with_input_screen=with_screen,
             weights_only=args.weights_only,
+            argmax=args.argmax,
+            display=args.display,
         )
     )

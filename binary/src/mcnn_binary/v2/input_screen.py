@@ -177,12 +177,13 @@ def build_input_screen(
         ports[logical] = physical
     owners = {}
     editable = set()
-    # Keep the same three-block gap at either end of the compute wall.
-    face_x = len(order) + 2 if east_facing else -3
+    # The rows start level with the end of the compute wall.
+    face_x = len(order) - 1 if east_facing else 0
     step = -1 if east_facing else 1
     facing = "east" if east_facing else "west"
     reader = f"minecraft:observer[facing={facing},powered=false]"
-    first_z = -columns - 5
+    # One block of air separates the screen from the guard.
+    first_z = -columns - 1
 
     def place(pos: Position, state: str):
         if pos in blocks:

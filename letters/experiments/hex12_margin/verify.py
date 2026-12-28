@@ -54,7 +54,7 @@ def decode(shelves_by_position, m, pixels):
             score = (margin > 0).astype(np.int32)
             if j == len(m["outputs"]) - 1:
                 for tx, ty, tz in m["analog_taps"][y][1:]:
-                    margin -= s[tz - sz, ty - sy, tx - sx - 2]
+                    margin -= s[tz - sz, ty - sy, tx - sx + 2]
                     score += margin > 0
             results.append(score)
         signals = np.stack(results, axis=1)
@@ -68,16 +68,18 @@ def main():
     expected = predict(checkpoint, images).numpy()
     pixels = images.flatten(1).numpy()
     folder = LETTERS / "exports/12x12_digits"
-    for variant in ("", "_slow"):
-        path = folder / ("12x12_digits" + variant + ".schem")
-        patch = path.with_name(path.stem + "_weights_only.schem")
+    for option in ("", "_argmax", "_display"):
+        path = folder / ("12x12_digits" + option + ".schem")
+        patch = folder / "12x12_digits_weights_only.schem"
         m = json.loads(path.with_suffix(".manifest.json").read_text())
         p = json.loads(patch.with_suffix(".manifest.json").read_text())
         assert m["network_sha256"] == p["network_sha256"] == sha(checkpoint)
-        assert m["layout_id"] == p["layout_id"]
-        assert m["facing"] == "south" and m["switch"] == [-13, -25, -6]
-        assert m["inputs"] == [
-            [-36 + col, 13 - row, -9] for row in range(12) for col in range(12)
+        # A tower or display has its own layout id but the same walls.
+        for key in ("first_tower", "orders", "outputs", "facing", "switch"):
+            assert m[key] == p[key], key
+        assert m["switch"] == [-13, -25, -6]
+        assert [pixel["position"] for pixel in m["input_screen"]["pixels"]] == [
+            [-32 + col, 13 - row, -12] for row in range(12) for col in range(12)
         ]
         constants = shelves(path)
         assert constants == shelves(patch)

@@ -94,6 +94,9 @@ def place(blocks, info, facing):
         for name in ("outputs", "probes", "analog_taps"):
             if name in info:
                 info[name] = [[point(p) for p in row] for row in info[name]]
+        if "argmax" in info:
+            for name in ("index", "maximum"):
+                info["argmax"][name] = point(info["argmax"][name])
         for route in info["routes"]:
             for lane in route["lanes"]:
                 for key in ("source", "probe", "terminal"):
@@ -125,6 +128,8 @@ def place(blocks, info, facing):
         "probes",
         "outputs",
         "analog_outputs",
+        "argmax",
+        "display",
         "switch",
         "facing",
         "pitch",

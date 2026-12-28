@@ -1,4 +1,4 @@
-"""Export a portable typed network to a fast binary snake by default."""
+"""Export a portable typed network to a binary snake by default."""
 
 import argparse
 from pathlib import Path
@@ -36,8 +36,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.constant_source and not args.sections:
         parser.error("--constant-source requires --sections")
-    if (args.variant or args.facing) and args.sections:
-        parser.error("--fast, --slow and --facing require binary export")
+    layout_options = args.facing, args.argmax, args.display
+    if any(layout_options) and args.sections:
+        parser.error("--facing, --argmax and --display require binary export")
     if (
         args.input_guard or args.with_input_screen or args.weights_only
     ) and args.sections:
@@ -60,11 +61,12 @@ def main(argv=None):
             network,
             args.output,
             layout=layout,
-            variant=args.variant,
             facing=args.facing,
             input_guard=args.input_guard,
             with_input_screen=args.with_input_screen,
             weights_only=args.weights_only,
+            argmax=args.argmax,
+            display=args.display,
         ):
             print(path)
 

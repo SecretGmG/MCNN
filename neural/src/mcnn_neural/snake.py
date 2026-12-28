@@ -19,20 +19,15 @@ def add_layout_options(parser):
         choices=FACINGS,
         help="Screen direction. South aligns the run switch to the reference. Bare exports keep the first tower as origin. East restores the original export.",
     )
-    choices = parser.add_mutually_exclusive_group()
-    choices.add_argument(
-        "--fast",
-        dest="variant",
-        action="store_const",
-        const="fast",
-        help="use the 11-block rail turn with the bottom output first (default)",
+    parser.add_argument(
+        "--argmax",
+        action="store_true",
+        help="add a tower that turns up to 16 analog outputs into the index of the largest one",
     )
-    choices.add_argument(
-        "--slow",
-        dest="variant",
-        action="store_const",
-        const="slow",
-        help="use the compact 9-block observer turn",
+    parser.add_argument(
+        "--display",
+        action="store_true",
+        help="show the result as a hex digit with a confidence bar (includes --argmax)",
     )
 
 
@@ -40,14 +35,13 @@ def lower(
     network: Network,
     *,
     screen=False,
-    variant="fast",
     controls=True,
     bare=False,
     facing=None,
+    argmax=False,
+    display=False,
 ):
     """Preserve the logical scores through input inversion and hidden permutations."""
-    if variant not in ("fast", "slow"):
-        raise ValueError(f"Unknown snake layout {variant!r}. Choose fast or slow.")
     if facing is None:
         facing = "south" if screen else "east"
     source_hash = network.fingerprint()
@@ -86,11 +80,12 @@ def lower(
     blocks, info = assemble(
         layers,
         screen_shape=shape,
-        fast=variant == "fast",
         gaps=gaps,
         reflect_screen=facing == "south",
         controls=controls,
         bare=bare,
+        argmax=argmax,
+        display=display,
     )
     info.update(
         name=network.name,
@@ -106,19 +101,21 @@ def export_snake(
     output: str | Path,
     *,
     screen=False,
-    variant="fast",
     weights_only=False,
     controls=True,
     bare=False,
     facing=None,
+    argmax=False,
+    display=False,
 ):
     blocks, info = lower(
         network,
         screen=screen,
-        variant=variant,
         facing=facing,
         controls=controls,
         bare=bare,
+        argmax=argmax,
+        display=display,
     )
     return save(blocks, info, output, weights_only=weights_only)
 
@@ -143,9 +140,10 @@ def main():
         Network.load(a.network),
         a.output,
         screen=a.screen,
-        variant=a.variant or "fast",
         facing=a.facing,
         weights_only=a.weights_only,
+        argmax=a.argmax,
+        display=a.display,
     ):
         print(p)
 

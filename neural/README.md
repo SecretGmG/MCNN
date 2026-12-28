@@ -16,7 +16,7 @@ A multilevel activation cannot feed binary arithmetic directly. `Network.add()` 
 ## Dense binary export
 
 `mcnn-network-export` and `mcnn_neural.binary_export.export_binary()` use the
-[fast parallel snake](../binary/SNAKE.md) by default. Every wall reverses
+[parallel snake](../binary/SNAKE.md). Every wall reverses
 direction. Hidden activations are binary. The output has one threshold
 for binary decisions or fifteen thresholds for analog scores.
 
@@ -24,10 +24,7 @@ for binary decisions or fifteen thresholds for analog scores.
 uv run --project neural mcnn-network-export letters/models/12x12_digits/network.json --with-input-screen --output out/classifier.schem
 ```
 
-Use `--fast` (the default) for the 11-block rail turn or `--slow` for the
-compact 9-block observer turn. Both `export_binary()` and `export_snake()`
-accept `variant="fast"` or `variant="slow"`. Full and shelf-only exports must
-use the same variant and facing. A screen defaults to south with the reference run switch at (−13, −25, −6). The first weight matrix follows the player’s left-to-right order. Use `--facing east` for the previous screen and anchor. Without a screen, the original axes and first-tower origin remain the defaults. Changing layout requires a complete paste.
+Full and shelf-only exports must use the same facing. A screen defaults to south with the reference run switch at (−13, −25, −6). The first weight matrix follows the player’s left-to-right order. Use `--facing east` for the previous screen and anchor. Without a screen, the original axes and first-tower origin remain the defaults. Changing layout requires a complete paste.
 
 `mcnn_binary.v2.plan_stack()` and `FoldedNetwork` define training bounds.
 The snake exporter checks a saved `layout.json` beside the checkpoint and

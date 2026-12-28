@@ -65,24 +65,7 @@ def test_default_export_and_weight_patch_use_the_same_screen_layout(
     assert bare["handoff"] == guarded["handoff"] == "aligned_rail"
     assert "buttons" not in guarded
     assert "switch" not in bare
-    assert full["variant"] == patch["variant"] == "fast"
     assert full["routes"][0]["start"] == 8
-    workflow.export_main(["--fast"])
-    workflow.export_main(["--slow"])
-    workflow.export_main(["--slow", "--weights-only"])
-    for extra in ("", "_weights_only"):
-        alternative = json.loads(
-            (output / f"12x12_digits_slow{extra}.manifest.json").read_text()
-        )
-        assert alternative["handoff"] == "observer"
-        assert alternative["variant"] == "slow"
-        assert alternative["pitch"] == 9
-        assert alternative["routes"][0]["start"] == 10
-        assert alternative["input_screen"] == full["input_screen"]
-        assert (
-            alternative["physical_to_logical_inputs"]
-            != full["physical_to_logical_inputs"]
-        )
     assert json.loads((output / "12x12_digits.manifest.json").read_text()) == full
     assert (
         json.loads((output / "12x12_digits_weights_only.manifest.json").read_text())

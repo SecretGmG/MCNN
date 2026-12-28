@@ -8,22 +8,24 @@ from pathlib import Path
 import mcschematic
 from mcnn_hardware.bookshelf import bookshelf_block
 
+from mcnn_binary.argmax import ROWS, build_argmax
+from mcnn_binary.display import LATENCY_RT as DISPLAY_RT
+from mcnn_binary.display import MAGENTA, add_display
 from mcnn_binary.hardware import (
     GRAY,
-    GREEN,
     comparator,
+    output_strength,
     repeater,
     write_manifest,
     write_schematic,
 )
+from mcnn_binary.placement import orient_state
 from mcnn_binary.v2 import build_folded_layer
 from mcnn_binary.v2.folded import LIME, YELLOW, _plan
-from mcnn_binary.v2.handoff import BULB, READER
 from mcnn_binary.v2.input_guard import WHITE, GuardPort, InputGuard, build_input_guard
 from mcnn_binary.v2.input_screen import build_input_screen
 
 PITCH = 11
-SLOW_PITCH = 9
 TORCH = "minecraft:redstone_torch[lit=true]"
 AIR = "minecraft:air"
 
@@ -109,103 +111,11 @@ def guard(n):
     return SplitGuard(b, (n + 3, -10, 3), (n + 6, -9, 6), ports, ())
 
 
-def receive(x, rear, delay):
-    # Identical, isolated terminals. Both readers share a line across the wall.
-    z = 4 if delay in (2, 6) else 3
-    b = {(x, -3, 2): BULB, (x, -2, 2): GREEN, (x, -4, z): GREEN, (x, -3, z): READER}
-    end = 7 if rear else 5
-    if z == 4:
-        b[x, -3, 3] = GREEN
-    remaining = delay - 2
-    for k in range(z + 1, end):
-        d = min(2, remaining - (end - 1 - k))
-        assert 1 <= d <= 2
-        b[x, -4, k] = GREEN
-        b[x, -3, k] = repeater("north", d)
-        remaining -= d
-    assert remaining == 0
-    b[x, -3, end] = GREEN
-    b[x, -2, end] = TORCH
-    return b
-
-
-def route(n, fast=True):
+def route(n):
     """Route the turn in local coordinates before alternating the wall direction."""
-    if fast:
-        from mcnn_binary.rail_handoff import route as rail_route
+    from mcnn_binary.rail_handoff import route as rail_route
 
-        return rail_route(n)
-
-    # The compact turn sends the highest row first on two observer planes.
-    if type(n) is not int or n < 4 or n % 4:
-        raise ValueError("A hidden layer must be a positive multiple of four")
-    start = 3 * n // 2 + 4
-    lanes = []
-    b = {}
-    for r in range(n):
-        # The two physical columns in a pair alternate with row parity. Mirror
-        # the next wall and swap adjacent logical inputs to undo that swap.
-        y = n - 1 - r
-        x0 = 1 - y % 2
-        x = r + 2
-        i = n - 1 - (r ^ 1)
-        rear = i % 2
-        target = start + phase(n, i)
-        # Work in redstone ticks from the bottom sending comparator. Source
-        # row y transitions y ticks later. A rise costs twice its height.
-        # Each shortcut bulb removes one observer tick.
-        choices = []
-        for rise in [0, *range(2, r + 1, 2)]:
-            h = y + rise
-            for d in [6, 5, 7, 8] if rear else [2, 3, 4]:
-                need = y + x - x0 + rise + h + 1 + d - target
-                if 0 <= need <= max(0, (h - 1) // 2):
-                    choices.append((rise, abs(d - (6 if rear else 2)), d, need))
-        if not choices:
-            raise ValueError((n, r, y, x, target))
-        rise, _, delay, skip = min(choices)
-        h = y + rise
-
-        def add(p, state):
-            assert p not in b, p
-            b[p] = state
-
-        def obs(x, y, z, f):
-            add((x, y, z), f"minecraft:observer[facing={f},powered=false]")
-
-        obs(x0, y, 1, "north")
-        for xx in range(x0 + 1, x + int(bool(rise))):
-            obs(xx, y, 1, "west")
-        for yy in range(y + 1, h):
-            obs(x, yy, 1, "down")
-        add((x, h, 1), GRAY)
-        add((x, h, 2), BULB)
-        # Only sites facing comparators are safe. The other parity
-        # touches solid blocks carrying the next wall's running sum.
-        shortcuts = set(range(h - 2, h - 2 - 2 * skip, -2))
-        for yy in range(h - 1, -2, -1):
-            if yy in shortcuts:
-                add((x, yy, 2), BULB)
-            else:
-                obs(x, yy, 2, "up")
-        for pos, state in receive(x, rear, delay).items():
-            add(pos, state)
-
-        lanes.append(
-            {
-                "row": y,
-                "physical": i,
-                "phase": phase(n, i),
-                "receiver": delay,
-                "delay": target - y,
-                "source": (x0, y, 0),
-                "terminal": (x, -3, 2),
-                "probe": (x, -2, 7 if rear else 5),
-                "rise": rise,
-                "skip": skip,
-            }
-        )
-    return b, sorted(lanes, key=lambda lane: lane["physical"]), start
+    return rail_route(n)
 
 
 def _row_plan(row, bias, y):
@@ -284,8 +194,17 @@ def wall(rows, biases, *, levers=False):
     return {(x - 2, y, z): state for (x, y, z), state in blocks.items()}
 
 
+ACTIVATION_RT = 18
+
+
 def readout(biases, gaps, current):
-    """Continue along X, delay matching the threshold and count lines."""
+    """Continue along X within the wall's own width (z = 0..6).
+
+    The margin leaves the wall on z = 6. Two comparators bring it to z = 4, one
+    inward and one along X. Odd rows turn first to clear the row below. Then the
+    threshold line passes the gap shelves on z = 6, and the count line runs
+    beside it on z = 2.
+    """
     taps = []
     outputs = []
 
@@ -298,7 +217,7 @@ def readout(biases, gaps, current):
         current[p] = block
         if "comparator" in block or "repeater" in block:
             below = current.setdefault((x, y - 1, z), LIME)
-            assert below in (GRAY, LIME) or "bookshelf" in below
+            assert below in (GRAY, LIME) or "bookshelf" in below, (x, y, z, below)
 
     for y, (bias, row) in enumerate(zip(biases, gaps, strict=True)):
         if len(row) != 14:
@@ -306,38 +225,82 @@ def readout(biases, gaps, current):
         x = -1 - y % 2
         taps.append([(x, y, 6)])
         residual = max(0, bias)
+        turn, lane = (x - 1, 4) if y % 2 else (x - 3, 6)
+        add(x - 1, 6, LIME)
+        add(turn, lane, LIME)
+        add(turn, 5, comparator("south", subtract=False, signal=residual))
+        add(x - 2, lane, comparator("east", subtract=False, signal=residual))
+        x -= 2
         strength = 0
-        for i, gap in enumerate([*row, None]):
-            add(x - 1, 6, LIME)
-            add(x - 1, 7, repeater("north", powered=residual > 0))
-            add(x - 1, 8, LIME)
+        for gap in [*row, None]:
+            add(x - 1, 4, LIME)
+            add(x - 1, 3, repeater("south", powered=residual > 0))
+            add(x - 1, 2, LIME)
             if residual:
                 strength = 15
             x -= 2
             if gap is not None:
                 residual = max(0, residual - gap)
-                add(x, 4, bookshelf_block(gap))
-                add(x, 5, comparator("north", subtract=False, signal=gap))
-                add(x, 6, comparator("east", subtract=True, signal=residual))
-                taps[-1].append((x, y, 6))
-                add(x, 10, bookshelf_block(1))
-                add(x, 9, comparator("south", subtract=False, signal=1))
+                add(x, 6, bookshelf_block(gap))
+                add(x, 5, comparator("south", subtract=False, signal=gap))
+                add(x, 4, comparator("east", subtract=True, signal=residual))
+                taps[-1].append((x, y, 4))
+                add(x, 0, bookshelf_block(1))
+                add(x, 1, comparator("north", subtract=False, signal=1))
                 strength = max(0, strength - 1)
-            add(x, 8, comparator("east", subtract=gap is not None, signal=strength))
-        outputs.append((x, y, 8))
+            add(x, 2, comparator("east", subtract=gap is not None, signal=strength))
+        outputs.append((x, y, 2))
     return taps, outputs
+
+
+def attach_argmax(outputs, current, *, display=False, mirrored=False):
+    """Stand the tower in front of the outputs, on the previous wall's side.
+
+    Returns the ports and latencies for the manifest.
+    """
+    tower = build_argmax([output_strength(current[p]) for p in outputs])
+    if display:
+        tower = add_display(tower, mirrored=mirrored)
+    end, _, lane = outputs[0]
+    # The tower's south is -X here and its east is -Z.
+    turn = {"east": "north", "north": "east", "south": "west", "west": "south"}
+
+    def point(p):
+        across, y, away = p
+        return end - away, y, lane - across
+
+    for p, state in tower.blocks.items():
+        q = point(p)
+        state = orient_state(state, turn)
+        if state == MAGENTA and "chiseled_bookshelf" in current.get(q, ""):
+            continue  # A shelf supports a part just as well.
+        if current.setdefault(q, state) != state:
+            raise ValueError((q, current[q], state))
+    return {
+        "index": point(tower.index),
+        "maximum": point(tower.maximum),
+        "encoding": "Comparator strengths. Index = highest row holding the maximum. Maximum 0 means every score is zero.",
+        "index_latency_rt_from_last_output": tower.index_rt,
+        "maximum_latency_rt_from_last_output": tower.maximum_rt,
+    }
 
 
 def assemble(
     stages,
     screen_shape=None,
     controls=True,
-    fast=True,
     gaps=None,
     *,
     bare=False,
     reflect_screen=False,
+    argmax=False,
+    display=False,
 ):
+    """Join guard, screen, walls and readout along the snake.
+
+    ``reflect_screen`` tells that the placement reflects the machine, so
+    everything a player reads has to be built the other way round.
+    """
     blocks = {}
     outputs = []
     probes = []
@@ -353,10 +316,15 @@ def assemble(
 
     if not stages or not stages[0][0]:
         raise ValueError("At least one nonempty binary affine stage is required")
+    argmax = argmax or display
+    if argmax:
+        if gaps is None:
+            raise ValueError("The argmax tower needs analog outputs")
+        if len(stages[-1][0]) > ROWS:
+            raise ValueError("The argmax tower needs 1 to 16 analog outputs")
     n = len(stages[0][0][0])
     if bare and screen_shape is not None:
         raise ValueError("The editable screen needs the input guard")
-    pitch = PITCH if fast else SLOW_PITCH
     g = None if bare else guard(n)
     if g:
         merge(g.blocks)
@@ -400,7 +368,7 @@ def assemble(
     off = 0
     sign = 1
     for li, (weights, biases) in enumerate(stages):
-        depth = li * pitch
+        depth = li * PITCH
         n = len(order)
         out = len(weights)
         if (
@@ -421,6 +389,12 @@ def assemble(
         )
         if li == len(stages) - 1 and gaps is not None:
             taps, score_pos = readout(biases, gaps, current)
+            if argmax:
+                # Each turn of the snake mirrors the next wall, and so may the placement.
+                mirrored = (sign == 1) == reflect_screen
+                argmax_info = attach_argmax(
+                    score_pos, current, display=display, mirrored=mirrored
+                )
 
             def transform(p, off=off, sign=sign, depth=depth):
                 x, y, z = p
@@ -428,11 +402,14 @@ def assemble(
 
             analog_outputs = [transform(p) for p in score_pos]
             analog_taps = [[transform(p) for p in row] for row in taps]
+            if argmax:
+                for port in ("index", "maximum"):
+                    argmax_info[port] = transform(argmax_info[port])
         merge(current, off, sign, depth)
         outputs.append([(off - sign * (1 + y % 2), y, depth + 6) for y in range(out)])
         probes.append([(off + sign * i, -1, depth + 2 + 2 * (i % 2)) for i in range(n)])
         if li + 1 < len(stages):
-            handoff, lanes, start = route(out, fast)
+            handoff, lanes, start = route(out)
             anchor = off - 2 * sign
             merge(handoff, anchor, sign, depth + 6)
             for lane in lanes:
@@ -442,7 +419,7 @@ def assemble(
                 assert lane["source"] == outputs[-1][lane["row"]]
             routes.append({"start": start, "lanes": lanes})
             order = [lane["row"] for lane in lanes]
-            off = anchor + sign * (out + 1 - 2 * int(fast))
+            off = anchor + sign * (out - 1)
             sign = -sign
     info = {
         "sizes": [len(stages[0][0][0])] + [len(w) for w, b in stages],
@@ -457,15 +434,20 @@ def assemble(
         info["analog_taps"] = analog_taps
     if screen:
         info["input_screen"] = screen.manifest()
-    info["pitch"] = pitch
-    info["variant"] = "fast" if fast else "slow"
-    info["handoff"] = "aligned_rail" if fast else "observer"
+    info["pitch"] = PITCH
+    info["handoff"] = "aligned_rail"
     info["layout_note"] = (
         "Row zero drives phase zero. Use a complete build when changing layout."
-        if fast
-        else "Highest row first. Use a complete build when changing layout."
     )
     info["frame_period_gt"] = 5
+    if argmax:
+        info["argmax"] = argmax_info
+    if display:
+        info["display"] = {
+            "digit": "Index as a hex digit. Blank while the maximum is zero.",
+            "bar": "Lit lamps = maximum, 0 to 15.",
+            "latency_rt_from_last_output": DISPLAY_RT,
+        }
     if g:
         info["input_guard"] = g.manifest()
         info["switch"] = g.run_switch
@@ -473,7 +455,7 @@ def assemble(
         info["guard_phases"] = [p.clock_tap_gt for p in g.ports]
         info["run_switch_powered_means"] = "running"
         info["data_sockets"] = [p.data for p in g.ports]
-    info["activation_latency_rt"] = 16 if gaps is not None else 0
+    info["activation_latency_rt"] = ACTIVATION_RT if gaps is not None else 0
     info["input_launch_phases_rt"] = [phase(len(inputs), i) for i in range(len(inputs))]
     base = 0
     offsets = []

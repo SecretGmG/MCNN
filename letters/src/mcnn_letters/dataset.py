@@ -30,6 +30,9 @@ def prepare_current_data(*, include_grid_drawings=False, focused_grid=False, res
     validation = torch.load(data_root / "validation.pt", weights_only=True)["scan"]
     test = torch.load(data_root / "test.pt", weights_only=True)
     answers = CollectionStore(LETTERS / "artifacts/hex12-clean/collection").export()["answers"]
+    corrections = json.loads((data_root / "relabeled.json").read_text())["labels"]
+    for answer in answers:
+        answer["label"] = corrections.get(answer["pixel_hash"], answer["label"])
     vx, vy = human_pixels(answers, "validation")
     personal, _ = human_pixels(answers, "personal_check")
     held_out = (

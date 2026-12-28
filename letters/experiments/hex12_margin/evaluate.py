@@ -14,6 +14,9 @@ from mcnn_letters.confidence_data import (
     save_json,
     sha,
 )
+from mcnn_letters.hand_drawings import load_drawings
+
+PARENT = LETTERS / "experiments/hex12_hand/parent/network.json"
 
 
 def test_splits():
@@ -27,7 +30,9 @@ def test_splits():
     grid = torch.load(
         LETTERS / "data/hex12/grid_supplement.pt", map_location="cpu", weights_only=True
     )
+    images, labels = load_drawings("test.txt")
     splits = dict(
+        hand={"images": images[:, None], "labels": labels},
         scan=scan,
         stroke=strokes["test"],
         grid=grid["splits"]["test"],
@@ -47,12 +52,12 @@ def test_splits():
     return splits
 
 
-def main(candidate, report):
+def main(candidate, report, parent):
     torch.set_num_threads(1)
     splits = test_splits()
     out = {}
     for label, model in [
-        ("parent", Path(__file__).with_name("parent") / "network.json"),
+        ("parent", parent),
         ("candidate", candidate),
     ]:
         result = {"sha256": sha(model)}
@@ -84,5 +89,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--parent", type=Path, default=PARENT)
     args = parser.parse_args()
-    main(args.candidate, args.report)
+    main(args.candidate, args.report, args.parent)

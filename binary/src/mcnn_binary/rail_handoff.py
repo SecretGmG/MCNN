@@ -1,6 +1,9 @@
 """Bottom output first. Coordinates are local to the sender before reflection."""
 
-from mcnn_binary.snake import AIR, BULB, GRAY, GREEN, READER, TORCH, WHITE, phase
+from mcnn_binary.hardware import GRAY, GREEN
+from mcnn_binary.snake import AIR, TORCH, phase
+from mcnn_binary.v2.handoff import BULB, READER
+from mcnn_binary.v2.input_guard import WHITE
 
 WALL = "minecraft:polished_blackstone_wall"
 RAIL = "minecraft:powered_rail[shape=east_west,powered=false,waterlogged=false]"

@@ -10,12 +10,12 @@ encoding. The layout determines which models can be exported.
 
 | Layout | Source | Reference schematics |
 | --- | --- | --- |
-| **Fast and slow snakes** · Parallel arithmetic with 11- or 9-block turns | `mcnn_binary.snake` | [Design and timing](SNAKE.md) |
+| **Snake** · Parallel arithmetic with 11-block rail turns | `mcnn_binary.snake` | [Design and timing](SNAKE.md) |
 | **v1** · Unfolded comparator chains, layers stacked along x | `mcnn_binary.v1` | [v1 artifacts](artifacts/v1/) |
 | **v2** · Folded bookshelf walls, layers stacked along z | `mcnn_binary.v2` | [v2 layer](artifacts/v2/layer/), [v2 stack](artifacts/v2/stack/) |
 
 The package-root compatibility exports use v1. The default classifier workflow
-uses the [fast snake exporter](SNAKE.md) with the [classifier training workflow](../letters/README.md).
+uses the [snake exporter](SNAKE.md) with the [classifier training workflow](../letters/README.md).
 The v2 exporter builds one folded layer from integer weights and biases.
 The v2 stack planner supports dense stacks with widths divisible by four and
 binary hidden activations. The typed exporter supports binary and hex outputs.

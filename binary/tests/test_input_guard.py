@@ -117,4 +117,6 @@ def test_screen_blank_polarity_and_input_order(rows, columns):
             in screen.blocks[port.data]
         )
         assert "OutputSignal:0" in screen.blocks[port.data]
-        assert "observer[facing=north" in screen.blocks[x, y, z - 2]
+        # The nearest column drops onto this block without a footer run.
+        footer = "concrete" if pixel.position[2] == z - 2 else "observer[facing=north"
+        assert footer in screen.blocks[x, y, z - 2]

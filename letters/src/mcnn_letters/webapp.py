@@ -220,7 +220,6 @@ class LetterApp:
                             / 10,
                             facing=hardware.get("facing"),
                             layout_id=hardware.get("layout_id"),
-                            variant=hardware.get("variant"),
                         )
                 self._models[key] = model, description
             if key not in self._models:

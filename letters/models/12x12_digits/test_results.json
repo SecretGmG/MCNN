@@ -1,67 +1,17 @@
 {
   "parent": {
-    "sha256": "71685c64a2c0bbb17fa19d3c06a46c0ece8ecc7c8e2585a0cc50e94d19f17f68",
-    "scan": {
-      "total": 10368,
-      "accepted": 10190,
-      "positive": 10368,
-      "correct": 9059,
-      "strict": 8894,
-      "accuracy": 0.8737461419753086,
-      "forced_accuracy": 0.8740354938271605,
-      "rejected_valid": 178,
-      "tied": 459
-    },
-    "stroke": {
-      "total": 16417,
-      "accepted": 16283,
-      "positive": 16417,
-      "correct": 13910,
-      "strict": 13382,
-      "accuracy": 0.8472924407626241,
-      "forced_accuracy": 0.8474142657001889,
-      "rejected_valid": 134,
-      "tied": 964
-    },
-    "grid": {
-      "total": 284,
-      "accepted": 284,
-      "positive": 284,
-      "correct": 271,
-      "strict": 269,
-      "accuracy": 0.954225352112676,
-      "forced_accuracy": 0.954225352112676,
-      "rejected_valid": 0,
-      "tied": 5
-    },
-    "personal": {
-      "total": 18,
-      "accepted": 18,
-      "positive": 18,
-      "correct": 15,
-      "strict": 15,
-      "accuracy": 0.8333333333333334,
-      "forced_accuracy": 0.8333333333333334,
-      "rejected_valid": 0,
-      "tied": 0
-    },
-    "noise": {
-      "total": 1024,
-      "accepted": 78,
-      "negative": 1024,
-      "false_accepts": 78,
-      "false_accept_rate": 0.076171875
-    },
-    "other": {
-      "total": 1440,
-      "accepted": 444,
-      "negative": 1440,
-      "false_accepts": 444,
-      "false_accept_rate": 0.30833333333333335
-    }
-  },
-  "candidate": {
     "sha256": "39b0c749a1b5b46a8761b5e6141351c6070f08e6e972b81f55de94b6b8568003",
+    "hand": {
+      "total": 128,
+      "accepted": 121,
+      "positive": 128,
+      "correct": 99,
+      "strict": 98,
+      "accuracy": 0.7734375,
+      "forced_accuracy": 0.78125,
+      "rejected_valid": 7,
+      "tied": 3
+    },
     "scan": {
       "total": 10368,
       "accepted": 10213,
@@ -95,17 +45,6 @@
       "rejected_valid": 0,
       "tied": 6
     },
-    "personal": {
-      "total": 18,
-      "accepted": 18,
-      "positive": 18,
-      "correct": 15,
-      "strict": 15,
-      "accuracy": 0.8333333333333334,
-      "forced_accuracy": 0.8333333333333334,
-      "rejected_valid": 0,
-      "tied": 1
-    },
     "noise": {
       "total": 1024,
       "accepted": 69,
@@ -119,6 +58,89 @@
       "negative": 1440,
       "false_accepts": 436,
       "false_accept_rate": 0.30277777777777776
+    },
+    "personal": {
+      "total": 18,
+      "accepted": 18,
+      "positive": 18,
+      "correct": 15,
+      "strict": 15,
+      "accuracy": 0.8333333333333334,
+      "forced_accuracy": 0.8333333333333334,
+      "rejected_valid": 0,
+      "tied": 1
+    }
+  },
+  "candidate": {
+    "sha256": "e3a77c71f695ab97626685d28bb638310e21cc98f1eb4a8cf69d0d2eeb71f28f",
+    "hand": {
+      "total": 128,
+      "accepted": 128,
+      "positive": 128,
+      "correct": 117,
+      "strict": 115,
+      "accuracy": 0.9140625,
+      "forced_accuracy": 0.9140625,
+      "rejected_valid": 0,
+      "tied": 6
+    },
+    "scan": {
+      "total": 10368,
+      "accepted": 10261,
+      "positive": 10368,
+      "correct": 8850,
+      "strict": 8724,
+      "accuracy": 0.8535879629629629,
+      "forced_accuracy": 0.8537808641975309,
+      "rejected_valid": 107,
+      "tied": 421
+    },
+    "stroke": {
+      "total": 16417,
+      "accepted": 16330,
+      "positive": 16417,
+      "correct": 14224,
+      "strict": 13922,
+      "accuracy": 0.8664189559602851,
+      "forced_accuracy": 0.8664189559602851,
+      "rejected_valid": 87,
+      "tied": 676
+    },
+    "grid": {
+      "total": 284,
+      "accepted": 284,
+      "positive": 284,
+      "correct": 269,
+      "strict": 268,
+      "accuracy": 0.9471830985915493,
+      "forced_accuracy": 0.9471830985915493,
+      "rejected_valid": 0,
+      "tied": 4
+    },
+    "noise": {
+      "total": 1024,
+      "accepted": 165,
+      "negative": 1024,
+      "false_accepts": 165,
+      "false_accept_rate": 0.1611328125
+    },
+    "other": {
+      "total": 1440,
+      "accepted": 364,
+      "negative": 1440,
+      "false_accepts": 364,
+      "false_accept_rate": 0.25277777777777777
+    },
+    "personal": {
+      "total": 18,
+      "accepted": 18,
+      "positive": 18,
+      "correct": 14,
+      "strict": 13,
+      "accuracy": 0.7777777777777778,
+      "forced_accuracy": 0.7777777777777778,
+      "rejected_valid": 0,
+      "tied": 1
     }
   }
 }
